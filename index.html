@@ -24,26 +24,25 @@ h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;text-wrap:balance;ma
 <body>
 
 <style>
-.cover{background:radial-gradient(120% 90% at 50% 0%,#0f7a44 0%,var(--grnd) 70%);color:#fff;position:relative;overflow:hidden;text-align:center}
-.cover svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.12}
+.cover{background:linear-gradient(180deg,rgba(7,61,34,.58) 0%,rgba(7,61,34,.78) 45%,rgba(7,61,34,.97) 100%),url(assets/gedung-sman5.jpg) center 38%/cover no-repeat,var(--grnd);color:#fff;position:relative;overflow:hidden;text-align:center}
+.cover .w>*{text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .cover .w{position:relative;padding-top:clamp(36px,7vw,64px);padding-bottom:clamp(36px,6vw,56px)}
 .logo{width:132px;height:132px;margin:0 auto 22px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(242,194,48,.9),0 0 0 14px rgba(255,255,255,.12),0 18px 40px rgba(0,0,0,.35)}
-.logo img{width:96px;height:96px;object-fit:contain}
+.logo img{width:88px;height:98px;object-fit:contain}
 .kicker{display:inline-block;background:rgba(242,194,48,.16);color:var(--yel);border:1px solid rgba(242,194,48,.45);border-radius:20px;padding:4px 14px;font-size:14px;font-weight:600;margin-bottom:14px}
 .cover h1{font-size:clamp(34px,8vw,56px)}
-.cover p{margin:12px auto 0;max-width:46ch;color:#cfe6d8}
-.by{margin-top:22px;display:inline-flex;align-items:center;gap:10px;background:rgba(0,0,0,.22);border-radius:30px;padding:8px 16px 8px 8px;font-size:14px}
-.by b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--yel);color:var(--grnd);font-size:13px}
+.cover p{margin:12px auto 0;max-width:46ch;color:#e3f1e8}
+.by{margin-top:22px;display:inline-flex;align-items:center;gap:12px;background:rgba(0,0,0,.38);border-radius:40px;padding:6px 18px 6px 6px;font-size:14px;text-shadow:none;backdrop-filter:blur(4px)}
+.by img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--yel);flex:none}
 .by span{text-align:left;line-height:1.3}.by small{display:block;color:#a9cdb8;font-size:12px}
 </style>
 <header class="cover">
-<svg class="pat" aria-hidden="true"><defs><pattern id="p" width="56" height="56" patternUnits="userSpaceOnUse"><g fill="none" stroke="#f2c230" stroke-width="1"><rect x="14" y="14" width="28" height="28"/><rect x="14" y="14" width="28" height="28" transform="rotate(45 28 28)"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
 <div class="w">
 <div class="logo"><img src="assets/logo-sman5.png" alt="Lambang SMA Negeri 5 Bandung"></div>
 <span class="kicker">SMA Negeri 5 Bandung · Kelas XII</span>
 <h1>ASAS SMAN 5 2026</h1>
 <p>Bahan belajar Asesmen Sumatif Akhir Semester: ringkasan materi, kartu hafalan, dan quiz interaktif per mata pelajaran.</p>
-<div class="by"><b>RR</b><span>Raden Rezky Alifiano Khalfani<small>Penyusun</small></span></div>
+<div class="by"><img src="assets/profil.jpg" alt="Foto profil Raden Rezky Alifiano Khalfani" width="44" height="44"><span>Raden Rezky Alifiano Khalfani<small>Penyusun</small></span></div>
 </div>
 </header>
 
