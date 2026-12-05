@@ -13,7 +13,7 @@
    PICTURE: rolling dice + decision map up top; every rule has a live widget that checks itself
    COLOUR+TYPE: SMAN 5 green, dice red accent, highlighter yellow; Literata + Plus Jakarta Sans
    LAYOUT: progress + sticky chips, one card per sub-materi, cheat sheet at the end */
-:root{color-scheme:light dark;--bg:light-dark(#f4f8f5,#0a1510);--card:light-dark(#fff,#12241a);--ink:light-dark(#13201a,#e8f1ec);--mut:light-dark(#56665d,#9db3a6);--ind:light-dark(#0b5a32,#5fd398);--deep:#073d22;--red:light-dark(#d62839,#ff6b78);--hl:light-dark(#ffe28a,#6e5a17);--ok:light-dark(#1f8a4c,#5fd394);--line:light-dark(#d9e6dd,#21392b);--soft:light-dark(#eef5f0,#12241a)}
+:root{color-scheme:light dark;--on:light-dark(#fff,#0d0f0e);--bg:light-dark(#f4f8f5,#0a1510);--card:light-dark(#fff,#12241a);--ink:light-dark(#13201a,#e8f1ec);--mut:light-dark(#56665d,#9db3a6);--ind:light-dark(#0b5a32,#5fd398);--deep:#073d22;--red:light-dark(#d62839,#ff6b78);--hl:light-dark(#ffe28a,#6e5a17);--ok:light-dark(#17733f,#5fd394);--line:light-dark(#d9e6dd,#21392b);--soft:light-dark(#eef5f0,#12241a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
@@ -161,7 +161,7 @@ details ol{margin:4px 0;padding-left:22px}
 <style>
 .seats{display:flex;gap:6px;justify-content:center;margin:12px 0;flex-wrap:wrap}
 .seat{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-family:Literata,Georgia,serif;font-weight:700;background:var(--ind);color:var(--card)}
-.seat.ab{background:var(--red);color:#fff}.blk{display:flex;gap:4px;padding:4px;border:2px dashed var(--red);border-radius:14px}
+.seat.ab{background:var(--red);color:var(--on)}.blk{display:flex;gap:4px;padding:4px;border:2px dashed var(--red);border-radius:14px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .tabs button[aria-pressed=true]{background:var(--ind);color:var(--card);border-color:var(--ind)}
 </style>
@@ -192,7 +192,7 @@ details ol{margin:4px 0;padding-left:22px}
 <style>
 .circle{width:min(250px,70vw);aspect-ratio:1;position:relative;margin:12px auto}
 .circle .cs{position:absolute;width:46px;height:46px;margin:-23px;border-radius:50%;display:grid;place-items:center;font-family:Literata,Georgia,serif;font-weight:700;background:var(--ind);color:var(--card);transition:left .5s,top .5s}
-.circle .cs.ab{background:var(--red);color:#fff}
+.circle .cs.ab{background:var(--red);color:var(--on)}
 .circle::before{content:"";position:absolute;inset:23%;border-radius:50%;background:var(--hl)}
 </style>
 <section class="card" id="siklis">
@@ -258,7 +258,7 @@ details ol{margin:4px 0;padding-left:22px}
 .dgrid{display:grid;grid-template-columns:28px repeat(6,minmax(0,1fr));gap:4px;max-width:420px;margin:12px auto;font-family:Literata,Georgia,serif;font-size:13px}
 .dgrid div{aspect-ratio:1;display:grid;place-items:center;border-radius:6px}
 .dgrid .c{background:var(--bg);border:1px solid var(--line)}
-.dgrid .c.a{background:light-dark(#cfe9d9,#1d5a38)}.dgrid .c.b{background:var(--hl)}.dgrid .c.ab{background:var(--red);color:#fff}
+.dgrid .c.a{background:light-dark(#cfe9d9,#1d5a38)}.dgrid .c.b{background:var(--hl)}.dgrid .c.ab{background:var(--red);color:var(--on)}
 .dgrid .h{color:var(--mut)}
 .leg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14px}
 .leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
@@ -340,7 +340,7 @@ input[type=range]{width:min(240px,60vw);accent-color:var(--red);min-height:auto;
 <div class="tip"><b>Kata kunci:</b> "dan" → kalikan, "atau" → jumlahkan (kurangi irisannya jika ada), "paling sedikit" → pakai komplemen. Untuk soal MCA, nilai tiap pernyataan satu per satu.</div>
 </section>
 
-<div class="wrap" style="text-align:center"><p style="color:var(--mut)">Sudah paham semua materinya?</p><a href="#latihan" style="display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;text-decoration:none">Mulai latihan soal →</a></div>
+<div class="wrap" style="text-align:center"><p style="color:var(--mut)">Sudah paham semua materinya?</p><a href="#latihan" style="display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:12px;background:var(--red);color:var(--on);font-weight:700;text-decoration:none">Mulai latihan soal →</a></div>
 </main>
 <button id="totop" aria-label="Kembali ke atas">↑</button>
 </div>
@@ -377,8 +377,8 @@ input[type=range]{width:min(240px,60vw);accent-color:var(--red);min-height:auto;
 .op{display:flex;gap:12px;align-items:flex-start;text-align:start;font-weight:400;padding:10px 14px;width:100%}
 .op b{font-family:Literata,Georgia,serif;flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--soft)}
 .op.sel{border-color:var(--ind);background:light-dark(#e3f2e8,#1a3d2a)}.op.sel b{background:var(--ind);color:var(--card)}
-.op.right{border-color:var(--ok);background:light-dark(#e3f6ea,#143a26)}.op.right b{background:var(--ok);color:#fff}
-.op.wrong{border-color:var(--red);background:light-dark(#fde6e8,#3d1620)}.op.wrong b{background:var(--red);color:#fff}
+.op.right{border-color:var(--ok);background:light-dark(#e3f6ea,#143a26)}.op.right b{background:var(--ok);color:var(--on)}
+.op.wrong{border-color:var(--red);background:light-dark(#fde6e8,#3d1620)}.op.wrong b{background:var(--red);color:var(--on)}
 .op:disabled{cursor:default;opacity:1}
 .isin{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.isin input{flex:1 1 220px;font-size:18px;font-family:Literata,Georgia,serif}
 .fbk{margin-top:16px;border-radius:14px;padding:14px 16px;border-left:5px solid var(--ok);background:light-dark(#eefaf2,#10301f)}
@@ -392,7 +392,7 @@ input[type=range]{width:min(240px,60vw);accent-color:var(--red);min-height:auto;
 #qgrid button{min-height:38px;padding:0;font-size:14px;border-radius:8px}
 #qgrid .g-ans{background:var(--ind);color:var(--card);border-color:var(--ind)}
 #qgrid .g-flag{background:#ffd166;color:#073d22;border-color:#e9b000}
-#qgrid .g-ok{background:var(--ok);color:#fff;border-color:var(--ok)}#qgrid .g-no{background:var(--red);color:#fff;border-color:var(--red)}#qgrid .g-em{background:var(--soft);color:var(--mut)}
+#qgrid .g-ok{background:var(--ok);color:var(--on);border-color:var(--ok)}#qgrid .g-no{background:var(--red);color:var(--on);border-color:var(--red)}#qgrid .g-em{background:var(--soft);color:var(--mut)}
 #qgrid .g-cur{outline:3px solid var(--red);outline-offset:1px}
 @media(max-width:480px){#qgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .conf{background:var(--card);border:2px solid var(--red);border-radius:16px;padding:16px;margin-bottom:14px}

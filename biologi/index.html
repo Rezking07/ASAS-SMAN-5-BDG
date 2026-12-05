@@ -13,7 +13,7 @@
    PICTURE: heliks DNA di header; diagram asli Wikimedia di soal bergambar
    COLOUR and TYPE: putih, tinta gelap, prussian #0b4f8a, carmine #c1121f; Literata + Inter
    LAYOUT: satu kolom ramah ponsel, tab Materi | Quiz, kartu soal satu per layar */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf1);--mute:light-dark(#5a6270,#9aa3b2);--line:light-dark(#e2e6ec,#252b35);--panel:light-dark(#f3f6fa,#171c24);--blue:light-dark(#0b5a32,#5fd398);--red:light-dark(#c1121f,#ff6b74);--ok:light-dark(#1b7a43,#5fd18f);--okbg:light-dark(#e8f5ee,#13281d);--badbg:light-dark(#fdecee,#2c1518)}
+:root{color-scheme:light dark;--on:light-dark(#fff,#0d0f0e);--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf1);--mute:light-dark(#5a6270,#9aa3b2);--line:light-dark(#e2e6ec,#252b35);--panel:light-dark(#f3f6fa,#171c24);--blue:light-dark(#0b5a32,#5fd398);--red:light-dark(#c1121f,#ff6b74);--ok:light-dark(#1b7a43,#5fd18f);--okbg:light-dark(#e8f5ee,#13281d);--badbg:light-dark(#fdecee,#2c1518)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
@@ -27,7 +27,7 @@ button{font:inherit;cursor:pointer}
 <body>
 
 <style>
-header{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+header{background:var(--blue);color:var(--on);position:relative;overflow:hidden}
 :root header{background:radial-gradient(120% 90% at 30% 0%,#0f7a44 0%,#073d22 75%)}
 header .wrap{padding-top:28px;padding-bottom:22px;position:relative;z-index:1}
 header p{margin:6px 0 0;opacity:.85;max-width:34em;font-size:15px}
@@ -71,9 +71,9 @@ nav.tabs a[aria-current=page]{color:var(--blue);border-color:var(--blue)}
 .steps{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
 .steps button{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font-size:14px}
 .steps button i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:12px;font-weight:600}
-.steps button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.steps button.on{background:var(--blue);color:var(--on);border-color:var(--blue)}
 .steps button.on i{color:var(--blue)}
-.steps button.seen i{background:var(--ok);color:#fff}
+.steps button.seen i{background:var(--ok);color:var(--on)}
 .lesson{animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .lesson h2{font-size:clamp(24px,5vw,32px);color:var(--blue);margin:6px 0 4px}
@@ -129,7 +129,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .ex{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--bg)}
 .ex summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:flex-start;min-height:44px}
 .ex summary::-webkit-details-marker{display:none}
-.ex summary span{flex:none;background:var(--blue);color:#fff;font-size:12px;padding:3px 9px;border-radius:999px;margin-top:2px}
+.ex summary span{flex:none;background:var(--blue);color:var(--on);font-size:12px;padding:3px 9px;border-radius:999px;margin-top:2px}
 .ex summary::after{content:"Lihat cara";margin-left:auto;flex:none;font-size:13px;color:var(--blue);font-weight:600}
 .ex[open] summary::after{content:"Tutup"}
 @media(max-width:600px){.ex summary{display:block}.ex summary span{display:inline-block;margin:0 8px 6px 0}.ex summary::after{float:right;margin:2px 0 0 10px}}
@@ -163,8 +163,8 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .opt{text-align:left;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 .opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-size:14px}
 .opt:hover:not(:disabled){border-color:var(--blue)}
-.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right b{background:var(--ok);color:#fff}
-.opt.wrong{border-color:var(--red);background:var(--badbg)}.opt.wrong b{background:var(--red);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right b{background:var(--ok);color:var(--on)}
+.opt.wrong{border-color:var(--red);background:var(--badbg)}.opt.wrong b{background:var(--red);color:var(--on)}
 .opt:disabled{cursor:default}
 .exp{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--panel);display:none}
 .exp.show{display:block}
@@ -172,7 +172,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .nav{display:flex;gap:10px;margin-top:16px;justify-content:space-between}
 .nav .btn{flex:1 1 0;max-width:240px}@media(max-width:420px){.nav .btn{padding:8px 6px;font-size:14px;white-space:normal;line-height:1.25}}
 .btn{padding:12px 18px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
-.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--on)}
 .btn:disabled{opacity:.4;cursor:default}
 .score{text-align:center;padding:10px 0}
 .big{font-family:Literata,serif;font-size:clamp(52px,14vw,84px);color:var(--blue);line-height:1}
@@ -181,11 +181,11 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .rev .c{color:var(--ok);font-weight:600}
 .dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
 .dots button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12px;padding:0}
-.dots .d-ok{background:var(--ok);color:#fff;border-color:var(--ok)}.dots .d-no{background:var(--red);color:#fff;border-color:var(--red)}.dots .d-cur{outline:2px solid var(--blue)}
+.dots .d-ok{background:var(--ok);color:var(--on);border-color:var(--ok)}.dots .d-no{background:var(--red);color:var(--on);border-color:var(--red)}.dots .d-cur{outline:2px solid var(--blue)}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:20;padding:16px;cursor:zoom-out}
 #lb.show{display:grid}
 #lb img{max-width:100%;max-height:100%;background:#fff;border-radius:8px}
-.sets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.sets button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600}.sets button.on{background:var(--blue);border-color:var(--blue);color:#fff}.sets small{font-size:11px;background:var(--red);color:#fff;padding:1px 6px;border-radius:6px;margin-left:4px}
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.sets button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600}.sets button.on{background:var(--blue);border-color:var(--blue);color:var(--on)}.sets small{font-size:11px;background:var(--red);color:var(--on);padding:1px 6px;border-radius:6px;margin-left:4px}
 .credit{font-size:13px;color:var(--mute);margin-top:28px}
 </style>
 <main id="quiz" class="wrap" hidden>
@@ -585,7 +585,7 @@ ${trap('Di Hardy-Weinberg, jangan langsung pakai persentase penderita sebagai q.
 ${chk('36% populasi bergenotipe aa. Frekuensi heterozigot…',['16%','24%','48%','64%'],2,'q² = 0,36 → q = 0,6 → p = 0,4 → 2pq = 0,48 = 48%.')}
 ${chk('Uji silang tikus agouti menghasilkan 12 agouti dan 11 hitam. Artinya tikus agouti itu…',['AA, galur murni','Aa, bukan galur murni','aa','Mengalami mutasi'],1,'Munculnya anak hitam berarti induk agouti menyumbang alel a → Aa.')}
 ${sum(['p + q = 1; p² + 2pq + q² = 1; mulai dari q².','Syarat: populasi besar, kawin acak, tanpa mutasi/migrasi/seleksi.','Pemurnian agouti: testcross dengan aa; 100% agouti → AA.'])}
-<a href="#quiz" style="display:inline-block;margin-top:10px;background:var(--red);color:#fff;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:600">Materi selesai, lanjut ke Quiz 100 soal →</a>`}
+<a href="#quiz" style="display:inline-block;margin-top:10px;background:var(--red);color:var(--on);padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:600">Materi selesai, lanjut ke Quiz 100 soal →</a>`}
 ];
 LESSONS[6].extra='chargaff';LESSONS[7].extra='mouse';
 

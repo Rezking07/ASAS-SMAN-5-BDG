@@ -22,6 +22,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-o
 input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--teal)}
 .fb{min-height:1.6em;font-weight:600;margin-top:8px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+details>summary{list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";flex:none;width:7px;height:7px;margin:0 3px 0 2px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg);transition:transform .2s}
+details[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -70,7 +74,7 @@ html{scroll-padding-top:68px}
 .tn{max-width:calc(1100px + 2 * max(5vw,16px));margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}.tn::-webkit-scrollbar{display:none}
 .tn a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
 .tn a b{font-family:Archivo,Inter,sans-serif;font-weight:800;color:var(--teal)}
-.tn a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tn a.on b{color:var(--pink)}
+.tn a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tn a.on b{color:light-dark(var(--pink),#c2185b)}
 .tn a i{font-style:normal;color:var(--ok);font-weight:800}.tn a.on i{color:inherit}
 .tn a.qz{border-color:var(--pink)}
 </style>
@@ -83,7 +87,7 @@ html{scroll-padding-top:68px}
 .lyr button span{display:block;font-size:13px;font-weight:700;color:var(--teal);margin-bottom:2px}
 .lyr button.on{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 12%,var(--bg))}
 .exp{background:var(--card);border-radius:14px;padding:18px;position:sticky;top:16px}
-.done{margin-top:18px;background:var(--teal);color:#fff;border-color:transparent;font-weight:700}
+.done{margin-top:18px;background:var(--teal);color:light-dark(#fff,#062322);border-color:transparent;font-weight:700}
 .done.is{background:var(--ok)}
 @media(max-width:700px){.sheet{grid-template-columns:1fr}.exp{position:static;border:1.5px solid var(--pink)}}
 .exp{top:72px}
@@ -98,8 +102,8 @@ html{scroll-padding-top:68px}
 <style>
 .acc{display:grid;gap:8px}
 .acc details{background:var(--card);border-radius:12px;padding:0 16px}
-.acc summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:44px;list-style-position:outside}
-.acc details p{margin:0 0 14px;color:var(--mut)}.acc details p b{color:var(--ink)}
+.acc summary{font-weight:700;padding:12px 0;min-height:48px}
+.acc details p{margin:0 0 14px;padding-left:25px;color:var(--mut)}.acc details p b{color:var(--ink)}
 .alt{background:var(--card)}.alt .acc details{background:var(--bg)}
 </style>
 <section class="band alt" id="t2"><div class="wrap">
@@ -115,8 +119,7 @@ html{scroll-padding-top:68px}
 .fc strong{font-family:Archivo,Inter,sans-serif;font-size:18px;font-weight:900;overflow-wrap:anywhere}
 @media(max-width:600px){.fc{min-height:0}}
 .fc small{color:var(--mut);font-size:14px}
-.fc.flip{background:#141414;color:#fff;border-color:#141414}.fc.flip small{color:#ddd}
-:root[data-theme=dark] .fc.flip,.fc.flip{background:var(--teal);border-color:var(--teal)}
+.fc.flip{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#062322)}.fc.flip small{color:inherit}
 .game{margin-top:26px;background:var(--card);border-radius:16px;padding:20px}
 .q{font-size:clamp(19px,2.6vw,24px);font-weight:700;font-style:italic;margin:6px 0 14px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -201,7 +204,7 @@ mark{background:color-mix(in srgb,var(--pink) 35%,transparent);color:inherit;pad
    <div class="dq" id="dq"></div>
    <div class="row"><input id="di" placeholder="Ketik jawaban…" autocomplete="off"><button id="dc">Cek</button><button id="dn">Lewati</button></div>
    <div class="fb" id="df"></div><div class="score" id="ds"></div></div>
-  <details><summary style="cursor:pointer;font-weight:700;min-height:44px">Lihat semua istilah + artinya</summary><div class="gl" id="gl"></div></details></div>
+  <details><summary style="font-weight:700;min-height:44px">Lihat semua istilah + artinya</summary><div class="gl" id="gl"></div></details></div>
  <button class="done" data-t="t7">Tandai selesai</button>
 </div></section>
 
@@ -233,7 +236,7 @@ mark{background:color-mix(in srgb,var(--pink) 35%,transparent);color:inherit;pad
 .ex{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--card)}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.nav button{flex:1 1 auto}
 .nav .pri{background:var(--pink);border-color:var(--pink);color:#141414;font-weight:700}
-.sum{margin-top:16px;padding:18px;border-radius:14px;background:var(--teal);color:#fff}
+.sum{margin-top:16px;padding:18px;border-radius:14px;background:var(--teal);color:light-dark(#fff,#062322)}
 .sum h3{margin:0 0 4px;font-size:24px}
 </style>
 <section class="band qz" id="t8"><div class="wrap">
