@@ -25,6 +25,49 @@ mark{background:var(--hi);color:inherit;padding:0 3px;border-radius:3px}
 svg text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+window.KX={macros:{"\\u":"\\,\\mathrm{#1}"}};
+window.KP=t=>t.replace(/(\d),(\d)/g,'$1{,}$2');
+window.M=el=>{if(!el||!window.renderMathInElement)return;try{renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false,macros:KX.macros,preProcess:KP})}catch(e){}};
+window.SUBS={};
+window.setSub=(id,arr)=>{SUBS[id]=arr;const el=document.getElementById(id);if(!el)return;
+  if(!window.katex){el.innerHTML=arr.map(()=>'<div class="eq">…</div>').join('');return}
+  el.innerHTML=arr.map(()=>'<div class="eq"></div>').join('');
+  [...el.children].forEach((d,i)=>{try{katex.render('\\displaystyle '+KP(arr[i]),d,{throwOnError:false,macros:KX.macros})}catch(e){d.textContent=arr[i]}})};
+document.addEventListener('DOMContentLoaded',()=>{M(document.body);for(const k in SUBS)setSub(k,SUBS[k])});
+/* ---- efek suara (Web Audio, tanpa file) ---- */
+window.SFX=(()=>{let ctx=null,muted=false;try{muted=localStorage.getItem('asasfis-mute')==='1'}catch(e){}
+ const ac=()=>{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx};
+ const tone=(f,t0,d,type='sine',v=.18,f2)=>{const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)};
+ const noise=(d,v=.12)=>{const c=ac();if(!c)return;const b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1);const n=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime;n.buffer=b;fl.type='bandpass';fl.frequency.setValueAtTime(400,t);fl.frequency.exponentialRampToValueAtTime(2400,t+d);fl.Q.value=1.2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);n.connect(fl).connect(g).connect(c.destination);n.start()};
+ const P={click:()=>tone(900,0,.05,'triangle',.08),tab:()=>{tone(620,0,.07,'sine',.09);tone(930,.05,.08,'sine',.07)},
+  ok:()=>{tone(660,0,.12,'sine',.18);tone(990,.09,.22,'sine',.16)},
+  no:()=>{tone(220,0,.16,'square',.07,170);tone(165,.12,.22,'square',.06,130)},
+  done:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.28,'triangle',.14)),
+  fanfare:()=>{[523,659,784].forEach((f,i)=>tone(f,i*.11,.25,'triangle',.15));[1047,1319].forEach(f=>tone(f,.36,.6,'sine',.11))},
+  whoosh:()=>noise(.7,.16),zap:()=>tone(1400,0,.18,'sawtooth',.05,300)};
+ const api={muted:()=>muted,toggle(){muted=!muted;try{localStorage.setItem('asasfis-mute',muted?'1':'0')}catch(e){}if(!muted)P.click();return muted}};
+ for(const k in P)api[k]=()=>{if(!muted)try{P[k]()}catch(e){}};return api})();
+</script>
+<style>
+.katex{font-size:1.08em}
+.f{font-family:inherit!important;font-size:16px!important;white-space:normal!important;text-align:center;padding:10px 12px!important;line-height:2.1}
+.f .katex{font-size:1.18em}.f .gap{display:inline-block;width:32px}
+.sub{font-family:inherit!important;background:var(--hi);padding:10px 14px!important}
+.sub .eq{overflow-x:auto;overflow-y:hidden;padding:4px 0;font-size:16px}
+.sub .eq+.eq{border-top:1px dashed color-mix(in srgb,var(--ink) 25%,transparent)}
+.steps li{line-height:2}.steps li .katex{font-size:1.12em}
+.qopts .katex,.opts .katex{font-size:1.15em}
+.qtext .katex{font-size:1.06em}
+.final .katex{font-size:1.1em}
+.katex-display{margin:.3em 0}
+body{padding-bottom:64px}#sfxbtn{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;width:44px;height:44px;opacity:.92;border-radius:50%;border:2px solid #f2c230;background:#073d22;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .15s}
+#sfxbtn:active{transform:scale(.92)}#sfxbtn:focus-visible{outline:3px solid #f2c230;outline-offset:2px}
+#sfxbtn svg{width:24px;height:24px}#sfxbtn .x{display:none}#sfxbtn.off .x{display:block}#sfxbtn.off .w{display:none}
+</style>
 </head>
 <body>
 
@@ -247,10 +290,10 @@ nav a{transition:background .2s,color .2s}
   </div>
 
   <div class="cards">
-    <div class="card"><b>Hukum Ohm &amp; hambatan kawat</b><span class="f">V = I·R &nbsp;&nbsp; R = ρL/A</span>Kawat ditarik jadi <i>n</i> kali panjang (volume tetap) → A jadi 1/n → <mark>R' = n²R</mark>. Ditarik 2L → 4R.</div>
-    <div class="card"><b>Hukum Kirchhoff</b><span class="f">ΣI masuk = ΣI keluar</span><span class="f">Σε + Σ(I·R) = 0</span>1 loop: <span class="f">I = Σε / ΣR</span> (GGL searah dijumlah, berlawanan dikurang).</div>
-    <div class="card"><b>Daya &amp; energi</b><span class="f">P = V·I = I²R = V²/R</span>Alat dipakai di tegangan lain: <span class="f">P' = (V'/V)²·P</span>Energi: <span class="f">W = P·t (kWh = kW × jam)</span></div>
-    <div class="card"><b>GGL dan hambatan dalam</b><span class="f">I = ε / (R + r)</span><span class="f">V jepit = ε − I·r</span>Daya ke R maksimum saat <mark>R = r</mark>.</div>
+    <div class="card"><b>Hukum Ohm &amp; hambatan kawat</b><span class="f">$V=IR$<span class="gap"></span>$R=\dfrac{\rho L}{A}$</span>Kawat ditarik jadi $n$ kali panjang (volume tetap) → $A$ jadi $\tfrac1n$ → <mark>$R'=n^2R$</mark>. Ditarik $2L$ → $4R$.</div>
+    <div class="card"><b>Hukum Kirchhoff</b><span class="f">$\Sigma I_{\text{masuk}}=\Sigma I_{\text{keluar}}$</span><span class="f">$\Sigma\varepsilon+\Sigma IR=0$</span>1 loop: <span class="f">$I=\dfrac{\Sigma\varepsilon}{\Sigma R}$</span> (GGL searah dijumlah, berlawanan dikurang).</div>
+    <div class="card"><b>Daya &amp; energi</b><span class="f">$P=VI=I^2R=\dfrac{V^2}{R}$</span>Alat dipakai di tegangan lain: <span class="f">$P'=\left(\dfrac{V'}{V}\right)^{2}P$</span>Energi: <span class="f">$W=P\,t$ &nbsp;(kWh = kW × jam)</span></div>
+    <div class="card"><b>GGL dan hambatan dalam</b><span class="f">$I=\dfrac{\varepsilon}{R+r}$</span><span class="f">$V_{\text{jepit}}=\varepsilon-I\,r$</span>Daya ke $R$ maksimum saat <mark>$R=r$</mark>.</div>
   </div>
 
   <div class="fig2 wide">
@@ -284,8 +327,8 @@ nav a{transition:background .2s,color .2s}
     </ul>
   </div>
 
-  <details><summary>Contoh: lampu 220 V, 100 W dipasang di 110 V</summary><div><p>P' = (110/220)² × 100 = ¼ × 100 = <span class="ans">25 W</span>. Hambatan lampu dianggap tetap, jadi daya sebanding V².</p></div></details>
-  <details><summary>Contoh: 4 lampu 10 W (10 jam), TV 100 W (5 jam), setrika 300 W (2 jam), 30 hari</summary><div><p>Per hari: 400 + 500 + 600 = 1500 Wh = 1,5 kWh. Sebulan: 1,5 × 30 = <span class="ans">45 kWh</span>.</p></div></details>
+  <details><summary>Contoh: lampu 220 V, 100 W dipasang di 110 V</summary><div><ol class="steps"><li>Hambatan lampu dianggap tetap, jadi $P\propto V^2$</li><li>$P'=\left(\dfrac{110}{220}\right)^2\times100$</li><li>$P'=\dfrac14\times100=25\u{W}$</li></ol><div class="final">Jawaban: <b>25 W</b></div></div></details>
+  <details><summary>Contoh: 4 lampu 10 W (10 jam), TV 100 W (5 jam), setrika 300 W (2 jam), 30 hari</summary><div><ol class="steps"><li>Lampu: $4\times10\u{W}\times10\u{jam}=400\u{Wh}$</li><li>TV: $100\times5=500\u{Wh}$; setrika: $300\times2=600\u{Wh}$</li><li>Per hari: $400+500+600=1500\u{Wh}=1,5\u{kWh}$</li><li>Sebulan: $1,5\times30=45\u{kWh}$</li></ol><div class="final">Jawaban: <b>45 kWh</b></div></div></details>
 <div class="qc" data-b="dinamis"></div><div class="endbar"><button class="donebtn" data-b="dinamis">Tandai bab ini selesai</button><button class="nextbtn" data-to="statis">Lanjut: Listrik statis →</button></div></section>
 <section id="statis" class="wrap panel">
   <span class="tag" style="background:#e5484d">Bab 2</span>
@@ -331,9 +374,9 @@ nav a{transition:background .2s,color .2s}
   </div>
 
   <div class="cards">
-    <div class="card"><b>Gaya Coulomb</b><span class="f">F = k·q₁·q₂ / r²</span>k = 9×10⁹ N·m²/C². F ∝ q₁q₂ dan ∝ 1/r². Contoh: muatan jadi ½ dan ½, jarak jadi 3r → F' = F × ¼ ÷ 9 = F/36.</div>
-    <div class="card"><b>Medan listrik</b><span class="f">E = k·q / r² &nbsp; F = q·E</span>Arah: menjauhi muatan +, menuju muatan −. Medan itu <b>vektor</b>, jumlahkan dengan arah.</div>
-    <div class="card"><b>Resultan dua vektor bersudut θ</b><span class="f">R = √(F₁² + F₂² + 2F₁F₂cos θ)</span>Dua vektor sama besar sudut 60° → R = F√3. Sudut 120° → R = F. Sudut 90° → R = F√2.</div>
+    <div class="card"><b>Gaya Coulomb</b><span class="f">$F=\dfrac{k\,q_1q_2}{r^2}$</span>$k=9\times10^{9}\u{N\,m^2/C^2}$. $F\propto q_1q_2$ dan $F\propto\dfrac{1}{r^2}$. Contoh: muatan jadi ½ dan ½, jarak jadi $3r$ → $F'=F\times\dfrac14\div9=\dfrac{F}{36}$.</div>
+    <div class="card"><b>Medan listrik</b><span class="f">$E=\dfrac{kq}{r^2}$<span class="gap"></span>$F=qE$</span>Arah: menjauhi muatan +, menuju muatan −. Medan itu <b>vektor</b>, jumlahkan dengan arah.</div>
+    <div class="card"><b>Resultan dua vektor bersudut θ</b><span class="f">$R=\sqrt{F_1^2+F_2^2+2F_1F_2\cos\theta}$</span>Dua vektor sama besar: sudut 60° → $R=F\sqrt3$; sudut 120° → $R=F$; sudut 90° → $R=F\sqrt2$.</div>
   </div>
 
   <div class="two">
@@ -363,15 +406,15 @@ nav a{transition:background .2s,color .2s}
       </svg>
     </div>
   </div>
-  <p class="cap">Di pusat persegi, jarak tiap sudut ke pusat a/√2, jadi tiap E = 2kq/a². Pasangan diagonal + dan − searah → 4kq/a²; dua pasangan saling tegak lurus → 4√2·kq/a². Hati-hati: kalau polanya selang-seling (+, −, +, −), muatan sejenis saling berhadapan sehingga medannya saling meniadakan → E = 0. Kunci bank soal no. 15 menulis 4√2·kq/a² untuk pola selang-seling, padahal hasilnya 0.</p>
+  <p class="cap">Di pusat persegi, jarak tiap sudut ke pusat $\dfrac{a}{\sqrt2}$, jadi tiap $E=\dfrac{2kq}{a^2}$. Pasangan diagonal + dan − searah → $\dfrac{4kq}{a^2}$; dua pasangan saling tegak lurus → $\dfrac{4\sqrt2\,kq}{a^2}$. Hati-hati: kalau polanya selang-seling (+, −, +, −), muatan sejenis saling berhadapan sehingga medannya saling meniadakan → $E=0$. Kunci bank soal no. 15 menulis $\dfrac{4\sqrt2\,kq}{a^2}$ untuk pola selang-seling, padahal hasilnya 0.</p>
 
   <div class="trap"><strong>Jebakan</strong>
     <ul>
-      <li>Selalu ubah satuan: µC → ×10⁻⁶ C, cm → ×10⁻² m.</li>
+      <li>Selalu ubah satuan: $1\u{\mu C}=10^{-6}\u{C}$ dan $1\u{cm}=10^{-2}\u{m}$.</li>
       <li>Untuk mencari gaya nol pada muatan uji, besar muatan uji <b>tidak berpengaruh</b>, yang penting dua muatan sumbernya.</li>
     </ul>
   </div>
-  <details><summary>Contoh: q₁ = +4 µC, q₂ = −16 µC, jarak 6 cm. Di mana gaya pada q₃ nol?</summary><div><p>Tak sejenis → di luar, dekat yang kecil (q₁). √4 : √16 = 1 : 2 → x/(x+6) = 1/2 → x = 6 cm. Jadi <span class="ans">6 cm di kiri q₁</span>.</p></div></details>
+  <details><summary>Contoh: q₁ = +4 µC, q₂ = −16 µC, jarak 6 cm. Di mana gaya pada q₃ nol?</summary><div><ol class="steps"><li>Tak sejenis → titik nol di luar, dekat muatan kecil ($q_1$)</li><li>$\dfrac{\sqrt4}{x}=\dfrac{\sqrt{16}}{x+6}\;\Rightarrow\;\dfrac2x=\dfrac4{x+6}$</li><li>$2x+12=4x\;\Rightarrow\;x=6\u{cm}$</li></ol><div class="final">Jawaban: <b>6 cm di kiri $q_1$</b></div></div></details>
 <div class="qc" data-b="statis"></div><div class="endbar"><button class="donebtn" data-b="statis">Tandai bab ini selesai</button><button class="nextbtn" data-to="kapasitor">Lanjut: Kapasitor →</button></div></section>
 <section id="kapasitor" class="wrap panel">
   <span class="tag" style="background:#0f9d6b">Bab 3</span>
@@ -416,9 +459,9 @@ nav a{transition:background .2s,color .2s}
   </div>
 
   <div class="cards">
-    <div class="card"><b>Muatan &amp; energi</b><span class="f">Q = C·V</span><span class="f">W = ½CV² = ½QV = Q²/2C</span></div>
-    <div class="card"><b>Masih tersambung baterai</b>V tetap. Kalau C berubah → <span class="f">W = ½CV²</span> ikut C.</div>
-    <div class="card"><b>Dilepas dari baterai</b>Q tetap. Kalau C berubah → <span class="f">W = Q²/2C</span>. Jarak jadi 2d → C jadi ½ → W jadi <mark>2W</mark>.</div>
+    <div class="card"><b>Muatan &amp; energi</b><span class="f">$Q=CV$</span><span class="f">$W=\tfrac12CV^2=\tfrac12QV=\dfrac{Q^2}{2C}$</span></div>
+    <div class="card"><b>Masih tersambung baterai</b>V tetap. Kalau C berubah → <span class="f">$W=\tfrac12CV^2$</span> ikut C.</div>
+    <div class="card"><b>Dilepas dari baterai</b>Q tetap. Kalau C berubah → <span class="f">$W=\dfrac{Q^2}{2C}$</span>. Jarak jadi $2d$ → $C$ jadi $\tfrac12C$ → $W$ jadi <mark>$2W$</mark>.</div>
   </div>
 
   <div class="trap"><strong>Jebakan</strong>
@@ -427,7 +470,7 @@ nav a{transition:background .2s,color .2s}
       <li>Rangkaian campuran: sederhanakan paralel dulu, baru seri. Muatan total = muatan di tiap blok seri.</li>
     </ul>
   </div>
-  <details><summary>Contoh: C₁ = 4 µF dan C₂ = 12 µF seri pada 24 V</summary><div><p>Cs = (4×12)/(4+12) = 3 µF. Q = 3 × 24 = 72 µC (sama di keduanya, 1 : 1). V₁ = 72/4 = <span class="ans">18 V</span>, V₂ = 6 V.</p></div></details>
+  <details><summary>Contoh: C₁ = 4 µF dan C₂ = 12 µF seri pada 24 V</summary><div><ol class="steps"><li>$C_s=\dfrac{4\times12}{4+12}=3\u{\mu F}$</li><li>$Q=C_sV=3\times24=72\u{\mu C}$ (sama di keduanya)</li><li>$V_1=\dfrac{72}{4}=18\u{V}$ dan $V_2=\dfrac{72}{12}=6\u{V}$</li></ol><div class="final">Jawaban: <b>$V_1=18\u{V}$</b></div></div></details>
 <div class="qc" data-b="kapasitor"></div><div class="endbar"><button class="donebtn" data-b="kapasitor">Tandai bab ini selesai</button><button class="nextbtn" data-to="magnet">Lanjut: Medan magnet →</button></div></section>
 <section id="magnet" class="wrap panel">
   <span class="tag" style="background:#0e1a2b">Bab 4</span>
@@ -478,9 +521,9 @@ nav a{transition:background .2s,color .2s}
   </div>
 
   <div class="cards">
-    <div class="card"><b>Konstanta</b><span class="f">µ₀ = 4π×10⁻⁷ Wb/A·m</span>Trik: µ₀/2π = 2×10⁻⁷, jadi kawat lurus <span class="f">B = 2×10⁻⁷ · I/a</span></div>
+    <div class="card"><b>Konstanta</b><span class="f">$\mu_0=4\pi\times10^{-7}\u{Wb/(A\,m)}$</span>Trik: $\dfrac{\mu_0}{2\pi}=2\times10^{-7}$, jadi kawat lurus <span class="f">$B=\dfrac{2\times10^{-7}\,I}{a}$</span></div>
     <div class="card"><b>Ujung vs pusat solenoida</b>Di ujung tepat <mark>setengah</mark> dari pusat (pusat : ujung = 2 : 1).</div>
-    <div class="card"><b>Dua kawat sejajar, titik di antaranya</b>Arus searah → medan berlawanan (dikurang). Arus berlawanan → dijumlah. Titik B = 0 untuk arus searah: di antara, dekat arus kecil: <span class="f">I₁/x = I₂/(d−x)</span></div>
+    <div class="card"><b>Dua kawat sejajar, titik di antaranya</b>Arus searah → medan berlawanan (dikurang). Arus berlawanan → dijumlah. Titik $B=0$ untuk arus searah: di antara, dekat arus kecil: <span class="f">$\dfrac{I_1}{x}=\dfrac{I_2}{d-x}$</span></div>
   </div>
 
   <div class="fig2 wide">
@@ -496,8 +539,8 @@ nav a{transition:background .2s,color .2s}
     </svg>
   </div>
 
-  <details><summary>Contoh: kawat melingkar r = 4π cm, 20 lilitan, I = 2 A, berlawanan jarum jam</summary><div><p>B = µ₀NI/2a = (4π×10⁻⁷ × 20 × 2)/(2 × 4π×10⁻²) = <span class="ans">2×10⁻⁴ T keluar bidang</span>.</p></div></details>
-  <details><summary>Contoh: solenoida 40 cm, 800 lilitan, 0,5 A</summary><div><p>B pusat = 4π×10⁻⁷ × 800 × 0,5 / 0,4 = 4π×10⁻⁴ T. Ujung = 2π×10⁻⁴ T. Perbandingan <span class="ans">2 : 1</span>.</p></div></details>
+  <details><summary>Contoh: kawat melingkar r = 4π cm, 20 lilitan, I = 2 A, berlawanan jarum jam</summary><div><ol class="steps"><li>$B=\dfrac{\mu_0NI}{2a}$</li><li>$B=\dfrac{4\pi\times10^{-7}\times20\times2}{2\times4\pi\times10^{-2}}=2\times10^{-4}\u{T}$</li><li>Berlawanan jarum jam → keluar bidang</li></ol><div class="final">Jawaban: <b>$2\times10^{-4}\u{T}$ keluar bidang</b></div></div></details>
+  <details><summary>Contoh: solenoida 40 cm, 800 lilitan, 0,5 A</summary><div><ol class="steps"><li>$B_{\text{pusat}}=\dfrac{\mu_0NI}{L}=\dfrac{4\pi\times10^{-7}\times800\times0,5}{0,4}=4\pi\times10^{-4}\u{T}$</li><li>$B_{\text{ujung}}=\tfrac12B_{\text{pusat}}=2\pi\times10^{-4}\u{T}$</li></ol><div class="final">Jawaban: <b>pusat : ujung = 2 : 1</b></div></div></details>
 <div class="qc" data-b="magnet"></div><div class="endbar"><button class="donebtn" data-b="magnet">Tandai bab ini selesai</button><button class="nextbtn" data-to="lorentz">Lanjut: Gaya Lorentz →</button></div></section>
 <section id="lorentz" class="wrap panel">
   <span class="tag" style="background:#7a3cff">Bab 5</span>
@@ -541,10 +584,10 @@ nav a{transition:background .2s,color .2s}
   </div>
 
   <div class="cards">
-    <div class="card"><b>Kawat berarus</b><span class="f">F = B·I·L·sin θ</span>θ = sudut antara I dan B.</div>
-    <div class="card"><b>Muatan bergerak</b><span class="f">F = q·v·B·sin θ</span>Elektron (negatif): cari arah untuk positif, lalu balik.</div>
-    <div class="card"><b>Lintasan melingkar</b><span class="f">R = m·v / (q·B)</span>Partikel alfa (4m, 2q) dengan v sama → R jadi <mark>2R</mark>.</div>
-    <div class="card"><b>Arah 3D (pakai sumbu)</b>x = timur, y = utara, z = atas. <span class="f">x×y=z, y×z=x, z×x=y</span>Dibalik urutannya → tanda minus.</div>
+    <div class="card"><b>Kawat berarus</b><span class="f">$F=BIL\sin\theta$</span>$\theta$ = sudut antara $I$ dan $B$.</div>
+    <div class="card"><b>Muatan bergerak</b><span class="f">$F=qvB\sin\theta$</span>Elektron (negatif): cari arah untuk positif, lalu balik.</div>
+    <div class="card"><b>Lintasan melingkar</b><span class="f">$R=\dfrac{mv}{qB}$</span>Partikel alfa ($4m$, $2q$) dengan $v$ sama → $R$ jadi <mark>$2R$</mark>.</div>
+    <div class="card"><b>Arah 3D (pakai sumbu)</b>x = timur, y = utara, z = atas. <span class="f">$\hat x\times\hat y=\hat z,\;\hat y\times\hat z=\hat x,\;\hat z\times\hat x=\hat y$</span>Dibalik urutannya → tanda minus.</div>
   </div>
 
   <div class="trap"><strong>Jebakan</strong>
@@ -553,7 +596,7 @@ nav a{transition:background .2s,color .2s}
       <li>Arah "ke atas", "ke utara", "masuk bidang": gambar sumbu dulu sebelum pakai tangan kanan.</li>
     </ul>
   </div>
-  <details><summary>Contoh: kawat B di antara A (2 A, jarak 2 cm) dan C (4 A, jarak 4 cm), I_B = 3 A, semua searah</summary><div><p>F_AB = 2×10⁻⁷×2×3/0,02 = 6×10⁻⁵ N/m (ke kiri, tarik). F_CB = 2×10⁻⁷×4×3/0,04 = 6×10⁻⁵ N/m (ke kanan). Resultan = 0. Kunci bank soal menulis 3×10⁻⁵ N/m; dengan data yang tertulis hasilnya <span class="ans">0 N/m</span>. Tanyakan ke guru kalau soal ini keluar.</p></div></details>
+  <details><summary>Contoh: kawat B di antara A (2 A, jarak 2 cm) dan C (4 A, jarak 4 cm), I_B = 3 A, semua searah</summary><div><ol class="steps"><li>$F_{AB}=\dfrac{2\times10^{-7}\times2\times3}{0,02}=6\times10^{-5}\u{N/m}$ (ke kiri, tarik)</li><li>$F_{CB}=\dfrac{2\times10^{-7}\times4\times3}{0,04}=6\times10^{-5}\u{N/m}$ (ke kanan)</li><li>Sama besar dan berlawanan arah → resultan 0</li><li>Kunci bank soal menulis $3\times10^{-5}\u{N/m}$; tanyakan ke guru kalau soal ini keluar</li></ol><div class="final">Jawaban: <b>$0\u{N/m}$</b></div></div></details>
 <div class="qc" data-b="lorentz"></div><div class="endbar"><button class="donebtn" data-b="lorentz">Tandai bab ini selesai</button><button class="nextbtn" data-to="induksi">Lanjut: Induksi EM →</button></div></section>
 <section id="induksi" class="wrap panel">
   <span class="tag" style="background:#ff8a00">Bab 6</span>
@@ -620,10 +663,10 @@ nav a{transition:background .2s,color .2s}
   </div>
 
   <div class="cards">
-    <div class="card"><b>Hukum Faraday</b><span class="f">ε = −N·ΔΦ/Δt</span><span class="f">ε = −N·dΦ/dt (turunan)</span>Φ = 2t²+4t+5 → dΦ/dt = 4t+4.</div>
+    <div class="card"><b>Hukum Faraday</b><span class="f">$\varepsilon=-N\dfrac{\Delta\Phi}{\Delta t}$</span><span class="f">$\varepsilon=-N\dfrac{d\Phi}{dt}$ (turunan)</span>Contoh: $\Phi=2t^2+4t+5\;\Rightarrow\;\dfrac{d\Phi}{dt}=4t+4$.</div>
     <div class="card"><b>Hukum Lenz</b>Arus induksi <b>melawan</b> perubahan. Kutub U didekatkan → ujung kumparan jadi U (menolak). Dijauhkan → jadi S (menarik).</div>
-    <div class="card"><b>Induktansi diri</b><span class="f">ε = −L·di/dt</span><span class="f">W = ½·L·I²</span></div>
-    <div class="card"><b>Generator AC</b><span class="f">ε maks = N·B·A·ω</span>Jangan lupa cm² → ×10⁻⁴ m².</div>
+    <div class="card"><b>Induktansi diri</b><span class="f">$\varepsilon=-L\dfrac{di}{dt}$</span><span class="f">$W=\tfrac12LI^2$</span></div>
+    <div class="card"><b>Generator AC</b><span class="f">$\varepsilon_{\max}=NBA\omega$</span>Jangan lupa $1\u{cm^2}=10^{-4}\u{m^2}$.</div>
   </div>
 
   <div class="fig2 wide">
@@ -639,13 +682,13 @@ nav a{transition:background .2s,color .2s}
 
   <div class="trap"><strong>Jebakan</strong>
     <ul>
-      <li>Sudut 30° <b>terhadap bidang</b> berarti 60° terhadap normal → pakai cos 60° (= sin 30°).</li>
-      <li>Trafo tidak ideal: Is = η·Vp·Ip / Vs. Daya hilang = Pp − Ps.</li>
-      <li>Step-up untuk transmisi: tegangan naik → arus kecil → rugi kalor I²R di kabel kecil.</li>
+      <li>Sudut 30° <b>terhadap bidang</b> berarti 60° terhadap normal → pakai $\cos60^\circ$ ($=\sin30^\circ$).</li>
+      <li>Trafo tidak ideal: $I_s=\dfrac{\eta\,V_pI_p}{V_s}$ dan $P_{\text{hilang}}=P_p-P_s$.</li>
+      <li>Step-up untuk transmisi: tegangan naik → arus kecil → rugi kalor $I^2R$ di kabel kecil.</li>
     </ul>
   </div>
-  <details><summary>Contoh: luas 200 cm², B = 0,5 T, sudut 30° terhadap bidang</summary><div><p>Φ = 0,5 × 0,02 × cos 60° = <span class="ans">5×10⁻³ Wb</span>.</p></div></details>
-  <details><summary>Contoh: trafo η = 80%, Vp = 200 V, Ip = 2 A, Vs = 40 V</summary><div><p>Pp = 400 W, Ps = 320 W, Is = 320/40 = <span class="ans">8 A</span>.</p></div></details>
+  <details><summary>Contoh: luas 200 cm², B = 0,5 T, sudut 30° terhadap bidang</summary><div><ol class="steps"><li>30° terhadap bidang → 60° terhadap normal</li><li>$\Phi=BA\cos60^\circ=0,5\times0,02\times\tfrac12$</li></ol><div class="final">Jawaban: <b>$5\times10^{-3}\u{Wb}$</b></div></div></details>
+  <details><summary>Contoh: trafo η = 80%, Vp = 200 V, Ip = 2 A, Vs = 40 V</summary><div><ol class="steps"><li>$P_p=V_pI_p=200\times2=400\u{W}$</li><li>$P_s=\eta\,P_p=0,8\times400=320\u{W}$</li><li>$I_s=\dfrac{P_s}{V_s}=\dfrac{320}{40}=8\u{A}$</li></ol><div class="final">Jawaban: <b>8 A</b></div></div></details>
 <div class="qc" data-b="induksi"></div><div class="endbar"><button class="donebtn" data-b="induksi">Tandai bab ini selesai</button><button class="nextbtn" data-to="ac">Lanjut: Listrik AC →</button></div></section>
 <section id="ac" class="wrap panel">
   <span class="tag" style="background:#00a3c4">Bab 7</span>
@@ -685,9 +728,9 @@ nav a{transition:background .2s,color .2s}
   </div>
 
   <div class="cards">
-    <div class="card"><b>Nilai efektif &amp; frekuensi</b><span class="f">Veff = Vm/√2 &nbsp; Ieff = Im/√2</span><span class="f">ω = 2πf &nbsp; f = 1/T</span>V = 200√2 sin(100πt) → Vm = 200√2, Veff = 200 V, Vpp = 400√2 V, f = 50 Hz.</div>
-    <div class="card"><b>Osiloskop</b><span class="f">Vm = kotak vertikal × Volt/div</span><span class="f">T = kotak horizontal × Time/div</span>4 kotak × 5 V = 20 V; 4 × 5 ms = 20 ms → f = 50 Hz.</div>
-    <div class="card"><b>Reaktansi</b><span class="f">XL = ω·L &nbsp; XC = 1/(ω·C)</span>Induktor: tegangan <b>mendahului</b> arus 90°. Kapasitor: arus mendahului tegangan 90°. Hafalan: "ELI the ICE man".</div>
+    <div class="card"><b>Nilai efektif &amp; frekuensi</b><span class="f">$V_{\text{eff}}=\dfrac{V_m}{\sqrt2}$<span class="gap"></span>$I_{\text{eff}}=\dfrac{I_m}{\sqrt2}$</span><span class="f">$\omega=2\pi f$<span class="gap"></span>$f=\dfrac1T$</span>Contoh $V=200\sqrt2\sin(100\pi t)$ → $V_m=200\sqrt2\u{V}$, $V_{\text{eff}}=200\u{V}$, $V_{pp}=400\sqrt2\u{V}$, $f=50\u{Hz}$.</div>
+    <div class="card"><b>Osiloskop</b><span class="f">$V_m=\text{kotak vertikal}\times\text{Volt/div}$</span><span class="f">$T=\text{kotak horizontal}\times\text{Time/div}$</span>Contoh: $4\times5\u{V}=20\u{V}$; $4\times5\u{ms}=20\u{ms}$ → $f=50\u{Hz}$.</div>
+    <div class="card"><b>Reaktansi</b><span class="f">$X_L=\omega L$<span class="gap"></span>$X_C=\dfrac{1}{\omega C}$</span>Induktor: tegangan <b>mendahului</b> arus 90°. Kapasitor: arus mendahului tegangan 90°. Hafalan: "ELI the ICE man".</div>
   </div>
 
   <div class="two">
@@ -704,12 +747,12 @@ nav a{transition:background .2s,color .2s}
     </div>
     <div class="card" style="align-self:stretch">
       <b>Rangkaian seri RLC</b>
-      <span class="f">I = V / Z</span>
-      <span class="f">VR = I·R, VL = I·XL, VC = I·XC</span>
-      <span class="f">V = √(VR² + (VL − VC)²)</span>
-      <span class="f">cos θ = R / Z</span>
-      <span class="f">P = I²·R = V·I·cos θ</span>
-      XL &gt; XC → induktif. XC &gt; XL → kapasitif. XL = XC → resonansi.
+      <span class="f">$I=\dfrac VZ$</span>
+      <span class="f">$V_R=IR,\;V_L=IX_L,\;V_C=IX_C$</span>
+      <span class="f">$V=\sqrt{V_R^2+(V_L-V_C)^2}$</span>
+      <span class="f">$\cos\theta=\dfrac RZ$</span>
+      <span class="f">$P=I^2R=VI\cos\theta$</span>
+      $X_L>X_C$ → induktif. $X_C>X_L$ → kapasitif. $X_L=X_C$ → resonansi.
     </div>
   </div>
 
@@ -724,8 +767,8 @@ nav a{transition:background .2s,color .2s}
     </svg>
   </div>
 
-  <details><summary>Contoh: R = 60 Ω, XL = 120 Ω, XC = 40 Ω, V = 120 V</summary><div><p>Z = √(60² + 80²) = <span class="ans">100 Ω, induktif</span>. I = 1,2 A.</p></div></details>
-  <details><summary>Contoh: seri RL, R = 12 Ω, XL = 16 Ω, V = 100 V. Daya aktif?</summary><div><p>Z = 20 Ω, I = 5 A, P = I²R = 25 × 12 = <span class="ans">300 W</span>.</p></div></details>
+  <details><summary>Contoh: R = 60 Ω, XL = 120 Ω, XC = 40 Ω, V = 120 V</summary><div><ol class="steps"><li>$X_L-X_C=120-40=80\u{\Omega}$</li><li>$Z=\sqrt{60^2+80^2}=100\u{\Omega}$; $X_L>X_C$ → induktif</li><li>$I=\dfrac VZ=\dfrac{120}{100}=1,2\u{A}$</li></ol><div class="final">Jawaban: <b>100 Ω, induktif</b></div></div></details>
+  <details><summary>Contoh: seri RL, R = 12 Ω, XL = 16 Ω, V = 100 V. Daya aktif?</summary><div><ol class="steps"><li>$Z=\sqrt{12^2+16^2}=20\u{\Omega}$</li><li>$I=\dfrac{100}{20}=5\u{A}$</li><li>$P=I^2R=25\times12=300\u{W}$</li></ol><div class="final">Jawaban: <b>300 W</b></div></div></details>
 <div class="qc" data-b="ac"></div><div class="endbar"><button class="donebtn" data-b="ac">Tandai bab ini selesai</button><button class="nextbtn" data-to="latihan">Lanjut: Latihan soal →</button></div></section>
 <section id="latihan" class="wrap panel">
 <span class="tag" style="background:#0b5a32">Latihan</span>
@@ -742,16 +785,18 @@ nav a{transition:background .2s,color .2s}
 <div id="qz-end" hidden></div>
 </section>
 <p class="swipehint wrap">Geser layar ke kiri/kanan untuk pindah bab</p>
+<button id="sfxbtn" aria-label="Efek suara: nyala (ketuk untuk matikan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
 <div id="lb" role="dialog" aria-label="Gambar diperbesar"><div class="lbbar"><span>Geser / cubit untuk melihat detail</span><button id="lbx" aria-label="Tutup">✕</button></div><div class="lbbody" id="lbb"></div></div>
 <style>.foot{margin-top:40px;border-top:1px solid var(--line);padding:22px max(4vw,16px) 36px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;max-width:1000px;margin-inline:auto}.foot img{width:28px;height:28px;vertical-align:middle;margin-right:8px;border-radius:50%;background:#fff}.foot a{color:var(--sg);font-weight:700}</style>
 <footer class="foot"><span><img src="../assets/logo-sman5.png" alt="">ASAS SMAN 5 2026 · <a href="../">Mapel lain</a></span><span>Disusun oleh Raden Rezky Alifiano Khalfani</span></footer>
 <script>
 {
 const $=id=>document.getElementById(id);
-const stepHTML=t=>'<ol class="steps">'+t.split(/(?<=\.)\s+(?=\S)/).flatMap(x=>x.split(/\s(?=→)/)).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${x}</li>`).join('')+'</ol>';
+const stepHTML=t=>'<ol class="steps">'+(t.includes('|')?t.split('|'):t.split(/(?<=\.)\s+(?=\S)/).flatMap(x=>x.split(/\s(?=→)/))).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${x}</li>`).join('')+'</ol>';
 const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
 const num=(x,d=2)=>Number(x).toLocaleString('id-ID',{maximumFractionDigits:d});
 const sci=(x,d=2)=>{if(!isFinite(x))return '∞';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<5)return num(x,d);const m=x/Math.pow(10,e);return num(m,d)+'×10'+String(e).split('').map(c=>SUP[c]).join('')};
+const tsci=(x,d=2)=>{if(!isFinite(x))return '\\infty';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<5)return num(x,d);return num(x/Math.pow(10,e),d)+'\\times10^{'+e+'}'};
 const out=(id,items)=>{const el=$(id),old=[...el.querySelectorAll('b')].map(b=>b.textContent);el.innerHTML=items.map(([k,v],i)=>`<div><small>${k}</small><b class="${old.length&&old[i]!==String(v)?'bump':''}">${v}</b></div>`).join('')};
 const val=id=>Number($(id).value);
 const lbl=(id,t)=>{const e=$('o_'+id);if(e)e.textContent=t};
@@ -762,7 +807,7 @@ const redraw={};
 document.querySelectorAll('.seg[data-g]').forEach(g=>{
   g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-    seg[g.dataset.g]=b.dataset.v;const f=redraw[g.dataset.g];if(f)f();});
+    seg[g.dataset.g]=b.dataset.v;SFX.click();const f=redraw[g.dataset.g];if(f)f();});
 });
 const fill=el=>el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');
 document.querySelectorAll('input[type=range]').forEach(fill);
@@ -782,7 +827,7 @@ function lab1(){
     s+=box(100,40,'R₁ '+R[0]+' Ω')+box(180,40,'R₂ '+R[1]+' Ω')+box(260,40,'R₃ '+R[2]+' Ω');
     s+=`<text x="180" y="200" text-anchor="middle" class="bs">I sama di semua hambatan = ${num(I)} A</text>`;
     rows=R.map((r,i)=>[`R${i+1}: V | I`,`${num(I*r)} V | ${num(I)} A`]);
-    $('sub1').textContent=`Rs = ${R.join(' + ')} = ${Rt} Ω  →  I = V/Rs = ${V}/${Rt} = ${num(I,3)} A`;
+    setSub('sub1',[`R_s=R_1+R_2+R_3=${R.join('+')}=${Rt}\\u{\\Omega}`,`I=\\dfrac{V}{R_s}=\\dfrac{${V}}{${Rt}}=${num(I,3)}\\u{A}`]);
   }else{
     Rt=1/(1/R[0]+1/R[1]+1/R[2]);I=V/Rt;
     s+=flow('M300 40V195H100V40',I);
@@ -790,7 +835,7 @@ function lab1(){
     s+=`<rect x="186" y="182" width="28" height="28" class="bg"/><path d="M194 182V208" class="bat"/><path d="M206 189V201" class="bat" stroke-width="6"/><text x="222" y="190" class="bs" text-anchor="start">${V} V</text>`;
     [40,110,175].forEach((y,i)=>{s+=box(200,y,`R${'₁₂₃'[i]} ${R[i]} Ω`)+`<text x="250" y="${y-12}" class="bs" text-anchor="start">${num(V/R[i])} A</text>`});
     rows=R.map((r,i)=>[`R${i+1}: V | I`,`${V} V | ${num(V/r)} A`]);
-    $('sub1').textContent=`1/Rp = 1/${R[0]} + 1/${R[1]} + 1/${R[2]}  →  Rp = ${num(Rt,3)} Ω,  I = ${V}/${num(Rt,3)} = ${num(I,3)} A`;
+    setSub('sub1',[`\\dfrac{1}{R_p}=\\dfrac{1}{${R[0]}}+\\dfrac{1}{${R[1]}}+\\dfrac{1}{${R[2]}}\\;\\Rightarrow\\;R_p=${num(Rt,3)}\\u{\\Omega}`,`I=\\dfrac{V}{R_p}=\\dfrac{${V}}{${num(Rt,3)}}=${num(I,3)}\\u{A}`]);
   }
   $('v1').innerHTML=s;
   out('out1',[['R total',num(Rt,2)+' Ω'],['I total',num(I,2)+' A'],['Daya total',num(V*I,1)+' W'],...rows]);
@@ -823,7 +868,7 @@ function lab2(){
   s+=`<text x="180" y="22" text-anchor="middle" class="bt" fill="#7a3cff">${rep?'Tolak-menolak':'Tarik-menarik'}</text>`;
   $('v2').innerHTML=s;
   out('out2',[['Gaya F',sci(F)+' N'],['Sifat',rep?'tolak':'tarik'],['Titik E = 0',ntext]]);
-  $('sub2').textContent=`F = k·q₁·q₂/r² = 9×10⁹ × ${Math.abs(q1)}×10⁻⁶ × ${Math.abs(q2)}×10⁻⁶ / (${num(r/100,2)})² = ${sci(F)} N`;
+  setSub('sub2',[`F=\\dfrac{k\\,q_1q_2}{r^2}`,`F=\\dfrac{9\\times10^{9}\\times${Math.abs(q1)}\\times10^{-6}\\times${Math.abs(q2)}\\times10^{-6}}{(${num(r/100,2)})^2}=${tsci(F)}\\u{N}`]);
 }
 bind(['q1','q2','d2'],lab2);
 
@@ -837,11 +882,11 @@ function lab3(){
   if(seg.m3==='seri'){Ct=C1*C2/(C1+C2);Q1=Q2=Ct*V;V1=Q1/C1;V2=Q2/C2;
     s+=`<path d="M40 70H320V160H40Z" class="wire"/>`;
     const Qm=Math.max(Q1,1);s+=cap(130,70,C1,Q1,Qm,'C₁')+cap(230,70,C2,Q2,Qm,'C₂');
-    $('sub3').textContent=`Cs = C₁C₂/(C₁+C₂) = ${C1}×${C2}/${C1+C2} = ${num(Ct)} µF → Q = Cs·V = ${num(Ct*V)} µC (sama di keduanya)`;
+    setSub('sub3',[`C_s=\\dfrac{C_1C_2}{C_1+C_2}=\\dfrac{${C1}\\times${C2}}{${C1}+${C2}}=${num(Ct)}\\u{\\mu F}`,`Q=C_sV=${num(Ct)}\\times${V}=${num(Ct*V)}\\u{\\mu C}\\ \\text{(sama di keduanya)}`]);
   }else{Ct=C1+C2;V1=V2=V;Q1=C1*V;Q2=C2*V;
     s+=`<path d="M60 40H300M60 120H300M60 40V170H300V40M180 40V120" class="wire"/>`;
     const Qm=Math.max(Q1,Q2);s+=cap(120,80,C1,Q1,Qm,'C₁')+cap(240,80,C2,Q2,Qm,'C₂');
-    $('sub3').textContent=`Cp = C₁ + C₂ = ${Ct} µF → V sama ${V} V, Q₁ = ${num(Q1)} µC, Q₂ = ${num(Q2)} µC`;
+    setSub('sub3',[`C_p=C_1+C_2=${C1}+${C2}=${Ct}\\u{\\mu F}`,`Q_1=C_1V=${num(Q1)}\\u{\\mu C},\\quad Q_2=C_2V=${num(Q2)}\\u{\\mu C}`]);
   }
   const by=seg.m3==='seri'?160:170;
   s+=`<rect x="166" y="${by-14}" width="28" height="28" class="bg"/><path d="M174 ${by-13}V${by+13}" class="bat"/><path d="M186 ${by-6}V${by+6}" class="bat" stroke-width="6"/><text x="200" y="${by-16}" class="bs" text-anchor="start">${V} V</text>`;
@@ -858,24 +903,24 @@ function lab4(){
   $('l_a4').textContent={lurus:'Jarak a',lingkar:'Jari-jari a',sol:'(tidak dipakai)',tor:'Jari-jari r'}[t];
   $('a4').parentElement;$('a4').style.opacity=t==='sol'?.35:1;
   let B,B2,sub,s='';const m=a/100;
-  if(t==='lurus'){B=2e-7*I/m;sub=`B = µ₀I/2πa = 2×10⁻⁷ × ${I} / ${num(m,2)} = ${sci(B)} T`;
+  if(t==='lurus'){B=2e-7*I/m;sub=[`B=\\dfrac{\\mu_0I}{2\\pi a}=\\dfrac{2\\times10^{-7}\\times${I}}{${num(m,2)}}=${tsci(B)}\\u{T}`];
     const px=20+a*3.2;
     [30,60,90,120].forEach(r=>s+=`<circle cx="120" cy="100" r="${r*.75}" fill="none" stroke="#2457ff" stroke-opacity="${Math.min(1,.25+B*2e4*30/r)}" stroke-width="2"/>`);
     s+=`<circle cx="120" cy="100" r="11" fill="#ff8a00"/><circle cx="120" cy="100" r="3.5" fill="#fff"/><text x="120" y="130" text-anchor="middle" class="bs">I keluar ⊙</text>`;
     const al=Math.min(60,10+Math.log10(B*1e7)*12);
     s+=`<circle cx="${120+px}" cy="100" r="5" class="pt"/><text x="${120+px+8}" y="94" class="bs" text-anchor="start">P</text><path d="M${120+px} 96V${100-al}" stroke="#e5484d" stroke-width="4"/><path d="M${120+px} ${96-al}l-7 10h14z" fill="#e5484d"/><text x="${120+px+8}" y="${100-al+10}" class="bs" text-anchor="start" fill="#e5484d">B</text>`;
     s+=`<text x="180" y="190" text-anchor="middle" class="bs">Medan berlawanan jarum jam, makin jauh makin lemah</text>`;
-  }else if(t==='lingkar'){B=4*Math.PI*1e-7*N*I/(2*m);sub=`B = µ₀NI/2a = 4π×10⁻⁷ × ${N} × ${I} / (2 × ${num(m,2)}) = ${sci(B)} T`;
+  }else if(t==='lingkar'){B=4*Math.PI*1e-7*N*I/(2*m);sub=[`B=\\dfrac{\\mu_0NI}{2a}=\\dfrac{4\\pi\\times10^{-7}\\times${N}\\times${I}}{2\\times${num(m,2)}}=${tsci(B)}\\u{T}`];
     s+=`<circle cx="180" cy="95" r="${30+a*1.5}" fill="none" stroke="#ff8a00" stroke-width="6"/><circle cx="180" cy="95" r="12" fill="none" stroke="#2457ff" stroke-width="2.5"/><circle cx="180" cy="95" r="4" fill="#2457ff"/><text x="180" y="190" text-anchor="middle" class="bs">Arus berlawanan jarum jam → B di pusat keluar ⊙</text>`;
-  }else if(t==='sol'){B=4*Math.PI*1e-7*N*I/(L/100);B2=B/2;sub=`B pusat = µ₀NI/L = 4π×10⁻⁷ × ${N} × ${I} / ${num(L/100,2)} = ${sci(B)} T,  ujung = ${sci(B2)} T`;
+  }else if(t==='sol'){B=4*Math.PI*1e-7*N*I/(L/100);B2=B/2;sub=[`B_{\\text{pusat}}=\\dfrac{\\mu_0NI}{L}=\\dfrac{4\\pi\\times10^{-7}\\times${N}\\times${I}}{${num(L/100,2)}}=${tsci(B)}\\u{T}`,`B_{\\text{ujung}}=\\tfrac12B_{\\text{pusat}}=${tsci(B2)}\\u{T}`];
     const w=Math.min(260,60+L*2.2),x0=180-w/2,k=Math.max(4,Math.min(16,Math.round(N/40)));
     for(let i=0;i<k;i++)s+=`<ellipse cx="${x0+i*w/(k-1)}" cy="90" rx="7" ry="38" fill="none" stroke="#ff8a00" stroke-width="3"/>`;
     s+=`<path d="M${x0-30} 90H${x0+w+30}" stroke="#2457ff" stroke-width="3"/><circle cx="180" cy="90" r="6" class="pt"/><circle cx="${x0}" cy="90" r="6" fill="#ffcc00" stroke="#0e1a2b" stroke-width="2"/><text x="180" y="150" text-anchor="middle" class="bs">pusat: ${sci(B)} T</text><text x="${x0}" y="170" text-anchor="middle" class="bs">ujung: ½ B</text>`;
-  }else{B=2e-7*N*I/m;sub=`B = µ₀NI/2πr = 2×10⁻⁷ × ${N} × ${I} / ${num(m,2)} = ${sci(B)} T`;
+  }else{B=2e-7*N*I/m;sub=[`B=\\dfrac{\\mu_0NI}{2\\pi r}=\\dfrac{2\\times10^{-7}\\times${N}\\times${I}}{${num(m,2)}}=${tsci(B)}\\u{T}`];
     s+=`<circle cx="180" cy="95" r="70" fill="none" stroke="#ff8a00" stroke-width="22" stroke-dasharray="4 5"/><circle cx="180" cy="95" r="70" fill="none" stroke="#2457ff" stroke-width="2"/><text x="180" y="99" text-anchor="middle" class="bs">r = jari-jari efektif</text>`;}
   $('v4').innerHTML=s;
   out('out4',[['B',sci(B)+' T'],['dalam mT',num(B*1e3,3)+' mT'],...(B2?[['B ujung',sci(B2)+' T']]:[])]);
-  $('sub4').textContent=sub;
+  setSub('sub4',sub);
 }
 bind(['i4','a4','n4','l4'],lab4,'m4');
 
@@ -891,7 +936,7 @@ function lab5(){
   s+=`<circle cx="180" cy="110" r="${R5px}" fill="none" stroke="${P.c}" stroke-width="2" stroke-dasharray="5 5"/>${Array.from({length:10},(_,i)=>`<circle class="tr" r="${(7.5-i*.55).toFixed(1)}" fill="${P.c}" opacity="${(.45-i*.04).toFixed(2)}"/>`).join('')}<circle id="pp" r="9" fill="${P.c}" stroke="#fff" stroke-width="2"/><text x="14" y="212" class="bs" text-anchor="start">${P.n} berputar ${P.q>0?'berlawanan jarum jam':'searah jarum jam'}</text>`;
   $('v5').innerHTML=s;place5();
   out('out5',[['Jari-jari R',sci(R)+' m'],['Gaya F',sci(F)+' N'],['Periode T',sci(2*Math.PI*P.m/(Math.abs(P.q)*B))+' s']]);
-  $('sub5').textContent=`R = mv/(qB) = ${sci(P.m)} × ${sci(v,1)} / (${sci(Math.abs(P.q))} × ${num(B,2)}) = ${sci(R)} m`;
+  setSub('sub5',[`R=\\dfrac{mv}{qB}=\\dfrac{${tsci(P.m)}\\times${tsci(v,1)}}{${tsci(Math.abs(P.q))}\\times${num(B,2)}}`,`R=${tsci(R)}\\u{m}`]);
 }
 function place5(){const p=$('pp');if(!p)return;p.setAttribute('cx',180+R5px*Math.cos(ang));p.setAttribute('cy',110+R5px*Math.sin(ang));$('v5').querySelectorAll('.tr').forEach((c,i)=>{const a=ang-dir5*(i+1)*.13;c.setAttribute('cx',180+R5px*Math.cos(a));c.setAttribute('cy',110+R5px*Math.sin(a))})}
 function tick(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!document.hidden){if($('lorentz').classList.contains('on')){ang+=dir5*1.6*dt;place5()}if($('ac').classList.contains('on')&&typeof drawWave==='function'){ph7=(ph7+dt*2.2)%(Math.PI*2);drawWave()}}requestAnimationFrame(tick)}
@@ -912,7 +957,7 @@ function draw6(state){
   $('v6').innerHTML=s;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const n=$('needle');if(n)n.style.transform=`rotate(${n.dataset.r}deg)`}));
 }
-function move6(dir){if(busy)return;busy=true;const face=seg.m6;
+function move6(dir){if(busy)return;busy=true;SFX.whoosh();setTimeout(()=>SFX.zap(),500);const face=seg.m6;
   draw6(dir);requestAnimationFrame(()=>requestAnimationFrame(()=>{magX=dir==='in'?82:10;const g=$('mag');if(g)g.style.transform=`translateX(${magX}px)`}));
   const back=face==='U'?'S':'U';
   $('t6').innerHTML=dir==='in'?`Magnet <b>didekatkan</b> → fluks bertambah → kumparan melawan dengan membuat kutub <b>${face}</b> di ujung dekat magnet → <b>menolak</b>.`:`Magnet <b>dijauhkan</b> → fluks berkurang → kumparan membuat kutub <b>${back}</b> → <b>menarik</b> magnet kembali.`;
@@ -927,7 +972,7 @@ function lab6(){
   lbl('np',Np);lbl('ns',Ns);lbl('vp',Vp+' V');lbl('ip',num(Ip,1)+' A');lbl('eta',Math.round(eta*100)+' %');
   const Vs=Vp*Ns/Np,Pp=Vp*Ip,Ps=eta*Pp,Is=Ps/Vs;
   out('out6b',[['Jenis',Ns>Np?'step-up':Ns<Np?'step-down':'1 : 1'],['Vs',num(Vs,1)+' V'],['Is',num(Is,2)+' A'],['Pp | Ps',num(Pp,0)+' | '+num(Ps,0)+' W'],['Daya hilang',num(Pp-Ps,1)+' W']]);
-  $('sub6').textContent=`ε = N·ΔΦ/Δt = ${N} × ${num(dF,2)} / ${num(dt,2)} = ${num(e,1)} V   |   Vs = Vp·Ns/Np = ${Vp}×${Ns}/${Np} = ${num(Vs,1)} V, Is = η·Vp·Ip/Vs = ${num(Is,2)} A`;
+  setSub('sub6',[`\\varepsilon=N\\dfrac{\\Delta\\Phi}{\\Delta t}=${N}\\times\\dfrac{${num(dF,2)}}{${num(dt,2)}}=${num(e,1)}\\u{V}`,`V_s=V_p\\dfrac{N_s}{N_p}=${Vp}\\times\\dfrac{${Ns}}{${Np}}=${num(Vs,1)}\\u{V}`,`I_s=\\dfrac{\\eta\\,V_pI_p}{V_s}=\\dfrac{${num(eta,2)}\\times${Vp}\\times${num(Ip,1)}}{${num(Vs,1)}}=${num(Is,2)}\\u{A}`]);
 }
 bind(['n6','f6','t6r','np','ns','vp','ip','eta'],lab6);
 
@@ -950,35 +995,35 @@ function lab7(){
   p+=`<text x="${(ox+rx)/2}" y="${oy+(X<0?-8:18)}" text-anchor="middle" class="bs">R = ${R}</text><text x="${rx+8}" y="${(oy+ty)/2+4}" class="bs" text-anchor="start" fill="#ff8a00">XL−XC = ${num(X,1)}</text><text x="${(ox+rx)/2-14}" y="${(oy+ty)/2-6}" text-anchor="end" class="bs" fill="#00a3c4">Z = ${num(Z,1)}</text><text x="350" y="164" class="bt" text-anchor="end" fill="${sifat==='resonansi'?'#0f9d6b':'#00a3c4'}">${sifat.toUpperCase()}</text>`;
   $('v7p').innerHTML=p;
   out('out7',[['XL',num(XL,1)+' Ω'],['XC',num(XC,1)+' Ω'],['Z',num(Z,1)+' Ω'],['I efektif',num(I,3)+' A'],['VR | VL | VC',num(I*R,0)+' | '+num(I*XL,0)+' | '+num(I*XC,0)+' V'],['cos θ',num(R/Z,3)],['Daya P',num(I*I*R,1)+' W'],['f resonansi',num(f0,1)+' Hz']]);
-  $('sub7').textContent=`ω = 2πf = ${num(w,1)} rad/s → XL = ωL = ${num(XL,1)} Ω, XC = 1/ωC = ${num(XC,1)} Ω, Z = √(${R}² + ${num(X,1)}²) = ${num(Z,1)} Ω`;
+  setSub('sub7',[`\\omega=2\\pi f=2\\pi\\times${f}=${num(w,1)}\\u{rad/s}`,`X_L=\\omega L=${num(XL,1)}\\u{\\Omega}`,`X_C=\\dfrac{1}{\\omega C}=${num(XC,1)}\\u{\\Omega}`,`Z=\\sqrt{R^2+(X_L-X_C)^2}=\\sqrt{${R}^2+(${num(X,1)})^2}=${num(Z,1)}\\u{\\Omega}`]);
   $('res7').dataset.f0=f0;
 }
 bind(['r7','l7','c7','f7','v7r'],lab7);
-$('res7').addEventListener('click',()=>{const f0=Number($('res7').dataset.f0);const el=$('f7');el.max=Math.max(200,Math.ceil(f0));el.value=f0;fill(el);lab7();const fv=val('f7');if(Math.abs(fv-f0)>.5){/* slider step rounding */}});
+$('res7').addEventListener('click',()=>{SFX.ok();const f0=Number($('res7').dataset.f0);const el=$('f7');el.max=Math.max(200,Math.ceil(f0));el.value=f0;fill(el);lab7();const fv=val('f7');if(Math.abs(fv-f0)>.5){/* slider step rounding */}});
 
 /* ---------- Quick check ---------- */
 const QC={
- dinamis:[["Kawat ditarik jadi 3 kali panjangnya (volume tetap). Hambatannya menjadi…",["3R","6R","9R","R/3"],2,"A jadi 1/3, L jadi 3× → R = ρ(3L)/(A/3) = 9R."],
-  ["Dua hambatan 6 Ω paralel, lalu diseri dengan 2 Ω. Hambatan totalnya…",["14 Ω","8 Ω","5 Ω","3 Ω"],2,"6 ∥ 6 = 3 Ω, ditambah 2 Ω = 5 Ω."],
-  ["Daya yang diterima hambatan luar R paling besar saat…",["R = 0","R = r (hambatan dalam)","R = 2r","R sangat besar"],1,"Transfer daya maksimum terjadi ketika R luar sama dengan hambatan dalam r."]],
- statis:[["Jarak dua muatan dijadikan 2 kali semula. Gaya Coulombnya menjadi…",["2F","F/2","4F","F/4"],3,"F ∝ 1/r² → (1/2)² = 1/4."],
-  ["q₁ = +1 µC dan q₂ = +9 µC berjarak 8 cm. Titik medan nol berada…",["2 cm dari q₁","4 cm dari q₁","6 cm dari q₁","di luar kedua muatan"],0,"Sejenis → di antara. √1 : √9 = 1 : 3 → 8 × 1/4 = 2 cm dari q₁."],
-  ["Arah medan listrik di sekitar muatan negatif adalah…",["menjauhi muatan","menuju muatan","melingkar","tidak ada arah"],1,"Garis medan keluar dari muatan + dan masuk ke muatan −."]],
- kapasitor:[["Tiga kapasitor 6 µF disusun seri. Kapasitas totalnya…",["18 µF","6 µF","3 µF","2 µF"],3,"1/C = 3/6 → C = 2 µF."],
-  ["Kapasitor 10 µF dihubungkan ke 10 V. Energinya…",["5×10⁻⁴ J","1×10⁻³ J","5×10⁻³ J","1×10⁻⁴ J"],0,"W = ½CV² = ½ × 10×10⁻⁶ × 100 = 5×10⁻⁴ J."],
-  ["Kapasitor masih tersambung baterai, jarak keping diperkecil jadi setengah. Muatannya menjadi…",["Q/2","Q","2Q","4Q"],2,"C jadi 2×, V tetap (baterai) → Q = CV jadi 2Q."]],
- magnet:[["Kawat lurus berarus 10 A. Induksi magnetik pada jarak 5 cm…",["2×10⁻⁵ T","4×10⁻⁵ T","4×10⁻⁶ T","2×10⁻⁴ T"],1,"B = 2×10⁻⁷ × 10 / 0,05 = 4×10⁻⁵ T."],
-  ["B di pusat solenoida 8 mT. B di ujungnya…",["16 mT","8 mT","4 mT","2 mT"],2,"Di ujung = setengah pusat."],
-  ["Arus kawat ke atas. Arah medan magnet di titik sebelah kanan kawat…",["keluar bidang","masuk bidang","ke atas","ke kanan"],1,"Genggam tangan kanan, jempol ke atas: jari di sisi kanan menunjuk masuk bidang."]],
- lorentz:[["Kawat 2 m berarus 5 A tegak lurus medan 0,1 T. Gaya Lorentznya…",["0,1 N","0,5 N","1 N","10 N"],2,"F = BIL = 0,1 × 5 × 2 = 1 N."],
-  ["Dua kawat sejajar dengan arus berlawanan arah akan…",["tarik-menarik","tolak-menolak","tidak berinteraksi","berputar"],1,"Searah tarik, berlawanan tolak."],
-  ["Kecepatan partikel dijadikan 2 kali, B tetap. Jari-jari lintasannya…",["R/2","R","2R","4R"],2,"R = mv/qB, sebanding dengan v."]],
- induksi:[["Kumparan 100 lilitan, fluks berubah 0,04 Wb dalam 0,2 s. GGL induksinya…",["2 V","8 V","20 V","200 V"],2,"ε = 100 × 0,04 / 0,2 = 20 V."],
-  ["Trafo Np : Ns = 1 : 4, Vp = 50 V. Vs = …",["12,5 V","50 V","100 V","200 V"],3,"Vs = 50 × 4 = 200 V (step-up)."],
-  ["Induktor 0,5 H dialiri 2 A. Energi yang tersimpan…",["0,5 J","1 J","2 J","4 J"],1,"W = ½LI² = ½ × 0,5 × 4 = 1 J."]],
- ac:[["Tegangan maksimum AC 311 V. Tegangan efektifnya sekitar…",["155 V","220 V","311 V","440 V"],1,"Veff = Vm/√2 = 311/1,414 ≈ 220 V."],
-  ["Seri RLC: R = 30 Ω, XL = 80 Ω, XC = 40 Ω. Impedansinya…",["50 Ω","70 Ω","110 Ω","150 Ω"],0,"Z = √(30² + 40²) = 50 Ω."],
-  ["Saat resonansi, pernyataan yang benar…",["Z maksimum","arus minimum","Z = R dan arus maksimum","VL = VC = 0"],2,"XL = XC → Z = R minimum, arus maksimum, sefase."]]
+ dinamis:[["Kawat ditarik jadi 3 kali panjangnya (volume tetap). Hambatannya menjadi…",["3R","6R","9R","R/3"],2,"Volume tetap: $L$ jadi $3L$ sehingga $A$ jadi $\\tfrac{A}{3}$ | $R'=\\dfrac{\\rho\\,(3L)}{A/3}=9R$"],
+  ["Dua hambatan 6 Ω paralel, lalu diseri dengan 2 Ω. Hambatan totalnya…",["14 Ω","8 Ω","5 Ω","3 Ω"],2,"Paralel: $\\dfrac{6\\times6}{6+6}=3\\u{\\Omega}$ | Seri dengan 2 Ω: $3+2=5\\u{\\Omega}$"],
+  ["Daya yang diterima hambatan luar R paling besar saat…",["R = 0","R = r (hambatan dalam)","R = 2r","R sangat besar"],1,"Daya ke hambatan luar paling besar ketika $R=r$ (hambatan dalam)"]],
+ statis:[["Jarak dua muatan dijadikan 2 kali semula. Gaya Coulombnya menjadi…",["2F","F/2","4F","F/4"],3,"$F\\propto\\dfrac{1}{r^2}$ | Jarak 2 kali → $\\left(\\dfrac12\\right)^2=\\dfrac14$ → $\\dfrac F4$"],
+  ["q₁ = +1 µC dan q₂ = +9 µC berjarak 8 cm. Titik medan nol berada…",["2 cm dari q₁","4 cm dari q₁","6 cm dari q₁","di luar kedua muatan"],0,"Sejenis → titik nol di antara | $\\sqrt1:\\sqrt9=1:3$ | $x=8\\times\\dfrac14=2\\u{cm}$ dari $q_1$"],
+  ["Arah medan listrik di sekitar muatan negatif adalah…",["menjauhi muatan","menuju muatan","melingkar","tidak ada arah"],1,"Garis medan keluar dari muatan + dan masuk ke muatan − | Jadi di sekitar muatan negatif, medan menuju muatan"]],
+ kapasitor:[["Tiga kapasitor 6 µF disusun seri. Kapasitas totalnya…",["18 µF","6 µF","3 µF","2 µF"],3,"$\\dfrac1C=\\dfrac16+\\dfrac16+\\dfrac16=\\dfrac36$ | $C=2\\u{\\mu F}$"],
+  ["Kapasitor 10 µF dihubungkan ke 10 V. Energinya…",["$5\\times10^{-4}$ J","$1\\times10^{-3}$ J","$5\\times10^{-3}$ J","$1\\times10^{-4}$ J"],0,"$W=\\tfrac12CV^2=\\tfrac12\\times10\\times10^{-6}\\times10^2$ | $W=5\\times10^{-4}\\u{J}$"],
+  ["Kapasitor masih tersambung baterai, jarak keping diperkecil jadi setengah. Muatannya menjadi…",["Q/2","Q","2Q","4Q"],2,"$d$ jadi $\\tfrac12d$ → $C$ jadi $2C$ | Baterai tetap terhubung → $V$ tetap | $Q=CV$ → $2Q$"]],
+ magnet:[["Kawat lurus berarus 10 A. Induksi magnetik pada jarak 5 cm…",["$2\\times10^{-5}$ T","$4\\times10^{-5}$ T","$4\\times10^{-6}$ T","$2\\times10^{-4}$ T"],1,"$B=\\dfrac{2\\times10^{-7}\\times10}{0,05}$ | $B=4\\times10^{-5}\\u{T}$"],
+  ["B di pusat solenoida 8 mT. B di ujungnya…",["16 mT","8 mT","4 mT","2 mT"],2,"Di ujung solenoida, $B$ setengah dari pusat | $\\tfrac12\\times8=4\\u{mT}$"],
+  ["Arus kawat ke atas. Arah medan magnet di titik sebelah kanan kawat…",["keluar bidang","masuk bidang","ke atas","ke kanan"],1,"Genggam kawat dengan tangan kanan, jempol ke atas | Di sisi kanan kawat, jari menunjuk masuk bidang"]],
+ lorentz:[["Kawat 2 m berarus 5 A tegak lurus medan 0,1 T. Gaya Lorentznya…",["0,1 N","0,5 N","1 N","10 N"],2,"$F=BIL=0,1\\times5\\times2$ | $F=1\\u{N}$"],
+  ["Dua kawat sejajar dengan arus berlawanan arah akan…",["tarik-menarik","tolak-menolak","tidak berinteraksi","berputar"],1,"Arus searah → tarik-menarik | Arus berlawanan → tolak-menolak"],
+  ["Kecepatan partikel dijadikan 2 kali, B tetap. Jari-jari lintasannya…",["R/2","R","2R","4R"],2,"$R=\\dfrac{mv}{qB}$ sebanding $v$ | $v$ jadi $2v$ → $2R$"]],
+ induksi:[["Kumparan 100 lilitan, fluks berubah 0,04 Wb dalam 0,2 s. GGL induksinya…",["2 V","8 V","20 V","200 V"],2,"$\\varepsilon=N\\dfrac{\\Delta\\Phi}{\\Delta t}=100\\times\\dfrac{0,04}{0,2}$ | $\\varepsilon=20\\u{V}$"],
+  ["Trafo Np : Ns = 1 : 4, Vp = 50 V. Vs = …",["12,5 V","50 V","100 V","200 V"],3,"$V_s=V_p\\dfrac{N_s}{N_p}=50\\times4$ | $V_s=200\\u{V}$ (step-up)"],
+  ["Induktor 0,5 H dialiri 2 A. Energi yang tersimpan…",["0,5 J","1 J","2 J","4 J"],1,"$W=\\tfrac12LI^2=\\tfrac12\\times0,5\\times2^2$ | $W=1\\u{J}$"]],
+ ac:[["Tegangan maksimum AC 311 V. Tegangan efektifnya sekitar…",["155 V","220 V","311 V","440 V"],1,"$V_{\\text{eff}}=\\dfrac{V_m}{\\sqrt2}=\\dfrac{311}{1,414}$ | $V_{\\text{eff}}\\approx220\\u{V}$"],
+  ["Seri RLC: R = 30 Ω, XL = 80 Ω, XC = 40 Ω. Impedansinya…",["50 Ω","70 Ω","110 Ω","150 Ω"],0,"$X_L-X_C=80-40=40\\u{\\Omega}$ | $Z=\\sqrt{30^2+40^2}=50\\u{\\Omega}$"],
+  ["Saat resonansi, pernyataan yang benar…",["Z maksimum","arus minimum","Z = R dan arus maksimum","VL = VC = 0"],2,"$X_L=X_C$ → $Z=R$ (minimum) | Arus maksimum dan sefase dengan tegangan"]]
 };
 document.querySelectorAll('.qc[data-b]').forEach(box=>{
   const qs=QC[box.dataset.b];
@@ -986,7 +1031,7 @@ document.querySelectorAll('.qc[data-b]').forEach(box=>{
   box.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b)return;const qd=b.closest('.q');if(qd.dataset.done)return;
     const q=qs[qd.dataset.i],j=Number(b.dataset.j);qd.dataset.done=1;
     qd.querySelectorAll('button').forEach((x,k)=>{if(k===q[2])x.classList.add('ok');else if(k===j)x.classList.add('no')});
-    const fb=qd.querySelector('.fb');fb.innerHTML=`<b>${j===q[2]?'Benar!':'Belum tepat.'}</b>`+stepHTML(q[3]);fb.className='fb '+(j===q[2]?'good':'bad');
+    const fb=qd.querySelector('.fb');fb.innerHTML=`<b>${j===q[2]?'Benar!':'Belum tepat.'}</b>`+stepHTML(q[3]);M(fb);SFX[j===q[2]?'ok':'no']();fb.className='fb '+(j===q[2]?'good':'bad');
     const ans=box.querySelectorAll('.q[data-done]').length,ok=box.querySelectorAll('.opts button.ok').length&&[...box.querySelectorAll('.q[data-done]')].filter(d=>d.querySelector('.ok.no, .no')===null).length;box.querySelector('.score').textContent=`${ok}/${ans} benar`+(ans===qs.length?(ok===qs.length?' — mantap!':' — coba ulangi lab-nya'):'');});
 });
 
@@ -996,7 +1041,7 @@ let done={};try{done=JSON.parse(localStorage.getItem('asasfis-done')||'{}')}catc
 function prog(){const n=ORDER.slice(0,7).filter(k=>done[k]).length;$('pbar').style.width=(n/7*100)+'%';$('ptext').textContent=`${n} dari 7 bab selesai`;
   document.querySelectorAll('nav a,.tile').forEach(a=>a.classList.toggle('done',!!done[a.hash.slice(1)]));
   document.querySelectorAll('.donebtn').forEach(b=>{const k=b.dataset.b;b.textContent=done[k]?'✓ Bab ini selesai (ketuk untuk batal)':'Tandai bab ini selesai';b.classList.toggle('on',!!done[k])});}
-document.querySelectorAll('.donebtn').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.b;done[k]=!done[k];try{localStorage.setItem('asasfis-done',JSON.stringify(done))}catch(e){}prog();
+document.querySelectorAll('.donebtn').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.b;done[k]=!done[k];if(done[k])SFX.done();else SFX.click();try{localStorage.setItem('asasfis-done',JSON.stringify(done))}catch(e){}prog();
   if(done[k]){const nx=ORDER[ORDER.indexOf(k)+1];if(nx)setTimeout(()=>{location.hash=nx},350)}}));
 document.querySelectorAll('.nextbtn').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.to}));
 let curIdx=-1;
@@ -1005,7 +1050,7 @@ function show(){let h=location.hash.slice(1);if(!ORDER.includes(h))h='dinamis';c
   ORDER.forEach(k=>$(k).classList.toggle('on',k===h));
   document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+h;a.classList.toggle('cur',on);if(on)nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:reduce?'auto':'smooth'})});
   if(curIdx>=0){const y=el.getBoundingClientRect().top+scrollY-nav.offsetHeight-8;if(scrollY>y)window.scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
-  curIdx=idx;
+  if(curIdx>=0&&curIdx!==idx)SFX.tab();curIdx=idx;
 }
 let sx=null,sy=0;
 document.addEventListener('touchstart',e=>{if(e.target.closest('input,.fig2.wide,.viz,nav,.hero,.scroll,.out,.sub')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
@@ -1060,107 +1105,107 @@ const F={
 /* ---------- data: [set, topik, soal, figur, [benar, salah...], pembahasan] ---------- */
 const D=[
 /* ===== SET A ===== */
-['A','din','Hambatan 2 Ω dirangkai seri dengan susunan paralel 6 Ω dan 3 Ω, lalu dihubungkan ke baterai 12 V seperti gambar. Hambatan totalnya adalah…',['sp',2,6,3,12],['4 Ω','11 Ω','6 Ω','3 Ω','2 Ω'],'Diketahui: 2 Ω seri dengan susunan paralel 6 Ω dan 3 Ω | Paralel dulu: Rp = (6 × 3)/(6 + 3) = 18/9 = 2 Ω | Lalu seri: R total = 2 + 2 = 4 Ω'],
-['A','din','Kawat dengan hambatan R ditarik homogen sampai panjangnya 3 kali semula tanpa mengubah volume. Hambatannya sekarang…',null,['9R','3R','R/3','R/9','6R'],'Volume tetap (V = A·L), jadi kalau L jadi 3 kali, luas A jadi 1/3 kali | Rumus: R = ρL/A | R\' = ρ(3L)/(A/3) = 9 × ρL/A | Jadi R\' = 9R'],
-['A','din','Perhatikan jembatan Wheatstone berikut. Hambatan pengganti antara A dan B adalah…',['wb','4 Ω','2 Ω','6 Ω','3 Ω','5 Ω'],['3,6 Ω','2 Ω','4,5 Ω','5 Ω','6 Ω'],'Cek seimbang dengan kali silang: 4 × 3 = 12 dan 2 × 6 = 12 | Hasilnya sama → seimbang, hambatan tengah 5 Ω tidak dialiri arus (diabaikan) | Jalur atas: 4 + 2 = 6 Ω; jalur bawah: 6 + 3 = 9 Ω | Paralel: R = (6 × 9)/(6 + 9) = 54/15 = 3,6 Ω'],
-['A','din','Tentukan hambatan pengganti rangkaian berikut (soal tugas no. 4).',['img','bridge'],['4,8 Ω','23 Ω','3,5 Ω','6 Ω','2,4 Ω'],'Beri nama titik: kiri (L), antara 4 Ω–3 Ω (a), antara 3 Ω–6 Ω (b), kanan (R) | Isinya: L–a = 4 Ω, a–R = 4 Ω (bawah), L–b = 6 Ω (atas), b–R = 6 Ω, a–b = 3 Ω → ini jembatan Wheatstone | Kali silang: 4 × 6 = 6 × 4 → seimbang, 3 Ω diabaikan | Jalur lewat a: 4 + 4 = 8 Ω; jalur lewat b: 6 + 6 = 12 Ω | R = (8 × 12)/(8 + 12) = 96/20 = 4,8 Ω'],
-['A','din','Pada rangkaian satu loop berikut, dua baterai dipasang saling berlawanan arah. Kuat arus yang mengalir adalah…',['loop',12,4,4],['2 A','4 A','1 A','3 A','0,5 A'],'Kutub + kedua baterai berlawanan arah, jadi GGL-nya saling mengurangi | Σε = 12 − 4 = 8 V | I = Σε/ΣR = 8/4 = 2 A'],
-['A','din','Pada rangkaian dua loop berikut, besar arus I₁ yang melalui hambatan 6 Ω adalah…',['img','kirch'],['2 A','3 A','1 A','4 A','1,5 A'],'Hukum I Kirchhoff di titik c: I₁ + I₂ = I₃ | Loop 1 (e→f→c→b→e): −14 + 6I₁ − 10 − 4I₂ = 0 → 6I₁ − 4I₂ = 24 | Loop 2 (b→c→d→a→b): 10 − 6I₁ − 2I₃ = 0 → 10 − 6I₁ − 2(I₁ + I₂) = 0 → 8I₁ + 2I₂ = 10 | Dari loop 2: I₂ = 5 − 4I₁. Masukkan ke loop 1: 6I₁ − 20 + 16I₁ = 24 → 22I₁ = 44 | I₁ = 2 A (lalu I₂ = −3 A dan I₃ = −1 A; tanda minus berarti arah sebenarnya kebalikan gambar)'],
-['A','din','Lampu bertuliskan 220 V, 60 W dipasang pada tegangan 110 V. Daya yang dipakai lampu adalah…',null,['15 W','30 W','60 W','120 W','7,5 W'],'Hambatan lampu tetap, jadi daya sebanding V² | P\' = (V\'/V)² × P = (110/220)² × 60 | P\' = ¼ × 60 = 15 W'],
-['A','din','Sebuah rumah memakai 5 lampu 20 W selama 10 jam/hari, TV 150 W selama 4 jam/hari, dan rice cooker 400 W selama 1 jam/hari. Energi listrik selama 30 hari adalah…',null,['60 kWh','2 kWh','20 kWh','600 kWh','45 kWh'],'Lampu: 5 × 20 W × 10 jam = 1000 Wh | TV: 150 W × 4 jam = 600 Wh | Rice cooker: 400 W × 1 jam = 400 Wh | Sehari 2000 Wh = 2 kWh → 30 hari: 2 × 30 = 60 kWh'],
-['A','din','Baterai GGL 12 V dengan hambatan dalam 1 Ω dihubungkan ke resistor 5 Ω. Tegangan jepit baterai adalah…',null,['10 V','12 V','2 V','8 V','11 V'],'I = ε/(R + r) = 12/(5 + 1) = 2 A | V jepit = ε − I·r = 12 − 2 × 1 = 10 V | Cek: V = I·R = 2 × 5 = 10 V'],
-['A','sta','Dua muatan sejenis berjarak r saling tolak dengan gaya 14,4 N. Jika masing-masing muatan dijadikan ½ kali semula dan jaraknya menjadi 3r, gayanya menjadi…',null,['0,4 N','1,6 N','3,6 N','0,8 N','4,8 N'],'F sebanding q₁q₂/r² | F\' = F × (½ × ½)/3² = F × ¼ ÷ 9 = F/36 | F\' = 14,4/36 = 0,4 N'],
-['A','sta','Muatan q_A = +4 µC dan q_B = +16 µC berjarak 12 cm. Titik yang kuat medannya nol terletak…',['line',[[70,'+','+4 µC'],[270,'+','+16 µC']],[[70,270,'12 cm']]],['4 cm dari q_A, di antara keduanya','8 cm dari q_A, di antara keduanya','6 cm dari q_A, di antara keduanya','4 cm di kiri q_A','12 cm di kiri q_A'],'Muatan sejenis → titik E = 0 ada di ANTARA keduanya, dekat muatan yang kecil | E_A = E_B → q_A/x² = q_B/(12 − x)² | Akarkan: √4/x = √16/(12 − x) → 2(12 − x) = 4x | 24 = 6x → x = 4 cm dari q_A'],
-['A','sta','Muatan q₁ = +1 µC dan q₂ = −4 µC berjarak 3 cm. Muatan uji q₃ akan mengalami resultan gaya nol bila diletakkan…',['line',[[120,'+','+1 µC'],[220,'-','−4 µC']],[[120,220,'3 cm']]],['3 cm di kiri q₁','1 cm di kanan q₁','2 cm di kanan q₁','3 cm di kanan q₂','6 cm di kiri q₁'],'Muatan beda jenis → titik gaya nol ada di LUAR, dekat muatan yang kecil (q₁) | Misal jaraknya x di kiri q₁: q₁/x² = q₂/(x + 3)² | √1/x = √4/(x + 3) → x + 3 = 2x | x = 3 cm di kiri q₁'],
-['A','sta','Tiga muatan segaris: q₁ = +1 µC di x = 0, q₂ = +2 µC di x = 3 cm, q₃ = −1 µC di x = 6 cm. Resultan gaya pada q₂ adalah… (k = 9×10⁹)',['line',[[60,'+','q₁ +1 µC'],[170,'+','q₂ +2 µC'],[280,'-','q₃ −1 µC']],[[60,170,'3 cm'],[170,280,'3 cm']]],['40 N','20 N','0 N','10 N','80 N'],'F₁₂ = k·q₁·q₂/r² = 9×10⁹ × 1×10⁻⁶ × 2×10⁻⁶/(0,03)² = 20 N | q₁ dan q₂ sejenis → q₂ ditolak ke kanan | F₃₂ = 9×10⁹ × 1×10⁻⁶ × 2×10⁻⁶/(0,03)² = 20 N | q₃ negatif → q₂ ditarik ke kanan | Arahnya sama → F = 20 + 20 = 40 N'],
-['A','sta','Tiga muatan identik +q berada di sudut segitiga sama sisi bersisi a. Kuat medan listrik di salah satu sudut akibat dua muatan lainnya adalah…',['tri'],['kq√3/a²','kq/a²','kq√2/a²','2kq/a²','3kq/a²'],'Tiap muatan menghasilkan E = kq/a² di sudut atas | Arahnya menjauhi muatan masing-masing, sudut antara keduanya 60° | E total = √(E² + E² + 2E² cos 60°) = √(3E²) = E√3 | E total = kq√3/a²'],
-['A','sta','Empat muatan di sudut persegi bersisi a: dua +q di atas dan dua −q di bawah, seperti gambar. Kuat medan di pusat P adalah…',['sq',['+','+','-','-']],['4√2·kq/a²','0','2kq/a²','4kq/a²','2√2·kq/a²'],'Jarak sudut ke pusat = setengah diagonal = a/√2, jadi r² = a²/2 | Tiap muatan: E = kq/r² = 2kq/a² | Diagonal kiri-atas (+) ke kanan-bawah (−): kedua medan searah → 2 × 2kq/a² = 4kq/a² | Diagonal kanan-atas (+) ke kiri-bawah (−): juga 4kq/a² | Kedua diagonal saling tegak lurus: E = 4kq/a² × √2 = 4√2·kq/a²'],
-['A','sta','Kuat medan listrik pada titik yang berjarak 3 cm dari muatan +2 µC adalah…',null,['2×10⁷ N/C','6×10⁵ N/C','2×10⁵ N/C','6×10⁷ N/C','2×10⁹ N/C'],'E = kq/r² | E = 9×10⁹ × 2×10⁻⁶/(0,03)² | E = 1,8×10⁴/9×10⁻⁴ = 2×10⁷ N/C'],
-['A','kap','Tiga kapasitor 2 µF disusun paralel, lalu diseri dengan kapasitor 3 µF seperti gambar. Kapasitas pengganti A–B adalah…',['cnet',3,2,3],['2 µF','9 µF','6 µF','1 µF','4,5 µF'],'Tiga kapasitor 2 µF paralel: 2 + 2 + 2 = 6 µF | Diseri dengan 3 µF: C = (6 × 3)/(6 + 3) = 18/9 | C = 2 µF'],
-['A','kap','Kapasitas total rangkaian kapasitor berikut adalah…',['img','cap'],['2 µF','22 µF','4 µF','12 µF','6 µF'],'Blok kiri (paralel): 7 + 5 = 12 µF | Blok kanan (paralel): 4 + 2 = 6 µF | Tengah: 4 µF | Ketiganya seri: 1/C = 1/12 + 1/4 + 1/6 = 1/12 + 3/12 + 2/12 = 6/12 | C = 2 µF'],
-['A','kap','Pada rangkaian yang sama, tegangan pada kapasitor 2 µF adalah…',['img','cap'],['8 V','4 V','12 V','24 V','16 V'],'C total = 2 µF → Q total = C·V = 2 × 24 = 48 µC | Pada susunan seri, muatan tiap blok sama = 48 µC | Blok kanan (4 ∥ 2 = 6 µF): V = Q/C = 48/6 = 8 V | Kapasitor 2 µF ada di blok paralel itu → V = 8 V'],
-['A','kap','C₁ = 6 µF dan C₂ = 3 µF disusun seri pada 18 V. Perbandingan muatan Q₁ : Q₂ dan tegangan pada C₁ berturut-turut…',['cser','6 µF','3 µF',18],['1 : 1 dan 6 V','1 : 1 dan 12 V','2 : 1 dan 6 V','1 : 2 dan 12 V','2 : 1 dan 12 V'],'Seri → muatan sama, Q₁ : Q₂ = 1 : 1 | Cs = (6 × 3)/(6 + 3) = 2 µF | Q = Cs·V = 2 × 18 = 36 µC | V₁ = Q/C₁ = 36/6 = 6 V'],
-['A','kap','Kapasitor keping sejajar berkapasitas C. Jarak keping dijadikan 2 kali dan disisipi dielektrik εr = 6. Kapasitasnya menjadi…',null,['3C','12C','6C','C/3','2C'],'C = εr·ε₀·A/d | εr jadi 6 dan d jadi 2d | C\' = 6 × ½ × C = 3C'],
-['A','kap','Kapasitor 20 µF dimuati sampai 100 V. Energi yang tersimpan…',null,['0,1 J','0,2 J','1 J','2×10⁻³ J','0,01 J'],'W = ½CV² | W = ½ × 20×10⁻⁶ × 100² | W = ½ × 20×10⁻⁶ × 10⁴ = 0,1 J'],
-['A','kap','Kapasitor bermuatan dilepas dari baterai (Q tetap) dengan energi W. Jarak kepingnya lalu dijadikan ½ kali. Energinya menjadi…',null,['½W','W','2W','¼W','4W'],'Dilepas dari baterai → muatan Q tetap | d jadi ½ → C jadi 2C | W = Q²/2C, C dua kali → W jadi setengah | W\' = ½W'],
-['A','mag','Kawat lurus panjang membentang barat–timur dialiri arus 10 A ke timur. Induksi magnetik di titik P 20 cm tepat di bawah kawat adalah…',['wireH',1,'20 cm'],['1×10⁻⁵ T ke utara','1×10⁻⁵ T ke selatan','2×10⁻⁵ T ke utara','2×10⁻⁵ T ke selatan','1×10⁻⁵ T ke atas'],'B = µ₀I/2πa = 2×10⁻⁷ × I/a | B = 2×10⁻⁷ × 10/0,2 = 1×10⁻⁵ T | Arah: jempol kanan ke timur (arah arus), jari melingkari kawat | Di bawah kawat jari menunjuk ke utara → 1×10⁻⁵ T ke utara'],
-['A','mag','Kawat melingkar berjari-jari 2π cm, 10 lilitan, dialiri 3 A searah jarum jam. Induksi magnetik di pusatnya…',['loopB',true,'r = 2π cm, N = 10, I = 3 A'],['3×10⁻⁴ T masuk bidang','3×10⁻⁴ T keluar bidang','1,5×10⁻⁴ T masuk bidang','6×10⁻⁴ T keluar bidang','3×10⁻⁵ T masuk bidang'],'a = 2π cm = 2π×10⁻² m | B = µ₀NI/2a = (4π×10⁻⁷ × 10 × 3)/(2 × 2π×10⁻²) | B = (12π×10⁻⁶)/(4π×10⁻²) = 3×10⁻⁴ T | Arus searah jarum jam → B di pusat masuk bidang'],
-['A','mag','Solenoida 50 cm terdiri atas 1000 lilitan dan dialiri 2 A. Induksi magnetik di salah satu ujungnya…',null,['8π×10⁻⁴ T','16π×10⁻⁴ T','4π×10⁻⁴ T','8π×10⁻³ T','2π×10⁻⁴ T'],'B pusat = µ₀NI/L = 4π×10⁻⁷ × 1000 × 2/0,5 | B pusat = 16π×10⁻⁴ T | B ujung = ½ × B pusat = 8π×10⁻⁴ T'],
-['A','mag','Induksi magnetik di tengah solenoida 16 mT. Jika arusnya dijadikan 0,5 kali, induksi di ujung solenoida menjadi…',null,['4 mT','8 mT','16 mT','2 mT','32 mT'],'B sebanding I, arus jadi 0,5I → B pusat = 0,5 × 16 = 8 mT | B ujung = ½ × B pusat | B ujung = 4 mT'],
-['A','mag','Toroida berjari-jari efektif 10 cm dengan 500 lilitan dialiri 4 A. Induksi magnetik di sumbunya…',null,['4×10⁻³ T','2×10⁻³ T','4π×10⁻³ T','8×10⁻³ T','4×10⁻⁴ T'],'B = µ₀NI/2πr = 2×10⁻⁷ × N·I/r | B = 2×10⁻⁷ × 500 × 4/0,1 | B = 4×10⁻³ T'],
-['A','mag','Dua kawat sejajar berjarak 9 cm dialiri arus 3 A dan 6 A searah. Titik yang induksi magnetiknya nol terletak…',['wires',[['3 A','up'],['6 A','up']],[[180,'9 cm']]],['3 cm dari kawat 3 A, di antara kawat','6 cm dari kawat 3 A, di antara kawat','4,5 cm dari kawat 3 A','3 cm di kiri kawat 3 A','9 cm di kanan kawat 6 A'],'Arus searah → di antara kawat medannya berlawanan, jadi titik nol ada di antara, dekat arus kecil | B₁ = B₂ → I₁/x = I₂/(9 − x) | 3/x = 6/(9 − x) → 27 − 3x = 6x | x = 3 cm dari kawat 3 A'],
-['A','mag','Dua kawat melingkar sepusat (konsentris) seperti gambar. Besar dan arah induksi magnetik di pusatnya…',['conc'],['π×10⁻⁵ T keluar bidang','3π×10⁻⁵ T keluar bidang','π×10⁻⁵ T masuk bidang','3π×10⁻⁵ T masuk bidang','0'],'Kawat luar: r = 4 cm, B = µ₀I/2r = 4π×10⁻⁷ × 2/(2 × 0,04) = π×10⁻⁵ T, searah jarum jam → masuk bidang | Kawat dalam: r = 3 cm, B = 4π×10⁻⁷ × 3/(2 × 0,03) = 2π×10⁻⁵ T, berlawanan jarum jam → keluar bidang | Arahnya berlawanan → dikurangkan: 2π×10⁻⁵ − π×10⁻⁵ | B = π×10⁻⁵ T keluar bidang'],
-['A','lor','Dua kawat sejajar berjarak 5 cm dialiri 5 A dan 4 A dengan arah berlawanan. Gaya per meter dan sifatnya…',['wires',[['5 A','up'],['4 A','down']],[[160,'5 cm']]],['8×10⁻⁵ N/m, tolak-menolak','8×10⁻⁵ N/m, tarik-menarik','4×10⁻⁵ N/m, tolak-menolak','4×10⁻⁵ N/m, tarik-menarik','8×10⁻⁷ N/m, tolak-menolak'],'F/L = µ₀I₁I₂/2πa = 2×10⁻⁷ × I₁I₂/a | F/L = 2×10⁻⁷ × 5 × 4/0,05 = 8×10⁻⁵ N/m | Arus berlawanan arah → tolak-menolak'],
-['A','lor','Kawat 60 cm berarus 5 A ke arah +x berada dalam medan 0,4 T ke arah +z (keluar bidang). Gaya Lorentz pada kawat…',['axes'],['1,2 N ke arah −y','1,2 N ke arah +y','0,12 N ke arah −y','12 N ke arah −z','1,2 N ke arah +z'],'F = B·I·L = 0,4 × 5 × 0,6 = 1,2 N | Arah: I × B = (+x) × (+z) | x × z = −y (karena z × x = +y) | F = 1,2 N ke arah −y'],
-['A','lor','Elektron bergerak ke utara memasuki medan magnet yang arahnya vertikal ke atas. Arah gaya Lorentz awalnya…',null,['barat','timur','selatan','bawah','atas'],'Tangan kanan untuk muatan positif: jempol (v) ke utara, 4 jari (B) ke atas | Telapak mendorong ke timur | Elektron bermuatan negatif → arah gaya dibalik | Gaya ke barat'],
-['A','lor','Partikel q = −0,5 µC bergerak 6×10⁵ m/s ke barat dalam medan 40 mT ke atas. Besar dan arah gayanya…',null,['1,2×10⁻² N ke selatan','1,2×10⁻² N ke utara','1,2×10⁻⁸ N ke selatan','1,2 N ke timur','1,2×10⁻² N ke bawah'],'F = q·v·B = 0,5×10⁻⁶ × 6×10⁵ × 0,04 | F = 1,2×10⁻² N | Untuk muatan positif: v ke barat, B ke atas → gaya ke utara | Muatan negatif → dibalik: ke selatan'],
-['A','lor','Partikel bermassa m, bermuatan q, kelajuan v membentuk lintasan berjari-jari R dalam medan B. Partikel lain bermassa 2m, muatan q, kelajuan 2v dalam medan yang sama berjari-jari…',null,['4R','2R','R','R/2','8R'],'R = mv/(qB) | R\' = (2m)(2v)/(qB) = 4 × mv/(qB) | R\' = 4R'],
-['A','lor','Tiga kawat sejajar A, B, C berjarak AB = BC = 2 cm, berarus searah: I_A = 2 A, I_B = 3 A, I_C = 6 A. Gaya per meter pada kawat B…',['wires',[['A 2 A','up'],['B 3 A','up'],['C 6 A','up']],[[110,'2 cm'],[110,'2 cm']]],['1,2×10⁻⁴ N/m ke arah C','1,2×10⁻⁴ N/m ke arah A','2,4×10⁻⁴ N/m ke arah C','6×10⁻⁵ N/m ke arah A','0'],'F_AB = 2×10⁻⁷ × 2 × 3/0,02 = 6×10⁻⁵ N/m, arah ke A (arus searah → tarik) | F_CB = 2×10⁻⁷ × 6 × 3/0,02 = 1,8×10⁻⁴ N/m, arah ke C | Berlawanan arah → dikurang: 1,8×10⁻⁴ − 0,6×10⁻⁴ | F = 1,2×10⁻⁴ N/m ke arah C'],
-['A','ind','Kumparan 200 lilitan mengalami perubahan fluks dari 0,05 Wb menjadi 0,01 Wb dalam 0,2 s. GGL induksi rata-ratanya…',null,['40 V','10 V','60 V','4 V','400 V'],'ΔΦ = 0,05 − 0,01 = 0,04 Wb | ε = N·ΔΦ/Δt = 200 × 0,04/0,2 | ε = 40 V'],
-['A','ind','Fluks pada kumparan 50 lilitan berubah menurut Φ = 3t² − 2t + 1 (SI). GGL induksi saat t = 2 s…',null,['500 V','450 V','550 V','10 V','250 V'],'ε = N·dΦ/dt | dΦ/dt = 6t − 2 → saat t = 2: 6(2) − 2 = 10 Wb/s | ε = 50 × 10 = 500 V'],
-['A','ind','Batang PQ sepanjang 50 cm digerakkan 5 m/s dalam medan 0,4 T dan terhubung ke hambatan 2 Ω. Arus induksinya…',['rod','50 cm','5 m/s','0,4 T','2 Ω'],['0,5 A','1 A','2 A','0,25 A','5 A'],'ε = B·L·v = 0,4 × 0,5 × 5 = 1 V | I = ε/R = 1/2 | I = 0,5 A'],
+['A','din','Hambatan 2 Ω dirangkai seri dengan susunan paralel 6 Ω dan 3 Ω, lalu dihubungkan ke baterai 12 V seperti gambar. Hambatan totalnya adalah…',['sp',2,6,3,12],['4 Ω','11 Ω','6 Ω','3 Ω','2 Ω'],'Diketahui: 2 Ω seri dengan susunan paralel 6 Ω dan 3 Ω | Paralel dulu: $R_p=\\dfrac{6\\times3}{6+3}=\\dfrac{18}{9}=2\\u{\\Omega}$ | Lalu seri: $R_{\\text{total}}=2+2=4\\u{\\Omega}$'],
+['A','din','Kawat dengan hambatan R ditarik homogen sampai panjangnya 3 kali semula tanpa mengubah volume. Hambatannya sekarang…',null,['9R','3R','$\\tfrac{R}{3}$','$\\tfrac{R}{9}$','6R'],'Volume tetap ($V=A\\cdot L$), jadi kalau $L$ jadi 3 kali, luas $A$ jadi $\\tfrac13$ kali | Rumus: $R=\\dfrac{\\rho L}{A}$ | $R\'=\\dfrac{\\rho\\,(3L)}{A/3}=9\\cdot\\dfrac{\\rho L}{A}$ | Jadi $R\'=9R$'],
+['A','din','Perhatikan jembatan Wheatstone berikut. Hambatan pengganti antara A dan B adalah…',['wb','4 Ω','2 Ω','6 Ω','3 Ω','5 Ω'],['3,6 Ω','2 Ω','4,5 Ω','5 Ω','6 Ω'],'Cek seimbang (kali silang): $4\\times3=12$ dan $2\\times6=12$ | Hasilnya sama → seimbang, hambatan tengah 5 Ω tidak dialiri arus (diabaikan) | Jalur atas: $4+2=6\\u{\\Omega}$; jalur bawah: $6+3=9\\u{\\Omega}$ | Paralel: $R=\\dfrac{6\\times9}{6+9}=\\dfrac{54}{15}=3,6\\u{\\Omega}$'],
+['A','din','Tentukan hambatan pengganti rangkaian berikut (soal tugas no. 4).',['img','bridge'],['4,8 Ω','23 Ω','3,5 Ω','6 Ω','2,4 Ω'],'Beri nama titik: kiri (L), antara 4 Ω–3 Ω (a), antara 3 Ω–6 Ω (b), kanan (R) | Isinya: L–a = 4 Ω, a–R = 4 Ω, L–b = 6 Ω, b–R = 6 Ω, a–b = 3 Ω → ini jembatan Wheatstone | Kali silang: $4\\times6=6\\times4$ → seimbang, 3 Ω diabaikan | Jalur lewat a: $4+4=8\\u{\\Omega}$; jalur lewat b: $6+6=12\\u{\\Omega}$ | $R=\\dfrac{8\\times12}{8+12}=\\dfrac{96}{20}=4,8\\u{\\Omega}$'],
+['A','din','Pada rangkaian satu loop berikut, dua baterai dipasang saling berlawanan arah. Kuat arus yang mengalir adalah…',['loop',12,4,4],['2 A','4 A','1 A','3 A','0,5 A'],'Kutub + kedua baterai berlawanan arah, jadi GGL-nya saling mengurangi | $\\Sigma\\varepsilon=12-4=8\\u{V}$ | $I=\\dfrac{\\Sigma\\varepsilon}{\\Sigma R}=\\dfrac{8}{4}=2\\u{A}$'],
+['A','din','Pada rangkaian dua loop berikut, besar arus I₁ yang melalui hambatan 6 Ω adalah…',['img','kirch'],['2 A','3 A','1 A','4 A','1,5 A'],'Hukum I Kirchhoff di titik c: $I_1+I_2=I_3$ | Loop 1 (e→f→c→b→e): $-14+6I_1-10-4I_2=0\\;\\Rightarrow\\;6I_1-4I_2=24$ | Loop 2 (b→c→d→a→b): $10-6I_1-2I_3=0\\;\\Rightarrow\\;8I_1+2I_2=10$ | Dari loop 2: $I_2=5-4I_1$. Masukkan ke loop 1: $6I_1-20+16I_1=24\\;\\Rightarrow\\;22I_1=44$ | $I_1=2\\u{A}$ (lalu $I_2=-3\\u{A}$ dan $I_3=-1\\u{A}$; tanda minus berarti arah sebenarnya kebalikan gambar)'],
+['A','din','Lampu bertuliskan 220 V, 60 W dipasang pada tegangan 110 V. Daya yang dipakai lampu adalah…',null,['15 W','30 W','60 W','120 W','7,5 W'],'Hambatan lampu tetap, jadi daya sebanding $V^2$ | $P\'=\\left(\\dfrac{V\'}{V}\\right)^2P=\\left(\\dfrac{110}{220}\\right)^2\\times60$ | $P\'=\\dfrac14\\times60=15\\u{W}$'],
+['A','din','Sebuah rumah memakai 5 lampu 20 W selama 10 jam/hari, TV 150 W selama 4 jam/hari, dan rice cooker 400 W selama 1 jam/hari. Energi listrik selama 30 hari adalah…',null,['60 kWh','2 kWh','20 kWh','600 kWh','45 kWh'],'Lampu: $5\\times20\\u{W}\\times10\\u{jam}=1000\\u{Wh}$ | TV: $150\\u{W}\\times4\\u{jam}=600\\u{Wh}$ | Rice cooker: $400\\u{W}\\times1\\u{jam}=400\\u{Wh}$ | Sehari $2000\\u{Wh}=2\\u{kWh}$ → 30 hari: $2\\times30=60\\u{kWh}$'],
+['A','din','Baterai GGL 12 V dengan hambatan dalam 1 Ω dihubungkan ke resistor 5 Ω. Tegangan jepit baterai adalah…',null,['10 V','12 V','2 V','8 V','11 V'],'$I=\\dfrac{\\varepsilon}{R+r}=\\dfrac{12}{5+1}=2\\u{A}$ | $V_{\\text{jepit}}=\\varepsilon-I\\,r=12-2\\times1=10\\u{V}$ | Cek: $V=I\\,R=2\\times5=10\\u{V}$'],
+['A','sta','Dua muatan sejenis berjarak r saling tolak dengan gaya 14,4 N. Jika masing-masing muatan dijadikan ½ kali semula dan jaraknya menjadi 3r, gayanya menjadi…',null,['0,4 N','1,6 N','3,6 N','0,8 N','4,8 N'],'$F\\propto\\dfrac{q_1q_2}{r^2}$ | $F\'=F\\times\\dfrac{\\frac12\\times\\frac12}{3^2}=\\dfrac{F}{36}$ | $F\'=\\dfrac{14,4}{36}=0,4\\u{N}$'],
+['A','sta','Muatan q_A = +4 µC dan q_B = +16 µC berjarak 12 cm. Titik yang kuat medannya nol terletak…',['line',[[70,'+','+4 µC'],[270,'+','+16 µC']],[[70,270,'12 cm']]],['4 cm dari q_A, di antara keduanya','8 cm dari q_A, di antara keduanya','6 cm dari q_A, di antara keduanya','4 cm di kiri q_A','12 cm di kiri q_A'],'Muatan sejenis → titik $E=0$ ada di ANTARA keduanya, dekat muatan yang kecil | $E_A=E_B\\;\\Rightarrow\\;\\dfrac{q_A}{x^2}=\\dfrac{q_B}{(12-x)^2}$ | Akarkan: $\\dfrac{\\sqrt4}{x}=\\dfrac{\\sqrt{16}}{12-x}\\;\\Rightarrow\\;2(12-x)=4x$ | $24=6x\\;\\Rightarrow\\;x=4\\u{cm}$ dari $q_A$'],
+['A','sta','Muatan q₁ = +1 µC dan q₂ = −4 µC berjarak 3 cm. Muatan uji q₃ akan mengalami resultan gaya nol bila diletakkan…',['line',[[120,'+','+1 µC'],[220,'-','−4 µC']],[[120,220,'3 cm']]],['3 cm di kiri q₁','1 cm di kanan q₁','2 cm di kanan q₁','3 cm di kanan q₂','6 cm di kiri q₁'],'Muatan beda jenis → titik gaya nol ada di LUAR, dekat muatan yang kecil ($q_1$) | Misal jaraknya $x$ di kiri $q_1$: $\\dfrac{q_1}{x^2}=\\dfrac{q_2}{(x+3)^2}$ | $\\dfrac{\\sqrt1}{x}=\\dfrac{\\sqrt4}{x+3}\\;\\Rightarrow\\;x+3=2x$ | $x=3\\u{cm}$ di kiri $q_1$'],
+['A','sta','Tiga muatan segaris: q₁ = +1 µC di x = 0, q₂ = +2 µC di x = 3 cm, q₃ = −1 µC di x = 6 cm. Resultan gaya pada q₂ adalah… (k = $9\\times10^{9}$)',['line',[[60,'+','q₁ +1 µC'],[170,'+','q₂ +2 µC'],[280,'-','q₃ −1 µC']],[[60,170,'3 cm'],[170,280,'3 cm']]],['40 N','20 N','0 N','10 N','80 N'],'$F=\\dfrac{k\\,q_1q_2}{r^2}$, dengan $k\\,q_1q_2=9\\times10^{9}\\times10^{-6}\\times2\\times10^{-6}=1,8\\times10^{-2}$ | $F_{12}=\\dfrac{1,8\\times10^{-2}}{(0,03)^2}=20\\u{N}$; $q_1$ dan $q_2$ sejenis → $q_2$ ditolak ke kanan | $F_{32}=\\dfrac{1,8\\times10^{-2}}{(0,03)^2}=20\\u{N}$ | $q_3$ negatif → $q_2$ ditarik ke kanan | Arahnya sama → $F=20+20=40\\u{N}$'],
+['A','sta','Tiga muatan identik +q berada di sudut segitiga sama sisi bersisi a. Kuat medan listrik di salah satu sudut akibat dua muatan lainnya adalah…',['tri'],['$\\dfrac{kq\\sqrt3}{a^2}$','$\\dfrac{kq}{a^2}$','$\\dfrac{kq\\sqrt2}{a^2}$','$\\dfrac{2kq}{a^2}$','$\\dfrac{3kq}{a^2}$'],'Tiap muatan menghasilkan $E=\\dfrac{kq}{a^2}$ di sudut atas | Arahnya menjauhi muatan masing-masing, sudut antara keduanya 60° | $E_{\\text{tot}}=\\sqrt{E^2+E^2+2E^2\\cos60^\\circ}=\\sqrt{3E^2}=E\\sqrt3$ | $E_{\\text{tot}}=\\dfrac{kq\\sqrt3}{a^2}$'],
+['A','sta','Empat muatan di sudut persegi bersisi a: dua +q di atas dan dua −q di bawah, seperti gambar. Kuat medan di pusat P adalah…',['sq',['+','+','-','-']],['$\\dfrac{4\\sqrt2\\,kq}{a^2}$','0','$\\dfrac{2kq}{a^2}$','$\\dfrac{4kq}{a^2}$','$\\dfrac{2\\sqrt2\\,kq}{a^2}$'],'Jarak sudut ke pusat = setengah diagonal: $r=\\dfrac{a}{\\sqrt2}$, jadi $r^2=\\dfrac{a^2}{2}$ | Tiap muatan: $E=\\dfrac{kq}{r^2}=\\dfrac{2kq}{a^2}$ | Diagonal kiri-atas (+) ke kanan-bawah (−): kedua medan searah → $\\dfrac{4kq}{a^2}$ | Diagonal kanan-atas (+) ke kiri-bawah (−): juga $\\dfrac{4kq}{a^2}$ | Kedua diagonal tegak lurus: $E=\\dfrac{4kq}{a^2}\\times\\sqrt2=\\dfrac{4\\sqrt2\\,kq}{a^2}$'],
+['A','sta','Kuat medan listrik pada titik yang berjarak 3 cm dari muatan +2 µC adalah…',null,['$2\\times10^{7}$ N/C','$6\\times10^{5}$ N/C','$2\\times10^{5}$ N/C','$6\\times10^{7}$ N/C','$2\\times10^{9}$ N/C'],'$E=\\dfrac{kq}{r^2}$ | $E=\\dfrac{9\\times10^{9}\\times2\\times10^{-6}}{(0,03)^2}$ | $E=\\dfrac{1,8\\times10^{4}}{9\\times10^{-4}}=2\\times10^{7}\\u{N/C}$'],
+['A','kap','Tiga kapasitor 2 µF disusun paralel, lalu diseri dengan kapasitor 3 µF seperti gambar. Kapasitas pengganti A–B adalah…',['cnet',3,2,3],['2 µF','9 µF','6 µF','1 µF','4,5 µF'],'Tiga kapasitor 2 µF paralel: $2+2+2=6\\u{\\mu F}$ | Diseri dengan 3 µF: $C=\\dfrac{6\\times3}{6+3}=\\dfrac{18}{9}$ | $C=2\\u{\\mu F}$'],
+['A','kap','Kapasitas total rangkaian kapasitor berikut adalah…',['img','cap'],['2 µF','22 µF','4 µF','12 µF','6 µF'],'Blok kiri (paralel): $7+5=12\\u{\\mu F}$ | Blok kanan (paralel): $4+2=6\\u{\\mu F}$ | Tengah: $4\\u{\\mu F}$ | Ketiganya seri: $\\dfrac1C=\\dfrac1{12}+\\dfrac14+\\dfrac16=\\dfrac{1+3+2}{12}=\\dfrac{6}{12}$ | $C=2\\u{\\mu F}$'],
+['A','kap','Pada rangkaian yang sama, tegangan pada kapasitor 2 µF adalah…',['img','cap'],['8 V','4 V','12 V','24 V','16 V'],'$Q_{\\text{tot}}=C\\,V=2\\times24=48\\u{\\mu C}$ | Susunan seri → muatan tiap blok sama, $48\\u{\\mu C}$ | Blok kanan ($4\\parallel2=6\\u{\\mu F}$): $V=\\dfrac{Q}{C}=\\dfrac{48}{6}=8\\u{V}$ | Kapasitor 2 µF ada di blok itu → $V=8\\u{V}$'],
+['A','kap','C₁ = 6 µF dan C₂ = 3 µF disusun seri pada 18 V. Perbandingan muatan Q₁ : Q₂ dan tegangan pada C₁ berturut-turut…',['cser','6 µF','3 µF',18],['1 : 1 dan 6 V','1 : 1 dan 12 V','2 : 1 dan 6 V','1 : 2 dan 12 V','2 : 1 dan 12 V'],'Seri → muatan sama, $Q_1:Q_2=1:1$ | $C_s=\\dfrac{6\\times3}{6+3}=2\\u{\\mu F}$ | $Q=C_sV=2\\times18=36\\u{\\mu C}$ | $V_1=\\dfrac{Q}{C_1}=\\dfrac{36}{6}=6\\u{V}$'],
+['A','kap','Kapasitor keping sejajar berkapasitas C. Jarak keping dijadikan 2 kali dan disisipi dielektrik εr = 6. Kapasitasnya menjadi…',null,['3C','12C','6C','$\\tfrac{C}{3}$','2C'],'$C=\\dfrac{\\varepsilon_r\\varepsilon_0A}{d}$ | $\\varepsilon_r$ jadi 6 dan $d$ jadi $2d$ | $C\'=\\dfrac{6}{2}\\,C=3C$'],
+['A','kap','Kapasitor 20 µF dimuati sampai 100 V. Energi yang tersimpan…',null,['0,1 J','0,2 J','1 J','$2\\times10^{-3}$ J','0,01 J'],'$W=\\tfrac12CV^2$ | $W=\\tfrac12\\times20\\times10^{-6}\\times100^2$ | $W=\\tfrac12\\times20\\times10^{-6}\\times10^{4}=0,1\\u{J}$'],
+['A','kap','Kapasitor bermuatan dilepas dari baterai (Q tetap) dengan energi W. Jarak kepingnya lalu dijadikan ½ kali. Energinya menjadi…',null,['$\\tfrac12W$','W','2W','$\\tfrac14W$','4W'],'Dilepas dari baterai → muatan $Q$ tetap | $d$ jadi $\\tfrac12d$ → $C$ jadi $2C$ | $W=\\dfrac{Q^2}{2C}$: $C$ dua kali → $W$ jadi setengah | $W\'=\\tfrac12W$'],
+['A','mag','Kawat lurus panjang membentang barat–timur dialiri arus 10 A ke timur. Induksi magnetik di titik P 20 cm tepat di bawah kawat adalah…',['wireH',1,'20 cm'],['$1\\times10^{-5}$ T ke utara','$1\\times10^{-5}$ T ke selatan','$2\\times10^{-5}$ T ke utara','$2\\times10^{-5}$ T ke selatan','$1\\times10^{-5}$ T ke atas'],'$B=\\dfrac{\\mu_0I}{2\\pi a}=\\dfrac{2\\times10^{-7}\\,I}{a}$ | $B=\\dfrac{2\\times10^{-7}\\times10}{0,2}=1\\times10^{-5}\\u{T}$ | Arah: jempol kanan ke timur (arah arus), jari melingkari kawat | Di bawah kawat jari menunjuk ke utara → $1\\times10^{-5}\\u{T}$ ke utara'],
+['A','mag','Kawat melingkar berjari-jari 2π cm, 10 lilitan, dialiri 3 A searah jarum jam. Induksi magnetik di pusatnya…',['loopB',true,'r = 2π cm, N = 10, I = 3 A'],['$3\\times10^{-4}$ T masuk bidang','$3\\times10^{-4}$ T keluar bidang','$1,5\\times10^{-4}$ T masuk bidang','$6\\times10^{-4}$ T keluar bidang','$3\\times10^{-5}$ T masuk bidang'],'$a=2\\pi\\u{cm}=2\\pi\\times10^{-2}\\u{m}$ | $B=\\dfrac{\\mu_0NI}{2a}=\\dfrac{4\\pi\\times10^{-7}\\times10\\times3}{2\\times2\\pi\\times10^{-2}}$ | $B=\\dfrac{12\\pi\\times10^{-6}}{4\\pi\\times10^{-2}}=3\\times10^{-4}\\u{T}$ | Arus searah jarum jam → $B$ di pusat masuk bidang'],
+['A','mag','Solenoida 50 cm terdiri atas 1000 lilitan dan dialiri 2 A. Induksi magnetik di salah satu ujungnya…',null,['$8\\pi\\times10^{-4}$ T','$16\\pi\\times10^{-4}$ T','$4\\pi\\times10^{-4}$ T','$8\\pi\\times10^{-3}$ T','$2\\pi\\times10^{-4}$ T'],'$B_{\\text{pusat}}=\\dfrac{\\mu_0NI}{L}=\\dfrac{4\\pi\\times10^{-7}\\times1000\\times2}{0,5}$ | $B_{\\text{pusat}}=16\\pi\\times10^{-4}\\u{T}$ | $B_{\\text{ujung}}=\\tfrac12B_{\\text{pusat}}=8\\pi\\times10^{-4}\\u{T}$'],
+['A','mag','Induksi magnetik di tengah solenoida 16 mT. Jika arusnya dijadikan 0,5 kali, induksi di ujung solenoida menjadi…',null,['4 mT','8 mT','16 mT','2 mT','32 mT'],'$B\\propto I$: arus jadi $0,5I$ → $B_{\\text{pusat}}=0,5\\times16=8\\u{mT}$ | $B_{\\text{ujung}}=\\tfrac12B_{\\text{pusat}}$ | $B_{\\text{ujung}}=4\\u{mT}$'],
+['A','mag','Toroida berjari-jari efektif 10 cm dengan 500 lilitan dialiri 4 A. Induksi magnetik di sumbunya…',null,['$4\\times10^{-3}$ T','$2\\times10^{-3}$ T','$4\\pi\\times10^{-3}$ T','$8\\times10^{-3}$ T','$4\\times10^{-4}$ T'],'$B=\\dfrac{\\mu_0NI}{2\\pi r}=\\dfrac{2\\times10^{-7}\\,NI}{r}$ | $B=\\dfrac{2\\times10^{-7}\\times500\\times4}{0,1}$ | $B=4\\times10^{-3}\\u{T}$'],
+['A','mag','Dua kawat sejajar berjarak 9 cm dialiri arus 3 A dan 6 A searah. Titik yang induksi magnetiknya nol terletak…',['wires',[['3 A','up'],['6 A','up']],[[180,'9 cm']]],['3 cm dari kawat 3 A, di antara kawat','6 cm dari kawat 3 A, di antara kawat','4,5 cm dari kawat 3 A','3 cm di kiri kawat 3 A','9 cm di kanan kawat 6 A'],'Arus searah → di antara kawat medannya berlawanan, jadi titik nol ada di antara, dekat arus kecil | $B_1=B_2\\;\\Rightarrow\\;\\dfrac{I_1}{x}=\\dfrac{I_2}{9-x}$ | $\\dfrac3x=\\dfrac{6}{9-x}\\;\\Rightarrow\\;27-3x=6x$ | $x=3\\u{cm}$ dari kawat 3 A'],
+['A','mag','Dua kawat melingkar sepusat (konsentris) seperti gambar. Besar dan arah induksi magnetik di pusatnya…',['conc'],['$\\pi\\times10^{-5}$ T keluar bidang','$3\\pi\\times10^{-5}$ T keluar bidang','$\\pi\\times10^{-5}$ T masuk bidang','$3\\pi\\times10^{-5}$ T masuk bidang','0'],'Kawat luar ($r=4\\u{cm}$): $B=\\dfrac{\\mu_0I}{2r}=\\dfrac{4\\pi\\times10^{-7}\\times2}{2\\times0,04}=\\pi\\times10^{-5}\\u{T}$, searah jarum jam → masuk bidang | Kawat dalam ($r=3\\u{cm}$): $B=\\dfrac{4\\pi\\times10^{-7}\\times3}{2\\times0,03}=2\\pi\\times10^{-5}\\u{T}$, berlawanan jarum jam → keluar bidang | Arahnya berlawanan → dikurangkan: $2\\pi\\times10^{-5}-\\pi\\times10^{-5}$ | $B=\\pi\\times10^{-5}\\u{T}$ keluar bidang'],
+['A','lor','Dua kawat sejajar berjarak 5 cm dialiri 5 A dan 4 A dengan arah berlawanan. Gaya per meter dan sifatnya…',['wires',[['5 A','up'],['4 A','down']],[[160,'5 cm']]],['$8\\times10^{-5}$ N/m, tolak-menolak','$8\\times10^{-5}$ N/m, tarik-menarik','$4\\times10^{-5}$ N/m, tolak-menolak','$4\\times10^{-5}$ N/m, tarik-menarik','$8\\times10^{-7}$ N/m, tolak-menolak'],'$\\dfrac FL=\\dfrac{\\mu_0I_1I_2}{2\\pi a}=\\dfrac{2\\times10^{-7}\\,I_1I_2}{a}$ | $\\dfrac FL=\\dfrac{2\\times10^{-7}\\times5\\times4}{0,05}=8\\times10^{-5}\\u{N/m}$ | Arus berlawanan arah → tolak-menolak'],
+['A','lor','Kawat 60 cm berarus 5 A ke arah +x berada dalam medan 0,4 T ke arah +z (keluar bidang). Gaya Lorentz pada kawat…',['axes'],['1,2 N ke arah −y','1,2 N ke arah +y','0,12 N ke arah −y','12 N ke arah −z','1,2 N ke arah +z'],'$F=BIL=0,4\\times5\\times0,6=1,2\\u{N}$ | Arah: $\\vec I\\times\\vec B=(+\\hat x)\\times(+\\hat z)$ | $\\hat x\\times\\hat z=-\\hat y$ (karena $\\hat z\\times\\hat x=+\\hat y$) | $F=1,2\\u{N}$ ke arah $-y$'],
+['A','lor','Elektron bergerak ke utara memasuki medan magnet yang arahnya vertikal ke atas. Arah gaya Lorentz awalnya…',null,['barat','timur','selatan','bawah','atas'],'Tangan kanan untuk muatan positif: jempol ($v$) ke utara, 4 jari ($B$) ke atas | Telapak mendorong ke timur | Elektron bermuatan negatif → arah gaya dibalik | Gaya ke barat'],
+['A','lor','Partikel q = −0,5 µC bergerak $6\\times10^{5}$ m/s ke barat dalam medan 40 mT ke atas. Besar dan arah gayanya…',null,['$1,2\\times10^{-2}$ N ke selatan','$1,2\\times10^{-2}$ N ke utara','$1,2\\times10^{-8}$ N ke selatan','1,2 N ke timur','$1,2\\times10^{-2}$ N ke bawah'],'$F=qvB=0,5\\times10^{-6}\\times6\\times10^{5}\\times0,04$ | $F=1,2\\times10^{-2}\\u{N}$ | Untuk muatan positif: $v$ ke barat, $B$ ke atas → gaya ke utara | Muatan negatif → dibalik: ke selatan'],
+['A','lor','Partikel bermassa m, bermuatan q, kelajuan v membentuk lintasan berjari-jari R dalam medan B. Partikel lain bermassa 2m, muatan q, kelajuan 2v dalam medan yang sama berjari-jari…',null,['4R','2R','R','$\\tfrac{R}{2}$','8R'],'$R=\\dfrac{mv}{qB}$ | $R\'=\\dfrac{(2m)(2v)}{qB}=4\\cdot\\dfrac{mv}{qB}$ | $R\'=4R$'],
+['A','lor','Tiga kawat sejajar A, B, C berjarak AB = BC = 2 cm, berarus searah: I_A = 2 A, I_B = 3 A, I_C = 6 A. Gaya per meter pada kawat B…',['wires',[['A 2 A','up'],['B 3 A','up'],['C 6 A','up']],[[110,'2 cm'],[110,'2 cm']]],['$1,2\\times10^{-4}$ N/m ke arah C','$1,2\\times10^{-4}$ N/m ke arah A','$2,4\\times10^{-4}$ N/m ke arah C','$6\\times10^{-5}$ N/m ke arah A','0'],'$F_{AB}=\\dfrac{2\\times10^{-7}\\times2\\times3}{0,02}=6\\times10^{-5}\\u{N/m}$, arah ke A (arus searah → tarik) | $F_{CB}=\\dfrac{2\\times10^{-7}\\times6\\times3}{0,02}=1,8\\times10^{-4}\\u{N/m}$, arah ke C | Berlawanan arah → dikurang: $1,8\\times10^{-4}-0,6\\times10^{-4}$ | $F=1,2\\times10^{-4}\\u{N/m}$ ke arah C'],
+['A','ind','Kumparan 200 lilitan mengalami perubahan fluks dari 0,05 Wb menjadi 0,01 Wb dalam 0,2 s. GGL induksi rata-ratanya…',null,['40 V','10 V','60 V','4 V','400 V'],'$\\Delta\\Phi=0,05-0,01=0,04\\u{Wb}$ | $\\varepsilon=N\\dfrac{\\Delta\\Phi}{\\Delta t}=200\\times\\dfrac{0,04}{0,2}$ | $\\varepsilon=40\\u{V}$'],
+['A','ind','Fluks pada kumparan 50 lilitan berubah menurut $\\Phi=3t^2-2t+1$ (SI). GGL induksi saat t = 2 s…',null,['500 V','450 V','550 V','10 V','250 V'],'$\\varepsilon=N\\dfrac{d\\Phi}{dt}$ | $\\dfrac{d\\Phi}{dt}=6t-2$ → saat $t=2$: $6(2)-2=10\\u{Wb/s}$ | $\\varepsilon=50\\times10=500\\u{V}$'],
+['A','ind','Batang PQ sepanjang 50 cm digerakkan 5 m/s dalam medan 0,4 T dan terhubung ke hambatan 2 Ω. Arus induksinya…',['rod','50 cm','5 m/s','0,4 T','2 Ω'],['0,5 A','1 A','2 A','0,25 A','5 A'],'$\\varepsilon=BLv=0,4\\times0,5\\times5=1\\u{V}$ | $I=\\dfrac{\\varepsilon}{R}=\\dfrac12$ | $I=0,5\\u{A}$'],
 ['A','ind','Kutub selatan (S) magnet didekatkan ke ujung X sebuah kumparan. Menurut hukum Lenz, ujung X menjadi…',['lenz','S',1],['kutub selatan, menolak magnet','kutub utara, menarik magnet','kutub utara, menolak magnet','kutub selatan, menarik magnet','netral'],'Magnet didekatkan → fluks di kumparan bertambah | Hukum Lenz: kumparan melawan dengan membuat kutub yang menolak magnet | Yang mendekat kutub S, jadi ujung X menjadi kutub S (S–S tolak-menolak)'],
-['A','ind','Arus pada induktor 0,5 H berubah beraturan dari 6 A menjadi 2 A dalam 0,1 s. GGL induksi diri yang timbul…',null,['20 V','40 V','10 V','2 V','80 V'],'ΔI = 6 − 2 = 4 A | ε = L·ΔI/Δt = 0,5 × 4/0,1 | ε = 20 V'],
-['A','ind','Trafo ideal dengan Np : Ns = 4 : 1 dihubungkan ke 220 V. Arus sekundernya 4 A. Arus primernya…',['trafo','Np = 4','Ns = 1'],['1 A','16 A','4 A','0,5 A','2 A'],'Trafo ideal: Ip/Is = Ns/Np | Ip = Is × Ns/Np = 4 × 1/4 | Ip = 1 A'],
-['A','ind','Generator: kumparan 100 lilitan, luas 500 cm², diputar 50 rad/s dalam medan 0,2 T. GGL maksimumnya…',null,['50 V','500 V','5 V','100 V','25 V'],'A = 500 cm² = 0,05 m² | ε maks = N·B·A·ω = 100 × 0,2 × 0,05 × 50 | ε maks = 50 V'],
-['A','ac','Tegangan sumber AC V = 100√2 sin(200πt) volt. Tegangan efektif, tegangan puncak-ke-puncak, dan frekuensinya…',null,['100 V; 200√2 V; 100 Hz','100√2 V; 200 V; 100 Hz','100 V; 100√2 V; 200 Hz','100 V; 200√2 V; 200 Hz','141 V; 200 V; 50 Hz'],'Bentuk umum V = Vm sin(ωt) → Vm = 100√2 V, ω = 200π rad/s | Veff = Vm/√2 = 100 V | Vpp = 2Vm = 200√2 V | f = ω/2π = 200π/2π = 100 Hz'],
-['A','ac','Tampilan osiloskop menunjukkan gelombang berikut (puncak 3 kotak, satu gelombang 4 kotak). Tegangan maksimum dan frekuensinya…',['osc',3,4,'2 V','10 ms'],['6 V; 25 Hz','6 V; 100 Hz','3 V; 25 Hz','12 V; 25 Hz','6 V; 40 Hz'],'Vm = kotak vertikal × Volt/div = 3 × 2 V = 6 V | T = kotak satu gelombang × Time/div = 4 × 10 ms = 40 ms | f = 1/T = 1/0,04 = 25 Hz'],
-['A','ac','Induktor murni 0,5 H dipasang pada sumber AC dengan ω = 100 rad/s. Reaktansi induktif dan hubungan fasenya…',null,['50 Ω; tegangan mendahului arus 90°','50 Ω; arus mendahului tegangan 90°','200 Ω; tegangan mendahului arus 90°','50 Ω; sefase','0,005 Ω; arus mendahului tegangan 90°'],'XL = ω·L = 100 × 0,5 = 50 Ω | Pada induktor murni, tegangan mendahului arus 90°'],
-['A','ac','Rangkaian seri RLC berikut dihubungkan ke sumber AC. Impedansi dan sifat rangkaian…',['rlc','R = 40 Ω','XL = 100 Ω','XC = 70 Ω','V = 100 V'],['50 Ω, induktif','50 Ω, kapasitif','210 Ω, induktif','70 Ω, resistif','30 Ω, induktif'],'XL − XC = 100 − 70 = 30 Ω | Z = √(R² + (XL − XC)²) = √(40² + 30²) = √2500 | Z = 50 Ω | XL > XC → bersifat induktif'],
-['A','ac','Seri RLC: R = 30 Ω, XL = 90 Ω, XC = 50 Ω, V = 100 V. Tegangan pada kapasitor…',['rlc','R = 30 Ω','XL = 90 Ω','XC = 50 Ω','V = 100 V'],['100 V','50 V','60 V','180 V','80 V'],'XL − XC = 90 − 50 = 40 Ω | Z = √(30² + 40²) = 50 Ω | I = V/Z = 100/50 = 2 A | VC = I·XC = 2 × 50 = 100 V'],
-['A','ac','Pada rangkaian seri RLC terukur VR = 60 V, VL = 140 V, VC = 60 V. Tegangan sumbernya…',null,['100 V','260 V','140 V','80 V','200 V'],'V = √(VR² + (VL − VC)²) | V = √(60² + (140 − 60)²) = √(3600 + 6400) | V = √10000 = 100 V'],
-['A','ac','Rangkaian seri dengan L = 0,1 H dan C = 10 µF. Frekuensi resonansinya…',null,['500/π Hz','1000/π Hz','250/π Hz','500π Hz','50/π Hz'],'f = 1/(2π√(LC)) | LC = 0,1 × 10×10⁻⁶ = 10⁻⁶ → √(LC) = 10⁻³ | f = 1/(2π × 10⁻³) = 1000/2π = 500/π Hz'],
+['A','ind','Arus pada induktor 0,5 H berubah beraturan dari 6 A menjadi 2 A dalam 0,1 s. GGL induksi diri yang timbul…',null,['20 V','40 V','10 V','2 V','80 V'],'$\\Delta I=6-2=4\\u{A}$ | $\\varepsilon=L\\dfrac{\\Delta I}{\\Delta t}=0,5\\times\\dfrac{4}{0,1}$ | $\\varepsilon=20\\u{V}$'],
+['A','ind','Trafo ideal dengan Np : Ns = 4 : 1 dihubungkan ke 220 V. Arus sekundernya 4 A. Arus primernya…',['trafo','Np = 4','Ns = 1'],['1 A','16 A','4 A','0,5 A','2 A'],'Trafo ideal: $\\dfrac{I_p}{I_s}=\\dfrac{N_s}{N_p}$ | $I_p=I_s\\times\\dfrac{N_s}{N_p}=4\\times\\dfrac14$ | $I_p=1\\u{A}$'],
+['A','ind','Generator: kumparan 100 lilitan, luas 500 cm², diputar 50 rad/s dalam medan 0,2 T. GGL maksimumnya…',null,['50 V','500 V','5 V','100 V','25 V'],'$A=500\\u{cm^2}=0,05\\u{m^2}$ | $\\varepsilon_{\\max}=NBA\\omega=100\\times0,2\\times0,05\\times50$ | $\\varepsilon_{\\max}=50\\u{V}$'],
+['A','ac','Tegangan sumber AC $V=100\\sqrt2\\sin(200\\pi t)$ volt. Tegangan efektif, tegangan puncak-ke-puncak, dan frekuensinya…',null,['100 V; 200√2 V; 100 Hz','100√2 V; 200 V; 100 Hz','100 V; 100√2 V; 200 Hz','100 V; 200√2 V; 200 Hz','141 V; 200 V; 50 Hz'],'Bentuk umum $V=V_m\\sin\\omega t$ → $V_m=100\\sqrt2\\u{V}$ dan $\\omega=200\\pi\\u{rad/s}$ | $V_{\\text{eff}}=\\dfrac{V_m}{\\sqrt2}=100\\u{V}$ | $V_{pp}=2V_m=200\\sqrt2\\u{V}$ | $f=\\dfrac{\\omega}{2\\pi}=\\dfrac{200\\pi}{2\\pi}=100\\u{Hz}$'],
+['A','ac','Tampilan osiloskop menunjukkan gelombang berikut (puncak 3 kotak, satu gelombang 4 kotak). Tegangan maksimum dan frekuensinya…',['osc',3,4,'2 V','10 ms'],['6 V; 25 Hz','6 V; 100 Hz','3 V; 25 Hz','12 V; 25 Hz','6 V; 40 Hz'],'$V_m=\\text{kotak vertikal}\\times\\text{Volt/div}=3\\times2=6\\u{V}$ | $T=\\text{kotak 1 gelombang}\\times\\text{Time/div}=4\\times10=40\\u{ms}$ | $f=\\dfrac1T=\\dfrac{1}{0,04}=25\\u{Hz}$'],
+['A','ac','Induktor murni 0,5 H dipasang pada sumber AC dengan ω = 100 rad/s. Reaktansi induktif dan hubungan fasenya…',null,['50 Ω; tegangan mendahului arus 90°','50 Ω; arus mendahului tegangan 90°','200 Ω; tegangan mendahului arus 90°','50 Ω; sefase','0,005 Ω; arus mendahului tegangan 90°'],'$X_L=\\omega L=100\\times0,5=50\\u{\\Omega}$ | Pada induktor murni, tegangan mendahului arus 90°'],
+['A','ac','Rangkaian seri RLC berikut dihubungkan ke sumber AC. Impedansi dan sifat rangkaian…',['rlc','R = 40 Ω','XL = 100 Ω','XC = 70 Ω','V = 100 V'],['50 Ω, induktif','50 Ω, kapasitif','210 Ω, induktif','70 Ω, resistif','30 Ω, induktif'],'$X_L-X_C=100-70=30\\u{\\Omega}$ | $Z=\\sqrt{R^2+(X_L-X_C)^2}=\\sqrt{40^2+30^2}=\\sqrt{2500}$ | $Z=50\\u{\\Omega}$ | $X_L>X_C$ → bersifat induktif'],
+['A','ac','Seri RLC: R = 30 Ω, XL = 90 Ω, XC = 50 Ω, V = 100 V. Tegangan pada kapasitor…',['rlc','R = 30 Ω','XL = 90 Ω','XC = 50 Ω','V = 100 V'],['100 V','50 V','60 V','180 V','80 V'],'$X_L-X_C=90-50=40\\u{\\Omega}$ | $Z=\\sqrt{30^2+40^2}=50\\u{\\Omega}$ | $I=\\dfrac VZ=\\dfrac{100}{50}=2\\u{A}$ | $V_C=I\\,X_C=2\\times50=100\\u{V}$'],
+['A','ac','Pada rangkaian seri RLC terukur VR = 60 V, VL = 140 V, VC = 60 V. Tegangan sumbernya…',null,['100 V','260 V','140 V','80 V','200 V'],'$V=\\sqrt{V_R^2+(V_L-V_C)^2}$ | $V=\\sqrt{60^2+(140-60)^2}=\\sqrt{3600+6400}$ | $V=\\sqrt{10\\,000}=100\\u{V}$'],
+['A','ac','Rangkaian seri dengan L = 0,1 H dan C = 10 µF. Frekuensi resonansinya…',null,['$\\dfrac{500}{\\pi}\\u{Hz}$','$\\dfrac{1000}{\\pi}\\u{Hz}$','$\\dfrac{250}{\\pi}\\u{Hz}$','$500\\pi\\u{Hz}$','$\\dfrac{50}{\\pi}\\u{Hz}$'],'$f=\\dfrac{1}{2\\pi\\sqrt{LC}}$ | $LC=0,1\\times10\\times10^{-6}=10^{-6}\\;\\Rightarrow\\;\\sqrt{LC}=10^{-3}$ | $f=\\dfrac{1}{2\\pi\\times10^{-3}}=\\dfrac{1000}{2\\pi}=\\dfrac{500}{\\pi}\\u{Hz}$'],
 /* ===== SET B ===== */
-['B','din','Hambatan pengganti antara titik A dan B pada rangkaian berikut adalah…',['ladder'],['2 Ω','6 Ω','4 Ω','3 Ω','1,5 Ω'],'Kerjakan dari ujung kanan | 1 Ω (atas) + 2 Ω + 3 Ω (bawah) seri = 6 Ω | 6 Ω ∥ 12 Ω = (6 × 12)/18 = 4 Ω | Tambah 1 Ω atas dan 1 Ω bawah: 4 + 1 + 1 = 6 Ω | 6 Ω ∥ 3 Ω (yang langsung di A–B) = 18/9 = 2 Ω'],
-['B','din','Rangkaian berikut dihubungkan ke sumber 12 V. Kuat arus pada hambatan 30 ohm adalah…',['img','r5'],['2/15 A (≈0,13 A)','0,4 A','4/15 A','0,2 A','0,1 A'],'15 ∥ 30 = (15 × 30)/45 = 10 Ω | R total = 20 + 10 = 30 Ω → I = 12/30 = 0,4 A | V paralel = I × Rp = 0,4 × 10 = 4 V | I₃₀ = V/R = 4/30 = 2/15 A ≈ 0,13 A'],
-['B','din','Kawat A panjang L berdiameter d. Kawat B dari bahan yang sama panjang 2L berdiameter 2d. Perbandingan R_A : R_B…',null,['2 : 1','1 : 2','1 : 1','4 : 1','1 : 4'],'R = ρL/A dan A = ¼πd², jadi R sebanding L/d² | R_A sebanding L/d² | R_B sebanding 2L/(2d)² = 2L/4d² = ½ × L/d² | R_A : R_B = 1 : ½ = 2 : 1'],
-['B','din','Rangkaian berikut dihubungkan ke ε = 12 V. Arus yang keluar dari sumber…',['img','b18'],['2,5 A','1,5 A','1 A','3 A','0,5 A'],'Rangkaian ini jembatan Wheatstone (sama seperti tugas no. 4) | 4 × 6 = 6 × 4 → seimbang, 3 Ω diabaikan | R = 8 ∥ 12 = 4,8 Ω | I = ε/R = 12/4,8 = 2,5 A'],
+['B','din','Hambatan pengganti antara titik A dan B pada rangkaian berikut adalah…',['ladder'],['2 Ω','6 Ω','4 Ω','3 Ω','1,5 Ω'],'Kerjakan dari ujung kanan | 1 Ω (atas), 2 Ω, dan 3 Ω (bawah) seri: $1+2+3=6\\u{\\Omega}$ | Paralel dengan 12 Ω: $\\dfrac{6\\times12}{6+12}=4\\u{\\Omega}$ | Tambah 1 Ω atas dan 1 Ω bawah: $4+1+1=6\\u{\\Omega}$ | Paralel dengan 3 Ω di A–B: $\\dfrac{6\\times3}{6+3}=2\\u{\\Omega}$'],
+['B','din','Rangkaian berikut dihubungkan ke sumber 12 V. Kuat arus pada hambatan 30 ohm adalah…',['img','r5'],['$\\dfrac{2}{15}\\u{A}\\approx0,13\\u{A}$','0,4 A','$\\dfrac{4}{15}\\u{A}$','0,2 A','0,1 A'],'$15\\parallel30=\\dfrac{15\\times30}{15+30}=10\\u{\\Omega}$ | $R_{\\text{tot}}=20+10=30\\u{\\Omega}$ → $I=\\dfrac{12}{30}=0,4\\u{A}$ | $V_{\\text{paralel}}=I\\,R_p=0,4\\times10=4\\u{V}$ | $I_{30}=\\dfrac{4}{30}=\\dfrac{2}{15}\\u{A}\\approx0,13\\u{A}$'],
+['B','din','Kawat A panjang L berdiameter d. Kawat B dari bahan yang sama panjang 2L berdiameter 2d. Perbandingan R_A : R_B…',null,['2 : 1','1 : 2','1 : 1','4 : 1','1 : 4'],'$R=\\dfrac{\\rho L}{A}$ dan $A=\\tfrac14\\pi d^2$, jadi $R\\propto\\dfrac{L}{d^2}$ | $R_A\\propto\\dfrac{L}{d^2}$ | $R_B\\propto\\dfrac{2L}{(2d)^2}=\\dfrac{2L}{4d^2}=\\dfrac12\\cdot\\dfrac{L}{d^2}$ | $R_A:R_B=1:\\tfrac12=2:1$'],
+['B','din','Rangkaian berikut dihubungkan ke ε = 12 V. Arus yang keluar dari sumber…',['img','b18'],['2,5 A','1,5 A','1 A','3 A','0,5 A'],'Rangkaian ini jembatan Wheatstone (sama seperti tugas no. 4) | $4\\times6=6\\times4$ → seimbang, 3 Ω diabaikan | $R=8\\parallel12=\\dfrac{8\\times12}{8+12}=4,8\\u{\\Omega}$ | $I=\\dfrac{\\varepsilon}{R}=\\dfrac{12}{4,8}=2,5\\u{A}$'],
 ['B','din','Arus pada hambatan tengah jembatan Wheatstone yang TIDAK seimbang paling tepat dianalisis dengan…',null,['transformasi Δ–Y atau hukum Kirchhoff','hukum Ohm langsung','aturan seri-paralel saja','hukum Gauss','mengabaikan hambatan tengah'],'Jembatan seimbang: hambatan tengah bisa diabaikan | Kalau tidak seimbang, hambatan tengah dialiri arus | Rangkaian tidak bisa dipecah jadi seri-paralel biasa | Harus pakai transformasi Δ–Y atau hukum Kirchhoff'],
 ['B','din','Agar mengukur tegangan sebuah hambatan dengan benar, voltmeter harus…',null,['dipasang paralel dan berhambatan sangat besar','dipasang seri dan berhambatan sangat kecil','dipasang seri dan berhambatan sangat besar','dipasang paralel dan berhambatan sangat kecil','dipasang di mana saja'],'Voltmeter mengukur beda potensial, jadi dipasang paralel dengan hambatan yang diukur | Hambatannya harus sangat besar | Supaya hampir tidak ada arus yang belok ke voltmeter dan rangkaian tidak terganggu'],
-['B','din','Tiga lampu identik A, B, C dirangkai seperti gambar. Lampu yang menyala paling terang adalah…',['lamps'],['A','B','C','B dan C sama terang dengan A','semua sama terang'],'Semua arus dari baterai melewati lampu A | Di cabang, arus terbagi dua sama besar ke B dan C | P = I²R dan lampu identik → arus terbesar paling terang | Lampu A paling terang'],
-['B','din','Dua lampu 100 W, 220 V dirangkai seri lalu dipasang pada 220 V. Daya total kedua lampu…',null,['50 W','100 W','200 W','25 W','400 W'],'R tiap lampu = V²/P = 220²/100 = 484 Ω | Seri: R total = 2 × 484 = 968 Ω | P total = V²/R = 48400/968 | P total = 50 W'],
-['B','din','Baterai ε = 6 V dengan hambatan dalam 0,5 Ω. Daya maksimum yang bisa diberikan ke hambatan luar…',null,['18 W','36 W','72 W','9 W','12 W'],'Daya ke R maksimum saat R = r = 0,5 Ω | I = ε/(R + r) = 6/(0,5 + 0,5) = 6 A | P = I²R = 36 × 0,5 = 18 W'],
-['B','sta','Muatan 2 µC dan 8 µC berjarak 30 cm di udara. Gaya Coulomb antara keduanya…',null,['1,6 N','0,16 N','16 N','4,8 N','0,48 N'],'F = k·q₁·q₂/r² | F = 9×10⁹ × 2×10⁻⁶ × 8×10⁻⁶/(0,3)² | F = 0,144/0,09 = 1,6 N'],
-['B','sta','Muatan +2 µC dan −8 µC berjarak 6 cm. Titik yang medan listriknya nol berada…',['line',[[130,'+','+2 µC'],[230,'-','−8 µC']],[[130,230,'6 cm']]],['6 cm dari muatan +2 µC, di luar (sebelah kirinya)','2 cm dari +2 µC, di antara','3 cm dari +2 µC, di antara','6 cm di kanan −8 µC','12 cm di kiri +2 µC'],'Beda jenis → titik E = 0 di luar, dekat muatan yang kecil (+2 µC) | Misal x di kiri +2 µC: 2/x² = 8/(x + 6)² | √2/x = √8/(x + 6) → 1/x = 2/(x + 6) | x + 6 = 2x → x = 6 cm'],
-['B','sta','Elektron (q = −1,6×10⁻¹⁹ C) berada dalam medan listrik 2000 N/C. Gaya yang dialaminya…',null,['3,2×10⁻¹⁶ N, berlawanan arah medan','3,2×10⁻¹⁶ N, searah medan','8×10⁻²³ N, searah medan','3,2×10⁻¹⁹ N, berlawanan arah medan','1,25×10²² N, searah medan'],'F = q·E = 1,6×10⁻¹⁹ × 2000 | F = 3,2×10⁻¹⁶ N | Elektron bermuatan negatif → gaya berlawanan arah medan'],
-['B','sta','Empat muatan di sudut persegi dengan pola selang-seling (+, −, +, −) seperti gambar. Kuat medan di pusat P…',['sq',['+','-','+','-']],['0','4√2·kq/a²','2kq/a²','4kq/a²','2√2·kq/a²'],'Pola selang-seling: dua muatan + saling berhadapan secara diagonal, begitu juga dua muatan − | Medan dua muatan + di pusat sama besar tapi berlawanan arah → saling meniadakan | Begitu juga medan dua muatan − | E total = 0'],
-['B','sta','Satu muatan dijadikan 2 kali dan jarak keduanya juga dijadikan 2 kali. Gaya Coulombnya menjadi…',null,['F/2','F','2F','F/4','4F'],'F sebanding q₁q₂/r² | F\' = F × 2/2² = F × 2/4 | F\' = F/2'],
+['B','din','Tiga lampu identik A, B, C dirangkai seperti gambar. Lampu yang menyala paling terang adalah…',['lamps'],['A','B','C','B dan C sama terang dengan A','semua sama terang'],'Semua arus dari baterai melewati lampu A | Di cabang, arus terbagi dua sama besar ke B dan C | $P=I^2R$ dan lampu identik → arus terbesar paling terang | Lampu A paling terang'],
+['B','din','Dua lampu 100 W, 220 V dirangkai seri lalu dipasang pada 220 V. Daya total kedua lampu…',null,['50 W','100 W','200 W','25 W','400 W'],'$R_{\\text{lampu}}=\\dfrac{V^2}{P}=\\dfrac{220^2}{100}=484\\u{\\Omega}$ | Seri: $R_{\\text{tot}}=2\\times484=968\\u{\\Omega}$ | $P_{\\text{tot}}=\\dfrac{V^2}{R}=\\dfrac{48\\,400}{968}$ | $P_{\\text{tot}}=50\\u{W}$'],
+['B','din','Baterai ε = 6 V dengan hambatan dalam 0,5 Ω. Daya maksimum yang bisa diberikan ke hambatan luar…',null,['18 W','36 W','72 W','9 W','12 W'],'Daya ke $R$ maksimum saat $R=r=0,5\\u{\\Omega}$ | $I=\\dfrac{\\varepsilon}{R+r}=\\dfrac{6}{0,5+0,5}=6\\u{A}$ | $P=I^2R=36\\times0,5=18\\u{W}$'],
+['B','sta','Muatan 2 µC dan 8 µC berjarak 30 cm di udara. Gaya Coulomb antara keduanya…',null,['1,6 N','0,16 N','16 N','4,8 N','0,48 N'],'$F=\\dfrac{k\\,q_1q_2}{r^2}$ | $F=\\dfrac{9\\times10^{9}\\times2\\times10^{-6}\\times8\\times10^{-6}}{(0,3)^2}$ | $F=\\dfrac{0,144}{0,09}=1,6\\u{N}$'],
+['B','sta','Muatan +2 µC dan −8 µC berjarak 6 cm. Titik yang medan listriknya nol berada…',['line',[[130,'+','+2 µC'],[230,'-','−8 µC']],[[130,230,'6 cm']]],['6 cm dari muatan +2 µC, di luar (sebelah kirinya)','2 cm dari +2 µC, di antara','3 cm dari +2 µC, di antara','6 cm di kanan −8 µC','12 cm di kiri +2 µC'],'Beda jenis → titik $E=0$ di luar, dekat muatan yang kecil (+2 µC) | Misal $x$ di kiri +2 µC: $\\dfrac{2}{x^2}=\\dfrac{8}{(x+6)^2}$ | $\\dfrac{\\sqrt2}{x}=\\dfrac{\\sqrt8}{x+6}\\;\\Rightarrow\\;\\dfrac1x=\\dfrac{2}{x+6}$ | $x+6=2x\\;\\Rightarrow\\;x=6\\u{cm}$'],
+['B','sta','Elektron (q = −$1,6\\times10^{-19}$ C) berada dalam medan listrik 2000 N/C. Gaya yang dialaminya…',null,['$3,2\\times10^{-16}$ N, berlawanan arah medan','$3,2\\times10^{-16}$ N, searah medan','$8\\times10^{-23}$ N, searah medan','$3,2\\times10^{-19}$ N, berlawanan arah medan','$1,25\\times10^{22}$ N, searah medan'],'$F=qE=1,6\\times10^{-19}\\times2000$ | $F=3,2\\times10^{-16}\\u{N}$ | Elektron bermuatan negatif → gaya berlawanan arah medan'],
+['B','sta','Empat muatan di sudut persegi dengan pola selang-seling (+, −, +, −) seperti gambar. Kuat medan di pusat P…',['sq',['+','-','+','-']],['0','$\\dfrac{4\\sqrt2\\,kq}{a^2}$','$\\dfrac{2kq}{a^2}$','$\\dfrac{4kq}{a^2}$','$\\dfrac{2\\sqrt2\\,kq}{a^2}$'],'Pola selang-seling: dua muatan + saling berhadapan secara diagonal, begitu juga dua muatan − | Medan dua muatan + di pusat sama besar tapi berlawanan arah → saling meniadakan | Begitu juga medan dua muatan − | E total = 0'],
+['B','sta','Satu muatan dijadikan 2 kali dan jarak keduanya juga dijadikan 2 kali. Gaya Coulombnya menjadi…',null,['$\\tfrac{F}{2}$','F','2F','$\\tfrac{F}{4}$','4F'],'$F\\propto\\dfrac{q_1q_2}{r^2}$ | $F\'=F\\times\\dfrac{2}{2^2}=F\\times\\dfrac24$ | $F\'=\\dfrac F2$'],
 ['B','sta','Muatan +3 µC di x = 0 dan +3 µC di x = 20 cm. Muatan −1 µC diletakkan di x = 10 cm. Resultan gaya pada muatan −1 µC…',['line',[[60,'+','+3 µC'],[170,'-','−1 µC'],[280,'+','+3 µC']],[[60,170,'10 cm'],[170,280,'10 cm']]],['0','5,4 N','2,7 N','10,8 N','1,35 N'],'Muatan +3 µC kiri menarik −1 µC ke kiri | Muatan +3 µC kanan menarik ke kanan | Besar muatan dan jaraknya sama → kedua gaya sama besar dan berlawanan | Resultan = 0'],
-['B','sta','Di titik P terdapat dua medan listrik saling tegak lurus, 3×10⁵ N/C dan 4×10⁵ N/C. Medan resultannya…',null,['5×10⁵ N/C','7×10⁵ N/C','1×10⁵ N/C','12×10⁵ N/C','3,5×10⁵ N/C'],'Dua vektor saling tegak lurus → pakai Pythagoras | E = √(3² + 4²) × 10⁵ | E = 5×10⁵ N/C'],
-['B','kap','Pada rangkaian kapasitor berikut, muatan yang tersimpan pada kapasitor 7 µF adalah…',['img','cap'],['28 µC','48 µC','20 µC','168 µC','24 µC'],'C total = 2 µF, Q total = 2 × 24 = 48 µC | Blok kiri 7 ∥ 5 = 12 µF mendapat muatan 48 µC | V blok kiri = 48/12 = 4 V | Q₇ = C·V = 7 × 4 = 28 µC'],
-['B','kap','Pada rangkaian yang sama, energi pada kapasitor 5 µF adalah…',['img','cap'],['40 µJ','80 µJ','20 µJ','1,44 mJ','160 µJ'],'V pada blok kiri (berisi 5 µF) = 4 V | W = ½CV² = ½ × 5×10⁻⁶ × 4² | W = 4×10⁻⁵ J = 40 µJ'],
-['B','kap','Kapasitor 2 µF, 3 µF, dan 6 µF disusun seri pada 12 V. Tegangan pada kapasitor 2 µF…',null,['6 V','4 V','2 V','12 V','3 V'],'Seri: 1/C = 1/2 + 1/3 + 1/6 = 3/6 + 2/6 + 1/6 = 1 → C = 1 µF | Q = C·V = 1 × 12 = 12 µC (sama di tiap kapasitor) | V pada 2 µF = Q/C = 12/2 = 6 V'],
-['B','kap','Kapasitor 2 µF dan 4 µF disusun paralel pada 10 V. Muatan pada kapasitor 4 µF…',null,['40 µC','20 µC','60 µC','13,3 µC','10 µC'],'Paralel → tegangan tiap kapasitor sama = 10 V | Q = C·V = 4 × 10 | Q = 40 µC'],
-['B','kap','Kapasitor tetap terhubung baterai berenergi W, lalu disisipi dielektrik εr = 3. Energinya menjadi…',null,['3W','W/3','W','9W','W/9'],'Dielektrik εr = 3 → C jadi 3C | Tetap terhubung baterai → V tetap | W = ½CV² ikut C → 3W'],
-['B','kap','Dua kapasitor dipasang pada tegangan yang sama, C₁ = 2C₂. Perbandingan energi W₁ : W₂…',null,['2 : 1','1 : 2','4 : 1','1 : 1','1 : 4'],'Tegangan sama → pakai W = ½CV² | W sebanding C | W₁ : W₂ = 2C₂ : C₂ = 2 : 1'],
-['B','kap','Kapasitas kapasitor keping sejajar TIDAK bergantung pada…',null,['tegangan baterai yang dipasang','luas keping','jarak antarkeping','jenis bahan dielektrik','permitivitas ruang hampa'],'C = εr·ε₀·A/d | Yang memengaruhi: bahan dielektrik (εr), luas keping (A), jarak keping (d) | Tegangan baterai tidak ada di rumus → tidak memengaruhi C'],
-['B','mag','Dua kawat sejajar berjarak 12 cm dialiri 4 A dan 12 A searah. Induksi magnetik di P, 4 cm dari kawat 4 A (di antara keduanya), adalah…',['wires',[['4 A','up'],['12 A','up']],[[200,'12 cm']],67],['1×10⁻⁵ T','5×10⁻⁵ T','3×10⁻⁵ T','2×10⁻⁵ T','0'],'B₁ = 2×10⁻⁷ × 4/0,04 = 2×10⁻⁵ T | B₂ = 2×10⁻⁷ × 12/0,08 = 3×10⁻⁵ T (jarak P ke kawat 2 = 12 − 4 = 8 cm) | Arus searah → di antara kawat medannya berlawanan arah | B = 3×10⁻⁵ − 2×10⁻⁵ = 1×10⁻⁵ T'],
-['B','mag','Pada dua kawat yang sama (4 A dan 12 A searah, berjarak 12 cm), titik dengan induksi magnetik nol berada…',null,['3 cm dari kawat 4 A','9 cm dari kawat 4 A','4 cm dari kawat 4 A','6 cm dari kawat 4 A','tidak ada'],'Arus searah → titik nol di antara, dekat arus kecil (4 A) | 4/x = 12/(12 − x) | 48 − 4x = 12x → 16x = 48 | x = 3 cm dari kawat 4 A'],
-['B','mag','Kawat lurus panjang dialiri 8 A. Induksi magnetik pada jarak 4 cm…',null,['4×10⁻⁵ T','2×10⁻⁵ T','8×10⁻⁵ T','4×10⁻⁶ T','4π×10⁻⁵ T'],'B = 2×10⁻⁷ × I/a | B = 2×10⁻⁷ × 8/0,04 | B = 4×10⁻⁵ T'],
+['B','sta','Di titik P terdapat dua medan listrik saling tegak lurus, $3\\times10^{5}$ N/C dan $4\\times10^{5}$ N/C. Medan resultannya…',null,['$5\\times10^{5}$ N/C','$7\\times10^{5}$ N/C','$1\\times10^{5}$ N/C','$12\\times10^{5}$ N/C','$3,5\\times10^{5}$ N/C'],'Dua vektor saling tegak lurus → pakai Pythagoras | $E=\\sqrt{3^2+4^2}\\times10^{5}$ | $E=5\\times10^{5}\\u{N/C}$'],
+['B','kap','Pada rangkaian kapasitor berikut, muatan yang tersimpan pada kapasitor 7 µF adalah…',['img','cap'],['28 µC','48 µC','20 µC','168 µC','24 µC'],'$C_{\\text{tot}}=2\\u{\\mu F}$, $Q_{\\text{tot}}=2\\times24=48\\u{\\mu C}$ | Blok kiri $7\\parallel5=12\\u{\\mu F}$ mendapat muatan $48\\u{\\mu C}$ | $V_{\\text{kiri}}=\\dfrac{48}{12}=4\\u{V}$ | $Q_7=C\\,V=7\\times4=28\\u{\\mu C}$'],
+['B','kap','Pada rangkaian yang sama, energi pada kapasitor 5 µF adalah…',['img','cap'],['40 µJ','80 µJ','20 µJ','1,44 mJ','160 µJ'],'Tegangan blok kiri (berisi 5 µF) = 4 V | $W=\\tfrac12CV^2=\\tfrac12\\times5\\times10^{-6}\\times4^2$ | $W=4\\times10^{-5}\\u{J}=40\\u{\\mu J}$'],
+['B','kap','Kapasitor 2 µF, 3 µF, dan 6 µF disusun seri pada 12 V. Tegangan pada kapasitor 2 µF…',null,['6 V','4 V','2 V','12 V','3 V'],'Seri: $\\dfrac1C=\\dfrac12+\\dfrac13+\\dfrac16=\\dfrac{3+2+1}{6}=1$ → $C=1\\u{\\mu F}$ | $Q=C\\,V=1\\times12=12\\u{\\mu C}$ (sama di tiap kapasitor) | $V_{2\\,\\mu\\text{F}}=\\dfrac QC=\\dfrac{12}{2}=6\\u{V}$'],
+['B','kap','Kapasitor 2 µF dan 4 µF disusun paralel pada 10 V. Muatan pada kapasitor 4 µF…',null,['40 µC','20 µC','60 µC','13,3 µC','10 µC'],'Paralel → tegangan tiap kapasitor sama, 10 V | $Q=C\\,V=4\\times10$ | $Q=40\\u{\\mu C}$'],
+['B','kap','Kapasitor tetap terhubung baterai berenergi W, lalu disisipi dielektrik εr = 3. Energinya menjadi…',null,['3W','$\\tfrac{W}{3}$','W','9W','$\\tfrac{W}{9}$'],'Dielektrik $\\varepsilon_r=3$ → $C$ jadi $3C$ | Tetap terhubung baterai → $V$ tetap | $W=\\tfrac12CV^2$ ikut $C$ → $3W$'],
+['B','kap','Dua kapasitor dipasang pada tegangan yang sama, C₁ = 2C₂. Perbandingan energi W₁ : W₂…',null,['2 : 1','1 : 2','4 : 1','1 : 1','1 : 4'],'Tegangan sama → pakai $W=\\tfrac12CV^2$ | $W\\propto C$ | $W_1:W_2=2C_2:C_2=2:1$'],
+['B','kap','Kapasitas kapasitor keping sejajar TIDAK bergantung pada…',null,['tegangan baterai yang dipasang','luas keping','jarak antarkeping','jenis bahan dielektrik','permitivitas ruang hampa'],'$C=\\dfrac{\\varepsilon_r\\varepsilon_0A}{d}$ | Yang memengaruhi: bahan dielektrik ($\\varepsilon_r$), luas keping ($A$), jarak keping ($d$) | Tegangan baterai tidak ada di rumus → tidak memengaruhi $C$'],
+['B','mag','Dua kawat sejajar berjarak 12 cm dialiri 4 A dan 12 A searah. Induksi magnetik di P, 4 cm dari kawat 4 A (di antara keduanya), adalah…',['wires',[['4 A','up'],['12 A','up']],[[200,'12 cm']],67],['$1\\times10^{-5}$ T','$5\\times10^{-5}$ T','$3\\times10^{-5}$ T','$2\\times10^{-5}$ T','0'],'$B_1=\\dfrac{2\\times10^{-7}\\times4}{0,04}=2\\times10^{-5}\\u{T}$ | $B_2=\\dfrac{2\\times10^{-7}\\times12}{0,08}=3\\times10^{-5}\\u{T}$ (jarak P ke kawat 2 = 12 − 4 = 8 cm) | Arus searah → di antara kawat medannya berlawanan arah | $B=3\\times10^{-5}-2\\times10^{-5}=1\\times10^{-5}\\u{T}$'],
+['B','mag','Pada dua kawat yang sama (4 A dan 12 A searah, berjarak 12 cm), titik dengan induksi magnetik nol berada…',null,['3 cm dari kawat 4 A','9 cm dari kawat 4 A','4 cm dari kawat 4 A','6 cm dari kawat 4 A','tidak ada'],'Arus searah → titik nol di antara, dekat arus kecil (4 A) | $\\dfrac4x=\\dfrac{12}{12-x}$ | $48-4x=12x\\;\\Rightarrow\\;16x=48$ | $x=3\\u{cm}$ dari kawat 4 A'],
+['B','mag','Kawat lurus panjang dialiri 8 A. Induksi magnetik pada jarak 4 cm…',null,['$4\\times10^{-5}$ T','$2\\times10^{-5}$ T','$8\\times10^{-5}$ T','$4\\times10^{-6}$ T','$4\\pi\\times10^{-5}$ T'],'$B=\\dfrac{2\\times10^{-7}\\,I}{a}$ | $B=\\dfrac{2\\times10^{-7}\\times8}{0,04}$ | $B=4\\times10^{-5}\\u{T}$'],
 ['B','mag','Kawat vertikal dialiri arus ke atas. Arah induksi magnetik di titik yang berada di sebelah timur kawat adalah…',null,['utara','selatan','barat','atas','timur'],'Genggam kawat dengan tangan kanan, jempol ke atas (arah arus) | Dilihat dari atas, jari melingkar berlawanan jarum jam | Di sisi timur kawat, arah lingkaran itu menunjuk ke utara'],
-['B','mag','Jumlah lilitan solenoida dijadikan 2 kali dan panjangnya juga 2 kali, arus tetap. Induksi di pusatnya menjadi…',null,['tetap','2 kali','4 kali','½ kali','¼ kali'],'B = µ₀NI/L | N jadi 2N dan L jadi 2L → 2/2 = 1 | B tetap'],
-['B','mag','Kawat setengah lingkaran berjari-jari 10 cm dialiri 4 A. Induksi magnetik di pusatnya…',null,['4π×10⁻⁶ T','8π×10⁻⁶ T','2π×10⁻⁶ T','4×10⁻⁶ T','8π×10⁻⁵ T'],'Lingkaran penuh: B = µ₀I/2a → setengah lingkaran: B = µ₀I/4a | B = 4π×10⁻⁷ × 4/(4 × 0,1) | B = 4π×10⁻⁶ T'],
-['B','mag','Toroida berjari-jari efektif 20 cm, 800 lilitan, berarus 0,5 A. Induksi di sumbunya…',null,['4×10⁻⁴ T','8×10⁻⁴ T','2×10⁻⁴ T','4π×10⁻⁴ T','4×10⁻³ T'],'B = µ₀NI/2πr = 2×10⁻⁷ × N·I/r | B = 2×10⁻⁷ × 800 × 0,5/0,2 | B = 4×10⁻⁴ T'],
-['B','lor','Dua kawat sejajar berjarak 8 cm dialiri 8 A dan 2 A searah. Gaya per meter yang dialami kedua kawat…',['wires',[['8 A','up'],['2 A','up']],[[160,'8 cm']]],['4×10⁻⁵ N/m, tarik-menarik','4×10⁻⁵ N/m, tolak-menolak','2×10⁻⁵ N/m, tarik-menarik','4×10⁻⁷ N/m, tarik-menarik','8×10⁻⁵ N/m, tolak-menolak'],'F/L = 2×10⁻⁷ × I₁I₂/a | F/L = 2×10⁻⁷ × 8 × 2/0,08 = 4×10⁻⁵ N/m | Arus searah → tarik-menarik'],
-['B','lor','Kawat 80 cm berarus 12 A ke utara pada bidang horizontal. Medan 0,25 T mengarah ke atas. Gaya magnetiknya…',null,['2,4 N ke timur','2,4 N ke barat','2,4 N ke selatan','24 N ke timur','0,24 N ke barat'],'F = B·I·L = 0,25 × 12 × 0,8 = 2,4 N | Tangan kanan: jempol (I) ke utara, 4 jari (B) ke atas | Telapak mendorong ke timur → 2,4 N ke timur'],
-['B','lor','Partikel q = +6 µC, m = 2,4×10⁻⁷ kg bergerak 2,5×10⁴ m/s tegak lurus medan 0,2 T. Jari-jari lintasannya…',null,['5×10³ m','5×10² m','50 m','5 m','2×10⁻⁴ m'],'R = mv/(qB) | R = (2,4×10⁻⁷ × 2,5×10⁴)/(6×10⁻⁶ × 0,2) | R = 6×10⁻³/1,2×10⁻⁶ = 5×10³ m'],
-['B','lor','Muatan bergerak sejajar dengan arah medan magnet. Gaya Lorentz yang dialaminya…',null,['nol','maksimum','qvB','setengah qvB','tergantung tanda muatan'],'F = qvB sin θ | Sejajar medan → θ = 0°, sin 0° = 0 | F = 0'],
-['B','lor','Kawat 2 m berarus 3 A membentuk sudut 30° terhadap medan 0,5 T. Gaya Lorentznya…',null,['1,5 N','3 N','2,6 N','0,75 N','6 N'],'F = B·I·L·sin θ | F = 0,5 × 3 × 2 × sin 30° = 3 × 0,5 | F = 1,5 N'],
-['B','lor','Elektron (m = 9,1×10⁻³¹ kg) bergerak 2×10⁶ m/s tegak lurus medan 0,01 T. Jari-jari lintasannya sekitar…',null,['1,1 mm','11 mm','0,11 mm','1,1 cm','1,1 m'],'R = mv/(qB) | R = (9,1×10⁻³¹ × 2×10⁶)/(1,6×10⁻¹⁹ × 0,01) | R = 1,82×10⁻²⁴/1,6×10⁻²¹ ≈ 1,14×10⁻³ m ≈ 1,1 mm'],
-['B','ind','Kumparan 200 lilitan berhambatan 8 Ω dengan fluks Φ = 6t² − 4t + 2 Wb. Arus induksi saat t = 2 s…',null,['500 A','250 A','4000 A','20 A','1000 A'],'dΦ/dt = 12t − 4 → saat t = 2: 24 − 4 = 20 Wb/s | ε = N·dΦ/dt = 200 × 20 = 4000 V | I = ε/R = 4000/8 = 500 A'],
-['B','ind','Induktor 250 mH dialiri arus i = t³ − 2t² + 4t − 3 A. GGL induksi diri saat t = 4 s…',null,['9 V','36 V','4,5 V','12,25 V','144 V'],'di/dt = 3t² − 4t + 4 | Saat t = 4: 3(16) − 16 + 4 = 36 A/s | ε = L·di/dt = 0,25 × 36 = 9 V'],
-['B','ind','Bidang seluas 400 cm² berada dalam medan 0,2 T. Garis medan membentuk sudut 60° terhadap BIDANG. Fluks yang menembus…',['flux','60°'],['4√3×10⁻³ Wb','4×10⁻³ Wb','8×10⁻³ Wb','4√3×10⁻¹ Wb','2×10⁻³ Wb'],'Sudut 60° terhadap BIDANG → sudut terhadap NORMAL = 90° − 60° = 30° | A = 400 cm² = 0,04 m² | Φ = B·A·cos 30° = 0,2 × 0,04 × ½√3 | Φ = 4√3×10⁻³ Wb'],
-['B','ind','Trafo efisiensi 75%: Vp = 220 V, Ip = 2 A, Vs = 110 V. Arus sekundernya…',null,['3 A','4 A','1,5 A','2,67 A','1 A'],'Pp = Vp·Ip = 220 × 2 = 440 W | Ps = η × Pp = 0,75 × 440 = 330 W | Is = Ps/Vs = 330/110 = 3 A'],
-['B','ind','Induktor 200 mH dialiri arus 5 A. Energi magnetik yang tersimpan…',null,['2,5 J','5 J','0,5 J','1 J','25 J'],'W = ½·L·I² | W = ½ × 0,2 × 5² | W = 2,5 J'],
-['B','ind','Transmisi listrik jarak jauh memakai trafo step-up terutama untuk…',null,['memperkecil arus agar rugi kalor di kabel kecil','memperbesar arus ke konsumen','mengubah AC jadi DC','menurunkan hambatan jenis kabel','menaikkan frekuensi listrik'],'Daya yang dikirim P = V·I | Tegangan dinaikkan → arus jadi kecil | Rugi kalor di kabel P = I²R ikut turun drastis'],
-['B','ind','Jumlah lilitan dan kecepatan sudut generator sama-sama dijadikan 2 kali. GGL maksimumnya menjadi…',null,['4 kali','2 kali','tetap','8 kali','½ kali'],'ε maks = N·B·A·ω | N jadi 2N dan ω jadi 2ω | ε maks jadi 2 × 2 = 4 kali'],
-['B','ac','Kapasitor 100 µF dipasang pada sumber AC dengan ω = 100 rad/s. Reaktansi kapasitif dan hubungan fasenya…',null,['100 Ω; arus mendahului tegangan 90°','100 Ω; tegangan mendahului arus 90°','0,01 Ω; arus mendahului tegangan 90°','10 Ω; sefase','1000 Ω; arus mendahului tegangan 90°'],'XC = 1/(ω·C) = 1/(100 × 100×10⁻⁶) | XC = 1/0,01 = 100 Ω | Pada kapasitor murni, arus mendahului tegangan 90°'],
-['B','ac','Frekuensi sumber AC dijadikan 2 kali. Reaktansi induktif dan kapasitif berubah menjadi…',null,['XL 2 kali, XC ½ kali','XL ½ kali, XC 2 kali','keduanya 2 kali','keduanya ½ kali','keduanya tetap'],'XL = ωL = 2πfL → sebanding f → jadi 2 kali | XC = 1/(2πfC) → berbanding terbalik dengan f → jadi ½ kali'],
-['B','ac','Rangkaian seri RL berikut dipasang pada 50 V. Daya aktif yang diserap…',['rlc','R = 6 Ω','XL = 8 Ω','','V = 50 V'],['150 W','250 W','200 W','300 W','120 W'],'Z = √(R² + XL²) = √(6² + 8²) = 10 Ω | I = V/Z = 50/10 = 5 A | Daya aktif hanya di resistor: P = I²R = 25 × 6 = 150 W'],
-['B','ac','Seri RLC: R = 80 Ω, XL = 40 Ω, XC = 100 Ω. Impedansi dan sifat rangkaian…',null,['100 Ω, kapasitif','100 Ω, induktif','220 Ω, kapasitif','140 Ω, kapasitif','60 Ω, resistif'],'XC − XL = 100 − 40 = 60 Ω | Z = √(80² + 60²) = √10000 = 100 Ω | XC > XL → bersifat kapasitif'],
-['B','ac','Seri RLC: R = 60 Ω, XL = 120 Ω, XC = 40 Ω, V = 200 V. Daya aktif rangkaian…',['rlc','R = 60 Ω','XL = 120 Ω','XC = 40 Ω','V = 200 V'],['240 W','400 W','320 W','480 W','160 W'],'XL − XC = 120 − 40 = 80 Ω | Z = √(60² + 80²) = 100 Ω | I = V/Z = 200/100 = 2 A | P = I²R = 4 × 60 = 240 W'],
-['B','ac','Rangkaian seri dengan L = 0,4 H harus beresonansi pada ω = 50 rad/s. Nilai kapasitor yang diperlukan…',null,['1000 µF','100 µF','500 µF','50 µF','2000 µF'],'Syarat resonansi: ω² = 1/(LC) | C = 1/(ω²L) = 1/(50² × 0,4) = 1/1000 | C = 10⁻³ F = 1000 µF'],
-['B','ac','Rangkaian seri RLC semula beresonansi. Jika frekuensi sumber dinaikkan, rangkaian menjadi…',null,['bersifat induktif dan arus berkurang','bersifat kapasitif dan arus bertambah','tetap resonansi','bersifat induktif dan arus bertambah','bersifat resistif murni'],'Frekuensi naik → XL naik, XC turun | XL > XC → rangkaian bersifat induktif | Z tidak lagi minimum (Z > R) → arus berkurang']
+['B','mag','Jumlah lilitan solenoida dijadikan 2 kali dan panjangnya juga 2 kali, arus tetap. Induksi di pusatnya menjadi…',null,['tetap','2 kali','4 kali','½ kali','¼ kali'],'$B=\\dfrac{\\mu_0NI}{L}$ | $N$ jadi $2N$ dan $L$ jadi $2L$ → $\\dfrac22=1$ | $B$ tetap'],
+['B','mag','Kawat setengah lingkaran berjari-jari 10 cm dialiri 4 A. Induksi magnetik di pusatnya…',null,['$4\\pi\\times10^{-6}$ T','$8\\pi\\times10^{-6}$ T','$2\\pi\\times10^{-6}$ T','$4\\times10^{-6}$ T','$8\\pi\\times10^{-5}$ T'],'Lingkaran penuh: $B=\\dfrac{\\mu_0I}{2a}$ → setengah lingkaran: $B=\\dfrac{\\mu_0I}{4a}$ | $B=\\dfrac{4\\pi\\times10^{-7}\\times4}{4\\times0,1}$ | $B=4\\pi\\times10^{-6}\\u{T}$'],
+['B','mag','Toroida berjari-jari efektif 20 cm, 800 lilitan, berarus 0,5 A. Induksi di sumbunya…',null,['$4\\times10^{-4}$ T','$8\\times10^{-4}$ T','$2\\times10^{-4}$ T','$4\\pi\\times10^{-4}$ T','$4\\times10^{-3}$ T'],'$B=\\dfrac{\\mu_0NI}{2\\pi r}=\\dfrac{2\\times10^{-7}\\,NI}{r}$ | $B=\\dfrac{2\\times10^{-7}\\times800\\times0,5}{0,2}$ | $B=4\\times10^{-4}\\u{T}$'],
+['B','lor','Dua kawat sejajar berjarak 8 cm dialiri 8 A dan 2 A searah. Gaya per meter yang dialami kedua kawat…',['wires',[['8 A','up'],['2 A','up']],[[160,'8 cm']]],['$4\\times10^{-5}$ N/m, tarik-menarik','$4\\times10^{-5}$ N/m, tolak-menolak','$2\\times10^{-5}$ N/m, tarik-menarik','$4\\times10^{-7}$ N/m, tarik-menarik','$8\\times10^{-5}$ N/m, tolak-menolak'],'$\\dfrac FL=\\dfrac{2\\times10^{-7}\\,I_1I_2}{a}$ | $\\dfrac FL=\\dfrac{2\\times10^{-7}\\times8\\times2}{0,08}=4\\times10^{-5}\\u{N/m}$ | Arus searah → tarik-menarik'],
+['B','lor','Kawat 80 cm berarus 12 A ke utara pada bidang horizontal. Medan 0,25 T mengarah ke atas. Gaya magnetiknya…',null,['2,4 N ke timur','2,4 N ke barat','2,4 N ke selatan','24 N ke timur','0,24 N ke barat'],'$F=BIL=0,25\\times12\\times0,8=2,4\\u{N}$ | Tangan kanan: jempol ($I$) ke utara, 4 jari ($B$) ke atas | Telapak mendorong ke timur → $2,4\\u{N}$ ke timur'],
+['B','lor','Partikel q = +6 µC, m = $2,4\\times10^{-7}$ kg bergerak $2,5\\times10^{4}$ m/s tegak lurus medan 0,2 T. Jari-jari lintasannya…',null,['$5\\times10^{3}$ m','$5\\times10^{2}$ m','50 m','5 m','$2\\times10^{-4}$ m'],'$R=\\dfrac{mv}{qB}$ | $R=\\dfrac{2,4\\times10^{-7}\\times2,5\\times10^{4}}{6\\times10^{-6}\\times0,2}$ | $R=\\dfrac{6\\times10^{-3}}{1,2\\times10^{-6}}=5\\times10^{3}\\u{m}$'],
+['B','lor','Muatan bergerak sejajar dengan arah medan magnet. Gaya Lorentz yang dialaminya…',null,['nol','maksimum','qvB','setengah qvB','tergantung tanda muatan'],'$F=qvB\\sin\\theta$ | Sejajar medan → $\\theta=0^\\circ$, $\\sin0^\\circ=0$ | $F=0$'],
+['B','lor','Kawat 2 m berarus 3 A membentuk sudut 30° terhadap medan 0,5 T. Gaya Lorentznya…',null,['1,5 N','3 N','2,6 N','0,75 N','6 N'],'$F=BIL\\sin\\theta$ | $F=0,5\\times3\\times2\\times\\sin30^\\circ=3\\times0,5$ | $F=1,5\\u{N}$'],
+['B','lor','Elektron (m = $9,1\\times10^{-31}$ kg) bergerak $2\\times10^{6}$ m/s tegak lurus medan 0,01 T. Jari-jari lintasannya sekitar…',null,['1,1 mm','11 mm','0,11 mm','1,1 cm','1,1 m'],'$R=\\dfrac{mv}{qB}$ | $R=\\dfrac{9,1\\times10^{-31}\\times2\\times10^{6}}{1,6\\times10^{-19}\\times0,01}$ | $R=\\dfrac{1,82\\times10^{-24}}{1,6\\times10^{-21}}\\approx1,14\\times10^{-3}\\u{m}\\approx1,1\\u{mm}$'],
+['B','ind','Kumparan 200 lilitan berhambatan 8 Ω dengan fluks $\\Phi=6t^2-4t+2$ Wb. Arus induksi saat t = 2 s…',null,['500 A','250 A','4000 A','20 A','1000 A'],'$\\dfrac{d\\Phi}{dt}=12t-4$ → saat $t=2$: $24-4=20\\u{Wb/s}$ | $\\varepsilon=N\\dfrac{d\\Phi}{dt}=200\\times20=4000\\u{V}$ | $I=\\dfrac{\\varepsilon}{R}=\\dfrac{4000}{8}=500\\u{A}$'],
+['B','ind','Induktor 250 mH dialiri arus $i=t^3-2t^2+4t-3$ A. GGL induksi diri saat t = 4 s…',null,['9 V','36 V','4,5 V','12,25 V','144 V'],'$\\dfrac{di}{dt}=3t^2-4t+4$ | Saat $t=4$: $3(16)-16+4=36\\u{A/s}$ | $\\varepsilon=L\\dfrac{di}{dt}=0,25\\times36=9\\u{V}$'],
+['B','ind','Bidang seluas 400 cm² berada dalam medan 0,2 T. Garis medan membentuk sudut 60° terhadap BIDANG. Fluks yang menembus…',['flux','60°'],['$4\\sqrt3\\times10^{-3}$ Wb','$4\\times10^{-3}$ Wb','$8\\times10^{-3}$ Wb','$4\\sqrt3\\times10^{-1}$ Wb','$2\\times10^{-3}$ Wb'],'Sudut 60° terhadap BIDANG → terhadap NORMAL: $90^\\circ-60^\\circ=30^\\circ$ | $A=400\\u{cm^2}=0,04\\u{m^2}$ | $\\Phi=BA\\cos30^\\circ=0,2\\times0,04\\times\\tfrac12\\sqrt3$ | $\\Phi=4\\sqrt3\\times10^{-3}\\u{Wb}$'],
+['B','ind','Trafo efisiensi 75%: Vp = 220 V, Ip = 2 A, Vs = 110 V. Arus sekundernya…',null,['3 A','4 A','1,5 A','2,67 A','1 A'],'$P_p=V_pI_p=220\\times2=440\\u{W}$ | $P_s=\\eta\\,P_p=0,75\\times440=330\\u{W}$ | $I_s=\\dfrac{P_s}{V_s}=\\dfrac{330}{110}=3\\u{A}$'],
+['B','ind','Induktor 200 mH dialiri arus 5 A. Energi magnetik yang tersimpan…',null,['2,5 J','5 J','0,5 J','1 J','25 J'],'$W=\\tfrac12LI^2$ | $W=\\tfrac12\\times0,2\\times5^2$ | $W=2,5\\u{J}$'],
+['B','ind','Transmisi listrik jarak jauh memakai trafo step-up terutama untuk…',null,['memperkecil arus agar rugi kalor di kabel kecil','memperbesar arus ke konsumen','mengubah AC jadi DC','menurunkan hambatan jenis kabel','menaikkan frekuensi listrik'],'Daya yang dikirim $P=VI$ | Tegangan dinaikkan → arus jadi kecil | Rugi kalor di kabel $P=I^2R$ ikut turun drastis'],
+['B','ind','Jumlah lilitan dan kecepatan sudut generator sama-sama dijadikan 2 kali. GGL maksimumnya menjadi…',null,['4 kali','2 kali','tetap','8 kali','½ kali'],'$\\varepsilon_{\\max}=NBA\\omega$ | $N$ jadi $2N$ dan $\\omega$ jadi $2\\omega$ | $\\varepsilon_{\\max}$ jadi $2\\times2=4$ kali'],
+['B','ac','Kapasitor 100 µF dipasang pada sumber AC dengan ω = 100 rad/s. Reaktansi kapasitif dan hubungan fasenya…',null,['100 Ω; arus mendahului tegangan 90°','100 Ω; tegangan mendahului arus 90°','0,01 Ω; arus mendahului tegangan 90°','10 Ω; sefase','1000 Ω; arus mendahului tegangan 90°'],'$X_C=\\dfrac{1}{\\omega C}=\\dfrac{1}{100\\times100\\times10^{-6}}$ | $X_C=\\dfrac{1}{0,01}=100\\u{\\Omega}$ | Pada kapasitor murni, arus mendahului tegangan 90°'],
+['B','ac','Frekuensi sumber AC dijadikan 2 kali. Reaktansi induktif dan kapasitif berubah menjadi…',null,['XL 2 kali, XC ½ kali','XL ½ kali, XC 2 kali','keduanya 2 kali','keduanya ½ kali','keduanya tetap'],'$X_L=2\\pi fL\\propto f$ → jadi 2 kali | $X_C=\\dfrac{1}{2\\pi fC}\\propto\\dfrac1f$ → jadi ½ kali'],
+['B','ac','Rangkaian seri RL berikut dipasang pada 50 V. Daya aktif yang diserap…',['rlc','R = 6 Ω','XL = 8 Ω','','V = 50 V'],['150 W','250 W','200 W','300 W','120 W'],'$Z=\\sqrt{R^2+X_L^2}=\\sqrt{6^2+8^2}=10\\u{\\Omega}$ | $I=\\dfrac VZ=\\dfrac{50}{10}=5\\u{A}$ | Daya aktif hanya di resistor: $P=I^2R=25\\times6=150\\u{W}$'],
+['B','ac','Seri RLC: R = 80 Ω, XL = 40 Ω, XC = 100 Ω. Impedansi dan sifat rangkaian…',null,['100 Ω, kapasitif','100 Ω, induktif','220 Ω, kapasitif','140 Ω, kapasitif','60 Ω, resistif'],'$X_C-X_L=100-40=60\\u{\\Omega}$ | $Z=\\sqrt{80^2+60^2}=\\sqrt{10\\,000}=100\\u{\\Omega}$ | $X_C>X_L$ → bersifat kapasitif'],
+['B','ac','Seri RLC: R = 60 Ω, XL = 120 Ω, XC = 40 Ω, V = 200 V. Daya aktif rangkaian…',['rlc','R = 60 Ω','XL = 120 Ω','XC = 40 Ω','V = 200 V'],['240 W','400 W','320 W','480 W','160 W'],'$X_L-X_C=120-40=80\\u{\\Omega}$ | $Z=\\sqrt{60^2+80^2}=100\\u{\\Omega}$ | $I=\\dfrac VZ=\\dfrac{200}{100}=2\\u{A}$ | $P=I^2R=4\\times60=240\\u{W}$'],
+['B','ac','Rangkaian seri dengan L = 0,4 H harus beresonansi pada ω = 50 rad/s. Nilai kapasitor yang diperlukan…',null,['1000 µF','100 µF','500 µF','50 µF','2000 µF'],'Syarat resonansi: $\\omega^2=\\dfrac{1}{LC}$ | $C=\\dfrac{1}{\\omega^2L}=\\dfrac{1}{50^2\\times0,4}=\\dfrac{1}{1000}$ | $C=10^{-3}\\u{F}=1000\\u{\\mu F}$'],
+['B','ac','Rangkaian seri RLC semula beresonansi. Jika frekuensi sumber dinaikkan, rangkaian menjadi…',null,['bersifat induktif dan arus berkurang','bersifat kapasitif dan arus bertambah','tetap resonansi','bersifat induktif dan arus bertambah','bersifat resistif murni'],'Frekuensi naik → $X_L$ naik, $X_C$ turun | $X_L>X_C$ → rangkaian bersifat induktif | $Z>R$ (tidak lagi minimum) → arus berkurang']
 ];
 const TOP={din:['Listrik dinamis','#2457ff'],sta:['Listrik statis','#e5484d'],kap:['Kapasitor','#0f9d6b'],mag:['Medan magnet','#1f2a44'],lor:['Gaya Lorentz','#7a3cff'],ind:['Induksi EM','#ff8a00'],ac:['Listrik AC','#00a3c4']};
 const SETS={A:D.filter(d=>d[0]==='A'),B:D.filter(d=>d[0]==='B')};
@@ -1193,13 +1238,14 @@ function draw(){
   const fig=d[3]?(F[d[3][0]]||(()=>''))(...d[3].slice(1)):'';
   $('qz-card').innerHTML=`<span class="qtag" style="--t:${TOP[d[1]][1]}">${TOP[d[1]][0]}</span><p class="qtext"><b>${i+1}.</b> ${d[2]}</p>${fig?`<div class="qfig">${fig}</div>`:''}<div class="qopts">${ord.map((o,k)=>`<button data-o="${o}" class="${ans===undefined?'':o===0?'ok':o===ans?'no':'dim'}"${ans!==undefined?' disabled':''}><span class="ol">${L[k]}</span><span>${d[4][o]}</span></button>`).join('')}</div><div class="qexp"${ans===undefined?' hidden':''}><b class="${ans===0?'g':'r'}">${ans===0?'Benar!':'Belum tepat.'}</b><div class="stl">Pembahasan:</div>${stepHTML(d[5])}<div class="final">Jawaban: <b>${L[ord.indexOf(0)]}. ${d[4][0]}</b></div></div>`;
   $('qz-prev').disabled=idx===0;$('qz-next').textContent=idx===l.length-1?'Lihat hasil':'Soal berikutnya →';
+  M($('qz-card'));
   $('qz-grid').innerHTML=l.map((j,k)=>{const a=st[cur][j];return `<button data-k="${k}" class="${k===idx?'cur ':''}${a===undefined?'':a===0?'g':'r'}">${j+1}</button>`}).join('');
 }
-function pick(o){const l=list(),i=l[idx];if(st[cur][i]!==undefined)return;st[cur][i]=o;save();draw();
+function pick(o){const l=list(),i=l[idx];if(st[cur][i]!==undefined)return;st[cur][i]=o;save();draw();SFX[o===0?'ok':'no']();
   const c=$('qz-card').querySelector(o===0?'.ok':'.no');if(c)c.classList.add(o===0?'popin':'shakein');
   $('qz-card').querySelector('.qexp').scrollIntoView({block:'nearest',behavior:'smooth'})}
 function end(){
-  $('qz-run').hidden=true;$('qz-end').hidden=false;
+  SFX.fanfare();$('qz-run').hidden=true;$('qz-end').hidden=false;
   const a=st[cur],all=SETS[cur],n=Object.keys(a).length,ok=Object.values(a).filter(v=>v===0).length,pct=Math.round(ok/50*100);
   const per=Object.keys(TOP).map(t=>{const ids=all.map((d,i)=>[d,i]).filter(([d])=>d[1]===t);const c=ids.filter(([,i])=>a[i]===0).length;return `<div class="prow"><span>${TOP[t][0]}</span><div class="ptr"><i style="width:${c/ids.length*100}%;background:${TOP[t][1]}"></i></div><b>${c}/${ids.length}</b></div>`}).join('');
   const wrong=all.map((d,i)=>i).filter(i=>a[i]!==undefined&&a[i]!==0).length;
@@ -1208,10 +1254,10 @@ function end(){
   $('qz-again').onclick=()=>start(cur,false);$('qz-other').onclick=()=>{const o=cur==='A'?'B':'A';start(o,Object.keys(st[o]).length>0&&Object.keys(st[o]).length<50)};$('qz-back').onclick=home;
   $('latihan').scrollIntoView({behavior:'smooth'});
 }
-$('qz-sets').addEventListener('click',e=>{const b=e.target.closest('.setcard');if(!b)return;const s=b.dataset.s,n=Object.keys(st[s]).length;start(s,n>0&&n<50);if(n===50){cur=s;end()}});
+$('qz-sets').addEventListener('click',e=>{const b=e.target.closest('.setcard');if(!b)return;SFX.tab();const s=b.dataset.s,n=Object.keys(st[s]).length;start(s,n>0&&n<50);if(n===50){cur=s;end()}});
 $('qz-card').addEventListener('click',e=>{const b=e.target.closest('.qopts button');if(b&&!b.disabled)pick(Number(b.dataset.o))});
-$('qz-next').onclick=()=>{const l=list();if(idx<l.length-1){idx++;draw();$('qz-run').scrollIntoView({behavior:'smooth',block:'start'})}else end()};
-$('qz-prev').onclick=()=>{if(idx>0){idx--;draw()}};
+$('qz-next').onclick=()=>{SFX.click();const l=list();if(idx<l.length-1){idx++;draw();$('qz-run').scrollIntoView({behavior:'smooth',block:'start'})}else end()};
+$('qz-prev').onclick=()=>{SFX.click();if(idx>0){idx--;draw()}};
 $('qz-grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;idx=Number(b.dataset.k);draw();$('qz-gridwrap').open=false});
 $('qz-home-btn').onclick=home;
 document.addEventListener('keydown',e=>{if($('qz-run').hidden||!$('latihan').classList.contains('on'))return;const k=e.key.toUpperCase();const p=L.indexOf(k);if(p>=0){const b=$('qz-card').querySelectorAll('.qopts button')[p];if(b&&!b.disabled)b.click()}if(e.key==='Enter')$('qz-next').click()});
@@ -1222,8 +1268,8 @@ $('lbx').onclick=closeLB;lb.addEventListener('click',e=>{if(e.target===lb)closeL
 document.addEventListener('click',e=>{const f=e.target.closest('.fig2.wide, .qfig, .fig2');if(!f||e.target.closest('a,button,input'))return;const el=f.querySelector('svg,img');if(el)openLB(el)});
 if(SETS.A.length!==50||SETS.B.length!==50)console.error('jumlah soal',SETS.A.length,SETS.B.length);
 home();
+const sb=$('sfxbtn');const syncS=()=>{const m=SFX.muted();sb.classList.toggle('off',m);sb.setAttribute('aria-label',m?'Efek suara: mati (ketuk untuk nyalakan)':'Efek suara: nyala (ketuk untuk matikan)')};sb.onclick=()=>{SFX.toggle();syncS()};syncS();
 }
-
 </script>
 </body>
 </html>
