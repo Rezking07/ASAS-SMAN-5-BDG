@@ -32,7 +32,8 @@ header{background:var(--band);color:#fff}
 .home{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;margin-bottom:10px;opacity:.95}
 .home img{width:28px;height:28px;border-radius:50%;background:#fff;padding:2px;object-fit:contain}
 header h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
-header p{margin:0 0 22px;opacity:.9;max-width:60ch}
+header p{margin:0 0 10px;opacity:.9;max-width:60ch}
+header p.credit{font-size:14px;opacity:.75;margin:0 0 20px}
 .prog{background:rgba(255,255,255,.14);border-radius:16px;padding:16px 18px}
 .prog .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .prog b{font-size:clamp(28px,5vw,40px);line-height:1}
@@ -51,6 +52,7 @@ header p{margin:0 0 22px;opacity:.9;max-width:60ch}
   <a class="home" href="../"><img src="../assets/logo-sman5.png" alt="">← ASAS SMAN 5 2026</a>
   <h1>Kisi-kisi PAS Bahasa Indonesia</h1>
   <p>16 topik. Buka tiap topik, baca, jawab cek cepatnya, lalu centang <b>Sudah paham</b>.</p>
+  <p class="credit">Disusun oleh Raden Rezky Alifiano Khalfani</p>
   <div class="prog">
    <div class="row"><span>Topik dipahami</span><b id="cnt">0/16</b></div>
    <div class="bar"><i id="fill"></i></div>
@@ -152,6 +154,7 @@ footer p{margin:0 auto;max-width:56ch}
 </style>
 <footer class="band">
  <p>Semangat PAS-nya! Kerjakan Set A dulu, lalu Set B untuk mengecek ulang topik yang masih sering salah.</p>
+ <p style="font-size:14px;opacity:.7;margin-top:6px">Bahasa Indonesia · ASAS SMAN 5 2026 · Disusun oleh Raden Rezky Alifiano Khalfani</p>
 </footer>
 
 <script>

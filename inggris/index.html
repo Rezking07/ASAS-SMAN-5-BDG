@@ -40,7 +40,10 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
 .tracks a{display:flex;gap:12px;align-items:center;color:#141414;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.55);min-height:44px}
 .tracks a:hover{background:#fff}.tracks b{font-family:Archivo,Inter,sans-serif;font-weight:900;width:2ch}
 .tracks .dn{margin-left:auto;font-size:13px;font-weight:600}
-.prog{margin-top:14px;font-weight:700}
+.prog{margin-top:16px;background:rgba(255,255,255,.55);border-radius:12px;padding:12px 14px}
+.prog .row{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
+.pbar{height:10px;border-radius:99px;background:rgba(20,20,20,.15);margin-top:8px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:#141414;border-radius:99px;transition:width .4s}
+.credit{margin-top:12px;font-size:14px;font-weight:600;opacity:.85}
 @media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.vinyl{max-width:200px;order:-1}}
 </style>
 <header class="band hero"><div class="hometop"><a class="home" href="../"><img src="../assets/logo-sman5.png" alt="">← ASAS SMAN 5 2026</a></div><div class="wrap">
@@ -48,7 +51,8 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
   <h1>Song Lyrics &amp; Review Text</h1>
   <p>Materi ASAS Bahasa Inggris Wajib, sesuai cakupan Practice Test 2026. Tiap track ada latihan kecilnya, dan di Track 8 ada 2 set latihan soal masing-masing 50 nomor. Tandai "Selesai" kalau sudah paham.</p>
   <ul class="tracks" id="tl"></ul>
-  <div class="prog" id="prog"></div>
+  <div class="prog"><div class="row"><span>Progres belajar</span><span id="prog"></span></div><div class="pbar"><i id="pfill"></i></div></div>
+  <p class="credit">Disusun oleh Raden Rezky Alifiano Khalfani</p>
  </div>
  <div class="vinyl"><svg viewBox="0 0 200 200" aria-hidden="true">
   <circle cx="100" cy="100" r="98" fill="#141414"/>
@@ -61,6 +65,18 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
 </div></header>
 
 <style>
+html{scroll-padding-top:68px}
+.tnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tn{max-width:calc(1100px + 2 * max(5vw,16px));margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}.tn::-webkit-scrollbar{display:none}
+.tn a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.tn a b{font-family:Archivo,Inter,sans-serif;font-weight:800;color:var(--teal)}
+.tn a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tn a.on b{color:var(--pink)}
+.tn a i{font-style:normal;color:var(--ok);font-weight:800}.tn a.on i{color:inherit}
+.tn a.qz{border-color:var(--pink)}
+</style>
+<nav class="tnav" aria-label="Lompat ke bagian"><div class="tn" id="tn"></div></nav>
+
+<style>
 .sheet{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
 .lyr{display:grid;gap:8px}
 .lyr button{text-align:left;display:block;width:100%;padding:12px 14px;line-height:1.5}
@@ -69,12 +85,13 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
 .exp{background:var(--card);border-radius:14px;padding:18px;position:sticky;top:16px}
 .done{margin-top:18px;background:var(--teal);color:#fff;border-color:transparent;font-weight:700}
 .done.is{background:var(--ok)}
-@media(max-width:700px){.sheet{grid-template-columns:1fr}.exp{position:static}}
+@media(max-width:700px){.sheet{grid-template-columns:1fr}.exp{position:static;border:1.5px solid var(--pink)}}
+.exp{top:72px}
 </style>
 <section class="band" id="t1"><div class="wrap">
  <span class="tag">Track 1</span><h2>Struktur lagu</h2>
  <p class="lead">Klik tiap bagian lagu contoh di bawah (lirik buatan sendiri) untuk melihat fungsinya.</p>
- <div class="sheet"><div class="lyr" id="lyr"></div><div class="exp" id="exp"><h3>Pilih satu bagian</h3><p>Penjelasannya muncul di sini.</p></div></div>
+ <div class="sheet" id="sheet"><div class="lyr" id="lyr"></div><div class="exp" id="exp"><h3>Pilih satu bagian</h3><p>Penjelasannya muncul di sini.</p></div></div>
  <button class="done" data-t="t1">Tandai selesai</button>
 </div></section>
 
@@ -142,11 +159,11 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
 .feat{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
 .feat div{background:var(--card);border-radius:12px;padding:14px}
 .feat b{display:block;margin-bottom:4px}
-@media(max-width:700px){.rev{grid-template-columns:1fr}}
+@media(max-width:700px){.rev{grid-template-columns:1fr}.rev>div:last-child{order:-1}.picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="t5"><div class="wrap">
  <span class="tag">Track 5</span><h2>Review text</h2>
- <p class="lead">Tujuan review = <b>mengevaluasi</b> karya: bahas kelebihan + kekurangan, lalu kasih penilaian akhir dan rekomendasi. Latihan: pilih label di kanan, lalu klik paragraf yang cocok. Film dan review-nya fiktif, hanya sebagai contoh.</p>
+ <p class="lead">Tujuan review = <b>mengevaluasi</b> karya: bahas kelebihan + kekurangan, lalu kasih penilaian akhir dan rekomendasi. Latihan: pilih satu label, lalu ketuk paragraf yang cocok. Film dan review-nya fiktif, hanya sebagai contoh.</p>
  <div class="rev"><div class="para" id="para"></div>
   <div><h3>Label struktur</h3><div class="picks" id="picks"></div><div class="fb" id="rf"></div><button id="rreset">Ulangi</button></div></div>
  <div class="feat" id="feat"></div>
@@ -190,6 +207,8 @@ mark{background:color-mix(in srgb,var(--pink) 35%,transparent);color:inherit;pad
 
 <style>
 .qz{background:var(--card)}
+.kbd{color:var(--mut);font-size:14px;margin:-6px 0 16px}kbd{font:600 12px/1 Inter,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--bg)}
+@media(max-width:700px),(hover:none){.kbd{display:none}}
 .sets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .sets button{font-weight:700}.sets button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .qtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
@@ -220,6 +239,7 @@ mark{background:color-mix(in srgb,var(--pink) 35%,transparent);color:inherit;pad
 <section class="band qz" id="t8"><div class="wrap">
  <span class="tag">Track 8</span><h2>Latihan soal</h2>
  <p class="lead">Dua set, masing-masing 50 soal: 25 pilihan ganda, 13 jawaban ganda (pilih semua yang benar), dan 12 isian singkat. Semua teks dan liriknya buatan sendiri. Jawabanmu tersimpan di browser ini.</p>
+ <p class="kbd">Di laptop: tekan <kbd>A</kbd>–<kbd>E</kbd> untuk memilih, <kbd>Enter</kbd> untuk cek, <kbd>←</kbd> <kbd>→</kbd> untuk pindah soal.</p>
  <div class="sets" id="sets"><button data-s="0" class="on">Set 1</button><button data-s="1">Set 2</button></div>
  <div class="qtop"><span class="score" id="qs"></span><button id="qreset">Ulangi set ini</button></div>
  <div class="bar"><i id="qbar"></i></div>
@@ -230,7 +250,17 @@ mark{background:color-mix(in srgb,var(--pink) 35%,transparent);color:inherit;pad
  <button class="done" data-t="t8">Tandai selesai</button>
 </div></section>
 
-<footer class="band alt"><div class="wrap"><p style="margin:0;color:var(--mut)">Sudah menyelesaikan dua set? Ulangi set yang skornya masih di bawah 85, terutama nomor yang merah. Semangat ASAS-nya!</p></div></footer>
+<style>
+.foot{background:#141414;color:#e9e9e9}
+.foot .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.foot p{margin:0;max-width:60ch}.foot small{display:block;color:#a8a8a8;margin-top:6px;font-size:14px}
+.foot a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--pink);color:#141414;text-decoration:none;font-weight:700;flex:none}
+.foot a img{width:26px;height:26px;border-radius:50%;background:#fff;padding:2px;object-fit:contain}
+</style>
+<footer class="band foot"><div class="wrap">
+ <p>Sudah menyelesaikan dua set? Ulangi set yang nilainya masih di bawah 85, terutama nomor yang merah. Semangat ASAS-nya!<small>Bahasa Inggris Wajib · ASAS SMAN 5 2026 · Disusun oleh Raden Rezky Alifiano Khalfani</small></p>
+ <a href="../"><img src="../assets/logo-sman5.png" alt="">Kembali ke beranda</a>
+</div></footer>
 
 <script>
 {
@@ -238,11 +268,16 @@ const $=id=>document.getElementById(id);
 const T=[["t1","Struktur lagu"],["t2","Elemen analisis lirik"],["t3","Figurative language"],["t4","Kosakata tone"],["t5","Review text"],["t6","Strategi soal"],["t7","Istilah short answer"],["t8","Latihan soal (2 × 50)"]];
 let done={};try{done=JSON.parse(localStorage.getItem("inggrisDone")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("inggrisDone",JSON.stringify(done))}catch(e){}};
+const TS=["Struktur lagu","Analisis lirik","Figurative","Tone","Review text","Strategi","Istilah","Latihan soal"];let cur="t1";
+function renderTN(){$("tn").innerHTML=T.map((t,i)=>`<a href="#${t[0]}" class="${t[0]===cur?"on":""} ${i===7?"qz":""}"><b>${i+1}</b>${TS[i]}${done[t[0]]?" <i>✓</i>":""}</a>`).join("")}
 function renderTL(){$("tl").innerHTML=T.map((t,i)=>`<li><a href="#${t[0]}"><b>${i+1}</b>${t[1]}<span class="dn">${done[t[0]]?"✓ selesai":""}</span></a></li>`).join("");
- const n=T.filter(t=>done[t[0]]).length;$("prog").textContent=`Progres: ${n} dari ${T.length} track`;
+ const n=T.filter(t=>done[t[0]]).length;$("prog").textContent=`${n} dari ${T.length} track`;$("pfill").style.width=(n/T.length*100)+"%";renderTN();
  document.querySelectorAll(".done").forEach(b=>{const on=!!done[b.dataset.t];b.classList.toggle("is",on);b.textContent=on?"✓ Selesai (klik untuk membatalkan)":"Tandai selesai"})}
 document.querySelectorAll(".done").forEach(b=>b.onclick=()=>{done[b.dataset.t]=!done[b.dataset.t];save();renderTL()});
 renderTL();
+const secs=T.map(t=>$(t[0]));const io=new IntersectionObserver(es=>{const vis=secs.filter(x=>{const r=x.getBoundingClientRect();return r.top<innerHeight*0.45&&r.bottom>90});const id=vis.length?vis[vis.length-1].id:null;
+ if(id&&id!==cur){cur=id;renderTN();const a=$("tn").querySelector("a.on");if(a){const tn=$("tn");tn.scrollTo({left:a.offsetLeft-tn.clientWidth/2+a.offsetWidth/2,behavior:"smooth"})}}},{threshold:[0,.1,.5,1],rootMargin:"-80px 0px -50% 0px"});
+secs.forEach(x=>io.observe(x));addEventListener("scroll",()=>{if(scrollY<200&&cur!=="t1"){cur="t1";renderTN()}},{passive:true});
 
 // Track 1
 const L=[["Intro","(petikan gitar pelan)","Pembuka lagu, biasanya instrumental. Membangun suasana awal."],
@@ -253,7 +288,8 @@ const L=[["Intro","(petikan gitar pelan)","Pembuka lagu, biasanya instrumental. 
 ["Bridge","Maybe falling is how we learn to fly","Bagian yang beda (melodi atau sudut pandang) dekat akhir lagu. Sering jadi titik refleksi atau perubahan."],
 ["Outro","Rise up… (fade out)","Penutup lagu, sering mengulang potongan chorus."]];
 $("lyr").innerHTML=L.map((l,i)=>`<button data-i="${i}"><span>${l[0]}</span>${l[1]}</button>`).join("");
-$("lyr").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#lyr button").forEach(x=>x.classList.remove("on"));b.classList.add("on");const l=L[b.dataset.i];$("exp").innerHTML=`<h3>${l[0]}</h3><p>${l[2]}</p>`};
+$("lyr").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#lyr button").forEach(x=>x.classList.remove("on"));b.classList.add("on");const l=L[b.dataset.i];const ex=$("exp");ex.innerHTML=`<h3>${l[0]}</h3><p>${l[2]}</p>`;
+ if(matchMedia("(max-width:700px)").matches)b.after(ex);else if(ex.parentElement!==$("sheet"))$("sheet").appendChild(ex)};
 
 // Track 2
 const A=[["Theme","Ide pokok atau pesan inti lagu (central idea). Contoh: resilience, love and relationships, personal identity, social injustice. Short answer: <b>theme</b>."],
@@ -326,10 +362,11 @@ $("tnext").onclick=()=>{ti=(ti+1)%TR.length;showT()};showT();
 // Track 7
 const D=[["Literary device that compares two things using 'like' or 'as'",["simile"]],["Emotional atmosphere conveyed by a song or text",["mood","tone"]],["Central idea or underlying message of a song",["theme"]],["Section of a song with the most memorable, repeated lines",["chorus","refrain"]],["A review writer's final overall judgement",["verdict","evaluative summation","final judgement","evaluation"]],["Ability to recover after experiencing difficulties",["resilience"]],["Using an object or image to represent a deeper meaning",["symbolism","symbol"]],["Comparison without 'like' or 'as'",["metaphor"]],["Giving human qualities to non-human things",["personification"]],["Repetition of the same consonant sound at the start of words",["alliteration"]],["Extreme exaggeration for effect",["hyperbole"]],["The part of a review that summarises the plot",["interpretive recount","synopsis","summary"]],["Words that imitate sounds",["onomatopoeia"]],["Song section that contrasts with verse and chorus, near the end",["bridge"]]];
 let di=0,dr=0,da=0;
-const showD=()=>{$("dq").innerHTML=`<small>Istilah ${di+1} dari ${D.length}</small>${D[di][0]}`;$("di").value="";$("df").textContent="";$("df").className="fb"};
+const showD=()=>{dlock=false;$("di").disabled=false;$("dc").textContent="Cek";$("dq").innerHTML=`<small>Istilah ${di+1} dari ${D.length}</small>${D[di][0]}`;$("di").value="";$("df").textContent="";$("df").className="fb"};
 const check=()=>{const v=$("di").value.trim().toLowerCase().replace(/[.!]/g,"");if(!v)return;da++;const ok=D[di][1].some(a=>v===a);if(ok)dr++;
- $("df").className="fb "+(ok?"ok":"bad");$("df").textContent=ok?"Benar!":`Jawaban: ${D[di][1].join(" / ")}`;$("ds").textContent=`Skor: ${dr}/${da}`;setTimeout(()=>{di=(di+1)%D.length;showD()},ok?900:2200)};
-$("dc").onclick=check;$("di").onkeydown=e=>{if(e.key==="Enter")check()};$("dn").onclick=()=>{di=(di+1)%D.length;showD()};showD();
+ $("df").className="fb "+(ok?"ok":"bad");$("df").textContent=ok?"Benar!":`Jawaban: ${D[di][1].join(" / ")}`;$("ds").textContent=`Skor: ${dr}/${da}`;dlock=true;$("di").disabled=true;$("dc").textContent="Lanjut →";$("dc").focus()};
+let dlock=false;const nextD=()=>{di=(di+1)%D.length;showD()};
+$("dc").onclick=()=>dlock?nextD():check();$("di").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();check()}};$("dn").onclick=nextD;showD();
 $("gl").innerHTML=D.map(d=>`<div><b>${d[1][0]}</b><span>${d[0]}</span></div>`).join("");
 
 // Track 8: latihan soal
@@ -481,9 +518,13 @@ function renderQ(){const Q=SETS[qset],st=QS[qset],q=Q[qi],r=st[qi];
   if(q.k==="mc")pend=[o];else pend=pend.includes(o)?pend.filter(x=>x!==o):[...pend,o];renderQ()};
  const chk=$("qchk");if(chk)chk.onclick=()=>{let v;if(q.k==="sa"){v=$("qin").value;if(!v.trim())return}else{if(!pend.length)return;v=pend}
   st[qi]={v,ok:grade(q,v)};pend=[];qsave();renderQ()};
- const inp=$("qin");if(inp&&!r){inp.onkeydown=e=>{if(e.key==="Enter")$("qchk").click()}}
- $("qprev").onclick=()=>{qi--;pend=[];renderQ()};$("qnx").onclick=()=>{qi++;pend=[];renderQ()}}
-$("qgrid").onclick=e=>{const b=e.target.closest("button");if(!b)return;qi=+b.dataset.i;pend=[];renderQ();$("qcard").scrollIntoView({block:"nearest"})};
+ const inp=$("qin");if(inp&&!r){inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();$("qchk").click()}}}
+ $("qprev").onclick=()=>{qi--;pend=[];renderQ();toCard()};$("qnx").onclick=()=>{qi++;pend=[];renderQ();toCard()}}
+function toCard(){const r=$("qcard").getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-72,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const r=$("t8").getBoundingClientRect();if(r.top>innerHeight*.6||r.bottom<100)return;
+ const k=e.key.toUpperCase();if("ABCDE".includes(k)&&k.length===1){const b=document.querySelectorAll("#ol button")[LET.indexOf(k)];if(b&&!b.disabled){b.click();e.preventDefault()}}
+ else if(e.key==="Enter"){const c=$("qchk");if(c){c.click();e.preventDefault()}}else if(e.key==="ArrowRight"){const n=$("qnx");if(n&&!n.disabled){n.click();e.preventDefault()}}else if(e.key==="ArrowLeft"){const n=$("qprev");if(n&&!n.disabled){n.click();e.preventDefault()}}});
+$("qgrid").onclick=e=>{const b=e.target.closest("button");if(!b)return;qi=+b.dataset.i;pend=[];renderQ();toCard()};
 $("sets").onclick=e=>{const b=e.target.closest("button");if(!b)return;qset=+b.dataset.s;qi=0;pend=[];[...$("sets").children].forEach(x=>x.classList.toggle("on",x===b));renderQ()};
 const rb=$("qreset");let rArm=false;rb.onclick=()=>{if(!rArm){rArm=true;rb.textContent="Yakin? Klik lagi untuk menghapus jawaban";setTimeout(()=>{rArm=false;rb.textContent="Ulangi set ini"},3000);return}
  QS[qset]={};qi=0;pend=[];qsave();rArm=false;rb.textContent="Ulangi set ini";renderQ()};
