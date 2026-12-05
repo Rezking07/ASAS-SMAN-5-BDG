@@ -7,3 +7,4 @@ Bahan belajar ASAS kelas XII SMA Negeri 5 Bandung dalam bentuk web interaktif. D
 - **Matematika Wajib** (Kaidah Pencacahan & Peluang): materi interaktif, 12 latihan cepat, 2 paket soal (100 soal) + paket acak → `matematika/`
 - **Bahasa Indonesia** (Kebahasaan & Isi Teks): ringkasan 16 topik kisi-kisi PAS, cek cepat per topik, 2 set quiz (100 soal) dengan penjelasan tiap pilihan → `bindo/`
 - **Bahasa Inggris Wajib** (Song Lyrics & Review Text): 7 track materi interaktif, game tebak figurative language, 2 set quiz (100 soal) format pilihan ganda, jawaban ganda, dan isian singkat → `inggris/`
+- **Fisika** (Listrik & Magnet): 7 bab dari listrik dinamis sampai listrik AC, 8 lab simulasi, cek pemahaman per bab, 2 set quiz (100 soal) dengan gambar rangkaian dan pembahasan per langkah → `fisika/`
