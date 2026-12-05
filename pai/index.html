@@ -53,7 +53,7 @@ nav.tabs button.on .ck{color:inherit}
 <div class="wrap">
 <a class="brand" href="../"><img src="../assets/logo-sman5.png" alt="Lambang SMA Negeri 5 Bandung"><span>← ASAS SMAN 5 2026<small>SMA Negeri 5 Bandung · Kelas XII</small></span></a>
 <h1 style="margin-top:8px">PAI · Pendidikan Agama Islam</h1>
-<p>Persiapan ASAS kelas XII. Ringkasan 5 bab sesuai kisi-kisi, kartu hafalan, lalu quiz 50 soal kalau kamu sudah siap.</p>
+<p>Persiapan ASAS kelas XII. Ringkasan 5 bab sesuai kisi-kisi, kartu hafalan, lalu 2 set quiz (100 soal) kalau kamu sudah siap.</p>
 <div class="prog"><span id="pt">0 dari 5 bab dipahami</span><div class="bar"><i id="pb"></i></div></div>
 <div class="credit">Disusun oleh Raden Rezky Alifiano Khalfani</div>
 </div>
@@ -96,6 +96,7 @@ td.n{white-space:nowrap;font-weight:700;color:var(--lap)}
 .lock p{color:var(--mut);max-width:44ch;margin:0 auto 18px}
 .lock label{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:18px;font-size:15px}
 .lock input{width:20px;height:20px;accent-color:var(--lap)}
+.sets{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin-bottom:8px}
 .qtop b{color:var(--ink)}
 .qbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px}
@@ -229,12 +230,65 @@ const Q=[
 [5,"Nilai keteladanan tokoh peradaban Islam yang paling tepat diterapkan pelajar adalah…",["cinta ilmu, tekun meneliti, dan terbuka terhadap ilmu dari mana pun","hanya belajar menjelang ujian","menganggap ilmu umum tidak penting","mengandalkan contekan"],"Para ilmuwan Muslim memadukan iman, kerja keras, dan keterbukaan ilmu."]
 ];
 
+const Q2=[
+[1,"Ujian berupa rasa takut, kelaparan, serta kekurangan harta, jiwa, dan buah-buahan disebutkan dalam…",["QS Al-Baqarah: 155","QS Az-Zumar: 10","QS Al-'Asr: 1–3","QS An-Nisa: 11"],"Al-Baqarah 155 menyebut bentuk-bentuk ujian, lalu ayat 156 mengajarkan istirja'."],
+[1,"Sifat yang merupakan lawan dari sabar adalah…",["keluh kesah (jaza')","syukur","tawakal","qana'ah"],"Orang yang tidak sabar mudah berkeluh kesah dan putus asa."],
+[1,"Contoh sabar dalam menghadapi musibah adalah…",["tetap tenang, berobat, dan berdoa ketika sakit","rajin salat tahajud setiap malam","menolak ajakan teman untuk tawuran","menabung uang jajan setiap hari"],"Salat tahajud = sabar dalam ketaatan; menolak tawuran = sabar menjauhi maksiat."],
+[1,"Makna kalimat istirja' adalah…",["segala sesuatu milik Allah dan akan kembali kepada-Nya","memohon ampunan atas dosa","memuji kebesaran Allah","berlindung dari godaan setan"],"Innā lillāhi wa innā ilaihi rāji'ūn: kami milik Allah dan kepada-Nya kami kembali."],
+[1,"Menurut QS Al-Baqarah: 153, Allah selalu bersama orang-orang yang…",["sabar","kaya","pandai","berkuasa"],"Innallāha ma'aṣ-ṣābirīn."],
+[1,"Hadis “Sungguh menakjubkan urusan seorang mukmin…” menunjukkan bahwa…",["mukmin bersyukur saat senang dan bersabar saat susah, sehingga keduanya bernilai baik","seorang mukmin tidak akan pernah diuji","musibah adalah tanda Allah murka","nikmat hanya diberikan kepada orang kaya"],"Syukur dan sabar menjadikan semua keadaan bernilai pahala."],
+[1,"Perilaku yang menunjukkan bahwa sabar tidak sama dengan pasrah adalah…",["Budi kalah lomba, menerima hasilnya, lalu berlatih lebih giat","Budi berhenti ikut lomba selamanya","Budi menuduh juri berbuat curang","Budi bersedih berhari-hari tanpa berbuat apa pun"],"Sabar = menerima ketentuan Allah sambil terus berikhtiar."],
+[1,"Hikmah sabar bagi diri sendiri adalah…",["hati menjadi tenang sehingga mampu berpikir jernih mencari solusi","selalu terhindar dari musibah","cepat menjadi kaya","tidak perlu lagi berdoa"],"Sabar tidak menghapus ujian, tetapi membuat kita kuat menghadapinya."],
+[1,"Usaha orang tua Sinta bangkrut. Sikap Sinta yang paling tepat adalah…",["membantu meringankan beban keluarga, berhemat, tetap belajar, dan berdoa","meminta dibelikan barang mahal","malu lalu berbohong kepada teman","menyalahkan orang tuanya"],"Sabar tampak dari sikap tenang, peduli, dan tetap berusaha."],
+[1,"Orang yang bersabar, menurut QS Az-Zumar: 10, akan…",["diberi pahala tanpa batas","selalu kaya di dunia","bebas dari kewajiban ibadah","tidak pernah sakit"],"Allah mencukupkan pahala orang sabar tanpa hitungan."],
+[2,"Menurut Hadis Jibril, Islam adalah…",["bersyahadat, menegakkan salat, menunaikan zakat, berpuasa Ramadan, dan berhaji bagi yang mampu","beribadah seakan-akan melihat Allah","percaya kepada Allah, malaikat, kitab, dan rasul","berbuat baik kepada sesama manusia"],"Islam dalam Hadis Jibril dijelaskan dengan lima rukun Islam."],
+[2,"Menurut Hadis Jibril, iman adalah percaya kepada…",["Allah, malaikat, kitab, rasul, hari akhir, serta takdir baik dan buruk","Allah dan rasul-Nya saja","lima rukun Islam","orang tua dan guru"],"Inilah enam rukun iman."],
+[2,"Hadis Jibril yang menjelaskan iman, Islam, dan ihsan diriwayatkan oleh…",["Imam Muslim dari Umar bin Khattab","Imam Malik dari Anas bin Malik","Abu Dawud dari Aisyah","Ibnu Majah dari Ali bin Abi Thalib"],"Hadis ini terkenal dalam Shahih Muslim dari Umar bin Khattab."],
+[2,"Menurut hadis, jumlah cabang iman adalah…",["tujuh puluh lebih (dalam riwayat lain enam puluh lebih)","sepuluh","lima","seratus"],"Al-īmānu biḍ'un wa sab'ūna syu'bah."],
+[2,"Menurut QS Al-Anfal: 2, salah satu ciri orang beriman adalah…",["hatinya bergetar ketika nama Allah disebut","hartanya selalu bertambah","tidak pernah berbuat salah","selalu dipuji orang"],"Juga: imannya bertambah saat dibacakan ayat dan ia bertawakal."],
+[2,"Contoh menjaga lisan sebagai cabang iman adalah…",["berkata jujur dan tidak menghina teman","menyebarkan berita yang belum jelas kebenarannya","membalas ejekan dengan ejekan","mengomentari kekurangan fisik orang lain"],"Berkata baik atau diam."],
+[2,"Pak Amir rajin salat, tetapi sering menyakiti tetangganya dengan ucapan kasar. Analisis yang tepat adalah…",["imannya belum sempurna, karena iman, Islam, dan ihsan harus tampak dalam akhlak","imannya sudah sempurna karena rajin salat","salat dan akhlak tidak berhubungan","yang penting niatnya baik"],"Ibadah yang benar seharusnya melahirkan akhlak yang baik."],
+[2,"Penerapan cabang iman dalam kehidupan sosial adalah…",["menyingkirkan paku atau batu di jalan agar tidak membahayakan orang","menutup jalan untuk kepentingan pribadi","membuang sampah di selokan","parkir sembarangan"],"Menyingkirkan gangguan dari jalan adalah cabang iman."],
+[2,"Di antara Islam, iman, dan ihsan, tingkatan yang paling tinggi adalah…",["ihsan","Islam","iman","ketiganya tidak bertingkat"],"Ihsan adalah puncak kualitas keberagamaan."],
+[2,"Tindakan yang paling tepat dalam mengintegrasikan iman, Islam, dan ihsan adalah…",["yakin kepada Allah, salat tepat waktu, serta jujur dan menolong teman walau tidak ada yang melihat","rajin beribadah tetapi tetap menyontek","percaya kepada Allah tetapi meninggalkan salat","berbuat baik agar bisa diunggah ke media sosial"],"Keyakinan, ibadah, dan akhlak berjalan bersama."],
+[3,"Munafik i'tiqadi adalah…",["kemunafikan dalam keyakinan: mengaku beriman padahal hatinya kafir","kemunafikan dalam perbuatan seperti berbohong","sikap keras kepala","sikap sombong kepada orang lain"],"Munafik i'tiqadi mengeluarkan pelakunya dari Islam."],
+[3,"Munafik 'amali adalah…",["perbuatan yang menyerupai sifat orang munafik (dusta, ingkar janji, khianat) walau orangnya masih beriman","tidak percaya kepada Allah","menolak rukun iman","pindah agama"],"Munafik 'amali adalah dosa yang harus ditinggalkan."],
+[3,"Isi QS Al-Baqarah: 8–10 tentang orang munafik adalah…",["mereka mengaku beriman padahal tidak, dan di hati mereka ada penyakit","mereka akan masuk surga","mereka selalu jujur","mereka orang yang paling sabar"],"Ayat ini menggambarkan lahir dan batin munafik yang berbeda."],
+[3,"Contoh perilaku munafik di sekolah adalah…",["berjanji mengerjakan bagian tugas kelompok, tidak dikerjakan, lalu berbohong sudah selesai","mengakui kesalahan kepada guru","menepati janji meminjamkan buku","mengerjakan tugas sendiri"],"Ingkar janji dan dusta adalah tanda munafik."],
+[3,"Menurut QS Ali Imran: 159, jika seseorang bersikap keras dan berhati kasar, maka…",["orang-orang akan menjauh darinya","ia semakin dihormati","ia pasti menjadi pemimpin","temannya bertambah banyak"],"Kelembutan membuat orang mendekat."],
+[3,"Menurut hadis riwayat Tirmidzi, banyak berbicara tanpa zikir kepada Allah dapat menyebabkan…",["hati menjadi keras","rezeki bertambah","ilmu bertambah","badan menjadi sehat"],"Orang yang paling jauh dari Allah adalah yang keras hatinya."],
+[3,"Contoh sikap keras kepala adalah…",["Doni tetap ngotot jawabannya benar walau guru sudah menunjukkan buktinya salah","Doni bertanya ketika belum paham","Doni menerima masukan teman","Doni meminta maaf setelah salah"],"Keras kepala: menolak kebenaran walau sudah jelas."],
+[3,"Dampak sikap keras kepala di lingkungan sekolah adalah…",["sering berselisih dengan teman dan guru serta sulit berkembang","nilai selalu naik","disukai semua teman","cepat memahami pelajaran"],"Orang yang tak mau menerima masukan sulit belajar dari kesalahan."],
+[3,"Persamaan sikap munafik, keras hati, dan keras kepala adalah…",["hati tertutup sehingga tidak mau menerima kebenaran","sama-sama perbuatan terpuji","sama-sama tanda orang sabar","sama-sama membuat hidup tenang"],"Ketiganya berakar dari hati yang tidak terbuka pada kebenaran."],
+[3,"Cara paling tepat untuk menghindari sifat munafik adalah…",["membiasakan jujur, menepati janji, dan menjaga amanah","berjanji sebanyak-banyaknya","berbohong demi kebaikan diri sendiri","hanya baik di depan guru"],"Lawan dari tanda-tanda munafik."],
+[4,"Ahli waris yang bagiannya telah ditentukan (1/2, 1/4, 1/8, 2/3, 1/3, 1/6) disebut…",["dzawil furud","aṣabah","dzawil arham","mahjub"],"Furūḍ = bagian-bagian yang telah ditentukan."],
+[4,"Ahli waris yang menerima sisa harta setelah dibagikan kepada dzawil furud disebut…",["aṣabah","dzawil furud","mahjub","mawarits"],"Hadis: berikan bagian kepada ahlinya, sisanya untuk laki-laki yang paling dekat."],
+[4,"Pak Ahmad wafat meninggalkan harta Rp105 juta, utang Rp10 juta, biaya jenazah Rp5 juta, dan wasiat Rp40 juta untuk masjid. Tanpa persetujuan ahli waris, wasiat yang boleh dilaksanakan paling banyak…",["Rp30 juta","Rp40 juta","Rp35 juta","Rp20 juta"],"105 − 5 − 10 = 90 juta; 1/3 × 90 = 30 juta."],
+[4,"Ibu mendapat bagian 1/3 apabila…",["pewaris tidak meninggalkan anak dan tidak memiliki dua saudara atau lebih","pewaris meninggalkan anak laki-laki","pewaris meninggalkan cucu","ibu adalah satu-satunya ahli waris"],"Jika ada anak atau 2+ saudara, bagian ibu 1/6."],
+[4,"Dua anak perempuan atau lebih (tanpa anak laki-laki) mendapat bagian…",["2/3","1/2","1/3","1/6"],"QS An-Nisa: 11."],
+[4,"Seorang anak perempuan tunggal (tanpa saudara laki-laki) mendapat bagian…",["1/2","2/3","1/4","1/8"],"Jika sendirian, anak perempuan mendapat separuh."],
+[4,"Suami mendapat bagian 1/4 apabila…",["istrinya meninggal dan meninggalkan anak","istrinya tidak meninggalkan anak","suami sudah menikah lagi","suami lebih tua dari istri"],"Tanpa anak, bagian suami 1/2."],
+[4,"Seorang ayah muslim wafat, salah satu anaknya beragama non-Islam. Menurut fikih mawaris, anak tersebut…",["tidak mendapat warisan karena berbeda agama, tetapi boleh diberi hibah atau wasiat","mendapat bagian dua kali lipat","mendapat bagian sama dengan saudara muslimnya","mendapat seluruh harta"],"Berbeda agama adalah penghalang mewarisi."],
+[4,"Suami wafat meninggalkan harta bersih Rp96 juta. Ahli warisnya istri dan dua anak laki-laki. Bagian masing-masing anak laki-laki adalah…",["Rp42 juta","Rp48 juta","Rp36 juta","Rp84 juta"],"Istri 1/8 = 12 juta; sisa 84 juta dibagi dua anak laki-laki = 42 juta."],
+[4,"Seseorang wafat meninggalkan harta bersih Rp120 juta dengan ahli waris 1 anak laki-laki dan 2 anak perempuan saja. Bagian anak laki-laki adalah…",["Rp60 juta","Rp40 juta","Rp80 juta","Rp30 juta"],"Perbandingan 2:1:1 = 4 bagian; 1 bagian = 30 juta; anak laki-laki 2 bagian = 60 juta."],
+[5,"Ibnu Rusyd dikenal di dunia Barat dengan nama…",["Averroes","Avicenna","Rhazes","Algorismus"],"Avicenna = Ibnu Sina, Rhazes = Ar-Razi."],
+[5,"Ibnu Sina dikenal di dunia Barat dengan nama…",["Avicenna","Averroes","Alhazen","Geber"],"Alhazen = Ibnu al-Haitsam, Geber = Jabir bin Hayyan."],
+[5,"Jabir bin Hayyan dikenal sebagai tokoh di bidang…",["kimia","astronomi","sejarah","geografi"],"Ia dijuluki bapak kimia."],
+[5,"Ar-Razi berjasa dalam bidang kedokteran, antara lain…",["membedakan penyakit cacar dan campak","menemukan teori relativitas","menyusun peta dunia","menulis kitab Muqaddimah"],"Ar-Razi adalah dokter besar dari Persia."],
+[5,"Ilmuwan Muslim yang terkenal membuat peta dunia adalah…",["Al-Idrisi","Al-Farabi","Ibnu Khaldun","Al-Kindi"],"Al-Idrisi membuat peta dunia untuk Raja Roger II dari Sisilia."],
+[5,"Pusat peradaban Islam di Andalusia (Spanyol) yang terkenal dengan perpustakaan dan universitasnya adalah…",["Cordoba","Baghdad","Damaskus","Kairo"],"Cordoba menjadi pusat ilmu pada masa Umayyah Andalusia."],
+[5,"Tiga kerajaan besar Islam pada masa pertengahan adalah…",["Turki Usmani, Safawi, dan Mughal","Umayyah, Abbasiyah, dan Fatimiyah","Mataram, Demak, dan Banten","Saljuk, Ayyubiyah, dan Mamluk"],"Ketiganya muncul setelah jatuhnya Baghdad."],
+[5,"Periode klasik peradaban Islam berlangsung sekitar tahun…",["650–1250 M","1250–1800 M","1800 M–sekarang","500–600 M"],"Masa klasik mencakup masa kejayaan Abbasiyah."],
+[5,"Wahyu pertama “iqra'” berkaitan dengan kemajuan peradaban Islam karena…",["mendorong umat Islam untuk membaca dan menuntut ilmu","memerintahkan berperang","melarang mempelajari ilmu dunia","hanya berlaku untuk Nabi"],"Semangat iqra' melahirkan tradisi ilmu."],
+[5,"Ibnu Sina sudah hafal Al-Qur'an sejak kecil dan menguasai banyak ilmu. Cara meneladaninya sebagai pelajar adalah…",["rajin mempelajari ilmu agama dan ilmu umum secara seimbang sejak dini","hanya belajar ilmu agama","hanya belajar ilmu umum","menunda belajar sampai kuliah"],"Ilmuwan Muslim memadukan ilmu agama dan ilmu umum."]
+];
+Q.push(...Q2);
 const $=s=>document.querySelector(s);
 let done=[];try{done=JSON.parse(localStorage.getItem("paiDone")||"[]")}catch(e){}
 const save=()=>{try{localStorage.setItem("paiDone",JSON.stringify(done))}catch(e){}};
 let cur=0;
 function tabs(){
-  $("#tabs").innerHTML=BAB.map((b,i)=>`<button data-t="${i}" class="${cur===i?"on":""}">Bab ${i+1}${done.includes(i)?'<span class="ck">✓</span>':""}</button>`).join("")+`<button data-t="q" class="${cur==="q"?"on":""}">Quiz 50 soal</button>`;
+  $("#tabs").innerHTML=BAB.map((b,i)=>`<button data-t="${i}" class="${cur===i?"on":""}">Bab ${i+1}${done.includes(i)?'<span class="ck">✓</span>':""}</button>`).join("")+`<button data-t="q" class="${cur==="q"?"on":""}">Quiz</button>`;
   $("#pt").textContent=done.length+" dari 5 bab dipahami";
   $("#pb").style.width=(done.length/5*100)+"%";
 }
@@ -248,19 +302,21 @@ function showBab(i){
   (i<4?`<button class="btn g" data-t="${i+1}">Lanjut ke Bab ${i+2} →</button>`:`<button class="btn g" data-t="q">Ke Quiz →</button>`)+`</div>`;
   tabs();
 }
-let qs=[],pos=0,ans=[],mix=false;
+let qs=[],pos=0,ans=[],mix=false,last=[],setName="";
+const SETS={1:["Set 1",[...Array(50).keys()]],2:["Set 2",[...Array(50).keys()].map(i=>i+50)],3:["Campuran 100 soal",[...Array(100).keys()]]};
 function quizHome(){
   cur="q";tabs();
-  $("#view").innerHTML=`<div class="lock"><h2>Quiz PAI · 50 soal</h2><p>10 soal per bab, langsung ada pembahasan setiap kamu menjawab. Sudah selesai belajar?</p><label><input type="checkbox" id="mx"> Acak urutan soal</label><button class="btn" id="go">Saya siap</button></div>`;
+  $("#view").innerHTML=`<div class="lock"><h2>Quiz PAI</h2><p>Dua set latihan, masing-masing 50 soal (10 per bab), langsung ada pembahasan setiap kamu menjawab. Sudah selesai belajar? Pilih set:</p><label><input type="checkbox" id="mx"> Acak urutan soal</label><div class="sets"><button class="btn" data-s="1">Saya siap · Set 1</button><button class="btn" data-s="2">Saya siap · Set 2</button><button class="btn g" data-s="3">Campuran 100 soal</button></div></div>`;
 }
 function start(list){
+  last=list;
   qs=list.map(k=>({k,o:[0,1,2,3].sort(()=>Math.random()-.5)}));
   if(mix)qs.sort(()=>Math.random()-.5);
   pos=0;ans=qs.map(()=>null);renderQ();
 }
 function renderQ(){
   const it=qs[pos],q=Q[it.k],a=ans[pos],n=ans.filter(x=>x!==null).length;
-  let h=`<div class="qtop"><span><b>Soal ${pos+1}</b> / ${qs.length} · Bab ${q[0]}</span><span>${n} terjawab</span></div><div class="qbar"><i style="width:${n/qs.length*100}%"></i></div><p class="qq">${q[1]}</p><div class="opts">`;
+  let h=`<div class="qtop"><span><b>Soal ${pos+1}</b> / ${qs.length} · ${setName} · Bab ${q[0]}</span><span>${n} terjawab</span></div><div class="qbar"><i style="width:${n/qs.length*100}%"></i></div><p class="qq">${q[1]}</p><div class="opts">`;
   h+=it.o.map((oi,j)=>{let c="";if(a!==null){if(oi===0)c="ok";else if(oi===a)c="no"}return `<button class="opt ${c}" data-o="${oi}" ${a!==null?"disabled":""}><span class="l">${"ABCD"[j]}</span><span>${q[2][oi]}</span></button>`}).join("")+`</div>`;
   if(a!==null)h+=`<div class="ex ${a===0?"ok":"no"}"><b>${a===0?"Benar!":"Kurang tepat. Jawaban: "+q[2][0]}</b>${q[3]}</div>`;
   h+=`<div class="qnav">${pos>0?'<button class="btn g" id="pv">← Sebelumnya</button>':""}${pos<qs.length-1?`<button class="btn" id="nx">Berikutnya →</button>`:""}${n===qs.length||pos===qs.length-1?'<button class="btn" id="fin">Lihat hasil</button>':""}</div>`;
@@ -272,7 +328,7 @@ function result(){
   const per=[1,2,3,4,5].map(b=>{const idx=qs.map((x,i)=>i).filter(i=>Q[qs[i].k][0]===b);return [b,idx.filter(i=>ans[i]===0).length,idx.length]}).filter(r=>r[2]);
   const wr=qs.map((x,i)=>i).filter(i=>ans[i]!==0);
   const msg=sc>=85?"Mantap, kamu sudah siap ujian.":sc>=70?"Bagus. Ulangi bab yang masih lemah.":"Masih perlu diulang. Baca lagi bab yang nilainya rendah.";
-  $("#view").innerHTML=`<div class="res"><div class="big">${sc}</div><p>${ok} benar dari ${tot} soal. ${msg}</p></div><div class="rows">${per.map(r=>`<div class="row"><span>Bab ${r[0]}</span><div class="t"><i style="width:${r[1]/r[2]*100}%"></i></div><span class="v">${r[1]}/${r[2]}</span></div>`).join("")}</div>`+
+  $("#view").innerHTML=`<div class="res"><div class="big">${sc}</div><p>${setName}: ${ok} benar dari ${tot} soal. ${msg}</p></div><div class="rows">${per.map(r=>`<div class="row"><span>Bab ${r[0]}</span><div class="t"><i style="width:${r[1]/r[2]*100}%"></i></div><span class="v">${r[1]}/${r[2]}</span></div>`).join("")}</div>`+
   `<div class="act" style="margin:0 0 22px">${wr.length?'<button class="btn" id="rw">Ulangi yang salah ('+wr.length+')</button>':""}<button class="btn g" id="ra">Ulangi semua</button></div>`+
   (wr.length?`<h3 style="font-size:20px;margin-bottom:10px">Yang perlu dipelajari lagi</h3><div class="wrong">${wr.map(i=>{const q=Q[qs[i].k];return `<div><small>Bab ${q[0]}</small><br>${q[1]}<br><span class="c">✓ ${q[2][0]}</span><br><small>${q[3]}</small></div>`}).join("")}</div>`:"");
   window.scrollTo(0,0);
@@ -282,14 +338,14 @@ document.addEventListener("click",e=>{
   if(t.dataset.t!==undefined){t.dataset.t==="q"?quizHome():showBab(+t.dataset.t);window.scrollTo(0,0);return}
   if(t.classList.contains("card")){t.classList.toggle("open");t.querySelector(".h").textContent=t.classList.contains("open")?"tutup":"lihat";return}
   if(t.id==="mk"){done.includes(cur)?done=done.filter(x=>x!==cur):done.push(cur);save();showBab(cur);return}
-  if(t.id==="go"){mix=$("#mx").checked;start(Q.map((x,i)=>i));return}
+  if(t.dataset.s!==undefined){mix=$("#mx").checked;setName=SETS[t.dataset.s][0];start(SETS[t.dataset.s][1]);return}
   if(t.dataset.o!==undefined){ans[pos]=+t.dataset.o;renderQ();return}
   if(t.id==="nx"){pos++;renderQ();window.scrollTo(0,0);return}
   if(t.id==="pv"){pos--;renderQ();window.scrollTo(0,0);return}
   if(t.dataset.j!==undefined){pos=+t.dataset.j;renderQ();return}
   if(t.id==="fin"){result();return}
-  if(t.id==="rw"){const w=qs.filter((x,i)=>ans[i]!==0).map(x=>x.k);start(w);return}
-  if(t.id==="ra"){start(Q.map((x,i)=>i));return}
+  if(t.id==="rw"){const w=qs.filter((x,i)=>ans[i]!==0).map(x=>x.k);const keep=last;start(w);last=keep;return}
+  if(t.id==="ra"){start(last);return}
 });
 showBab(0);
 }
