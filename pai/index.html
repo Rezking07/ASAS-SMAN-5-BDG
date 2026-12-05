@@ -36,17 +36,18 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .prog{display:flex;align-items:center;gap:12px;font-size:14px;color:#e3f1e9}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:#fff;text-decoration:none}
 .brand img{width:52px;height:52px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 0 0 3px #f2c230}
-.brand span{font-size:14px;line-height:1.3;font-weight:600}.brand small{display:block;color:#a9cdb8;font-weight:500}
+.brand span{font-size:14px;line-height:1.3;font-weight:600}.brand small{display:block;color:#a9cdb8;font-weight:500;font-size:12px}
 .credit{margin-top:14px;font-size:13px;color:#a9cdb8}
 .foot{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:var(--mut);font-size:14px}
 .bar{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:#f2c230;width:0;transition:width .4s}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
-nav.tabs button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;white-space:nowrap}
+nav.tabs button{flex:none;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;white-space:nowrap}
 nav.tabs button.on{background:var(--lap);border-color:var(--lap);color:var(--bg)}
 nav.tabs button .ck{color:var(--ok);margin-left:4px}
 nav.tabs button.on .ck{color:inherit}
+@media(max-width:480px){nav.tabs .wrap{gap:4px}nav.tabs button{flex:1 1 0;padding:0 2px;font-size:13px}nav.tabs button .ck{display:none}nav.tabs button.dn:not(.on){border-color:var(--ok);color:var(--ok)}}
 </style>
 <header class="top">
 <svg class="orn" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#f2c230" stroke-width="1.2"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="18"/><circle cx="50" cy="50" r="42"/></g></svg>
@@ -288,7 +289,7 @@ let done=[];try{done=JSON.parse(localStorage.getItem("paiDone")||"[]")}catch(e){
 const save=()=>{try{localStorage.setItem("paiDone",JSON.stringify(done))}catch(e){}};
 let cur=0;
 function tabs(){
-  $("#tabs").innerHTML=BAB.map((b,i)=>`<button data-t="${i}" class="${cur===i?"on":""}">Bab ${i+1}${done.includes(i)?'<span class="ck">✓</span>':""}</button>`).join("")+`<button data-t="q" class="${cur==="q"?"on":""}">Quiz</button>`;
+  $("#tabs").innerHTML=BAB.map((b,i)=>`<button data-t="${i}" class="${cur===i?"on":""}${done.includes(i)?" dn":""}">Bab ${i+1}${done.includes(i)?'<span class="ck">✓</span>':""}</button>`).join("")+`<button data-t="q" class="${cur==="q"?"on":""}">Quiz</button>`;
   $("#pt").textContent=done.length+" dari 5 bab dipahami";
   $("#pb").style.width=(done.length/5*100)+"%";
 }

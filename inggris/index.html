@@ -4,7 +4,7 @@
 <link rel="icon" href="../assets/logo-sman5.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;600;700&display=swap">
 <style>
-/* VOICE: belajar santai tapi rapi, kayak buku lirik album.
+/* VOICE: belajar santai tapi rapi, seperti buku lirik album.
    IDEA: liner notes / lyric booklet — tiap materi = satu "track".
    PICTURE: piringan hitam yang label-nya daftar track, bisa diklik.
    COLOUR and TYPE: putih + tinta hitam, field pink #ff4f8b, teal #127c7a; Archivo 900 + Inter.
@@ -30,6 +30,7 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(34px,6vw,54px);font-weight:900}
 .hero p{max-width:46ch;margin:0 0 18px}
+.hometop{max-width:1100px;margin:0 auto 8px}
 .vinyl{width:100%;max-width:420px;aspect-ratio:1;justify-self:center}
 .vinyl svg{width:100%;height:100%;animation:spin 30s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -37,16 +38,15 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
 .home img{width:28px;height:28px;border-radius:50%;background:#fff}
 .tracks{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .tracks a{display:flex;gap:12px;align-items:center;color:#141414;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.55);min-height:44px}
-.tracks a:hover{background:#fff}.tracks b{font-family:Archivo;font-weight:900;width:2ch}
+.tracks a:hover{background:#fff}.tracks b{font-family:Archivo,Inter,sans-serif;font-weight:900;width:2ch}
 .tracks .dn{margin-left:auto;font-size:13px;font-weight:600}
 .prog{margin-top:14px;font-weight:700}
-@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.vinyl{max-width:260px;order:-1}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.vinyl{max-width:200px;order:-1}}
 </style>
-<header class="band hero"><div class="wrap">
+<header class="band hero"><div class="hometop"><a class="home" href="../"><img src="../assets/logo-sman5.png" alt="">← ASAS SMAN 5 2026</a></div><div class="wrap">
  <div>
-  <a class="home" href="../"><img src="../assets/logo-sman5.png" alt="">← ASAS SMAN 5 2026</a>
   <h1>Song Lyrics &amp; Review Text</h1>
-  <p>Materi ASAS Bahasa Inggris Wajib, sesuai cakupan Practice Test 2026. Tiap track ada latihan kecilnya, dan di Track 8 ada 2 set latihan soal masing-masing 50 nomor. Tandai "Selesai" kalau udah paham.</p>
+  <p>Materi ASAS Bahasa Inggris Wajib, sesuai cakupan Practice Test 2026. Tiap track ada latihan kecilnya, dan di Track 8 ada 2 set latihan soal masing-masing 50 nomor. Tandai "Selesai" kalau sudah paham.</p>
   <ul class="tracks" id="tl"></ul>
   <div class="prog" id="prog"></div>
  </div>
@@ -55,8 +55,8 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
   <g fill="none" stroke="#2c2c2c" stroke-width=".8"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="68"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="48"/></g>
   <path d="M40 60 A70 70 0 0 1 90 32" stroke="#fff" stroke-opacity=".18" stroke-width="6" fill="none" stroke-linecap="round"/>
   <circle cx="100" cy="100" r="36" fill="#127c7a"/><circle cx="100" cy="100" r="36" fill="none" stroke="#fff" stroke-opacity=".3"/>
-  <text x="100" y="94" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="11" fill="#fff">ASAS</text>
-  <text x="100" y="108" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7" fill="#fff">ENGLISH 2026</text>
+  <text x="100" y="94" text-anchor="middle" font-family="Archivo, Inter, sans-serif" font-weight="900" font-size="11" fill="#fff">ASAS</text>
+  <text x="100" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="7" fill="#fff">ENGLISH 2026</text>
   <circle cx="100" cy="100" r="3" fill="#ff4f8b"/></svg></div>
 </div></header>
 
@@ -73,7 +73,7 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
 </style>
 <section class="band" id="t1"><div class="wrap">
  <span class="tag">Track 1</span><h2>Struktur lagu</h2>
- <p class="lead">Klik tiap bagian lagu contoh di bawah (lirik buatan sendiri) buat lihat fungsinya.</p>
+ <p class="lead">Klik tiap bagian lagu contoh di bawah (lirik buatan sendiri) untuk melihat fungsinya.</p>
  <div class="sheet"><div class="lyr" id="lyr"></div><div class="exp" id="exp"><h3>Pilih satu bagian</h3><p>Penjelasannya muncul di sini.</p></div></div>
  <button class="done" data-t="t1">Tandai selesai</button>
 </div></section>
@@ -87,15 +87,16 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
 </style>
 <section class="band alt" id="t2"><div class="wrap">
  <span class="tag">Track 2</span><h2>Hal yang dianalisis dari lirik</h2>
- <p class="lead">Ini elemen yang muncul di soal Section B (multiple answers). Ketuk tiap baris buat buka penjelasannya.</p>
+ <p class="lead">Ini elemen yang muncul di soal Section B (multiple answers). Ketuk tiap baris untuk membuka penjelasannya.</p>
  <div class="acc" id="acc"></div>
  <button class="done" data-t="t2">Tandai selesai</button>
 </div></section>
 
 <style>
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-.fc{min-height:150px;text-align:left;padding:16px;display:flex;flex-direction:column;gap:6px;border-radius:14px}
-.fc strong{font-family:Archivo;font-size:20px;font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.fc{min-height:128px;text-align:left;padding:16px;display:flex;flex-direction:column;gap:6px;border-radius:14px}
+.fc strong{font-family:Archivo,Inter,sans-serif;font-size:18px;font-weight:900;overflow-wrap:anywhere}
+@media(max-width:600px){.fc{min-height:0}}
 .fc small{color:var(--mut);font-size:14px}
 .fc.flip{background:#141414;color:#fff;border-color:#141414}.fc.flip small{color:#ddd}
 :root[data-theme=dark] .fc.flip,.fc.flip{background:var(--teal);border-color:var(--teal)}
@@ -109,7 +110,7 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
 </style>
 <section class="band" id="t3"><div class="wrap">
  <span class="tag">Track 3</span><h2>Figurative language</h2>
- <p class="lead">Ketuk kartu buat lihat contohnya. Inget: bahasa literal kayak "She arrived at eight" atau "30 degrees" <b>bukan</b> figurative.</p>
+ <p class="lead">Ketuk kartu untuk melihat contohnya. Ingat: kalimat literal seperti "She arrived at eight" atau "30 degrees" <b>bukan</b> figurative.</p>
  <div class="cards" id="cards"></div>
  <div class="game"><h3>Tebak device-nya</h3><span class="tag" id="gn"></span><p class="q" id="gq"></p><div class="opts" id="go"></div><div class="fb" id="gf"></div>
   <div class="row"><button id="gnext">Soal berikutnya</button><span class="score" id="gs"></span></div></div>
@@ -125,7 +126,7 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
 </style>
 <section class="band alt" id="t4"><div class="wrap">
  <span class="tag">Track 4</span><h2>Kosakata tone</h2>
- <p class="lead">Ketuk kata buat lihat artinya. Soal tone biasanya jebak pakai pasangan kata yang nggak nyambung, misalnya "sarcastic and resilience".</p>
+ <p class="lead">Ketuk kata untuk melihat artinya. Soal tone sering menjebak dengan pasangan kata yang tidak serasi, misalnya "sarcastic and resilience".</p>
  <div class="tones" id="tones"></div>
  <button class="done" data-t="t4">Tandai selesai</button>
 </div></section>
@@ -145,7 +146,7 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
 </style>
 <section class="band" id="t5"><div class="wrap">
  <span class="tag">Track 5</span><h2>Review text</h2>
- <p class="lead">Tujuan review = <b>mengevaluasi</b> karya: bahas kelebihan + kekurangan, lalu kasih penilaian akhir dan rekomendasi. Latihan: pilih label di kanan, lalu klik paragraf yang cocok. Film dan review-nya fiktif, cuma buat contoh.</p>
+ <p class="lead">Tujuan review = <b>mengevaluasi</b> karya: bahas kelebihan + kekurangan, lalu kasih penilaian akhir dan rekomendasi. Latihan: pilih label di kanan, lalu klik paragraf yang cocok. Film dan review-nya fiktif, hanya sebagai contoh.</p>
  <div class="rev"><div class="para" id="para"></div>
   <div><h3>Label struktur</h3><div class="picks" id="picks"></div><div class="fb" id="rf"></div><button id="rreset">Ulangi</button></div></div>
  <div class="feat" id="feat"></div>
@@ -161,7 +162,7 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
 mark{background:color-mix(in srgb,var(--pink) 35%,transparent);color:inherit;padding:0 2px;border-radius:3px}
 </style>
 <section class="band alt" id="t6"><div class="wrap">
- <span class="tag">Track 6</span><h2>Strategi ngerjain soal</h2>
+ <span class="tag">Track 6</span><h2>Strategi mengerjakan soal</h2>
  <div class="tips" id="tips"></div>
  <div class="trap"><h3>Latihan: cari opsi yang aman</h3><p id="tq"></p><div id="to"></div><div class="fb" id="tf"></div><button id="tnext">Soal berikutnya</button></div>
  <button class="done" data-t="t6">Tandai selesai</button>
@@ -172,13 +173,13 @@ mark{background:color-mix(in srgb,var(--pink) 35%,transparent);color:inherit;pad
 .dq{background:var(--pink);color:#141414;border-radius:16px;padding:22px;font-size:19px;font-weight:700;min-height:140px}
 .dq small{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
 .gl{display:grid;gap:6px}
-.gl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.gl div b{flex:none}.gl div span{color:var(--mut);text-align:right}
+.gl div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.gl div span{color:var(--mut)}
 @media(max-width:700px){.drill{grid-template-columns:1fr}}
 </style>
 <section class="band" id="t7"><div class="wrap">
- <span class="tag">Track 7</span><h2>Istilah buat short answer</h2>
- <p class="lead">Section C minta satu kata atau frasa. Ketik jawaban lu, terus cek.</p>
+ <span class="tag">Track 7</span><h2>Istilah untuk short answer</h2>
+ <p class="lead">Section C minta satu kata atau frasa. Ketik jawabanmu, lalu cek.</p>
  <div class="drill"><div>
    <div class="dq" id="dq"></div>
    <div class="row"><input id="di" placeholder="Ketik jawaban…" autocomplete="off"><button id="dc">Cek</button><button id="dn">Lewati</button></div>
@@ -193,6 +194,7 @@ mark{background:color-mix(in srgb,var(--pink) 35%,transparent);color:inherit;pad
 .sets button{font-weight:700}.sets button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .qtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.gh{font-size:16px;margin:20px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-bottom:18px}
 .grid button{padding:0;font-size:14px;font-weight:700;min-height:40px}
 .grid button.r{background:color-mix(in srgb,var(--ok) 25%,var(--bg));border-color:var(--ok)}
@@ -201,7 +203,7 @@ mark{background:color-mix(in srgb,var(--pink) 35%,transparent);color:inherit;pad
 .qcard{background:var(--bg);border-radius:16px;padding:clamp(16px,3vw,26px)}
 .psg{background:var(--card);border-radius:12px;padding:4px 16px;margin-bottom:16px}
 .psg summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
-.psg div{white-space:pre-line;padding-bottom:14px;max-height:340px;overflow:auto}
+.psg div{white-space:pre-line;padding-bottom:14px}
 .qtx{font-size:18px;font-weight:600;margin:6px 0 14px}
 .ol{display:grid;gap:8px}
 .ol button{text-align:left;display:flex;gap:10px;align-items:flex-start;padding:10px 14px}
@@ -210,24 +212,25 @@ mark{background:color-mix(in srgb,var(--pink) 35%,transparent);color:inherit;pad
 .ol button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
 .ol button.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
 .ex{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--card)}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.nav button{flex:1 1 auto}
 .nav .pri{background:var(--pink);border-color:var(--pink);color:#141414;font-weight:700}
 .sum{margin-top:16px;padding:18px;border-radius:14px;background:var(--teal);color:#fff}
 .sum h3{margin:0 0 4px;font-size:24px}
 </style>
 <section class="band qz" id="t8"><div class="wrap">
  <span class="tag">Track 8</span><h2>Latihan soal</h2>
- <p class="lead">Dua set, masing-masing 50 soal: 25 pilihan ganda, 13 jawaban ganda (pilih semua yang benar), dan 12 isian singkat. Semua teks dan liriknya buatan sendiri. Jawaban lu kesimpen di browser ini.</p>
+ <p class="lead">Dua set, masing-masing 50 soal: 25 pilihan ganda, 13 jawaban ganda (pilih semua yang benar), dan 12 isian singkat. Semua teks dan liriknya buatan sendiri. Jawabanmu tersimpan di browser ini.</p>
  <div class="sets" id="sets"><button data-s="0" class="on">Set 1</button><button data-s="1">Set 2</button></div>
  <div class="qtop"><span class="score" id="qs"></span><button id="qreset">Ulangi set ini</button></div>
  <div class="bar"><i id="qbar"></i></div>
- <div class="grid" id="qgrid"></div>
  <div class="qcard" id="qcard"></div>
  <div id="qsum"></div>
+ <h3 class="gh">Nomor soal</h3>
+ <div class="grid" id="qgrid"></div>
  <button class="done" data-t="t8">Tandai selesai</button>
 </div></section>
 
-<footer class="band alt"><div class="wrap"><p style="margin:0;color:var(--mut)">Udah kelar dua set? Ulangi set yang skornya masih di bawah 85, terutama nomor yang merah. Semangat ASAS-nya!</p></div></footer>
+<footer class="band alt"><div class="wrap"><p style="margin:0;color:var(--mut)">Sudah menyelesaikan dua set? Ulangi set yang skornya masih di bawah 85, terutama nomor yang merah. Semangat ASAS-nya!</p></div></footer>
 
 <script>
 {
@@ -237,7 +240,7 @@ let done={};try{done=JSON.parse(localStorage.getItem("inggrisDone")||"{}")}catch
 const save=()=>{try{localStorage.setItem("inggrisDone",JSON.stringify(done))}catch(e){}};
 function renderTL(){$("tl").innerHTML=T.map((t,i)=>`<li><a href="#${t[0]}"><b>${i+1}</b>${t[1]}<span class="dn">${done[t[0]]?"✓ selesai":""}</span></a></li>`).join("");
  const n=T.filter(t=>done[t[0]]).length;$("prog").textContent=`Progres: ${n} dari ${T.length} track`;
- document.querySelectorAll(".done").forEach(b=>{const on=!!done[b.dataset.t];b.classList.toggle("is",on);b.textContent=on?"✓ Selesai (klik buat batal)":"Tandai selesai"})}
+ document.querySelectorAll(".done").forEach(b=>{const on=!!done[b.dataset.t];b.classList.toggle("is",on);b.textContent=on?"✓ Selesai (klik untuk membatalkan)":"Tandai selesai"})}
 document.querySelectorAll(".done").forEach(b=>b.onclick=()=>{done[b.dataset.t]=!done[b.dataset.t];save();renderTL()});
 renderTL();
 
@@ -245,7 +248,7 @@ renderTL();
 const L=[["Intro","(petikan gitar pelan)","Pembuka lagu, biasanya instrumental. Membangun suasana awal."],
 ["Verse 1","I counted footsteps on the road, / each one heavier than the last load","Bagian yang bercerita. Liriknya beda di tiap verse, melodinya sama. Di sini cerita dan latar dibangun."],
 ["Pre-chorus","But something whispers, don't you stop…","Jembatan pendek dari verse ke chorus. Membangun ketegangan sebelum klimaks."],
-["Chorus / Refrain","Rise up, rise up, the night will fade, / we're stronger than the storms we've made","Bagian paling diulang dan paling gampang diingat. Biasanya berisi pesan utama (theme). Jawaban short answer: chorus / refrain."],
+["Chorus / Refrain","Rise up, rise up, the night will fade, / we're stronger than the storms we've made","Bagian paling diulang dan paling mudah diingat. Biasanya berisi pesan utama (theme). Jawaban short answer: chorus / refrain."],
 ["Verse 2","The city sleeps, the lights are low, / still I carry what I know","Verse kedua: cerita berlanjut, melodi sama dengan verse 1."],
 ["Bridge","Maybe falling is how we learn to fly","Bagian yang beda (melodi atau sudut pandang) dekat akhir lagu. Sering jadi titik refleksi atau perubahan."],
 ["Outro","Rise up… (fade out)","Penutup lagu, sering mengulang potongan chorus."]];
@@ -257,9 +260,9 @@ const A=[["Theme","Ide pokok atau pesan inti lagu (central idea). Contoh: resili
 ["Tone vs Mood","<b>Tone</b> = sikap penulis terhadap topiknya (optimistic, sarcastic). <b>Mood</b> = suasana emosional yang dirasakan pendengar. Soal 'emotional atmosphere' → jawab <b>mood</b> (atau tone, tergantung guru; mood paling aman)."],
 ["Message / moral value","Pelajaran yang ingin disampaikan, misalnya 'jangan menyerah saat kesulitan'."],
 ["Figurative language","Bahasa kiasan: metaphor, simile, personification, dll. Detailnya di Track 3."],
-["Symbolism","Benda, gambar, atau aksi yang mewakili makna lebih dalam. <b>light</b> = hope, <b>rain/storm/grey sky</b> = hardship, <b>journey/road</b> = personal growth, <b>scar</b> = pengalaman pahit yang bikin kuat."],
+["Symbolism","Benda, gambar, atau aksi yang mewakili makna lebih dalam. <b>light</b> = hope, <b>rain/storm/grey sky</b> = hardship, <b>journey/road</b> = personal growth, <b>scar</b> = pengalaman pahit yang membuat kuat."],
 ["Context","Latar sejarah, budaya, atau situasi penulis. Konteks membantu membuka makna di luar arti literal (bukan karena tiap lagu punya pesan politik)."],
-["Contrast","Membandingkan dua hal yang berlawanan buat menekankan pesan. Gelap vs terang = kesulitan vs harapan (contrast between hardship and hope)."],
+["Contrast","Membandingkan dua hal yang berlawanan untuk menekankan pesan. Gelap vs terang = kesulitan vs harapan (contrast between hardship and hope)."],
 ["Repetition","Pengulangan frasa memperkuat pesan dan membangun koneksi emosional dengan pendengar."],
 ["Musik + emosi","Musik bisa menyampaikan perasaan tanpa menyebutnya langsung. Tempo memengaruhi emosi, lirik dan melodi saling memperkuat, latar budaya memengaruhi tafsiran. Tidak semua orang menafsirkan lagu dengan cara yang sama."]];
 $("acc").innerHTML=A.map(a=>`<details><summary>${a[0]}</summary><p>${a[1]}</p></details>`).join("");
@@ -271,7 +274,7 @@ const F=[["Simile","Perbandingan pakai like / as","She is as brave as a lion. / 
 ["Hyperbole","Dilebih-lebihkan","I've told you a million times. / I could sleep for a year."],
 ["Alliteration","Bunyi konsonan awal yang diulang","Silent stars shine softly."],
 ["Onomatopoeia","Kata tiruan bunyi","The bomb went boom. / Bees buzz."],
-["Repetition / Anaphora","Kata/frasa diulang buat penekanan","Rise up, rise up…"],
+["Repetition / Anaphora","Kata/frasa diulang untuk penekanan","Rise up, rise up…"],
 ["Imagery","Gambaran indrawi (lihat, dengar, rasa)","The cold grey rain on empty streets."],
 ["Symbolism","Benda mewakili makna lain","I hold the light I used to know (light = hope)."],
 ["Oxymoron","Dua kata berlawanan digabung","Deafening silence. / Bittersweet."],
@@ -305,13 +308,13 @@ const showP=()=>{$("para").innerHTML=P.map((p,i)=>`<p data-i="${i}" class="${got
  $("picks").innerHTML=order.map(i=>`<button data-i="${i}" class="${got[i]?"used":""}">${P[i][0]}</button>`).join("")};
 $("picks").onclick=e=>{const b=e.target.closest("button");if(!b||got[b.dataset.i])return;pick=+b.dataset.i;[...$("picks").children].forEach(x=>x.style.borderColor="");b.style.borderColor="var(--pink)";$("rf").className="fb";$("rf").textContent=`Sekarang klik paragraf untuk "${P[pick][0]}"`};
 $("para").onclick=e=>{const p=e.target.closest("p");if(!p||pick===null)return;const i=+p.dataset.i;
- if(i===pick){got[i]=1;$("rf").className="fb ok";$("rf").textContent=Object.keys(got).length===5?"Semua benar! Struktur review udah lu kuasai.":"Benar!";}
+ if(i===pick){got[i]=1;$("rf").className="fb ok";$("rf").textContent=Object.keys(got).length===5?"Semua benar! Struktur review sudah kamu kuasai.":"Benar!";}
  else{$("rf").className="fb bad";$("rf").textContent="Belum pas, coba paragraf lain."}pick=null;showP()};
 $("rreset").onclick=()=>{got={};pick=null;$("rf").textContent="";showP()};showP();
 $("feat").innerHTML=[["Simple present","The film tells… / The story shows…"],["Kata sifat evaluatif","compelling, moving, engaging, thought-provoking, dull, predictable"],["Konjungsi kontras","however, despite, although, while, nevertheless"],["Opini + bukti","Review yang baik berimbang, opini didukung contoh, dan verdict sesuai pembahasan."],["Thought-provoking","= mengajak penonton merenungkan isu penting."],["Verdict","Penilaian akhir penulis review. Short answer: verdict / final judgement / evaluative summation."]].map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join("");
 
 // Track 6
-$("tips").innerHTML=[["Main idea / purpose","Cari kalimat topik. Tujuan review text hampir selalu: to evaluate a work by discussing its qualities and limitations."],["Inference","Jawaban yang masuk akal dari bukti di teks, bukan yang disebut persis."],["Vocabulary in context","Ganti kata di teks dengan opsi jawaban, cek apakah maknanya masih nyambung. Symbolise = represent."],["Kata jebakan","Opsi dengan always, never, only, entirely, completely, all, exactly biasanya salah."],["Multiple answers","Nilai tiap opsi sebagai benar/salah satu per satu, jangan dibandingkan antaropsi."],["According to the passage","Jawaban harus ada dasarnya di teks, bukan dari pengetahuan umum lu."]].map(t=>`<div><h3>${t[0]}</h3>${t[1]}</div>`).join("");
+$("tips").innerHTML=[["Main idea / purpose","Cari kalimat topik. Tujuan review text hampir selalu: to evaluate a work by discussing its qualities and limitations."],["Inference","Jawaban yang masuk akal dari bukti di teks, bukan yang disebut persis."],["Vocabulary in context","Ganti kata di teks dengan opsi jawaban, cek apakah maknanya masih sesuai. Symbolise = represent."],["Kata jebakan","Opsi dengan always, never, only, entirely, completely, all, exactly biasanya salah."],["Multiple answers","Nilai tiap opsi sebagai benar/salah satu per satu, jangan dibandingkan antaropsi."],["According to the passage","Jawaban harus ada dasarnya di teks, bukan dari pengetahuan umummu."]].map(t=>`<div><h3>${t[0]}</h3>${t[1]}</div>`).join("");
 const TR=[["Menurut teks, kenapa musik penting?",["It <mark>always</mark> presents realistic descriptions of life.","It communicates emotions and can influence social attitudes.","It communicates <mark>only</mark> through instruments."],1,"Opsi lain pakai kata absolut (always, only)."],
 ["Apa pendapat reviewer tentang filmnya?",["The film is <mark>entirely</mark> unrealistic.","The film is worthwhile despite certain limitations.","The film should <mark>only</mark> be watched by professionals."],1,"Review yang berimbang biasanya: bagus walaupun ada kekurangan."],
 ["Kenapa konteks penting saat menafsirkan lirik?",["<mark>Every</mark> song contains a hidden political message.","Lyrics should <mark>never</mark> be interpreted independently.","It helps reveal meanings beyond literal interpretations."],2,"Kata 'every' dan 'never' tanda opsi jebakan."]];
@@ -385,7 +388,7 @@ const MC=[[
 ["c","The word “familiarity” is closest in meaning to ...",["something already known","something new","confusion","difficulty","silence"],"Familiarity vs surprise = yang sudah dikenal vs yang baru."],
 ["d","What is the primary purpose of the text?",["To evaluate a novel by discussing its qualities and limitations.","To narrate the life of Laila Hartono.","To explain how to survive in a desert.","To advertise a travel agency.","To describe the history of a kingdom."],"Ada penilaian kelebihan, kekurangan, dan rekomendasi."],
 ["d","Which aspect does the reviewer praise the most?",["The author's vivid language","The fast pace of the second half","The historical accuracy","The number of characters","The short length of the novel"],"Greatest achievement is her vivid language."],
-["d","“may test some readers' patience” suggests that the second half ...",["might feel slow or boring for some readers.","contains a difficult exam.","is too exciting to follow.","has many funny scenes.","is the best part of the novel."],"Flashback panjang bikin sebagian pembaca tidak sabar."],
+["d","“may test some readers' patience” suggests that the second half ...",["might feel slow or boring for some readers.","contains a difficult exam.","is too exciting to follow.","has many funny scenes.","is the best part of the novel."],"Flashback panjang membuat sebagian pembaca tidak sabar."],
 ["d","How is the relationship between the sisters portrayed?",["Realistic, with both conflict and forgiveness.","Perfect, without any problems.","Hostile until the very end.","Unimportant to the story.","Purely comic."],"Full of arguments and quiet forgiveness, honest and believable."],
 ["d","The word “debut” in the last paragraph means ...",["a first published work","a final work","a famous award","a book series","a film adaptation"],"Debut = karya pertama."],
 ["e","What is the reviewer's overall opinion of the film?",["It is disappointing and not worth watching for most viewers.","It is the best science-fiction film of the year.","It is perfect for all audiences.","It has a strong story but poor visuals.","It is too short to be enjoyable."],"Sadly… disappointing, film you can safely skip."],
@@ -442,14 +445,14 @@ const SA=[[
 ["Which device is used in “The wind howled all night”?",["personification"]],
 ["Which device is used in “as brave as a lion”?",["simile"]],
 ["What is the term for the writer's attitude toward the subject?",["tone"]],
-["What is an overused phrase that lacks originality called?",["cliche","cliché"]],
+["What is an overused phrase that lacks originality called?",["cliché","cliche"]],
 ["What is descriptive language that appeals to the senses?",["imagery"]],
 ["What device shows a contrast between what is expected and what actually happens?",["irony"]],
 ["Which repeated section of a song usually follows each verse?",["chorus","refrain"]],
 ["What is the word for an author's or artist's first published work?",["debut"]]]];
 const SETS=[0,1].map(s=>[...MC[s].map(x=>({k:"mc",t:x[0],q:x[1],o:x[2],a:[0],e:x[3]})),...MA[s].map(x=>({k:"ma",t:x[0],q:x[1],o:x[2],a:x[3]})),...SA[s].map(x=>({k:"sa",q:x[0],a:x[1]}))]);
 const perm=(n,seed)=>{const p=[...Array(n).keys()];let x=seed*9301+49297;for(let i=n-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[p[i],p[j]]=[p[j],p[i]]}return p};
-let qset=0,qi=0,QS=[{},{}];try{QS=JSON.parse(localStorage.getItem("inggrisQuiz"))||QS}catch(e){}
+let qset=0,qi=0,psgOpen=true,QS=[{},{}];try{QS=JSON.parse(localStorage.getItem("inggrisQuiz"))||QS}catch(e){}
 const qsave=()=>{try{localStorage.setItem("inggrisQuiz",JSON.stringify(QS))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>s.trim().toLowerCase().replace(/[.!“”"]/g,"").replace(/\s+/g," ");
@@ -460,19 +463,20 @@ function renderQ(){const Q=SETS[qset],st=QS[qset],q=Q[qi],r=st[qi];
  const done=Object.keys(st).length,right=Object.values(st).filter(v=>v.ok).length;
  $("qs").textContent=`Set ${qset+1} · Dijawab ${done}/50 · Benar ${right}`;$("qbar").style.width=done*2+"%";
  $("qgrid").innerHTML=Q.map((_,i)=>`<button data-i="${i}" class="${st[i]?(st[i].ok?"r":"w"):""} ${i===qi?"cur":""}" aria-label="Soal ${i+1}">${i+1}</button>`).join("");
- let h="";if(q.t){const t=TX[qset][q.t];h+=`<details class="psg" ${window.innerWidth>700||!r?"open":""}><summary>${esc(t[0])}</summary><div>${esc(t[1])}</div></details>`}
+ let h="";if(q.t){const t=TX[qset][q.t];h+=`<details class="psg" id="psg" ${psgOpen?"open":""}><summary>${esc(t[0])}</summary><div>${esc(t[1])}</div></details>`}
  h+=`<span class="tag">${secName(q.k)}</span><p class="qtx">${qi+1}. ${esc(q.q)}</p>`;
  if(q.k==="sa"){h+=`<input id="qin" placeholder="Ketik jawaban…" autocomplete="off" value="${r?esc(r.v):""}" ${r?"disabled":""}>`}
  else{const p=perm(q.o.length,qset*100+qi+7);if(!r)pend=pend.filter(x=>x<q.o.length);
   h+=`<div class="ol" id="ol">${p.map((oi,pos)=>{let c="";if(r){if(q.a.includes(oi))c="r";else if(r.v.includes(oi))c="w"}else if(pend.includes(oi))c="sel";
    return `<button data-o="${oi}" class="${c}" ${r?"disabled":""}><b>${LET[pos]}.</b><span>${esc(q.o[oi])}</span></button>`}).join("")}</div>`}
  if(r){let ex=r.ok?"<b style='color:var(--ok)'>Benar!</b> ":"<b style='color:var(--bad)'>Belum tepat.</b> ";
-  if(q.k==="sa")ex+=`Jawaban: <b>${esc(q.a.join(" / "))}</b>`;
+  if(q.k==="sa"){const alt=q.a.slice(1).filter(x=>!['judgment','cliche'].includes(x));ex+=`Jawaban: <b>${esc(q.a[0])}</b>`+(alt.length?` (juga benar: ${esc(alt.join(", "))})`:"")}
   else{const p=perm(q.o.length,qset*100+qi+7);ex+="Jawaban: <b>"+q.a.map(a=>LET[p.indexOf(a)]).sort().join(", ")+"</b>. "+(q.e?esc(q.e):"")}
   h+=`<div class="ex">${ex}</div>`}
  h+=`<div class="nav"><button id="qprev" ${qi===0?"disabled":""}>← Sebelumnya</button>${r?"":`<button class="pri" id="qchk">Cek jawaban</button>`}<button id="qnx" ${qi===49?"disabled":""}>Berikutnya →</button></div>`;
  $("qcard").innerHTML=h;
- if(done===50){const pct=Math.round(right*2);$("qsum").innerHTML=`<div class="sum"><h3>Skor Set ${qset+1}: ${right}/50 (${pct})</h3><p style="margin:0">${pct>=85?"Mantap, lu udah siap!":pct>=70?"Lumayan! Cek lagi nomor yang merah di grid.":"Ulangi materi di track yang salah, terus coba lagi."}</p></div>`}else $("qsum").innerHTML="";
+ if(done===50){const pct=Math.round(right*2);$("qsum").innerHTML=`<div class="sum"><h3>Set ${qset+1} selesai: ${right} benar dari 50 (nilai ${pct})</h3><p style="margin:0">${pct>=85?"Mantap, kamu sudah siap!":pct>=70?"Lumayan! Cek lagi nomor yang merah di grid.":"Ulangi materi di track yang salah, terus coba lagi."}</p></div>`}else $("qsum").innerHTML="";
+ const pd=$("psg");if(pd)pd.ontoggle=()=>{psgOpen=pd.open};
  const ol=$("ol");if(ol&&!r)ol.onclick=e=>{const b=e.target.closest("button");if(!b)return;const o=+b.dataset.o;
   if(q.k==="mc")pend=[o];else pend=pend.includes(o)?pend.filter(x=>x!==o):[...pend,o];renderQ()};
  const chk=$("qchk");if(chk)chk.onclick=()=>{let v;if(q.k==="sa"){v=$("qin").value;if(!v.trim())return}else{if(!pend.length)return;v=pend}
@@ -481,7 +485,7 @@ function renderQ(){const Q=SETS[qset],st=QS[qset],q=Q[qi],r=st[qi];
  $("qprev").onclick=()=>{qi--;pend=[];renderQ()};$("qnx").onclick=()=>{qi++;pend=[];renderQ()}}
 $("qgrid").onclick=e=>{const b=e.target.closest("button");if(!b)return;qi=+b.dataset.i;pend=[];renderQ();$("qcard").scrollIntoView({block:"nearest"})};
 $("sets").onclick=e=>{const b=e.target.closest("button");if(!b)return;qset=+b.dataset.s;qi=0;pend=[];[...$("sets").children].forEach(x=>x.classList.toggle("on",x===b));renderQ()};
-const rb=$("qreset");let rArm=false;rb.onclick=()=>{if(!rArm){rArm=true;rb.textContent="Yakin? Klik lagi buat hapus jawaban";setTimeout(()=>{rArm=false;rb.textContent="Ulangi set ini"},3000);return}
+const rb=$("qreset");let rArm=false;rb.onclick=()=>{if(!rArm){rArm=true;rb.textContent="Yakin? Klik lagi untuk menghapus jawaban";setTimeout(()=>{rArm=false;rb.textContent="Ulangi set ini"},3000);return}
  QS[qset]={};qi=0;pend=[];qsave();rArm=false;rb.textContent="Ulangi set ini";renderQ()};
 renderQ();
 }

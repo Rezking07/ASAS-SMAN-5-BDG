@@ -33,10 +33,11 @@ header .wrap{padding-top:28px;padding-bottom:22px;position:relative;z-index:1}
 header p{margin:6px 0 0;opacity:.85;max-width:34em;font-size:15px}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:#fff;text-decoration:none}
 .brand img{width:52px;height:52px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 0 0 3px #f2c230}
-.brand span{font-size:14px;line-height:1.3;font-weight:600}.brand small{display:block;color:#a9cdb8;font-weight:500}
+.brand span{font-size:14px;line-height:1.3;font-weight:600}.brand small{display:block;color:#a9cdb8;font-weight:500;font-size:12px}
 .credit2{margin-top:12px;font-size:13px;color:#a9cdb8}
 header h1{font-size:clamp(28px,6vw,42px)}
 .helix{position:absolute;right:-20px;top:0;height:100%;width:min(48%,380px);opacity:.35}
+@media(max-width:600px){.helix{width:34%;right:-36px;opacity:.16}}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:4px}
 nav.tabs a{flex:1;text-align:center;padding:13px 8px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;min-height:48px}
@@ -97,7 +98,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .grid{display:grid;gap:4px;margin:8px 0;max-width:520px}
 .grid div{display:grid;place-items:center;text-align:center;padding:8px 2px;border-radius:8px;font-weight:600;font-size:15px;min-height:46px;line-height:1.15}
 .grid .g{background:transparent;color:var(--mute);font-size:14px}
-.grid small{display:block;font-weight:400;font-size:11px;opacity:.85}
+.grid small{display:block;font-weight:400;font-size:12px;line-height:1.25;opacity:.85}
 .cy{background:#fbeec4;color:#4a3800}.cg{background:#d6efd0;color:#1c4614}.c0{background:#7b2cbf;color:#fff}.c1{background:#e9d8fd;color:#3c1361}.c2{background:#f3c96b;color:#3a2a00}.c3{background:#8ccf7e;color:#123d0a}
 .cr{background:#c1121f;color:#fff}.cp{background:#f6a5c0;color:#5a0d26}.cw{background:#fff;color:#333;border:1px solid #ccc}
 .res{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
@@ -110,7 +111,8 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .chk button.right{border-color:var(--ok);background:var(--okbg)}.chk button.wrong{border-color:var(--red);background:var(--badbg)}
 .chk .fb{margin-top:10px;font-size:15px}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
-.pager .btn{flex:1;max-width:260px}
+.pager .btn{flex:1;max-width:260px;white-space:nowrap}
+@media(max-width:420px){.pager .btn{font-size:14px;padding-inline:10px}}
 .out{font-family:ui-monospace,Menlo,monospace;font-size:20px;letter-spacing:.12em;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0}
 .out small{display:block;font-family:Inter,sans-serif;letter-spacing:0;font-size:12px;color:var(--mute)}
 .bars div{display:grid;grid-template-columns:7.5em 1fr 4.5em;align-items:center;gap:8px;margin:6px 0;font-size:14px}
@@ -130,9 +132,10 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .ex summary span{flex:none;background:var(--blue);color:#fff;font-size:12px;padding:3px 9px;border-radius:999px;margin-top:2px}
 .ex summary::after{content:"Lihat cara";margin-left:auto;flex:none;font-size:13px;color:var(--blue);font-weight:600}
 .ex[open] summary::after{content:"Tutup"}
+@media(max-width:600px){.ex summary{display:block}.ex summary span{display:inline-block;margin:0 8px 6px 0}.ex summary::after{float:right;margin:2px 0 0 10px}}
 .ex div{padding:0 16px 12px}.ex ol{margin:0;padding-left:1.2em}.ex li{margin:4px 0}
 .trap{border:1.5px dashed var(--red);border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--badbg)}
-.trap b{display:block;color:var(--red);margin-bottom:2px}
+.trap b{color:var(--red)}.trap>b:first-child{display:block;margin-bottom:2px}
 .sum{background:var(--blue);color:#fff;border-radius:14px;padding:14px 18px;margin:20px 0}
 :root .sum{background:light-dark(#0b5a32,#0f3a24)}
 .sum ul{margin:6px 0 0;padding-left:1.2em}.sum b{font-family:Literata,serif;font-size:17px}
@@ -465,7 +468,7 @@ ${chk('Testcross menghasilkan 100% fenotipe dominan. Individu yang diuji…',['H
 ${sum(['Testcross = kawin dengan homozigot resesif.','100% dominan → homozigot; 1:1 → heterozigot.','Backcross = dengan induk, resiprok = jenis kelamin dibalik.'])}`},
 
 {t:"Dihibrid & Mendel II",init:'di',h:`
-<h2>Hukum Mendel II: dua sifat bergabung bebas</h2><p class="lead">Rasio 9 : 3 : 3 : 1 paling sering keluar. Di sini lu lihat sendiri dari mana angkanya.</p>
+<h2>Hukum Mendel II: dua sifat bergabung bebas</h2><p class="lead">Rasio 9 : 3 : 3 : 1 paling sering keluar. Di sini kamu bisa melihat sendiri dari mana angkanya.</p>
 ${fig('mendel2','Meiosis tanaman RrYy: alel R/r dan Y/y mengelompok bebas → 4 macam gamet (RY, Ry, rY, ry) → kotak 4 × 4')}
 <div class="box"><b>Hukum Mendel II (asortasi bebas):</b> saat pembentukan gamet, alel dari gen yang berbeda bergabung secara bebas. BbKk → 4 gamet sama banyak: BK, Bk, bK, bk. Dibuktikan lewat persilangan <b>dihibrid</b>.</div>
 <p><b>Cara cepat menulis gamet</b> (metode garpu): pasangkan tiap alel gen pertama dengan tiap alel gen kedua. B → K atau k; b → K atau k. Hasilnya BK, Bk, bK, bk.</p>
@@ -511,7 +514,7 @@ ${fig('kariotipe','Kariotipe laki-laki normal: 22 pasang autosom (nomor 1–22) 
 <tr><td>Gamet (n = 23)</td><td>Ovum: 22A + X</td><td>Sperma: 22A + X atau 22A + Y</td></tr></table></div>
 <ul><li><b>Autosom</b> = kromosom tubuh, 22 pasang, sama pada laki-laki dan perempuan.</li><li><b>Gonosom</b> = kromosom seks, 1 pasang (XX atau XY).</li><li>Kromosom Y kecil, membawa gen penentu laki-laki (<b>SRY</b>). Kromosom X besar, membawa banyak gen lain termasuk gen hemofilia dan buta warna.</li></ul>
 <div class="lab" id="lab-sex"><h3>Coba sendiri: siapa yang menentukan jenis kelamin?</h3><p class="hint">Ovum selalu membawa X. Pilih sperma yang membuahi.</p>
-<div class="pick"><button data-s="X">Sperma 22A + X</button><button data-s="Y">Sperma 22A + Y</button></div><div class="out" style="font-size:16px;letter-spacing:0">Pilih salah satu sperma.</div></div>
+<div class="pick"><button data-s="X">Sperma 22A + X</button><button data-s="Y">Sperma 22A + Y</button></div><div class="out" style="font-family:inherit;font-size:16px;font-weight:600;letter-spacing:0">Pilih salah satu sperma.</div></div>
 ${trap('Gamet itu <b>haploid</b> (23 kromosom), bukan 46. Dan laki-laki punya <b>22 pasang</b> autosom, bukan 23 pasang.')}
 ${chk('Pernyataan yang benar…',['Gamet manusia diploid','Laki-laki punya 23 pasang autosom','Ayah yang menentukan jenis kelamin anak','Kromosom X hanya ada pada perempuan'],2,'Sperma bisa membawa X atau Y, ovum selalu X. Jadi ayah yang menentukan.')}
 ${chk('Rumus kromosom sel tubuh perempuan normal…',['22A + XX','44A + XX','44A + XY','23A + X'],1,'Sel tubuh diploid: 44 autosom + XX.')}
@@ -581,7 +584,7 @@ ${trap('Di Hardy-Weinberg, jangan langsung pakai persentase penderita sebagai q.
 ${chk('36% populasi bergenotipe aa. Frekuensi heterozigot…',['16%','24%','48%','64%'],2,'q² = 0,36 → q = 0,6 → p = 0,4 → 2pq = 0,48 = 48%.')}
 ${chk('Uji silang tikus agouti menghasilkan 12 agouti dan 11 hitam. Artinya tikus agouti itu…',['AA, galur murni','Aa, bukan galur murni','aa','Mengalami mutasi'],1,'Munculnya anak hitam berarti induk agouti menyumbang alel a → Aa.')}
 ${sum(['p + q = 1; p² + 2pq + q² = 1; mulai dari q².','Syarat: populasi besar, kawin acak, tanpa mutasi/migrasi/seleksi.','Pemurnian agouti: testcross dengan aa; 100% agouti → AA.'])}
-<a href="#quiz" style="display:inline-block;margin-top:10px;background:var(--red);color:#fff;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:600">Materi selesai, gas ke Quiz 100 soal →</a>`}
+<a href="#quiz" style="display:inline-block;margin-top:10px;background:var(--red);color:#fff;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:600">Materi selesai, lanjut ke Quiz 100 soal →</a>`}
 ];
 LESSONS[6].extra='chargaff';LESSONS[7].extra='mouse';
 
