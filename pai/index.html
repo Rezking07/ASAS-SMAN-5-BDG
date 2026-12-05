@@ -287,7 +287,7 @@ const Q2=[
 ];
 Q.push(...Q2);
 const $=s=>document.querySelector(s);
-let done=[];try{done=JSON.parse(localStorage.getItem("paiDone")||"[]")}catch(e){}
+window.sfx=n=>{if(window.SFX)SFX.play(n)};let done=[];try{done=JSON.parse(localStorage.getItem("paiDone")||"[]")}catch(e){}
 const save=()=>{try{localStorage.setItem("paiDone",JSON.stringify(done))}catch(e){}};
 let cur=0;
 function tabs(){
@@ -339,19 +339,20 @@ function result(){
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
   if(t.dataset.t!==undefined){t.dataset.t==="q"?quizHome():showBab(+t.dataset.t);window.scrollTo(0,0);return}
-  if(t.classList.contains("card")){t.classList.toggle("open");t.querySelector(".h").textContent=t.classList.contains("open")?"tutup":"lihat";return}
-  if(t.id==="mk"){done.includes(cur)?done=done.filter(x=>x!==cur):done.push(cur);save();showBab(cur);return}
+  if(t.classList.contains("card")){sfx("flip");t.classList.toggle("open");t.querySelector(".h").textContent=t.classList.contains("open")?"tutup":"lihat";return}
+  if(t.id==="mk"){sfx(done.includes(cur)?"undo":"done");done.includes(cur)?done=done.filter(x=>x!==cur):done.push(cur);save();showBab(cur);return}
   if(t.dataset.s!==undefined){mix=$("#mx").checked;setName=SETS[t.dataset.s][0];start(SETS[t.dataset.s][1]);return}
-  if(t.dataset.o!==undefined){ans[pos]=+t.dataset.o;renderQ();return}
+  if(t.dataset.o!==undefined){ans[pos]=+t.dataset.o;sfx(ans[pos]===0?"ok":"bad");renderQ();return}
   if(t.id==="nx"){pos++;renderQ();window.scrollTo(0,0);return}
   if(t.id==="pv"){pos--;renderQ();window.scrollTo(0,0);return}
   if(t.dataset.j!==undefined){pos=+t.dataset.j;renderQ();return}
-  if(t.id==="fin"){result();return}
+  if(t.id==="fin"){sfx("finish");result();return}
   if(t.id==="rw"){const w=qs.filter((x,i)=>ans[i]!==0).map(x=>x.k);const keep=last;start(w);last=keep;return}
   if(t.id==="ra"){start(last);return}
 });
 showBab(0);
 }
 </script>
+<script src="../assets/sfx.js"></script>
 </body>
 </html>

@@ -455,7 +455,7 @@ const upd=()=>{const n=qcs.filter((q,i)=>store[i]).length;$('prog').textContent=
  document.querySelectorAll('#nav a').forEach(a=>{const s=document.querySelector(a.getAttribute('href'));const qs=[...s.querySelectorAll('.qc')];a.classList.toggle('done',qs.length>0&&qs.every(q=>store[qcs.indexOf(q)]))})};
 qcs.forEach((q,i)=>{const fb=q.querySelector('.fb');q.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
  q.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));
- const ok=b.textContent===q.dataset.a;b.classList.add(ok?'right':'wrong');
+ const ok=b.textContent===q.dataset.a;sfx(ok?'ok':'bad');b.classList.add(ok?'right':'wrong');
  fb.textContent=(ok?'Benar! ':'Belum tepat, coba lagi. ')+(ok?fb.dataset.e:'');
  if(ok){store[i]=1;save()}upd();}))});
 $('reset').addEventListener('click',()=>{store={};save();qcs.forEach(q=>{q.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));q.querySelector('.fb').textContent=''});upd()});
@@ -511,8 +511,8 @@ $('shuf').addEventListener('click',shuffle);$('cn').addEventListener('change',sh
 // tebak
 const sc=[['Memilih ketua, sekretaris, dan bendahara dari 10 siswa','p'],['Memilih 3 siswa untuk mewakili sekolah dalam lomba','k'],['Menyusun nomor rumah 3 angka dari 1–9','p'],['Banyak jabat tangan antara 12 orang','k'],['Mengambil 4 bola sekaligus dari kotak','k'],['Menentukan juara 1, 2, dan 3 dari 8 peserta','p'],['Mengatur 5 orang berfoto berjajar','p'],['Memilih 5 soal dari 8 soal yang tersedia','k'],['Membentuk pasangan ganda bulu tangkis dari 6 pemain','k'],['Menyusun kata sandi 4 huruf berbeda','p'],['Banyak pertandingan setengah kompetisi antara 10 tim','k'],['Membagi peran sutradara dan penulis naskah dari 7 orang','p']];
 for(let i=sc.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sc[i],sc[j]]=[sc[j],sc[i]]}
-let si=0,sOk=0,sTot=0;const showS=()=>{$('scn').textContent=sc[si][0]};
-const ans=c=>{sTot++;const ok=sc[si][1]===c;if(ok)sOk++;$('sfb').innerHTML=`${ok?'✔ Benar':'✘ Bukan'}: ${sc[si][1]==='p'?'urutan berpengaruh → permutasi':'urutan tidak berpengaruh → kombinasi'}. Skor ${sOk}/${sTot}`;si=(si+1)%sc.length;showS()};
+window.sfx=n=>{if(window.SFX)SFX.play(n)};let si=0,sOk=0,sTot=0;const showS=()=>{$('scn').textContent=sc[si][0]};
+const ans=c=>{sTot++;const ok=sc[si][1]===c;if(ok)sOk++;sfx(ok?'ok':'bad');$('sfb').innerHTML=`${ok?'✔ Benar':'✘ Bukan'}: ${sc[si][1]==='p'?'urutan berpengaruh → permutasi':'urutan tidak berpengaruh → kombinasi'}. Skor ${sOk}/${sTot}`;si=(si+1)%sc.length;showS()};
 $('bp').addEventListener('click',()=>ans('p'));$('bk').addEventListener('click',()=>ans('k'));showS();
 
 // kalkulator
@@ -808,9 +808,9 @@ const step=d=>{const L=S.list||S.qs.map((_,k)=>k),p=L.indexOf(S.cur);const n=L[p
 $('qprev').addEventListener('click',()=>step(-1));$('qnext').addEventListener('click',()=>step(1));
 $('qflag').addEventListener('click',()=>{S.flag[S.cur]=!S.flag[S.cur];draw()});
 $('qcard').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=S.cur,q=S.qs[i];
- if(b.dataset.op!=null){S.ans[i]=+b.dataset.op;if(S.mode==='belajar')S.chk[i]=true;draw()}
+ if(b.dataset.op!=null){S.ans[i]=+b.dataset.op;if(S.mode==='belajar'){S.chk[i]=true;sfx(correct(i)?'ok':'bad')}draw()}
  else if(b.dataset.st!=null){const a=(S.ans[i]||q.st.map(()=>false)).slice();a[+b.dataset.st]=!a[+b.dataset.st];S.ans[i]=a;draw()}
- else if(b.id==='cek'){if(!answered(i)){b.textContent='Jawab dulu ya';setTimeout(()=>{if(b.isConnected)b.textContent='Cek jawaban'},1200);return}S.chk[i]=true;draw()}});
+ else if(b.id==='cek'){if(!answered(i)){b.textContent='Jawab dulu ya';setTimeout(()=>{if(b.isConnected)b.textContent='Cek jawaban'},1200);return}S.chk[i]=true;sfx(correct(i)?'ok':'bad');draw()}});
 $('qcard').addEventListener('input',e=>{if(e.target.id==='isv'){S.ans[S.cur]=e.target.value;$('qcount').textContent=`${nAns()}/${S.qs.length} dijawab`;drawGrid();persist()}});
 $('qcard').addEventListener('keydown',e=>{if(e.target.id==='isv'&&e.key==='Enter'){if(S.mode==='belajar'&&$('cek'))$('cek').click();else step(1)}});
 document.addEventListener('keydown',e=>{if($('qrun').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
@@ -821,7 +821,7 @@ $('qfin').addEventListener('click',()=>{const e=S.qs.length-nAns(),f=S.flag.filt
 $('qexit').addEventListener('click',()=>{persist();S.done=true;home()});
 $('qback').addEventListener('click',()=>{S.review=false;show('res')});
 
-function finish(){clearInterval(tick);$('qconfirm').hidden=true;const n=S.qs.length,c=S.qs.filter((_,k)=>correct(k)).length,e=S.qs.length-nAns(),w=n-c-e,sc=Math.round(c/n*100);
+function finish(){sfx('finish');clearInterval(tick);$('qconfirm').hidden=true;const n=S.qs.length,c=S.qs.filter((_,k)=>correct(k)).length,e=S.qs.length-nAns(),w=n-c-e,sc=Math.round(c/n*100);
  const mins=Math.max(1,Math.round((Date.now()-S.t0)/60000));S.done=true;S.score=sc;
  DB.best[S.id]=Math.max(DB.best[S.id]||0,sc);delete DB.saved[S.id];DB.hist.push({n:S.name,s:sc});DB.hist=DB.hist.slice(-20);saveDB();
  const col=sc>=85?'#5fd394':sc>=70?'#ffd166':'#ff6b78';$('rring').style.background=`conic-gradient(${col} ${sc*3.6}deg,#ffffff22 0)`;$('rscore').textContent=sc;
@@ -840,5 +840,6 @@ route();
 }
 
 </script>
+<script src="../assets/sfx.js"></script>
 </body>
 </html>

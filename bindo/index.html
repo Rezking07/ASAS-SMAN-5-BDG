@@ -270,14 +270,16 @@ function refresh(){
  document.querySelectorAll('.dots a').forEach(a=>a.classList.toggle('on',!!done[a.dataset.d]));
  document.getElementById('empty').hidden=shown>0;
 }
+window.sfx=n=>{if(window.SFX)SFX.play(n)};
 list.addEventListener('click',e=>{
  const b=e.target.closest('.opt');if(!b)return;
  const card=b.closest('.card'),x=T[card.dataset.i],q=b.closest('.quiz'),j=+b.dataset.j;
  q.querySelectorAll('.opt').forEach(o=>{o.classList.remove('r','w');if(+o.dataset.j===x.a&&j===x.a)o.classList.add('r')});
+ sfx(j===x.a?'ok':'bad');
  if(j===x.a){b.classList.add('r');q.querySelector('.fb').innerHTML='<b class="yes">Benar!</b> '+x.e;}
  else{b.classList.add('w');q.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.j===x.a)o.classList.add('r')});q.querySelector('.fb').innerHTML='<b style="color:var(--red)">Belum tepat.</b> Jawaban benar: '+String.fromCharCode(65+x.a)+'. '+x.e;}
 });
-list.addEventListener('change',e=>{if(!e.target.classList.contains('ck'))return;const i=e.target.closest('.card').dataset.i;done[i]=e.target.checked;save();refresh();});
+list.addEventListener('change',e=>{if(!e.target.classList.contains('ck'))return;const i=e.target.closest('.card').dataset.i;done[i]=e.target.checked;sfx(e.target.checked?'done':'undo');save();refresh();});
 document.querySelectorAll('.chip[data-f]').forEach(c=>c.addEventListener('click',()=>{filter=c.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(k=>k.setAttribute('aria-pressed',k===c));refresh();}));
 const exp=document.getElementById('exp');
 exp.addEventListener('click',()=>{const open=exp.getAttribute('aria-pressed')!=='true';exp.setAttribute('aria-pressed',open);exp.textContent=open?'Tutup semua':'Buka semua';document.querySelectorAll('.card').forEach(c=>c.open=open);});
@@ -528,7 +530,8 @@ $('qbox').addEventListener('click',e=>{
  if(e.target.id==='prev'&&idx>0){idx--;render();return}
  if(e.target.id==='next'&&idx<S[cur].length-1){idx++;render();return}
  const b=e.target.closest('.opt');if(!b||ans[cur][idx]!=null)return;
- ans[cur][idx]=+b.dataset.j;save();render();
+ ans[cur][idx]=+b.dataset.j;sfx(ans[cur][idx]===S[cur][idx][4]?'ok':'bad');save();render();
+ if(S[cur].every((x,i)=>ans[cur][i]!=null))setTimeout(()=>sfx('finish'),450);
 });
 $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;idx=+b.dataset.i;render();$('qbox').scrollIntoView({block:'nearest'})});
 $('sum').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const c=document.getElementById('t'+a.dataset.t);if(c){c.hidden=false;c.open=true}});
@@ -537,5 +540,6 @@ $('reset').addEventListener('click',()=>{ans[cur]=[];idx=0;save();render()});
 render();
 }
 </script>
+<script src="../assets/sfx.js"></script>
 </body>
 </html>
