@@ -68,6 +68,14 @@ body{padding-bottom:64px}#sfxbtn{position:fixed;right:max(12px,env(safe-area-ins
 #sfxbtn:active{transform:scale(.92)}#sfxbtn:focus-visible{outline:3px solid #f2c230;outline-offset:2px}
 #sfxbtn svg{width:24px;height:24px}#sfxbtn .x{display:none}#sfxbtn.off .x{display:block}#sfxbtn.off .w{display:none}
 </style>
+<style>
+/* diagram selalu di atas "kertas" terang supaya label berwarna tetap terbaca di mode gelap */
+.fig2,.viz svg,.qfig,#lb .lbbody>*{color-scheme:light}
+.fig2{background:#fff;border-color:#d9e6dd}
+.viz svg{background:#fbfdfb;border-color:#d9e6dd}
+.seg button.on{color:light-dark(#fff,#0a1510)!important}
+.ctl label span:last-child{color:var(--c)}
+</style>
 </head>
 <body>
 
@@ -93,7 +101,7 @@ nav a.cur{background:var(--sg);color:var(--card);border-color:var(--sg)}
 <h1>Fisika · Listrik &amp; Magnet</h1>
 <p>Bahan belajar ASAS Fisika kelas XII, dari listrik dinamis sampai listrik AC. Tiap bab punya lab simulasi yang bisa digeser, ringkasan rumus, jebakan soal, dan cek pemahaman, plus 2 set latihan (100 soal) dengan pembahasan per langkah.</p>
 <p class="credit2">Disusun oleh Raden Rezky Alifiano Khalfani</p>
-<div class="tiles"><a class="tile" href="#dinamis" style="--t:#2457ff"><span class="tn">1</span><b>Listrik dinamis</b><small>R, Kirchhoff, daya</small></a><a class="tile" href="#statis" style="--t:#e5484d"><span class="tn">2</span><b>Listrik statis</b><small>Coulomb, medan E</small></a><a class="tile" href="#kapasitor" style="--t:#0f9d6b"><span class="tn">3</span><b>Kapasitor</b><small>seri, paralel, energi</small></a><a class="tile" href="#magnet" style="--t:#1f2a44"><span class="tn">4</span><b>Medan magnet</b><small>kawat, solenoida</small></a><a class="tile" href="#lorentz" style="--t:#7a3cff"><span class="tn">5</span><b>Gaya Lorentz</b><small>BIL, qvB, 2 kawat</small></a><a class="tile" href="#induksi" style="--t:#ff8a00"><span class="tn">6</span><b>Induksi EM</b><small>Faraday, Lenz, trafo</small></a><a class="tile" href="#ac" style="--t:#00a3c4"><span class="tn">7</span><b>Listrik AC</b><small>RLC, resonansi</small></a><a class="tile" href="#latihan" style="--t:#073d22"><span class="tn">★</span><b>Latihan soal</b><small>2 set × 50 soal</small></a></div>
+<div class="tiles"><a class="tile" href="#dinamis" style="--t:#2457ff"><span class="tn">1</span><b>Listrik dinamis</b><small>R, Kirchhoff, daya</small></a><a class="tile" href="#statis" style="--t:#c42b37"><span class="tn">2</span><b>Listrik statis</b><small>Coulomb, medan E</small></a><a class="tile" href="#kapasitor" style="--t:#0b7a4f"><span class="tn">3</span><b>Kapasitor</b><small>seri, paralel, energi</small></a><a class="tile" href="#magnet" style="--t:#1f2a44"><span class="tn">4</span><b>Medan magnet</b><small>kawat, solenoida</small></a><a class="tile" href="#lorentz" style="--t:#7a3cff"><span class="tn">5</span><b>Gaya Lorentz</b><small>BIL, qvB, 2 kawat</small></a><a class="tile" href="#induksi" style="--t:#b45309"><span class="tn">6</span><b>Induksi EM</b><small>Faraday, Lenz, trafo</small></a><a class="tile" href="#ac" style="--t:#0e7490"><span class="tn">7</span><b>Listrik AC</b><small>RLC, resonansi</small></a><a class="tile" href="#latihan" style="--t:#073d22"><span class="tn">★</span><b>Latihan soal</b><small>2 set × 50 soal</small></a></div>
 <div class="prog"><div class="track"><div id="pbar"></div></div><span id="ptext">0 dari 7 bab selesai</span></div>
 </div></header>
 
@@ -119,8 +127,8 @@ details>div{padding:0 16px 14px;border-top:1px dashed var(--line)}
 .ans{display:inline-block;background:var(--hi);font-weight:700;padding:2px 8px;border-radius:6px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 </style><style>
-.prog{display:flex;align-items:center;gap:12px;margin:14px 0 0}.prog .track{flex:1;height:12px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--card)}#pbar{height:100%;width:0;background:linear-gradient(90deg,#2457ff,#00a3c4);transition:width .4s}#ptext{font-weight:600;font-size:14px;white-space:nowrap}
-nav a.done::after{content:" ✓";color:#0f9d6b;font-weight:800}nav a.cur.done::after{color:inherit}
+.prog{display:flex;align-items:center;gap:12px;margin:14px 0 0}.prog .track{flex:1;height:12px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--card)}#pbar{height:100%;width:0;background:linear-gradient(90deg,#2457ff,#0e7490);transition:width .4s}#ptext{font-weight:600;font-size:14px;white-space:nowrap}
+nav a.done::after{content:" ✓";color:#0b7a4f;font-weight:800}nav a.cur.done::after{color:inherit}
 .panel{display:none}.panel.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
 .lab{border:2px solid var(--ink);border-radius:16px;background:var(--card);padding:14px;margin:16px 0;box-shadow:5px 5px 0 var(--c)}
 .lab h3{margin:0 0 10px;font-size:20px}.lab h3::before{content:"⚗ ";color:var(--c)}
@@ -129,7 +137,7 @@ nav a.done::after{content:" ✓";color:#0f9d6b;font-weight:800}nav a.cur.done::a
 .viz svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;border:1px solid var(--line);margin-bottom:8px;color:var(--ink)}
 .hint{font-size:13px;color:var(--mute);margin:2px 0 6px}
 .ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:600;margin-top:8px}.ctl label span:last-child{font-family:"JetBrains Mono",monospace;color:var(--c)}
-:root[data-theme=dark] .lab[style*="0e1a2b"],.lab[style*="0e1a2b"]{--c:light-dark(#0e1a2b,#9fb3ff)}
+
 input[type=range]{width:100%;height:34px;accent-color:var(--c);margin:0;cursor:pointer}
 input[type=range]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{flex:1 1 auto;min-height:44px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;padding:6px 10px}
@@ -143,10 +151,10 @@ input[type=range]:focus-visible{outline:3px solid var(--blue);outline-offset:2px
 .qc{background:var(--card);border:2px dashed var(--ink);border-radius:16px;padding:14px 16px;margin:20px 0}.qc h3{margin-top:0}
 .q p{margin:12px 0 8px;font-weight:600}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
 .opts button{min-height:44px;text-align:left;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
-.opts button:hover{border-color:var(--ink)}.opts button.ok{background:#0f9d6b;border-color:#0f9d6b;color:#fff}.opts button.no{background:#e5484d;border-color:#e5484d;color:#fff}
-.fb{font-size:14.5px;font-weight:500!important;margin:8px 0 0!important}.fb.good{color:var(--green)}.fb.bad{color:var(--red)}
+.opts button:hover{border-color:var(--ink)}.opts button.ok{background:#0b7a4f;border-color:#0b7a4f;color:#fff}.opts button.no{background:#c42b37;border-color:#c42b37;color:#fff}
+.fb{font-size:14.5px;font-weight:500!important;margin:8px 0 0!important}.fb.good{color:var(--green)}.fb.bad{color:light-dark(#b91c2c,#ff8a90)}
 .endbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}.endbar button{flex:1 1 220px;min-height:48px;border-radius:12px;font:700 15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;border:2px solid var(--ink);background:var(--card);color:var(--ink)}
-.donebtn.on{background:#0f9d6b;border-color:#0f9d6b;color:#fff}.nextbtn{background:var(--sg)!important;border-color:var(--sg)!important;color:var(--card)!important}
+.donebtn.on{background:#0b7a4f;border-color:#0b7a4f;color:#fff}.nextbtn{background:var(--sg)!important;border-color:var(--sg)!important;color:var(--card)!important}
 </style><style>
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
 .tile{position:relative;display:flex;flex-direction:column;gap:2px;min-height:92px;padding:12px 14px;border-radius:14px;background:var(--t);color:#fff;text-decoration:none;box-shadow:0 4px 0 color-mix(in srgb,var(--t) 60%,#000);transition:transform .15s,box-shadow .15s;border:1px solid rgba(255,255,255,.14)}
@@ -172,21 +180,21 @@ input[type=range]:focus-visible{outline:3px solid var(--blue);outline-offset:2px
 .qcard{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px;margin:10px 0;animation:up .3s ease}@keyframes up{from{opacity:0;transform:translateY(8px)}}
 .qtag{display:inline-block;background:var(--t);color:#fff;font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px}
 .qtext{font-size:17px;line-height:1.55;margin:10px 0}
-.qfig{background:#fff;border-radius:12px;border:1px solid var(--line);padding:8px;margin:10px 0;color:#0e1a2b;cursor:zoom-in;position:relative}.qfig::after{content:'ketuk untuk memperbesar';display:block;text-align:right;font-size:11.5px;color:#6b7a99;margin-top:2px}
+.qfig{background:#fff;border-radius:12px;border:1px solid var(--line);padding:8px;margin:10px 0;color:#0e1a2b;cursor:zoom-in;position:relative}.qfig::after{content:'ketuk untuk memperbesar';display:block;text-align:right;font-size:11.5px;color:#56627a;margin-top:2px}
 .qsvg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}.qimg{display:block;max-width:100%;max-height:300px;margin:0 auto}
-.qsvg .ft{font:13.5px "Plus Jakarta Sans",system-ui,sans-serif;fill:#0e1a2b}.qsvg .fw{fill:none;stroke:#0e1a2b;stroke-width:2.5}.qsvg .fr{fill:#fff;stroke:#2457ff;stroke-width:2}.qsvg .fb{stroke:#0e1a2b;stroke-width:3}.qsvg .fbg{fill:#fff}.qsvg .fc{stroke:#0f9d6b;stroke-width:4}.qsvg .fd{stroke:#6b7a99;stroke-width:1.5;fill:none;stroke-dasharray:4 4}.qsvg .fdot{fill:#0e1a2b}.qsvg .fd2{stroke:#6b7a99;stroke-width:1.2}.qsvg .fgrid{stroke:#d9e0ee;stroke-width:1}.qsvg .fx{fill:#8a96b3}.qsvg .halo{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.qsvg .ft{font:13.5px "Plus Jakarta Sans",system-ui,sans-serif;fill:#0e1a2b}.qsvg .fw{fill:none;stroke:#0e1a2b;stroke-width:2.5}.qsvg .fr{fill:#fff;stroke:#2457ff;stroke-width:2}.qsvg .fb{stroke:#0e1a2b;stroke-width:3}.qsvg .fbg{fill:#fff}.qsvg .fc{stroke:#0b7a4f;stroke-width:4}.qsvg .fd{stroke:#56627a;stroke-width:1.5;fill:none;stroke-dasharray:4 4}.qsvg .fdot{fill:#0e1a2b}.qsvg .fd2{stroke:#56627a;stroke-width:1.2}.qsvg .fgrid{stroke:#d9e0ee;stroke-width:1}.qsvg .fx{fill:#8a96b3}.qsvg .halo{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 .qopts{display:grid;gap:8px}
 .qopts button{display:flex;gap:12px;align-items:center;text-align:left;min-height:50px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,transform .12s}
 .qopts button:hover:not(:disabled){border-color:var(--ink)}.qopts button:active:not(:disabled){transform:scale(.98)}
 .qopts .ol{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--grid)}
-.qopts button.ok{background:#0f9d6b;border-color:#0f9d6b;color:#fff}.qopts button.no{background:#e5484d;border-color:#e5484d;color:#fff}.qopts button.ok .ol,.qopts button.no .ol{background:rgba(255,255,255,.25)}
+.qopts button.ok{background:#0b7a4f;border-color:#0b7a4f;color:#fff}.qopts button.no{background:#c42b37;border-color:#c42b37;color:#fff}.qopts button.ok .ol,.qopts button.no .ol{background:rgba(0,0,0,.22);color:#fff}
 .qopts button.dim{opacity:.55}.qopts button:disabled{cursor:default}
 .popin{animation:pop .4s ease}.shakein{animation:shake .4s ease}
-.qexp{margin-top:12px;background:var(--grid);border-radius:12px;padding:12px 14px;font-size:15.5px;animation:up .3s ease}.qexp .g{color:var(--green)}.qexp .r{color:var(--red)}
+.qexp{margin-top:12px;background:var(--grid);border-radius:12px;padding:12px 14px;font-size:15.5px;animation:up .3s ease}.qexp .g{color:var(--green)}.qexp .r{color:light-dark(#b91c2c,#ff8a90)}
 .qnav{display:flex;gap:10px}.qnav button,.linkbtn{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}.qnav .prim{background:var(--sg);border-color:var(--sg);color:var(--card)}.qnav button:disabled{opacity:.4}
 .linkbtn{display:block;width:100%;margin-top:10px;border-style:dashed}
 .gridwrap{margin-top:12px}.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;padding-top:10px}
-.qgrid button{min-height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}.qgrid .g{background:#0f9d6b;color:#fff;border-color:#0f9d6b}.qgrid .r{background:#e5484d;color:#fff;border-color:#e5484d}.qgrid .cur{outline:3px solid var(--blue);outline-offset:1px}
+.qgrid button{min-height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}.qgrid .g{background:#0b7a4f;color:#fff;border-color:#0b7a4f}.qgrid .r{background:#c42b37;color:#fff;border-color:#c42b37}.qgrid .cur{outline:3px solid var(--blue);outline-offset:1px}
 .score-big{display:flex;align-items:baseline;gap:6px;margin:16px 0 4px}.score-big b{font:800 72px Literata,Georgia,serif;line-height:1}.score-big span{font:700 28px Literata,Georgia,serif;color:var(--mute)}
 .verdict{font-size:17px;font-weight:600}
 .per{display:grid;gap:8px;margin:16px 0}.prow{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}.ptr{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.ptr i{display:block;height:100%;border-radius:99px;transition:width .6s}.prow b{text-align:right}
@@ -237,7 +245,7 @@ nav a{transition:background .2s,color .2s}
 <section id="dinamis" class="wrap panel">
   <span class="tag" style="background:#2457ff">Bab 1</span>
   <h2>Listrik dinamis: hambatan, Kirchhoff, daya</h2>
-<div class="lab" style="--c:#2457ff">
+<div class="lab" style="--c:light-dark(#1d4ed8,#8fb0ff)">
   <h3>Lab: rangkaian hambatan</h3>
   <div class="labgrid">
     <div class="viz"><svg id="v1" viewBox="0 0 360 215" aria-label="Simulasi rangkaian hambatan"></svg><p class="hint">Titik kuning = arus. Makin cepat, makin besar arusnya.</p></div>
@@ -263,9 +271,9 @@ nav a{transition:background .2s,color .2s}
           <text x="82" y="96" stroke="none" fill="currentColor" font-size="14" text-anchor="middle">R₁</text><text x="172" y="96" stroke="none" fill="currentColor" font-size="14" text-anchor="middle">R₂</text><text x="262" y="96" stroke="none" fill="currentColor" font-size="14" text-anchor="middle">R₃</text>
           <text x="340" y="65" stroke="none" fill="#2457ff" font-size="14" font-weight="700">Rs = R₁+R₂+R₃</text>
           <text x="10" y="134" fill="currentColor" stroke="none" font-weight="700" font-size="15">PARALEL — tegangan sama</text>
-          <path d="M20 185H80V150H110"/><path d="M110 150l6-10 8 20 8-20 8 20 8-20 6 10" stroke="#e5484d"/><path d="M154 150H184V185H240"/><path d="M80 185V215H110"/><path d="M110 215l6-10 8 20 8-20 8 20 8-20 6 10" stroke="#e5484d"/><path d="M154 215H184V185"/>
+          <path d="M20 185H80V150H110"/><path d="M110 150l6-10 8 20 8-20 8 20 8-20 6 10" stroke="#c42b37"/><path d="M154 150H184V185H240"/><path d="M80 185V215H110"/><path d="M110 215l6-10 8 20 8-20 8 20 8-20 6 10" stroke="#c42b37"/><path d="M154 215H184V185"/>
           <circle cx="80" cy="185" r="4" fill="currentColor"/><circle cx="184" cy="185" r="4" fill="currentColor"/>
-          <text x="250" y="180" stroke="none" fill="#e5484d" font-size="14" font-weight="700">1/Rp = 1/R₁+1/R₂</text>
+          <text x="250" y="180" stroke="none" fill="#c42b37" font-size="14" font-weight="700">1/Rp = 1/R₁+1/R₂</text>
           <text x="250" y="202" stroke="none" fill="currentColor" font-size="13">2 buah: Rp = R₁R₂/(R₁+R₂)</text>
         </g>
       </svg>
@@ -276,15 +284,15 @@ nav a{transition:background .2s,color .2s}
           <text x="10" y="24" fill="currentColor" stroke="none" font-weight="700" font-size="15">Jembatan Wheatstone</text>
           <path d="M40 125H70"/><path d="M350 125H380"/>
           <path d="M70 125L210 50L350 125L210 200Z"/>
-          <path d="M210 50V200" stroke="#e5484d" stroke-dasharray="6 5"/>
+          <path d="M210 50V200" stroke="#c42b37" stroke-dasharray="6 5"/>
           <circle cx="70" cy="125" r="5" fill="currentColor"/><circle cx="350" cy="125" r="5" fill="currentColor"/><circle cx="210" cy="50" r="5" fill="currentColor"/><circle cx="210" cy="200" r="5" fill="currentColor"/>
         </g>
         <g font-size="15" font-weight="700" fill="#2457ff">
           <text x="110" y="76">R₁</text><text x="290" y="76">R₂</text><text x="110" y="186">R₃</text><text x="290" y="186">R₄</text>
-          <text x="218" y="130" fill="#e5484d">R₅</text>
+          <text x="218" y="130" fill="#c42b37">R₅</text>
           <text x="30" y="120" fill="currentColor" style="fill:var(--ink)">A</text><text x="384" y="120" style="fill:var(--ink)">B</text>
         </g>
-        <text x="210" y="226" text-anchor="middle" font-size="13.5" style="fill:var(--ink)">Seimbang jika <tspan font-weight="700" fill="#e5484d">R₁·R₄ = R₂·R₃</tspan> (kali silang) → R₅ diabaikan</text>
+        <text x="210" y="226" text-anchor="middle" font-size="13.5" style="fill:var(--ink)">Seimbang jika <tspan font-weight="700" fill="#c42b37">R₁·R₄ = R₂·R₃</tspan> (kali silang) → R₅ diabaikan</text>
       </svg>
     </div>
   </div>
@@ -307,7 +315,7 @@ nav a{transition:background .2s,color .2s}
       </g>
       <g font-size="14" style="fill:var(--ink)">
         <text x="282" y="40" text-anchor="middle" font-weight="700">R₁</text><text x="308" y="232" text-anchor="middle" font-weight="700">R₂</text>
-        <text x="136" y="180" fill="#e5484d" font-weight="700">+</text><text x="102" y="180" font-weight="700">−</text><text x="90" y="240">ε (garis panjang = +)</text>
+        <text x="136" y="180" fill="#c42b37" font-weight="700">+</text><text x="102" y="180" font-weight="700">−</text><text x="90" y="240">ε (garis panjang = +)</text>
         <text x="245" y="125" fill="#2457ff" font-weight="700">loop</text>
       </g>
       <g font-size="13.5" style="fill:var(--ink)">
@@ -331,9 +339,9 @@ nav a{transition:background .2s,color .2s}
   <details><summary>Contoh: 4 lampu 10 W (10 jam), TV 100 W (5 jam), setrika 300 W (2 jam), 30 hari</summary><div><ol class="steps"><li>Lampu: $4\times10\u{W}\times10\u{jam}=400\u{Wh}$</li><li>TV: $100\times5=500\u{Wh}$; setrika: $300\times2=600\u{Wh}$</li><li>Per hari: $400+500+600=1500\u{Wh}=1,5\u{kWh}$</li><li>Sebulan: $1,5\times30=45\u{kWh}$</li></ol><div class="final">Jawaban: <b>45 kWh</b></div></div></details>
 <div class="qc" data-b="dinamis"></div><div class="endbar"><button class="donebtn" data-b="dinamis">Tandai bab ini selesai</button><button class="nextbtn" data-to="statis">Lanjut: Listrik statis →</button></div></section>
 <section id="statis" class="wrap panel">
-  <span class="tag" style="background:#e5484d">Bab 2</span>
+  <span class="tag" style="background:#c42b37">Bab 2</span>
   <h2>Listrik statis: gaya Coulomb dan medan listrik</h2>
-<div class="lab" style="--c:#e5484d">
+<div class="lab" style="--c:light-dark(#c42b37,#ff8a90)">
   <h3>Lab: gaya Coulomb &amp; titik medan nol</h3>
   <div class="labgrid">
     <div class="viz"><svg id="v2" viewBox="0 0 360 170" aria-label="Simulasi dua muatan"></svg><p class="hint">Titik kuning = tempat medan listrik bernilai nol.</p></div>
@@ -350,24 +358,24 @@ nav a{transition:background .2s,color .2s}
 
   <div class="fig2 wide">
     <svg viewBox="0 0 680 270" aria-label="Gaya Coulomb dan titik medan nol">
-      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e5484d"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2457ff"/></marker></defs>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c42b37"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2457ff"/></marker></defs>
       <text x="14" y="24" font-weight="700" font-size="15" style="fill:var(--ink)">Sejenis tolak-menolak, tak sejenis tarik-menarik</text>
       <g font-weight="800" font-size="20" text-anchor="middle" fill="#fff">
-        <circle cx="120" cy="70" r="20" fill="#e5484d"/><text x="120" y="77">+</text>
-        <circle cx="260" cy="70" r="20" fill="#e5484d"/><text x="260" y="77">+</text>
-        <circle cx="420" cy="70" r="20" fill="#e5484d"/><text x="420" y="77">+</text>
+        <circle cx="120" cy="70" r="20" fill="#c42b37"/><text x="120" y="77">+</text>
+        <circle cx="260" cy="70" r="20" fill="#c42b37"/><text x="260" y="77">+</text>
+        <circle cx="420" cy="70" r="20" fill="#c42b37"/><text x="420" y="77">+</text>
         <circle cx="560" cy="70" r="20" fill="#2457ff"/><text x="560" y="76">−</text>
       </g>
-      <g stroke-width="3"><path d="M96 70H52" stroke="#e5484d" marker-end="url(#ar)"/><path d="M284 70H328" stroke="#e5484d" marker-end="url(#ar)"/><path d="M444 70H486" stroke="#e5484d" marker-end="url(#ar)"/><path d="M536 70H494" stroke="#2457ff" marker-end="url(#ab)"/></g>
+      <g stroke-width="3"><path d="M96 70H52" stroke="#c42b37" marker-end="url(#ar)"/><path d="M284 70H328" stroke="#c42b37" marker-end="url(#ar)"/><path d="M444 70H486" stroke="#c42b37" marker-end="url(#ar)"/><path d="M536 70H494" stroke="#2457ff" marker-end="url(#ab)"/></g>
       <line x1="14" y1="112" x2="666" y2="112" style="stroke:var(--line)" stroke-width="1.5"/>
       <text x="14" y="140" font-weight="700" font-size="15" style="fill:var(--ink)">Titik medan listrik NOL</text>
       <g font-weight="800" font-size="16" text-anchor="middle" fill="#fff">
-        <circle cx="120" cy="200" r="20" fill="#e5484d"/><text x="120" y="206">+4</text>
-        <circle cx="420" cy="200" r="24" fill="#e5484d"/><text x="420" y="206">+9</text>
+        <circle cx="120" cy="200" r="20" fill="#c42b37"/><text x="120" y="206">+4</text>
+        <circle cx="420" cy="200" r="24" fill="#c42b37"/><text x="420" y="206">+9</text>
       </g>
       <path d="M140 200H396" style="stroke:var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>
       <circle cx="240" cy="200" r="7" fill="#ffcc00" stroke="#0e1a2b" stroke-width="2"/>
-      <g stroke-width="3"><path d="M248 186H290" stroke="#e5484d" marker-end="url(#ar)"/><path d="M232 186H190" stroke="#e5484d" marker-end="url(#ar)"/></g>
+      <g stroke-width="3"><path d="M248 186H290" stroke="#c42b37" marker-end="url(#ar)"/><path d="M232 186H190" stroke="#c42b37" marker-end="url(#ar)"/></g>
       <g font-size="13.5" style="fill:var(--ink)" text-anchor="middle"><text x="180" y="236">x = 4 cm</text><text x="330" y="236">6 cm</text><text x="240" y="258" font-weight="700">√4 : √9 = 2 : 3 → dekat muatan kecil</text></g>
       <g font-size="13.5" style="fill:var(--ink)"><text x="470" y="168" font-weight="700">Sejenis → di ANTARA</text><text x="470" y="190">Tak sejenis → di LUAR,</text><text x="470" y="210">dekat muatan yang kecil</text><text x="470" y="236" fill="#2457ff" font-weight="700">x/(d−x) = √q₁/√q₂</text></g>
     </svg>
@@ -383,11 +391,11 @@ nav a{transition:background .2s,color .2s}
     <div class="fig2">
       <svg viewBox="0 0 320 260" aria-label="Medan di sudut segitiga sama sisi">
         <path d="M160 80L70 224H250Z" fill="none" style="stroke:var(--ink)" stroke-width="2"/>
-        <g fill="#e5484d"><circle cx="160" cy="80" r="13"/><circle cx="70" cy="224" r="13"/><circle cx="250" cy="224" r="13"/></g>
+        <g fill="#c42b37"><circle cx="160" cy="80" r="13"/><circle cx="70" cy="224" r="13"/><circle cx="250" cy="224" r="13"/></g>
         <g fill="#fff" font-weight="800" text-anchor="middle" font-size="16"><text x="160" y="86">+</text><text x="70" y="230">+</text><text x="250" y="230">+</text></g>
-        <g stroke-width="3"><path d="M168 66L194 24" stroke="#e5484d" marker-end="url(#ar)"/><path d="M152 66L126 24" stroke="#e5484d" marker-end="url(#ar)"/><path d="M160 64V14" stroke="#2457ff" stroke-width="3.5" marker-end="url(#ak)"/></g>
-        <text x="200" y="40" font-size="13" font-weight="700" fill="#e5484d">E</text><text x="108" y="40" font-size="13" font-weight="700" fill="#e5484d">E</text><text x="168" y="22" font-size="13" font-weight="700" fill="#2457ff">E√3</text>
-        <text x="160" y="254" text-anchor="middle" font-size="13.5" style="fill:var(--ink)">Dua medan E, sudut 60° → <tspan font-weight="700" fill="#e5484d">kq√3/a²</tspan></text>
+        <g stroke-width="3"><path d="M168 66L194 24" stroke="#c42b37" marker-end="url(#ar)"/><path d="M152 66L126 24" stroke="#c42b37" marker-end="url(#ar)"/><path d="M160 64V14" stroke="#2457ff" stroke-width="3.5" marker-end="url(#ak)"/></g>
+        <text x="200" y="40" font-size="13" font-weight="700" fill="#c42b37">E</text><text x="108" y="40" font-size="13" font-weight="700" fill="#c42b37">E</text><text x="168" y="22" font-size="13" font-weight="700" fill="#2457ff">E√3</text>
+        <text x="160" y="254" text-anchor="middle" font-size="13.5" style="fill:var(--ink)">Dua medan E, sudut 60° → <tspan font-weight="700" fill="#c42b37">kq√3/a²</tspan></text>
       </svg>
     </div>
     <div class="fig2">
@@ -395,13 +403,13 @@ nav a{transition:background .2s,color .2s}
         <rect x="70" y="40" width="180" height="160" fill="none" style="stroke:var(--ink)" stroke-width="2"/>
         <path d="M70 40L250 200M250 40L70 200" style="stroke:var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/>
         <g text-anchor="middle" font-weight="800" fill="#fff" font-size="15">
-          <circle cx="70" cy="40" r="13" fill="#e5484d"/><text x="70" y="45">+</text>
-          <circle cx="250" cy="40" r="13" fill="#e5484d"/><text x="250" y="45">+</text>
+          <circle cx="70" cy="40" r="13" fill="#c42b37"/><text x="70" y="45">+</text>
+          <circle cx="250" cy="40" r="13" fill="#c42b37"/><text x="250" y="45">+</text>
           <circle cx="250" cy="200" r="13" fill="#2457ff"/><text x="250" y="205">−</text>
           <circle cx="70" cy="200" r="13" fill="#2457ff"/><text x="70" y="205">−</text>
         </g>
         <circle cx="160" cy="120" r="5" style="fill:var(--ink)"/>
-        <g stroke-width="3"><path d="M164 124L206 160" stroke="#e5484d" marker-end="url(#ar)"/><path d="M156 124L114 160" stroke="#2457ff" marker-end="url(#ab)"/></g>
+        <g stroke-width="3"><path d="M164 124L206 160" stroke="#c42b37" marker-end="url(#ar)"/><path d="M156 124L114 160" stroke="#2457ff" marker-end="url(#ab)"/></g>
         <text x="160" y="230" text-anchor="middle" font-size="13.5" style="fill:var(--ink)">+ + di atas, − − di bawah → <tspan font-weight="700" fill="#2457ff">E = 4√2·kq/a²</tspan></text>
       </svg>
     </div>
@@ -417,9 +425,9 @@ nav a{transition:background .2s,color .2s}
   <details><summary>Contoh: q₁ = +4 µC, q₂ = −16 µC, jarak 6 cm. Di mana gaya pada q₃ nol?</summary><div><ol class="steps"><li>Tak sejenis → titik nol di luar, dekat muatan kecil ($q_1$)</li><li>$\dfrac{\sqrt4}{x}=\dfrac{\sqrt{16}}{x+6}\;\Rightarrow\;\dfrac2x=\dfrac4{x+6}$</li><li>$2x+12=4x\;\Rightarrow\;x=6\u{cm}$</li></ol><div class="final">Jawaban: <b>6 cm di kiri $q_1$</b></div></div></details>
 <div class="qc" data-b="statis"></div><div class="endbar"><button class="donebtn" data-b="statis">Tandai bab ini selesai</button><button class="nextbtn" data-to="kapasitor">Lanjut: Kapasitor →</button></div></section>
 <section id="kapasitor" class="wrap panel">
-  <span class="tag" style="background:#0f9d6b">Bab 3</span>
+  <span class="tag" style="background:#0b7a4f">Bab 3</span>
   <h2>Kapasitor: kebalikan dari aturan hambatan</h2>
-<div class="lab" style="--c:#0f9d6b">
+<div class="lab" style="--c:light-dark(#0b7a4f,#5fd3a0)">
   <h3>Lab: kapasitor seri &amp; paralel</h3>
   <div class="labgrid">
     <div class="viz"><svg id="v3" viewBox="0 0 360 190" aria-label="Simulasi kapasitor"></svg><p class="hint">Ukuran keping ∝ C, jumlah tanda + ∝ muatan Q.</p></div>
@@ -440,17 +448,17 @@ nav a{transition:background .2s,color .2s}
       <g style="color:var(--ink)" stroke="currentColor" stroke-width="2.5" fill="none">
         <text x="14" y="26" fill="currentColor" stroke="none" font-weight="700" font-size="15">SERI → Q sama</text>
         <path d="M20 70H70M70 50V90M82 50V90M82 70H140M140 50V90M152 50V90M152 70H200" />
-        <text x="14" y="124" fill="#0f9d6b" stroke="none" font-weight="700" font-size="14">1/Cs = 1/C₁ + 1/C₂</text>
+        <text x="14" y="124" fill="#0b7a4f" stroke="none" font-weight="700" font-size="14">1/Cs = 1/C₁ + 1/C₂</text>
         <text x="14" y="146" fill="currentColor" stroke="none" font-size="13">V terbagi: V ∝ 1/C</text>
         <text x="240" y="26" fill="currentColor" stroke="none" font-weight="700" font-size="15">PARALEL → V sama</text>
         <path d="M240 75H270V50H300M300 34V66M312 34V66M312 50H342V100H312M312 84V116M300 84V116M300 100H270V75"/>
         <path d="M342 75H380"/>
-        <text x="240" y="146" fill="#0f9d6b" stroke="none" font-weight="700" font-size="14">Cp = C₁ + C₂</text>
+        <text x="240" y="146" fill="#0b7a4f" stroke="none" font-weight="700" font-size="14">Cp = C₁ + C₂</text>
         <text x="440" y="26" fill="currentColor" stroke="none" font-weight="700" font-size="15">Keping sejajar</text>
-        <rect x="460" y="50" width="16" height="120" fill="#e5484d" stroke="none"/><rect x="560" y="50" width="16" height="120" fill="#2457ff" stroke="none"/>
-        <rect x="476" y="50" width="84" height="120" fill="#0f9d6b" fill-opacity=".15" stroke="none"/>
+        <rect x="460" y="50" width="16" height="120" fill="#c42b37" stroke="none"/><rect x="560" y="50" width="16" height="120" fill="#2457ff" stroke="none"/>
+        <rect x="476" y="50" width="84" height="120" fill="#0b7a4f" fill-opacity=".15" stroke="none"/>
         <path d="M476 190H560" stroke-width="1.5"/><text x="518" y="210" fill="currentColor" stroke="none" font-size="14" text-anchor="middle">d</text>
-        <text x="518" y="115" fill="#0f9d6b" stroke="none" font-size="14" text-anchor="middle" font-weight="700">εr</text>
+        <text x="518" y="115" fill="#0b7a4f" stroke="none" font-size="14" text-anchor="middle" font-weight="700">εr</text>
         <text x="596" y="90" fill="currentColor" stroke="none" font-size="14" font-weight="700">C = εr·ε₀·A/d</text>
         <text x="596" y="114" fill="currentColor" stroke="none" font-size="13">A naik → C naik</text>
         <text x="596" y="134" fill="currentColor" stroke="none" font-size="13">d naik → C turun</text>
@@ -475,7 +483,7 @@ nav a{transition:background .2s,color .2s}
 <section id="magnet" class="wrap panel">
   <span class="tag" style="background:#0e1a2b">Bab 4</span>
   <h2>Medan magnet: kaidah tangan kanan menggenggam</h2>
-<div class="lab" style="--c:#0e1a2b">
+<div class="lab" style="--c:light-dark(#13201a,#cfe0d6)">
   <h3>Lab: kalkulator medan magnet</h3>
   <div class="labgrid">
     <div class="viz"><svg id="v4" viewBox="0 0 360 200" aria-label="Simulasi medan magnet"></svg></div>
@@ -497,21 +505,21 @@ nav a{transition:background .2s,color .2s}
       <defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2457ff"/></marker></defs>
       <g font-size="15" font-weight="700" style="fill:var(--ink)"><text x="20" y="26">Kawat lurus</text><text x="250" y="26">Kawat melingkar</text><text x="480" y="26">Solenoida</text></g>
       <!-- straight wire -->
-      <path d="M100 250V50" stroke="#ff8a00" stroke-width="5"/><path d="M100 70l-8 14h16z" fill="#ff8a00"/>
+      <path d="M100 250V50" stroke="#b45309" stroke-width="5"/><path d="M100 70l-8 14h16z" fill="#b45309"/>
       <ellipse cx="100" cy="150" rx="60" ry="18" fill="none" stroke="#2457ff" stroke-width="2.5"/>
       <ellipse cx="100" cy="150" rx="34" ry="10" fill="none" stroke="#2457ff" stroke-width="2"/>
       <path d="M140 164L156 158" stroke="#2457ff" stroke-width="2.5" marker-end="url(#ak)"/>
-      <text x="112" y="66" font-size="14" fill="#ff8a00" font-weight="700">I</text>
+      <text x="112" y="66" font-size="14" fill="#b45309" font-weight="700">I</text>
       <text x="100" y="200" text-anchor="middle" font-size="13.5" style="fill:var(--ink)">jempol = arus</text><text x="100" y="218" text-anchor="middle" font-size="13.5" style="fill:var(--ink)">4 jari = arah B</text>
       <text x="100" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="#2457ff">B = µ₀I / 2πa</text>
       <!-- loop -->
-      <circle cx="330" cy="130" r="58" fill="none" stroke="#ff8a00" stroke-width="5"/>
-      <path d="M380 100l8 -10 4 14z" fill="#ff8a00"/>
+      <circle cx="330" cy="130" r="58" fill="none" stroke="#b45309" stroke-width="5"/>
+      <path d="M380 100l8 -10 4 14z" fill="#b45309"/>
       <circle cx="330" cy="130" r="12" fill="none" stroke="#2457ff" stroke-width="2.5"/><circle cx="330" cy="130" r="3.5" fill="#2457ff"/>
       <text x="330" y="216" text-anchor="middle" font-size="13.5" style="fill:var(--ink)">berlawanan jarum jam → keluar ⊙</text>
       <text x="330" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="#2457ff">B = µ₀NI / 2a</text>
       <!-- solenoid -->
-      <g fill="none" stroke="#ff8a00" stroke-width="3.5">
+      <g fill="none" stroke="#b45309" stroke-width="3.5">
         <ellipse cx="510" cy="130" rx="10" ry="40"/><ellipse cx="540" cy="130" rx="10" ry="40"/><ellipse cx="570" cy="130" rx="10" ry="40"/><ellipse cx="600" cy="130" rx="10" ry="40"/><ellipse cx="630" cy="130" rx="10" ry="40"/>
       </g>
       <path d="M480 130H670" stroke="#2457ff" stroke-width="2.5" marker-end="url(#ak)"/>
@@ -545,7 +553,7 @@ nav a{transition:background .2s,color .2s}
 <section id="lorentz" class="wrap panel">
   <span class="tag" style="background:#7a3cff">Bab 5</span>
   <h2>Gaya Lorentz: kaidah tangan kanan terbuka</h2>
-<div class="lab" style="--c:#7a3cff">
+<div class="lab" style="--c:light-dark(#6d28d9,#c4a6ff)">
   <h3>Lab: partikel bermuatan dalam medan magnet</h3>
   <div class="labgrid">
     <div class="viz"><svg id="v5" viewBox="0 0 360 220" aria-label="Simulasi lintasan partikel"></svg><p class="hint">Medan B masuk bidang (⊗). Lihat arah putarnya saat partikel diganti.</p></div>
@@ -565,17 +573,17 @@ nav a{transition:background .2s,color .2s}
       <svg viewBox="0 0 340 260" aria-label="Kaidah tangan kanan untuk gaya Lorentz">
         <rect x="70" y="70" width="150" height="110" rx="20" fill="#7a3cff" fill-opacity=".12" stroke="#7a3cff" stroke-width="2" transform="skewX(-12)"/>
         <text x="196" y="96" text-anchor="middle" font-size="13" fill="#7a3cff" font-weight="700">telapak kanan</text>
-        <path d="M120 150V40" stroke="#ff8a00" stroke-width="4.5" marker-end="url(#mO)"/>
+        <path d="M120 150V40" stroke="#b45309" stroke-width="4.5" marker-end="url(#mO)"/>
         <path d="M120 150H300" stroke="#2457ff" stroke-width="4.5" marker-end="url(#ak)"/>
-        <path d="M120 150L60 220" stroke="#e5484d" stroke-width="4.5" marker-end="url(#ar)"/>
-        <g font-size="14" font-weight="700"><text x="130" y="44" fill="#ff8a00">jempol = I atau v</text><text x="230" y="172" fill="#2457ff">4 jari = B</text><text x="74" y="240" fill="#e5484d">dorongan telapak = F</text></g>
+        <path d="M120 150L60 220" stroke="#c42b37" stroke-width="4.5" marker-end="url(#ar)"/>
+        <g font-size="14" font-weight="700"><text x="130" y="44" fill="#b45309">jempol = I atau v</text><text x="230" y="172" fill="#2457ff">4 jari = B</text><text x="74" y="240" fill="#c42b37">dorongan telapak = F</text></g>
         <text x="330" y="70" text-anchor="end" font-size="12.5" style="fill:var(--ink)">muatan −: F dibalik</text>
       </svg>
     </div>
     <div class="fig2">
       <svg viewBox="0 0 340 260" aria-label="Dua kawat sejajar">
-        <g stroke-width="5"><path d="M60 40V200" stroke="#ff8a00"/><path d="M140 40V200" stroke="#ff8a00"/><path d="M220 40V200" stroke="#ff8a00"/><path d="M300 40V200" stroke="#ff8a00"/></g>
-        <g fill="#ff8a00"><path d="M60 46l-8 14h16z"/><path d="M140 46l-8 14h16z"/><path d="M220 46l-8 14h16z"/><path d="M300 194l-8 -14h16z"/></g>
+        <g stroke-width="5"><path d="M60 40V200" stroke="#b45309"/><path d="M140 40V200" stroke="#b45309"/><path d="M220 40V200" stroke="#b45309"/><path d="M300 40V200" stroke="#b45309"/></g>
+        <g fill="#b45309"><path d="M60 46l-8 14h16z"/><path d="M140 46l-8 14h16z"/><path d="M220 46l-8 14h16z"/><path d="M300 194l-8 -14h16z"/></g>
         <g stroke-width="3"><path d="M66 120H92" stroke="#7a3cff" marker-end="url(#mP)"/><path d="M134 120H108" stroke="#7a3cff" marker-end="url(#mP)"/><path d="M214 120H186" stroke="#7a3cff" marker-end="url(#mP)"/><path d="M306 120H332" stroke="#7a3cff" marker-end="url(#mP)"/></g>
         <g font-size="14" font-weight="700" text-anchor="middle" style="fill:var(--ink)"><text x="100" y="226">searah → tarik</text><text x="260" y="226">berlawanan → tolak</text></g>
         <text x="170" y="254" text-anchor="middle" font-size="14" font-weight="700" fill="#7a3cff">F/L = µ₀I₁I₂ / 2πa</text>
@@ -599,9 +607,9 @@ nav a{transition:background .2s,color .2s}
   <details><summary>Contoh: kawat B di antara A (2 A, jarak 2 cm) dan C (4 A, jarak 4 cm), I_B = 3 A, semua searah</summary><div><ol class="steps"><li>$F_{AB}=\dfrac{2\times10^{-7}\times2\times3}{0,02}=6\times10^{-5}\u{N/m}$ (ke kiri, tarik)</li><li>$F_{CB}=\dfrac{2\times10^{-7}\times4\times3}{0,04}=6\times10^{-5}\u{N/m}$ (ke kanan)</li><li>Sama besar dan berlawanan arah → resultan 0</li><li>Kunci bank soal menulis $3\times10^{-5}\u{N/m}$; tanyakan ke guru kalau soal ini keluar</li></ol><div class="final">Jawaban: <b>$0\u{N/m}$</b></div></div></details>
 <div class="qc" data-b="lorentz"></div><div class="endbar"><button class="donebtn" data-b="lorentz">Tandai bab ini selesai</button><button class="nextbtn" data-to="induksi">Lanjut: Induksi EM →</button></div></section>
 <section id="induksi" class="wrap panel">
-  <span class="tag" style="background:#ff8a00">Bab 6</span>
+  <span class="tag" style="background:#b45309">Bab 6</span>
   <h2>Induksi elektromagnetik: perubahan fluks memicu GGL</h2>
-<div class="lab" style="--c:#ff8a00">
+<div class="lab" style="--c:light-dark(#a14a06,#ffb066)">
   <h3>Lab: hukum Lenz</h3>
   <div class="labgrid">
     <div class="viz"><svg id="v6" viewBox="0 0 360 180" aria-label="Simulasi magnet dan kumparan"></svg></div>
@@ -613,7 +621,7 @@ nav a{transition:background .2s,color .2s}
     </div>
   </div>
 </div>
-<div class="lab" style="--c:#ff8a00">
+<div class="lab" style="--c:light-dark(#a14a06,#ffb066)">
   <h3>Lab: GGL Faraday &amp; transformator</h3>
   <div class="labgrid">
     <div class="ctl">
@@ -641,8 +649,8 @@ nav a{transition:background .2s,color .2s}
     <div class="fig2">
       <svg viewBox="0 0 340 250" aria-label="Fluks magnetik dan sudut normal">
         <defs><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>
-        <path d="M60 170L200 200L280 140L140 110Z" fill="#ff8a00" fill-opacity=".2" stroke="#ff8a00" stroke-width="2.5"/>
-        <path d="M170 155V40" stroke="#6b7a99" stroke-width="3" marker-end="url(#mK)"/>
+        <path d="M60 170L200 200L280 140L140 110Z" fill="#b45309" fill-opacity=".2" stroke="#b45309" stroke-width="2.5"/>
+        <path d="M170 155V40" stroke="#56627a" stroke-width="3" marker-end="url(#mK)"/>
         <path d="M170 155L270 70" stroke="#2457ff" stroke-width="3" marker-end="url(#ak)"/>
         <path d="M170 110A45 45 0 0 1 204 126" fill="none" style="stroke:var(--ink)" stroke-width="1.5"/>
         <g font-size="14" font-weight="700"><text x="176" y="44" style="fill:var(--ink)">n (normal)</text><text x="272" y="66" fill="#2457ff">B</text><text x="196" y="104" style="fill:var(--ink)">θ</text></g>
@@ -653,10 +661,10 @@ nav a{transition:background .2s,color .2s}
       <svg viewBox="0 0 340 250" aria-label="Batang konduktor bergerak dalam medan magnet">
         <g style="fill:var(--ink)" font-size="16" opacity=".55"><text x="40" y="50">×</text><text x="100" y="50">×</text><text x="160" y="50">×</text><text x="220" y="50">×</text><text x="280" y="50">×</text><text x="40" y="120">×</text><text x="100" y="120">×</text><text x="220" y="120">×</text><text x="280" y="120">×</text><text x="40" y="190">×</text><text x="100" y="190">×</text><text x="160" y="190">×</text><text x="220" y="190">×</text><text x="280" y="190">×</text></g>
         <path d="M30 30H200M30 200H200M30 30V200" style="stroke:var(--ink)" stroke-width="2.5" fill="none"/>
-        <rect x="190" y="22" width="14" height="186" fill="#ff8a00"/>
+        <rect x="190" y="22" width="14" height="186" fill="#b45309"/>
         <path d="M212 115H270" stroke="#7a3cff" stroke-width="3.5" marker-end="url(#mP)"/>
-        <path d="M180 170V70" stroke="#e5484d" stroke-width="3" marker-end="url(#ar)"/>
-        <g font-size="14" font-weight="700"><text x="232" y="106" fill="#7a3cff">v</text><text x="132" y="100" fill="#e5484d">I ind</text><text x="210" y="20" style="fill:var(--ink)">Q</text><text x="210" y="222" style="fill:var(--ink)">P</text></g>
+        <path d="M180 170V70" stroke="#c42b37" stroke-width="3" marker-end="url(#ar)"/>
+        <g font-size="14" font-weight="700"><text x="232" y="106" fill="#7a3cff">v</text><text x="132" y="100" fill="#c42b37">I ind</text><text x="210" y="20" style="fill:var(--ink)">Q</text><text x="210" y="222" style="fill:var(--ink)">P</text></g>
         <text x="170" y="242" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">ε = B·L·v, &nbsp; I = ε/R</text>
       </svg>
     </div>
@@ -673,9 +681,9 @@ nav a{transition:background .2s,color .2s}
     <svg viewBox="0 0 660 230" aria-label="Transformator">
       <rect x="230" y="30" width="200" height="170" rx="6" fill="none" style="stroke:var(--ink)" stroke-width="14" opacity=".8"/>
       <g fill="none" stroke="#2457ff" stroke-width="3.5"><path d="M218 60h24M218 80h24M218 100h24M218 120h24M218 140h24M218 160h24M218 180h24"/></g>
-      <g fill="none" stroke="#e5484d" stroke-width="3.5"><path d="M418 70h24M418 95h24M418 120h24M418 145h24M418 170h24"/></g>
-      <path d="M218 60H120M218 180H120" stroke="#2457ff" stroke-width="2.5"/><path d="M442 70H540M442 170H540" stroke="#e5484d" stroke-width="2.5"/>
-      <g font-size="15" font-weight="700"><text x="40" y="115" fill="#2457ff">Primer</text><text x="40" y="136" fill="#2457ff" font-size="13">Np, Vp, Ip</text><text x="556" y="115" fill="#e5484d">Sekunder</text><text x="556" y="136" fill="#e5484d" font-size="13">Ns, Vs, Is</text></g>
+      <g fill="none" stroke="#c42b37" stroke-width="3.5"><path d="M418 70h24M418 95h24M418 120h24M418 145h24M418 170h24"/></g>
+      <path d="M218 60H120M218 180H120" stroke="#2457ff" stroke-width="2.5"/><path d="M442 70H540M442 170H540" stroke="#c42b37" stroke-width="2.5"/>
+      <g font-size="15" font-weight="700"><text x="40" y="115" fill="#2457ff">Primer</text><text x="40" y="136" fill="#2457ff" font-size="13">Np, Vp, Ip</text><text x="556" y="115" fill="#c42b37">Sekunder</text><text x="556" y="136" fill="#c42b37" font-size="13">Ns, Vs, Is</text></g>
       <text x="330" y="222" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">Vp/Vs = Np/Ns &nbsp;·&nbsp; ideal: Vp·Ip = Vs·Is &nbsp;·&nbsp; η = Ps/Pp × 100%</text>
     </svg>
   </div>
@@ -691,9 +699,9 @@ nav a{transition:background .2s,color .2s}
   <details><summary>Contoh: trafo η = 80%, Vp = 200 V, Ip = 2 A, Vs = 40 V</summary><div><ol class="steps"><li>$P_p=V_pI_p=200\times2=400\u{W}$</li><li>$P_s=\eta\,P_p=0,8\times400=320\u{W}$</li><li>$I_s=\dfrac{P_s}{V_s}=\dfrac{320}{40}=8\u{A}$</li></ol><div class="final">Jawaban: <b>8 A</b></div></div></details>
 <div class="qc" data-b="induksi"></div><div class="endbar"><button class="donebtn" data-b="induksi">Tandai bab ini selesai</button><button class="nextbtn" data-to="ac">Lanjut: Listrik AC →</button></div></section>
 <section id="ac" class="wrap panel">
-  <span class="tag" style="background:#00a3c4">Bab 7</span>
+  <span class="tag" style="background:#0e7490">Bab 7</span>
   <h2>Listrik arus bolak-balik dan rangkaian RLC</h2>
-<div class="lab" style="--c:#00a3c4">
+<div class="lab" style="--c:light-dark(#0e7490,#67d4ea)">
   <h3>Lab: rangkaian seri RLC</h3>
   <div class="labgrid">
     <div class="viz">
@@ -717,12 +725,12 @@ nav a{transition:background .2s,color .2s}
   <div class="fig2 wide">
     <svg viewBox="0 0 680 250" aria-label="Gelombang sinus tegangan AC">
       <path d="M40 125H660" style="stroke:var(--ink)" stroke-width="1.5"/><path d="M40 20V230" style="stroke:var(--ink)" stroke-width="1.5"/>
-      <path id="sw" fill="none" stroke="#00a3c4" stroke-width="4"/>
-      <path d="M40 45H600" stroke="#e5484d" stroke-dasharray="5 5" stroke-width="1.5"/>
-      <path d="M40 125V45" stroke="#e5484d" stroke-width="3"/>
+      <path id="sw" fill="none" stroke="#0e7490" stroke-width="4"/>
+      <path d="M40 45H600" stroke="#c42b37" stroke-dasharray="5 5" stroke-width="1.5"/>
+      <path d="M40 125V45" stroke="#c42b37" stroke-width="3"/>
       <path d="M620 45V205" stroke="#7a3cff" stroke-width="3"/><path d="M612 45h16M612 205h16" stroke="#7a3cff" stroke-width="3"/>
-      <path d="M40 240H340" stroke="#0f9d6b" stroke-width="3"/><path d="M40 234v12M340 234v12" stroke="#0f9d6b" stroke-width="3"/>
-      <g font-size="14" font-weight="700"><text x="48" y="90" fill="#e5484d">Vm</text><text x="584" y="132" fill="#7a3cff">Vpp = 2Vm</text><text x="350" y="245" fill="#0f9d6b">T (1 gelombang)</text></g>
+      <path d="M40 240H340" stroke="#0b7a4f" stroke-width="3"/><path d="M40 234v12M340 234v12" stroke="#0b7a4f" stroke-width="3"/>
+      <g font-size="14" font-weight="700"><text x="48" y="90" fill="#c42b37">Vm</text><text x="584" y="132" fill="#7a3cff">Vpp = 2Vm</text><text x="350" y="245" fill="#0b7a4f">T (1 gelombang)</text></g>
       <text x="420" y="30" font-size="14" font-weight="700" style="fill:var(--ink)">V = Vm sin(ωt), &nbsp;Veff = Vm/√2</text>
     </svg>
   </div>
@@ -737,11 +745,11 @@ nav a{transition:background .2s,color .2s}
     <div class="fig2">
       <svg viewBox="0 0 340 260" aria-label="Diagram fasor segitiga impedansi">
         <defs><marker id="ac2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>
-        <path d="M50 200H230" stroke="#6b7a99" stroke-width="3.5" marker-end="url(#mK)"/>
-        <path d="M230 200V60" stroke="#ff8a00" stroke-width="3.5" marker-end="url(#mO)"/>
-        <path d="M50 200L228 62" stroke="#00a3c4" stroke-width="4" marker-end="url(#mC)"/>
+        <path d="M50 200H230" stroke="#56627a" stroke-width="3.5" marker-end="url(#mK)"/>
+        <path d="M230 200V60" stroke="#b45309" stroke-width="3.5" marker-end="url(#mO)"/>
+        <path d="M50 200L228 62" stroke="#0e7490" stroke-width="4" marker-end="url(#mC)"/>
         <path d="M100 200A50 50 0 0 0 92 168" fill="none" style="stroke:var(--ink)" stroke-width="1.5"/>
-        <g font-size="14" font-weight="700"><text x="120" y="222" style="fill:var(--ink)">R (VR)</text><text x="240" y="135" fill="#ff8a00">XL − XC</text><text x="90" y="110" fill="#00a3c4">Z (V)</text><text x="106" y="190" style="fill:var(--ink)">θ</text></g>
+        <g font-size="14" font-weight="700"><text x="120" y="222" style="fill:var(--ink)">R (VR)</text><text x="240" y="135" fill="#b45309">XL − XC</text><text x="90" y="110" fill="#0e7490">Z (V)</text><text x="106" y="190" style="fill:var(--ink)">θ</text></g>
         <text x="170" y="250" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">Z = √(R² + (XL − XC)²)</text>
       </svg>
     </div>
@@ -758,10 +766,10 @@ nav a{transition:background .2s,color .2s}
 
   <div class="fig2 wide">
     <svg viewBox="0 0 660 200" aria-label="Kondisi resonansi">
-      <rect x="10" y="10" width="640" height="180" rx="12" fill="#00a3c4" fill-opacity=".1"/>
-      <text x="30" y="46" font-size="17" font-weight="800" fill="#00a3c4">RESONANSI (XL = XC)</text>
+      <rect x="10" y="10" width="640" height="180" rx="12" fill="#0e7490" fill-opacity=".1"/>
+      <text x="30" y="46" font-size="17" font-weight="800" fill="#0e7490">RESONANSI (XL = XC)</text>
       <g font-size="14.5" style="fill:var(--ink)"><text x="30" y="80">• Z minimum = R → arus maksimum</text><text x="30" y="106">• Arus dan tegangan sefase, cos θ = 1</text><text x="30" y="132">• VL = VC (tidak nol!) saling meniadakan</text></g>
-      <text x="400" y="100" font-size="20" font-weight="800" fill="#00a3c4">f = 1 / (2π√(LC))</text>
+      <text x="400" y="100" font-size="20" font-weight="800" fill="#0e7490">f = 1 / (2π√(LC))</text>
       <text x="400" y="132" font-size="13.5" style="fill:var(--ink)">L = 0,2 H, C = 20 µF → √LC = 2×10⁻³</text>
       <text x="400" y="154" font-size="13.5" font-weight="700" style="fill:var(--ink)">f = 250/π Hz</text>
     </svg>
@@ -850,7 +858,7 @@ function lab2(){
   lbl('q1',(q1>0?'+':'')+q1+' µC');lbl('q2',(q2>0?'+':'')+q2+' µC');lbl('d2',r+' cm');
   const F=9e9*Math.abs(q1*q2)*1e-12/Math.pow(r/100,2);
   const dpx=40+r*12,x1=180-dpx/2,x2=180+dpx/2,y=95;
-  const rad=q=>10+Math.abs(q)*1.1, col=q=>q>0?'#e5484d':'#2457ff';
+  const rad=q=>10+Math.abs(q)*1.1, col=q=>q>0?'#c42b37':'#2457ff';
   const rep=q1*q2>0;
   let L=14+(Math.log10(F)+1)*12;
   let s=`<path d="M10 ${y}H350" class="axis"/><path d="M${x1} ${y+38}H${x2}" class="axis"/><text x="180" y="${y+56}" text-anchor="middle" class="bs">r = ${r} cm</text>`;
@@ -874,8 +882,8 @@ bind(['q1','q2','d2'],lab2);
 
 /* ---------- 3. Kapasitor ---------- */
 const cap=(x,y,C,Q,Qmax,lab)=>{const h=20+C*2.6,n=Math.max(1,Math.round(Q/Qmax*6));let p='';
-  for(let i=0;i<n;i++){const yy=y-h/2+8+i*(h-16)/Math.max(1,n-1||1);p+=`<text x="${x-13}" y="${yy+4}" text-anchor="middle" fill="#e5484d" font-weight="800" font-size="12">+</text><text x="${x+13}" y="${yy+4}" text-anchor="middle" fill="#2457ff" font-weight="800" font-size="12">−</text>`}
-  return `<rect x="${x-14}" y="${y-h/2-2}" width="28" height="${h+4}" class="bg"/><path d="M${x-5} ${y-h/2}V${y+h/2}M${x+5} ${y-h/2}V${y+h/2}" stroke="#0f9d6b" stroke-width="5"/>${p}<text x="${x}" y="${y+h/2+18}" text-anchor="middle" class="bs">${lab}</text>`};
+  for(let i=0;i<n;i++){const yy=y-h/2+8+i*(h-16)/Math.max(1,n-1||1);p+=`<text x="${x-13}" y="${yy+4}" text-anchor="middle" fill="#c42b37" font-weight="800" font-size="12">+</text><text x="${x+13}" y="${yy+4}" text-anchor="middle" fill="#2457ff" font-weight="800" font-size="12">−</text>`}
+  return `<rect x="${x-14}" y="${y-h/2-2}" width="28" height="${h+4}" class="bg"/><path d="M${x-5} ${y-h/2}V${y+h/2}M${x+5} ${y-h/2}V${y+h/2}" stroke="#0b7a4f" stroke-width="5"/>${p}<text x="${x}" y="${y+h/2+18}" text-anchor="middle" class="bs">${lab}</text>`};
 function lab3(){
   const C1=val('c1'),C2=val('c2'),V=val('vv3');lbl('c1',C1+' µF');lbl('c2',C2+' µF');lbl('v3',V+' V');
   let Ct,Q1,Q2,V1,V2,s='';
@@ -906,18 +914,18 @@ function lab4(){
   if(t==='lurus'){B=2e-7*I/m;sub=[`B=\\dfrac{\\mu_0I}{2\\pi a}=\\dfrac{2\\times10^{-7}\\times${I}}{${num(m,2)}}=${tsci(B)}\\u{T}`];
     const px=20+a*3.2;
     [30,60,90,120].forEach(r=>s+=`<circle cx="120" cy="100" r="${r*.75}" fill="none" stroke="#2457ff" stroke-opacity="${Math.min(1,.25+B*2e4*30/r)}" stroke-width="2"/>`);
-    s+=`<circle cx="120" cy="100" r="11" fill="#ff8a00"/><circle cx="120" cy="100" r="3.5" fill="#fff"/><text x="120" y="130" text-anchor="middle" class="bs">I keluar ⊙</text>`;
+    s+=`<circle cx="120" cy="100" r="11" fill="#b45309"/><circle cx="120" cy="100" r="3.5" fill="#fff"/><text x="120" y="130" text-anchor="middle" class="bs">I keluar ⊙</text>`;
     const al=Math.min(60,10+Math.log10(B*1e7)*12);
-    s+=`<circle cx="${120+px}" cy="100" r="5" class="pt"/><text x="${120+px+8}" y="94" class="bs" text-anchor="start">P</text><path d="M${120+px} 96V${100-al}" stroke="#e5484d" stroke-width="4"/><path d="M${120+px} ${96-al}l-7 10h14z" fill="#e5484d"/><text x="${120+px+8}" y="${100-al+10}" class="bs" text-anchor="start" fill="#e5484d">B</text>`;
+    s+=`<circle cx="${120+px}" cy="100" r="5" class="pt"/><text x="${120+px+8}" y="94" class="bs" text-anchor="start">P</text><path d="M${120+px} 96V${100-al}" stroke="#c42b37" stroke-width="4"/><path d="M${120+px} ${96-al}l-7 10h14z" fill="#c42b37"/><text x="${120+px+8}" y="${100-al+10}" class="bs" text-anchor="start" fill="#c42b37">B</text>`;
     s+=`<text x="180" y="190" text-anchor="middle" class="bs">Medan berlawanan jarum jam, makin jauh makin lemah</text>`;
   }else if(t==='lingkar'){B=4*Math.PI*1e-7*N*I/(2*m);sub=[`B=\\dfrac{\\mu_0NI}{2a}=\\dfrac{4\\pi\\times10^{-7}\\times${N}\\times${I}}{2\\times${num(m,2)}}=${tsci(B)}\\u{T}`];
-    s+=`<circle cx="180" cy="95" r="${30+a*1.5}" fill="none" stroke="#ff8a00" stroke-width="6"/><circle cx="180" cy="95" r="12" fill="none" stroke="#2457ff" stroke-width="2.5"/><circle cx="180" cy="95" r="4" fill="#2457ff"/><text x="180" y="190" text-anchor="middle" class="bs">Arus berlawanan jarum jam → B di pusat keluar ⊙</text>`;
+    s+=`<circle cx="180" cy="95" r="${30+a*1.5}" fill="none" stroke="#b45309" stroke-width="6"/><circle cx="180" cy="95" r="12" fill="none" stroke="#2457ff" stroke-width="2.5"/><circle cx="180" cy="95" r="4" fill="#2457ff"/><text x="180" y="190" text-anchor="middle" class="bs">Arus berlawanan jarum jam → B di pusat keluar ⊙</text>`;
   }else if(t==='sol'){B=4*Math.PI*1e-7*N*I/(L/100);B2=B/2;sub=[`B_{\\text{pusat}}=\\dfrac{\\mu_0NI}{L}=\\dfrac{4\\pi\\times10^{-7}\\times${N}\\times${I}}{${num(L/100,2)}}=${tsci(B)}\\u{T}`,`B_{\\text{ujung}}=\\tfrac12B_{\\text{pusat}}=${tsci(B2)}\\u{T}`];
     const w=Math.min(260,60+L*2.2),x0=180-w/2,k=Math.max(4,Math.min(16,Math.round(N/40)));
-    for(let i=0;i<k;i++)s+=`<ellipse cx="${x0+i*w/(k-1)}" cy="90" rx="7" ry="38" fill="none" stroke="#ff8a00" stroke-width="3"/>`;
+    for(let i=0;i<k;i++)s+=`<ellipse cx="${x0+i*w/(k-1)}" cy="90" rx="7" ry="38" fill="none" stroke="#b45309" stroke-width="3"/>`;
     s+=`<path d="M${x0-30} 90H${x0+w+30}" stroke="#2457ff" stroke-width="3"/><circle cx="180" cy="90" r="6" class="pt"/><circle cx="${x0}" cy="90" r="6" fill="#ffcc00" stroke="#0e1a2b" stroke-width="2"/><text x="180" y="150" text-anchor="middle" class="bs">pusat: ${sci(B)} T</text><text x="${x0}" y="170" text-anchor="middle" class="bs">ujung: ½ B</text>`;
   }else{B=2e-7*N*I/m;sub=[`B=\\dfrac{\\mu_0NI}{2\\pi r}=\\dfrac{2\\times10^{-7}\\times${N}\\times${I}}{${num(m,2)}}=${tsci(B)}\\u{T}`];
-    s+=`<circle cx="180" cy="95" r="70" fill="none" stroke="#ff8a00" stroke-width="22" stroke-dasharray="4 5"/><circle cx="180" cy="95" r="70" fill="none" stroke="#2457ff" stroke-width="2"/><text x="180" y="99" text-anchor="middle" class="bs">r = jari-jari efektif</text>`;}
+    s+=`<circle cx="180" cy="95" r="70" fill="none" stroke="#b45309" stroke-width="22" stroke-dasharray="4 5"/><circle cx="180" cy="95" r="70" fill="none" stroke="#2457ff" stroke-width="2"/><text x="180" y="99" text-anchor="middle" class="bs">r = jari-jari efektif</text>`;}
   $('v4').innerHTML=s;
   out('out4',[['B',sci(B)+' T'],['dalam mT',num(B*1e3,3)+' mT'],...(B2?[['B ujung',sci(B2)+' T']]:[])]);
   setSub('sub4',sub);
@@ -925,7 +933,7 @@ function lab4(){
 bind(['i4','a4','n4','l4'],lab4,'m4');
 
 /* ---------- 5. Lorentz ---------- */
-const PART={p:{m:1.67e-27,q:1.6e-19,n:'Proton',c:'#e5484d'},e:{m:9.11e-31,q:-1.6e-19,n:'Elektron',c:'#2457ff'},a:{m:6.64e-27,q:3.2e-19,n:'Alfa',c:'#ff8a00'}};
+const PART={p:{m:1.67e-27,q:1.6e-19,n:'Proton',c:'#c42b37'},e:{m:9.11e-31,q:-1.6e-19,n:'Elektron',c:'#2457ff'},a:{m:6.64e-27,q:3.2e-19,n:'Alfa',c:'#b45309'}};
 let ang=0,last=0,R5px=60,dir5=1;
 function lab5(){
   const P=PART[seg.m5],v=val('v5r')*1e5,B=val('b5')/100;
@@ -945,14 +953,14 @@ bind(['v5r','b5'],lab5,'m5');if(!reduce)requestAnimationFrame(tick);
 /* ---------- 6. Lenz ---------- */
 let magX=40,busy=false;
 function draw6(state){
-  const face=seg.m6,back=face==='U'?'S':'U',fc=face==='U'?'#e5484d':'#2457ff',bc=face==='U'?'#2457ff':'#e5484d';
-  let needle=0,pole='',col='#6b7a99';
+  const face=seg.m6,back=face==='U'?'S':'U',fc=face==='U'?'#c42b37':'#2457ff',bc=face==='U'?'#2457ff':'#c42b37';
+  let needle=0,pole='',col='#56627a';
   if(state==='in'){needle=face==='U'?-40:40;pole=face;}
   if(state==='out'){needle=face==='U'?40:-40;pole=back;}
-  if(pole)col=pole==='U'?'#e5484d':'#2457ff';
+  if(pole)col=pole==='U'?'#c42b37':'#2457ff';
   let s=`<g id="mag" style="transform:translateX(${magX}px);transition:transform 1.1s cubic-bezier(.45,0,.2,1)"><rect x="0" y="80" width="55" height="40" rx="4" fill="${bc}"/><rect x="55" y="80" width="55" height="40" rx="4" fill="${fc}"/><text x="27" y="106" text-anchor="middle" fill="#fff" font-weight="800">${back}</text><text x="82" y="106" text-anchor="middle" fill="#fff" font-weight="800">${face}</text></g>`;
-  for(let i=0;i<6;i++)s+=`<ellipse cx="${225+i*16}" cy="100" rx="9" ry="40" fill="none" stroke="#ff8a00" stroke-width="4"/>`+(state?`<ellipse cx="${225+i*16}" cy="100" rx="9" ry="40" class="flow" style="animation-duration:.6s${state==='out'?';animation-direction:reverse':''}"/>`:'');
-  s+=`<path d="M305 70V30H330M225 60V30H250" fill="none" class="wire2"/><circle cx="290" cy="30" r="22" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path id="needle" d="M290 44V20" stroke="#e5484d" stroke-width="3" stroke-linecap="round" data-r="${needle}" style="transform-origin:290px 44px;transition:transform .55s cubic-bezier(.3,1.6,.5,1)"/><text x="318" y="16" text-anchor="start" class="bs">G</text>`;
+  for(let i=0;i<6;i++)s+=`<ellipse cx="${225+i*16}" cy="100" rx="9" ry="40" fill="none" stroke="#b45309" stroke-width="4"/>`+(state?`<ellipse cx="${225+i*16}" cy="100" rx="9" ry="40" class="flow" style="animation-duration:.6s${state==='out'?';animation-direction:reverse':''}"/>`:'');
+  s+=`<path d="M305 70V30H330M225 60V30H250" fill="none" class="wire2"/><circle cx="290" cy="30" r="22" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path id="needle" d="M290 44V20" stroke="#c42b37" stroke-width="3" stroke-linecap="round" data-r="${needle}" style="transform-origin:290px 44px;transition:transform .55s cubic-bezier(.3,1.6,.5,1)"/><text x="318" y="16" text-anchor="start" class="bs">G</text>`;
   if(pole)s+=`<circle cx="214" cy="100" r="15" fill="${col}"/><text x="214" y="105" text-anchor="middle" fill="#fff" font-weight="800">${pole}</text>`;
   $('v6').innerHTML=s;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const n=$('needle');if(n)n.style.transform=`rotate(${n.dataset.r}deg)`}));
@@ -980,7 +988,7 @@ bind(['n6','f6','t6r','np','ns','vp','ip','eta'],lab6);
 let th7=0,ph7=0;
 function drawWave(){let dv='',di='';
   for(let x=0;x<=340;x+=4){const p=x/170*2*Math.PI-ph7;dv+=(x?'L':'M')+(10+x)+' '+(75-55*Math.sin(p)).toFixed(1);di+=(x?'L':'M')+(10+x)+' '+(75-32*Math.sin(p-th7)).toFixed(1)}
-  const w=$('v7w');if(!w.firstChild){w.innerHTML=`<path d="M10 75H350" class="axis"/><path id="wv" fill="none" stroke="#00a3c4" stroke-width="3.5"/><path id="wi" fill="none" stroke="#ff8a00" stroke-width="3" stroke-dasharray="7 4"/><text x="14" y="16" class="bs" text-anchor="start" fill="#00a3c4">— tegangan V</text><text x="130" y="16" class="bs" text-anchor="start" fill="#ff8a00">- - arus I</text><text id="wph" x="346" y="146" class="bs" text-anchor="end"></text>`}
+  const w=$('v7w');if(!w.firstChild){w.innerHTML=`<path d="M10 75H350" class="axis"/><path id="wv" fill="none" stroke="#0e7490" stroke-width="3.5"/><path id="wi" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="7 4"/><text x="14" y="16" class="bs" text-anchor="start" fill="#0e7490">— tegangan V</text><text x="130" y="16" class="bs" text-anchor="start" fill="#b45309">- - arus I</text><text id="wph" x="346" y="146" class="bs" text-anchor="end"></text>`}
   $('wv').setAttribute('d',dv);$('wi').setAttribute('d',di);$('wph').textContent=`beda fase ${num(Math.abs(th7*180/Math.PI),1)}° ${th7>0.01?'(V mendahului I)':th7<-0.01?'(I mendahului V)':'(sefase)'}`;}
 function lab7(){
   const R=val('r7'),L=val('l7')/100,C=val('c7')*1e-6,f=val('f7'),V=val('v7r');
@@ -991,8 +999,8 @@ function lab7(){
   th7=th;drawWave();
   // phasor
   const sc=110/Math.max(R,Math.abs(X),1),ox=60,oy=95,rx=ox+R*sc,ty=oy-X*sc;
-  let p=`<path d="M${ox} ${oy}H${rx}" stroke="#6b7a99" stroke-width="4"/><path d="M${rx} ${oy}V${ty}" stroke="#ff8a00" stroke-width="4"/><path d="M${ox} ${oy}L${rx} ${ty}" stroke="#00a3c4" stroke-width="4.5"/><circle cx="${rx}" cy="${ty}" r="4" fill="#00a3c4"/>`;
-  p+=`<text x="${(ox+rx)/2}" y="${oy+(X<0?-8:18)}" text-anchor="middle" class="bs">R = ${R}</text><text x="${rx+8}" y="${(oy+ty)/2+4}" class="bs" text-anchor="start" fill="#ff8a00">XL−XC = ${num(X,1)}</text><text x="${(ox+rx)/2-14}" y="${(oy+ty)/2-6}" text-anchor="end" class="bs" fill="#00a3c4">Z = ${num(Z,1)}</text><text x="350" y="164" class="bt" text-anchor="end" fill="${sifat==='resonansi'?'#0f9d6b':'#00a3c4'}">${sifat.toUpperCase()}</text>`;
+  let p=`<path d="M${ox} ${oy}H${rx}" stroke="#56627a" stroke-width="4"/><path d="M${rx} ${oy}V${ty}" stroke="#b45309" stroke-width="4"/><path d="M${ox} ${oy}L${rx} ${ty}" stroke="#0e7490" stroke-width="4.5"/><circle cx="${rx}" cy="${ty}" r="4" fill="#0e7490"/>`;
+  p+=`<text x="${(ox+rx)/2}" y="${oy+(X<0?-8:18)}" text-anchor="middle" class="bs">R = ${R}</text><text x="${rx+8}" y="${(oy+ty)/2+4}" class="bs" text-anchor="start" fill="#b45309">XL−XC = ${num(X,1)}</text><text x="${(ox+rx)/2-14}" y="${(oy+ty)/2-6}" text-anchor="end" class="bs" fill="#0e7490">Z = ${num(Z,1)}</text><text x="350" y="164" class="bt" text-anchor="end" fill="${sifat==='resonansi'?'#0b7a4f':'#0e7490'}">${sifat.toUpperCase()}</text>`;
   $('v7p').innerHTML=p;
   out('out7',[['XL',num(XL,1)+' Ω'],['XC',num(XC,1)+' Ω'],['Z',num(Z,1)+' Ω'],['I efektif',num(I,3)+' A'],['VR | VL | VC',num(I*R,0)+' | '+num(I*XL,0)+' | '+num(I*XC,0)+' V'],['cos θ',num(R/Z,3)],['Daya P',num(I*I*R,1)+' W'],['f resonansi',num(f0,1)+' Hz']]);
   setSub('sub7',[`\\omega=2\\pi f=2\\pi\\times${f}=${num(w,1)}\\u{rad/s}`,`X_L=\\omega L=${num(XL,1)}\\u{\\Omega}`,`X_C=\\dfrac{1}{\\omega C}=${num(XC,1)}\\u{\\Omega}`,`Z=\\sqrt{R^2+(X_L-X_C)^2}=\\sqrt{${R}^2+(${num(X,1)})^2}=${num(Z,1)}\\u{\\Omega}`]);
@@ -1074,8 +1082,8 @@ const RV=(x,y,l)=>`<rect x="${x-11}" y="${y-24}" width="22" height="48" rx="6" c
 const BH=(x,y,l)=>`<rect x="${x-10}" y="${y-15}" width="20" height="30" class="fbg"/><path d="M${x-5} ${y-14}V${y+14}" class="fb"/><path d="M${x+5} ${y-7}V${y+7}" class="fb" stroke-width="6"/>${T(x,y+32,l)}`;
 const BV=(x,y,l,flip)=>{const a=flip?7:-7,b=flip?-6:6;return `<rect x="${x-15}" y="${y-10}" width="30" height="20" class="fbg"/><path d="M${x-14} ${y+a}H${x+14}" class="fb"/><path d="M${x-7} ${y+b}H${x+7}" class="fb" stroke-width="6"/>${T(x-34,y+5,l)}`};
 const CH=(x,y,l,ly)=>`<rect x="${x-8}" y="${y-15}" width="16" height="30" class="fbg"/><path d="M${x-4} ${y-14}V${y+14}M${x+4} ${y-14}V${y+14}" class="fc"/>${T(x,ly??y-20,l,'font-size="12.5"')}`;
-const Q=(x,y,s,l,r=14)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${s==='-'?'#2457ff':'#e5484d'}"/>${T(x,y+5,s==='-'?'−':'+','fill="#fff" font-weight="800" font-size="16"')}${l?T(x,y+r+17,l,'font-size="12.5"'):''}`;
-const AR=(x1,y1,x2,y2,c='#e5484d',w=3)=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}"/><path d="M${x2} ${y2}L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)}L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const Q=(x,y,s,l,r=14)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${s==='-'?'#2457ff':'#c42b37'}"/>${T(x,y+5,s==='-'?'−':'+','fill="#fff" font-weight="800" font-size="16"')}${l?T(x,y+r+17,l,'font-size="12.5"'):''}`;
+const AR=(x1,y1,x2,y2,c='#c42b37',w=3)=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}"/><path d="M${x2} ${y2}L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)}L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const sv=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" class="qsvg">${b}</svg>`;
 const F={
  sp:(a,b,c,V)=>sv(340,188,W('M40 40H130M190 40H210V20H230M290 20H310V40M210 40V80H230M290 80H310V40M310 40H330V140H40V40')+RH(160,40,a+' Ω')+RH(260,20,b+' Ω')+RH(260,80,c+' Ω')+BH(185,140,V+' V')),
@@ -1086,19 +1094,19 @@ const F={
  sq:sg=>sv(300,220,W('M70 40H230V190H70Z')+`<path d="M70 40L230 190M230 40L70 190" class="fd"/><circle cx="150" cy="115" r="4" class="fdot"/>`+T(164,112,'P')+Q(70,40,sg[0],'')+Q(230,40,sg[1],'')+Q(230,190,sg[2],'')+Q(70,190,sg[3],'')+T(150,30,'a')+T(250,120,'a')),
  cnet:(n,c,cs)=>{let s=W('M30 100H80M30 100V170H310V100H260');const ys=[];for(let i=0;i<n;i++)ys.push(40+i*120/(n-1||1));s+=W(`M80 ${ys[0]}V${ys[n-1]}M170 ${ys[0]}V${ys[n-1]}M170 100H190M230 100H260`);ys.forEach(y=>{s+=W(`M80 ${y}H170`)+CH(125,y,c+' µF',y-18)});s+=CH(210,100,cs+' µF',80)+T(46,90,'A')+T(296,90,'B');return sv(340,190,s)},
  cser:(c1,c2,V)=>sv(320,168,W('M40 50H280V120H40Z')+CH(120,50,c1)+CH(200,50,c2)+BH(160,120,V+' V')),
- wires:(arr,gaps,P)=>{let s='',x=60;const xs=[x];gaps.forEach(g=>{x+=g[0];xs.push(x)});arr.forEach(([l,d],i)=>{const X=xs[i];s+=`<path d="M${X} 20V170" stroke="#ff8a00" stroke-width="5"/>`+(d==='up'?`<path d="M${X} 26l-8 14h16z" fill="#ff8a00"/>`:`<path d="M${X} 164l-8 -14h16z" fill="#ff8a00"/>`)+T(X,190,l,'font-size="12.5" font-weight="700"')});gaps.forEach((g,i)=>{s+=`<path d="M${xs[i]} 100H${xs[i+1]}" class="fd"/>`+T((xs[i]+xs[i+1])/2,94,g[1],'font-size="12.5"')});if(P){const px=xs[0]+P;s+=`<circle cx="${px}" cy="130" r="5" class="fdot"/>`+T(px,150,'P','font-weight="700"')}return sv(Math.max(320,x+60),205,s)},
- wireH:(dir,dist)=>sv(340,170,`<path d="M30 60H310" stroke="#ff8a00" stroke-width="5"/>`+AR(dir>0?140:200,40,dir>0?200:140,40,'#ff8a00')+T(170,30,'I','font-weight="700"')+T(30,92,'Barat')+T(305,92,'Timur')+`<path d="M170 60V130" class="fd"/><circle cx="170" cy="135" r="5" class="fdot"/>`+T(190,100,dist,'text-anchor="start"')+T(170,158,'P (di bawah kawat)')),
- loopB:(cw,l)=>sv(300,180,`<circle cx="150" cy="90" r="62" fill="none" stroke="#ff8a00" stroke-width="5"/>`+(cw?AR(195,40,215,58,'#ff8a00'):AR(215,58,195,40,'#ff8a00'))+`<circle cx="150" cy="90" r="4" class="fdot"/>`+T(150,112,'P')+T(150,176,l,'font-size="12.5"')),
- conc:()=>sv(300,200,`<circle cx="150" cy="92" r="78" fill="none" stroke="#ff8a00" stroke-width="4"/><circle cx="150" cy="95" r="55" fill="none" stroke="#7a3cff" stroke-width="4"/>`+AR(205,30,226,52,'#ff8a00')+AR(196,70,186,55,'#7a3cff')+`<circle cx="150" cy="95" r="4" class="fdot"/>`+T(150,190,'luar Ø 8 cm (2 A) · dalam Ø 6 cm (3 A)','font-size="12"')),
- axes:()=>{let s='';for(let x=40;x<320;x+=45)for(let y=30;y<170;y+=40)s+=`<circle cx="${x}" cy="${y}" r="3" class="fdot"/><circle cx="${x}" cy="${y}" r="9" fill="none" class="fd2"/>`;return sv(340,190,s+`<path d="M30 110H310" stroke="#ff8a00" stroke-width="5"/>`+AR(220,110,300,110,'#ff8a00',5)+T(260,100,'I (+x)','font-weight="700"')+T(170,186,'B keluar bidang (+z), sumbu +y ke atas','font-size="12"'))},
- rod:(L,v,B,R)=>{let s='';for(let x=60;x<320;x+=40)for(let y=35;y<160;y+=40)s+=T(x,y+5,'×','class="fx"');return sv(340,200,s+W('M30 20H210M30 170H210M30 20V170')+RV(30,95,R)+`<rect x="204" y="10" width="12" height="170" fill="#ff8a00"/>`+AR(226,95,286,95,'#7a3cff',4)+T(256,82,v,'class="ft halo"')+T(222,16,'Q','font-weight="700" text-anchor="start"')+T(225,188,'P','font-weight="700"')+T(150,95,'B = '+B,'class="ft halo"')+T(150,118,'L = '+L,'class="ft halo"'))},
- lenz:(pole,dir)=>{const f=pole==='U'?'#e5484d':'#2457ff',b=pole==='U'?'#2457ff':'#e5484d',o=pole==='U'?'S':'U';let s=`<rect x="30" y="70" width="60" height="40" fill="${b}"/><rect x="90" y="70" width="60" height="40" fill="${f}"/>`+T(60,96,o,'fill="#fff" font-weight="800"')+T(120,96,pole,'fill="#fff" font-weight="800"')+AR(dir>0?100:150,135,dir>0?150:100,135,'#7a3cff',4)+T(125,160,dir>0?'didekatkan':'dijauhkan');for(let i=0;i<6;i++)s+=`<ellipse cx="${210+i*15}" cy="90" rx="8" ry="36" fill="none" stroke="#ff8a00" stroke-width="4"/>`;return sv(340,175,s+T(205,44,'ujung X','font-weight="700"'))},
- trafo:(a,b)=>sv(320,160,`<rect x="110" y="25" width="100" height="110" rx="6" fill="none" class="fw" stroke-width="12"/>`+[0,1,2,3,4,5].map(i=>`<path d="M98 ${40+i*16}h24" stroke="#2457ff" stroke-width="3.5"/>`).join('')+[0,1,2].map(i=>`<path d="M198 ${55+i*22}h24" stroke="#e5484d" stroke-width="3.5"/>`).join('')+T(55,85,a,'font-weight="700" fill="#2457ff"')+T(265,85,b,'font-weight="700" fill="#e5484d"')),
+ wires:(arr,gaps,P)=>{let s='',x=60;const xs=[x];gaps.forEach(g=>{x+=g[0];xs.push(x)});arr.forEach(([l,d],i)=>{const X=xs[i];s+=`<path d="M${X} 20V170" stroke="#b45309" stroke-width="5"/>`+(d==='up'?`<path d="M${X} 26l-8 14h16z" fill="#b45309"/>`:`<path d="M${X} 164l-8 -14h16z" fill="#b45309"/>`)+T(X,190,l,'font-size="12.5" font-weight="700"')});gaps.forEach((g,i)=>{s+=`<path d="M${xs[i]} 100H${xs[i+1]}" class="fd"/>`+T((xs[i]+xs[i+1])/2,94,g[1],'font-size="12.5"')});if(P){const px=xs[0]+P;s+=`<circle cx="${px}" cy="130" r="5" class="fdot"/>`+T(px,150,'P','font-weight="700"')}return sv(Math.max(320,x+60),205,s)},
+ wireH:(dir,dist)=>sv(340,170,`<path d="M30 60H310" stroke="#b45309" stroke-width="5"/>`+AR(dir>0?140:200,40,dir>0?200:140,40,'#b45309')+T(170,30,'I','font-weight="700"')+T(30,92,'Barat')+T(305,92,'Timur')+`<path d="M170 60V130" class="fd"/><circle cx="170" cy="135" r="5" class="fdot"/>`+T(190,100,dist,'text-anchor="start"')+T(170,158,'P (di bawah kawat)')),
+ loopB:(cw,l)=>sv(300,180,`<circle cx="150" cy="90" r="62" fill="none" stroke="#b45309" stroke-width="5"/>`+(cw?AR(195,40,215,58,'#b45309'):AR(215,58,195,40,'#b45309'))+`<circle cx="150" cy="90" r="4" class="fdot"/>`+T(150,112,'P')+T(150,176,l,'font-size="12.5"')),
+ conc:()=>sv(300,200,`<circle cx="150" cy="92" r="78" fill="none" stroke="#b45309" stroke-width="4"/><circle cx="150" cy="95" r="55" fill="none" stroke="#7a3cff" stroke-width="4"/>`+AR(205,30,226,52,'#b45309')+AR(196,70,186,55,'#7a3cff')+`<circle cx="150" cy="95" r="4" class="fdot"/>`+T(150,190,'luar Ø 8 cm (2 A) · dalam Ø 6 cm (3 A)','font-size="12"')),
+ axes:()=>{let s='';for(let x=40;x<320;x+=45)for(let y=30;y<170;y+=40)s+=`<circle cx="${x}" cy="${y}" r="3" class="fdot"/><circle cx="${x}" cy="${y}" r="9" fill="none" class="fd2"/>`;return sv(340,190,s+`<path d="M30 110H310" stroke="#b45309" stroke-width="5"/>`+AR(220,110,300,110,'#b45309',5)+T(260,100,'I (+x)','font-weight="700"')+T(170,186,'B keluar bidang (+z), sumbu +y ke atas','font-size="12"'))},
+ rod:(L,v,B,R)=>{let s='';for(let x=60;x<320;x+=40)for(let y=35;y<160;y+=40)s+=T(x,y+5,'×','class="fx"');return sv(340,200,s+W('M30 20H210M30 170H210M30 20V170')+RV(30,95,R)+`<rect x="204" y="10" width="12" height="170" fill="#b45309"/>`+AR(226,95,286,95,'#7a3cff',4)+T(256,82,v,'class="ft halo"')+T(222,16,'Q','font-weight="700" text-anchor="start"')+T(225,188,'P','font-weight="700"')+T(150,95,'B = '+B,'class="ft halo"')+T(150,118,'L = '+L,'class="ft halo"'))},
+ lenz:(pole,dir)=>{const f=pole==='U'?'#c42b37':'#2457ff',b=pole==='U'?'#2457ff':'#c42b37',o=pole==='U'?'S':'U';let s=`<rect x="30" y="70" width="60" height="40" fill="${b}"/><rect x="90" y="70" width="60" height="40" fill="${f}"/>`+T(60,96,o,'fill="#fff" font-weight="800"')+T(120,96,pole,'fill="#fff" font-weight="800"')+AR(dir>0?100:150,135,dir>0?150:100,135,'#7a3cff',4)+T(125,160,dir>0?'didekatkan':'dijauhkan');for(let i=0;i<6;i++)s+=`<ellipse cx="${210+i*15}" cy="90" rx="8" ry="36" fill="none" stroke="#b45309" stroke-width="4"/>`;return sv(340,175,s+T(205,44,'ujung X','font-weight="700"'))},
+ trafo:(a,b)=>sv(320,160,`<rect x="110" y="25" width="100" height="110" rx="6" fill="none" class="fw" stroke-width="12"/>`+[0,1,2,3,4,5].map(i=>`<path d="M98 ${40+i*16}h24" stroke="#2457ff" stroke-width="3.5"/>`).join('')+[0,1,2].map(i=>`<path d="M198 ${55+i*22}h24" stroke="#c42b37" stroke-width="3.5"/>`).join('')+T(55,85,a,'font-weight="700" fill="#2457ff"')+T(265,85,b,'font-weight="700" fill="#c42b37"')),
  rlc:(R,L,C,V)=>sv(340,164,W('M30 40H310V120H30Z')+`<rect x="45" y="29" width="84" height="22" rx="6" class="fr"/>${T(87,45,R,'font-size="12.5"')}<rect x="145" y="29" width="92" height="22" rx="11" class="fr"/>${T(191,45,L,'font-size="12.5"')}`+(C?CH(270,40,'',0)+T(270,20,C,'font-size="12.5"'):'')+`<circle cx="170" cy="120" r="14" class="fbg" stroke="currentColor" stroke-width="2"/><path d="M161 120q4.5 -9 9 0t9 0" fill="none" stroke="currentColor" stroke-width="2"/>`+T(170,148,V)),
- osc:(amp,per,vd,td)=>{let s='';for(let i=0;i<=12;i++)s+=`<path d="M${20+i*25} 20V220" class="fgrid"/>`;for(let j=0;j<=8;j++)s+=`<path d="M20 ${20+j*25}H320" class="fgrid"/>`;s+='<path d="M20 120H320M170 20V220" class="fd"/>';let d='';for(let x=0;x<=300;x+=3){d+=(x?'L':'M')+(20+x)+' '+(120-amp*25*Math.sin(x/(per*25)*2*Math.PI)).toFixed(1)}return sv(340,250,s+`<path d="${d}" fill="none" stroke="#00a3c4" stroke-width="3"/>`+T(170,244,`Volt/div = ${vd} · Time/div = ${td}`,'font-size="12.5"'))},
+ osc:(amp,per,vd,td)=>{let s='';for(let i=0;i<=12;i++)s+=`<path d="M${20+i*25} 20V220" class="fgrid"/>`;for(let j=0;j<=8;j++)s+=`<path d="M20 ${20+j*25}H320" class="fgrid"/>`;s+='<path d="M20 120H320M170 20V220" class="fd"/>';let d='';for(let x=0;x<=300;x+=3){d+=(x?'L':'M')+(20+x)+' '+(120-amp*25*Math.sin(x/(per*25)*2*Math.PI)).toFixed(1)}return sv(340,250,s+`<path d="${d}" fill="none" stroke="#0e7490" stroke-width="3"/>`+T(170,244,`Volt/div = ${vd} · Time/div = ${td}`,'font-size="12.5"'))},
  ladder:()=>sv(360,150,W('M20 30H330V120H20M80 30V120M200 30V120M330 30V120')+`<circle cx="20" cy="30" r="4" class="fdot"/><circle cx="20" cy="120" r="4" class="fdot"/>`+T(10,26,'A','font-weight="700"')+T(10,128,'B','font-weight="700"')+RH(140,30,'1 Ω')+RH(265,30,'1 Ω')+RH(140,120,'1 Ω')+RH(265,120,'3 Ω')+RV(80,75,'3 Ω')+RV(200,75,'12 Ω')+RV(330,75,'')+T(330,145,'2 Ω')),
  lamps:()=>sv(340,174,W('M30 40H110M150 40H190V15H230M270 15H300V40M190 40V70H230M270 70H300V40M300 40H320V130H30V40')+['130,40,A','250,15,B','250,70,C'].map(t=>{const[x,y,l]=t.split(',');return `<circle cx="${x}" cy="${y}" r="15" fill="#ffe680" stroke="currentColor" stroke-width="2"/><path d="M${x-8} ${y-8}l16 16M${x-8} ${+y+8}l16 -16" stroke="currentColor" stroke-width="1.5"/>`+T(+x+22,+y+5,l,'font-weight="700" text-anchor="start"')}).join('')+BH(175,130,'V')),
- flux:(ang)=>sv(320,190,`<path d="M40 140L180 170L270 120L130 90Z" fill="#ff8a00" fill-opacity=".2" stroke="#ff8a00" stroke-width="2.5"/>`+AR(155,130,155,30,'#6b7a99')+T(178,30,'normal')+AR(155,130,275,72,'#2457ff',3.5)+T(285,70,'B','font-weight="700" fill="#2457ff"')+`<path d="M215 112A60 60 0 0 1 225 97" fill="none" stroke="currentColor" stroke-width="1.5"/>`+T(250,110,ang,'font-size="12.5"')+T(160,186,'sudut '+ang+' diukur dari BIDANG','font-size="12"')),
+ flux:(ang)=>sv(320,190,`<path d="M40 140L180 170L270 120L130 90Z" fill="#b45309" fill-opacity=".2" stroke="#b45309" stroke-width="2.5"/>`+AR(155,130,155,30,'#56627a')+T(178,30,'normal')+AR(155,130,275,72,'#2457ff',3.5)+T(285,70,'B','font-weight="700" fill="#2457ff"')+`<path d="M215 112A60 60 0 0 1 225 97" fill="none" stroke="currentColor" stroke-width="1.5"/>`+T(250,110,ang,'font-size="12.5"')+T(160,186,'sudut '+ang+' diukur dari BIDANG','font-size="12"')),
  img:k=>`<img class="qimg" alt="Gambar rangkaian dari soal" src="${IMG[k]||''}">`
 };
 
@@ -1207,7 +1215,7 @@ const D=[
 ['B','ac','Rangkaian seri dengan L = 0,4 H harus beresonansi pada ω = 50 rad/s. Nilai kapasitor yang diperlukan…',null,['1000 µF','100 µF','500 µF','50 µF','2000 µF'],'Syarat resonansi: $\\omega^2=\\dfrac{1}{LC}$ | $C=\\dfrac{1}{\\omega^2L}=\\dfrac{1}{50^2\\times0,4}=\\dfrac{1}{1000}$ | $C=10^{-3}\\u{F}=1000\\u{\\mu F}$'],
 ['B','ac','Rangkaian seri RLC semula beresonansi. Jika frekuensi sumber dinaikkan, rangkaian menjadi…',null,['bersifat induktif dan arus berkurang','bersifat kapasitif dan arus bertambah','tetap resonansi','bersifat induktif dan arus bertambah','bersifat resistif murni'],'Frekuensi naik → $X_L$ naik, $X_C$ turun | $X_L>X_C$ → rangkaian bersifat induktif | $Z>R$ (tidak lagi minimum) → arus berkurang']
 ];
-const TOP={din:['Listrik dinamis','#2457ff'],sta:['Listrik statis','#e5484d'],kap:['Kapasitor','#0f9d6b'],mag:['Medan magnet','#1f2a44'],lor:['Gaya Lorentz','#7a3cff'],ind:['Induksi EM','#ff8a00'],ac:['Listrik AC','#00a3c4']};
+const TOP={din:['Listrik dinamis','#2457ff'],sta:['Listrik statis','#c42b37'],kap:['Kapasitor','#0b7a4f'],mag:['Medan magnet','#1f2a44'],lor:['Gaya Lorentz','#7a3cff'],ind:['Induksi EM','#b45309'],ac:['Listrik AC','#0e7490']};
 const SETS={A:D.filter(d=>d[0]==='A'),B:D.filter(d=>d[0]==='B')};
 
 /* ---------- state ---------- */
