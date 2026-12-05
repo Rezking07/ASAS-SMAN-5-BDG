@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bahasa Inggris · ASAS SMAN 5 2026</title>
+<link rel="icon" href="../assets/logo-sman5.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* VOICE: belajar santai tapi rapi, kayak buku lirik album.
+   IDEA: liner notes / lyric booklet — tiap materi = satu "track".
+   PICTURE: piringan hitam yang label-nya daftar track, bisa diklik.
+   COLOUR and TYPE: putih + tinta hitam, field pink #ff4f8b, teal #127c7a; Archivo 900 + Inter.
+   LAYOUT: hero vinyl + tracklist, lalu band per track dengan latihan kecil di tiap band. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#5c5c5c,#a8a8a8);--pink:#ff4f8b;--teal:light-dark(#127c7a,#3fc4c0);--card:light-dark(#f4f4f4,#1d1d21);--line:light-dark(#e2e2e2,#2e2e33);--ok:light-dark(#127c4a,#4ad18a);--bad:light-dark(#c0263a,#ff6b7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,4.5vw,40px);font-weight:900}h3{font-size:19px;font-weight:800}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+.lead{color:var(--mut);max-width:65ch;margin:0 0 1.2em}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:8px 14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--teal)}
+.fb{min-height:1.6em;font-weight:600;margin-top:8px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--pink);color:#141414}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,6vw,54px);font-weight:900}
+.hero p{max-width:46ch;margin:0 0 18px}
+.vinyl{width:100%;max-width:420px;aspect-ratio:1;justify-self:center}
+.vinyl svg{width:100%;height:100%;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.home{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#141414;text-decoration:none;font-weight:700;font-size:14px;margin-bottom:12px}
+.home img{width:28px;height:28px;border-radius:50%;background:#fff}
+.tracks{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.tracks a{display:flex;gap:12px;align-items:center;color:#141414;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.55);min-height:44px}
+.tracks a:hover{background:#fff}.tracks b{font-family:Archivo;font-weight:900;width:2ch}
+.tracks .dn{margin-left:auto;font-size:13px;font-weight:600}
+.prog{margin-top:14px;font-weight:700}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.vinyl{max-width:260px;order:-1}}
+</style>
+<header class="band hero"><div class="wrap">
+ <div>
+  <a class="home" href="../"><img src="../assets/logo-sman5.png" alt="">← ASAS SMAN 5 2026</a>
+  <h1>Song Lyrics &amp; Review Text</h1>
+  <p>Materi ASAS Bahasa Inggris Wajib, sesuai cakupan Practice Test 2026. Tiap track ada latihan kecilnya, dan di Track 8 ada 2 set latihan soal masing-masing 50 nomor. Tandai "Selesai" kalau udah paham.</p>
+  <ul class="tracks" id="tl"></ul>
+  <div class="prog" id="prog"></div>
+ </div>
+ <div class="vinyl"><svg viewBox="0 0 200 200" aria-hidden="true">
+  <circle cx="100" cy="100" r="98" fill="#141414"/>
+  <g fill="none" stroke="#2c2c2c" stroke-width=".8"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="68"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="48"/></g>
+  <path d="M40 60 A70 70 0 0 1 90 32" stroke="#fff" stroke-opacity=".18" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <circle cx="100" cy="100" r="36" fill="#127c7a"/><circle cx="100" cy="100" r="36" fill="none" stroke="#fff" stroke-opacity=".3"/>
+  <text x="100" y="94" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="11" fill="#fff">ASAS</text>
+  <text x="100" y="108" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7" fill="#fff">ENGLISH 2026</text>
+  <circle cx="100" cy="100" r="3" fill="#ff4f8b"/></svg></div>
+</div></header>
+
+<style>
+.sheet{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.lyr{display:grid;gap:8px}
+.lyr button{text-align:left;display:block;width:100%;padding:12px 14px;line-height:1.5}
+.lyr button span{display:block;font-size:13px;font-weight:700;color:var(--teal);margin-bottom:2px}
+.lyr button.on{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 12%,var(--bg))}
+.exp{background:var(--card);border-radius:14px;padding:18px;position:sticky;top:16px}
+.done{margin-top:18px;background:var(--teal);color:#fff;border-color:transparent;font-weight:700}
+.done.is{background:var(--ok)}
+@media(max-width:700px){.sheet{grid-template-columns:1fr}.exp{position:static}}
+</style>
+<section class="band" id="t1"><div class="wrap">
+ <span class="tag">Track 1</span><h2>Struktur lagu</h2>
+ <p class="lead">Klik tiap bagian lagu contoh di bawah (lirik buatan sendiri) buat lihat fungsinya.</p>
+ <div class="sheet"><div class="lyr" id="lyr"></div><div class="exp" id="exp"><h3>Pilih satu bagian</h3><p>Penjelasannya muncul di sini.</p></div></div>
+ <button class="done" data-t="t1">Tandai selesai</button>
+</div></section>
+
+<style>
+.acc{display:grid;gap:8px}
+.acc details{background:var(--card);border-radius:12px;padding:0 16px}
+.acc summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:44px;list-style-position:outside}
+.acc details p{margin:0 0 14px;color:var(--mut)}.acc details p b{color:var(--ink)}
+.alt{background:var(--card)}.alt .acc details{background:var(--bg)}
+</style>
+<section class="band alt" id="t2"><div class="wrap">
+ <span class="tag">Track 2</span><h2>Hal yang dianalisis dari lirik</h2>
+ <p class="lead">Ini elemen yang muncul di soal Section B (multiple answers). Ketuk tiap baris buat buka penjelasannya.</p>
+ <div class="acc" id="acc"></div>
+ <button class="done" data-t="t2">Tandai selesai</button>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.fc{min-height:150px;text-align:left;padding:16px;display:flex;flex-direction:column;gap:6px;border-radius:14px}
+.fc strong{font-family:Archivo;font-size:20px;font-weight:900}
+.fc small{color:var(--mut);font-size:14px}
+.fc.flip{background:#141414;color:#fff;border-color:#141414}.fc.flip small{color:#ddd}
+:root[data-theme=dark] .fc.flip,.fc.flip{background:var(--teal);border-color:var(--teal)}
+.game{margin-top:26px;background:var(--card);border-radius:16px;padding:20px}
+.q{font-size:clamp(19px,2.6vw,24px);font-weight:700;font-style:italic;margin:6px 0 14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
+.opts button.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.score{font-weight:700;color:var(--teal)}
+</style>
+<section class="band" id="t3"><div class="wrap">
+ <span class="tag">Track 3</span><h2>Figurative language</h2>
+ <p class="lead">Ketuk kartu buat lihat contohnya. Inget: bahasa literal kayak "She arrived at eight" atau "30 degrees" <b>bukan</b> figurative.</p>
+ <div class="cards" id="cards"></div>
+ <div class="game"><h3>Tebak device-nya</h3><span class="tag" id="gn"></span><p class="q" id="gq"></p><div class="opts" id="go"></div><div class="fb" id="gf"></div>
+  <div class="row"><button id="gnext">Soal berikutnya</button><span class="score" id="gs"></span></div></div>
+ <button class="done" data-t="t3">Tandai selesai</button>
+</div></section>
+
+<style>
+.tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-radius:999px;padding:8px 16px}
+.chips button.show{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tones h3 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}
+</style>
+<section class="band alt" id="t4"><div class="wrap">
+ <span class="tag">Track 4</span><h2>Kosakata tone</h2>
+ <p class="lead">Ketuk kata buat lihat artinya. Soal tone biasanya jebak pakai pasangan kata yang nggak nyambung, misalnya "sarcastic and resilience".</p>
+ <div class="tones" id="tones"></div>
+ <button class="done" data-t="t4">Tandai selesai</button>
+</div></section>
+
+<style>
+.rev{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.para{display:grid;gap:10px}
+.para p{margin:0;padding:14px 16px;border-radius:12px;background:var(--card);border-left:5px solid var(--line)}
+.para p .lab{display:block;font-size:13px;font-weight:700;margin-bottom:4px;color:var(--mut)}
+.para p.got{border-left-color:var(--teal)}.para p.got .lab{color:var(--teal)}
+.picks{display:grid;gap:8px}
+.picks button{text-align:left}.picks button.used{opacity:.45}
+.feat{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.feat div{background:var(--card);border-radius:12px;padding:14px}
+.feat b{display:block;margin-bottom:4px}
+@media(max-width:700px){.rev{grid-template-columns:1fr}}
+</style>
+<section class="band" id="t5"><div class="wrap">
+ <span class="tag">Track 5</span><h2>Review text</h2>
+ <p class="lead">Tujuan review = <b>mengevaluasi</b> karya: bahas kelebihan + kekurangan, lalu kasih penilaian akhir dan rekomendasi. Latihan: pilih label di kanan, lalu klik paragraf yang cocok. Film dan review-nya fiktif, cuma buat contoh.</p>
+ <div class="rev"><div class="para" id="para"></div>
+  <div><h3>Label struktur</h3><div class="picks" id="picks"></div><div class="fb" id="rf"></div><button id="rreset">Ulangi</button></div></div>
+ <div class="feat" id="feat"></div>
+ <button class="done" data-t="t5">Tandai selesai</button>
+</div></section>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-bottom:24px}
+.tips div{background:var(--bg);border-radius:12px;padding:16px}
+.trap{background:var(--bg);border-radius:16px;padding:20px}
+.trap .opt{display:block;width:100%;text-align:left;margin-top:8px}
+.trap .opt.r{border-color:var(--ok)}.trap .opt.w{border-color:var(--bad)}
+mark{background:color-mix(in srgb,var(--pink) 35%,transparent);color:inherit;padding:0 2px;border-radius:3px}
+</style>
+<section class="band alt" id="t6"><div class="wrap">
+ <span class="tag">Track 6</span><h2>Strategi ngerjain soal</h2>
+ <div class="tips" id="tips"></div>
+ <div class="trap"><h3>Latihan: cari opsi yang aman</h3><p id="tq"></p><div id="to"></div><div class="fb" id="tf"></div><button id="tnext">Soal berikutnya</button></div>
+ <button class="done" data-t="t6">Tandai selesai</button>
+</div></section>
+
+<style>
+.drill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.dq{background:var(--pink);color:#141414;border-radius:16px;padding:22px;font-size:19px;font-weight:700;min-height:140px}
+.dq small{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
+.gl{display:grid;gap:6px}
+.gl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.gl div b{flex:none}.gl div span{color:var(--mut);text-align:right}
+@media(max-width:700px){.drill{grid-template-columns:1fr}}
+</style>
+<section class="band" id="t7"><div class="wrap">
+ <span class="tag">Track 7</span><h2>Istilah buat short answer</h2>
+ <p class="lead">Section C minta satu kata atau frasa. Ketik jawaban lu, terus cek.</p>
+ <div class="drill"><div>
+   <div class="dq" id="dq"></div>
+   <div class="row"><input id="di" placeholder="Ketik jawaban…" autocomplete="off"><button id="dc">Cek</button><button id="dn">Lewati</button></div>
+   <div class="fb" id="df"></div><div class="score" id="ds"></div></div>
+  <details><summary style="cursor:pointer;font-weight:700;min-height:44px">Lihat semua istilah + artinya</summary><div class="gl" id="gl"></div></details></div>
+ <button class="done" data-t="t7">Tandai selesai</button>
+</div></section>
+
+<style>
+.qz{background:var(--card)}
+.sets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.sets button{font-weight:700}.sets button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-bottom:18px}
+.grid button{padding:0;font-size:14px;font-weight:700;min-height:40px}
+.grid button.r{background:color-mix(in srgb,var(--ok) 25%,var(--bg));border-color:var(--ok)}
+.grid button.w{background:color-mix(in srgb,var(--bad) 22%,var(--bg));border-color:var(--bad)}
+.grid button.cur{outline:3px solid var(--pink);outline-offset:1px}
+.qcard{background:var(--bg);border-radius:16px;padding:clamp(16px,3vw,26px)}
+.psg{background:var(--card);border-radius:12px;padding:4px 16px;margin-bottom:16px}
+.psg summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+.psg div{white-space:pre-line;padding-bottom:14px;max-height:340px;overflow:auto}
+.qtx{font-size:18px;font-weight:600;margin:6px 0 14px}
+.ol{display:grid;gap:8px}
+.ol button{text-align:left;display:flex;gap:10px;align-items:flex-start;padding:10px 14px}
+.ol button b{flex:none;width:1.6em}
+.ol button.sel{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 12%,var(--bg))}
+.ol button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
+.ol button.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
+.ex{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--card)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.nav .pri{background:var(--pink);border-color:var(--pink);color:#141414;font-weight:700}
+.sum{margin-top:16px;padding:18px;border-radius:14px;background:var(--teal);color:#fff}
+.sum h3{margin:0 0 4px;font-size:24px}
+</style>
+<section class="band qz" id="t8"><div class="wrap">
+ <span class="tag">Track 8</span><h2>Latihan soal</h2>
+ <p class="lead">Dua set, masing-masing 50 soal: 25 pilihan ganda, 13 jawaban ganda (pilih semua yang benar), dan 12 isian singkat. Semua teks dan liriknya buatan sendiri. Jawaban lu kesimpen di browser ini.</p>
+ <div class="sets" id="sets"><button data-s="0" class="on">Set 1</button><button data-s="1">Set 2</button></div>
+ <div class="qtop"><span class="score" id="qs"></span><button id="qreset">Ulangi set ini</button></div>
+ <div class="bar"><i id="qbar"></i></div>
+ <div class="grid" id="qgrid"></div>
+ <div class="qcard" id="qcard"></div>
+ <div id="qsum"></div>
+ <button class="done" data-t="t8">Tandai selesai</button>
+</div></section>
+
+<footer class="band alt"><div class="wrap"><p style="margin:0;color:var(--mut)">Udah kelar dua set? Ulangi set yang skornya masih di bawah 85, terutama nomor yang merah. Semangat ASAS-nya!</p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const T=[["t1","Struktur lagu"],["t2","Elemen analisis lirik"],["t3","Figurative language"],["t4","Kosakata tone"],["t5","Review text"],["t6","Strategi soal"],["t7","Istilah short answer"],["t8","Latihan soal (2 × 50)"]];
+let done={};try{done=JSON.parse(localStorage.getItem("inggrisDone")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("inggrisDone",JSON.stringify(done))}catch(e){}};
+function renderTL(){$("tl").innerHTML=T.map((t,i)=>`<li><a href="#${t[0]}"><b>${i+1}</b>${t[1]}<span class="dn">${done[t[0]]?"✓ selesai":""}</span></a></li>`).join("");
+ const n=T.filter(t=>done[t[0]]).length;$("prog").textContent=`Progres: ${n} dari ${T.length} track`;
+ document.querySelectorAll(".done").forEach(b=>{const on=!!done[b.dataset.t];b.classList.toggle("is",on);b.textContent=on?"✓ Selesai (klik buat batal)":"Tandai selesai"})}
+document.querySelectorAll(".done").forEach(b=>b.onclick=()=>{done[b.dataset.t]=!done[b.dataset.t];save();renderTL()});
+renderTL();
+
+// Track 1
+const L=[["Intro","(petikan gitar pelan)","Pembuka lagu, biasanya instrumental. Membangun suasana awal."],
+["Verse 1","I counted footsteps on the road, / each one heavier than the last load","Bagian yang bercerita. Liriknya beda di tiap verse, melodinya sama. Di sini cerita dan latar dibangun."],
+["Pre-chorus","But something whispers, don't you stop…","Jembatan pendek dari verse ke chorus. Membangun ketegangan sebelum klimaks."],
+["Chorus / Refrain","Rise up, rise up, the night will fade, / we're stronger than the storms we've made","Bagian paling diulang dan paling gampang diingat. Biasanya berisi pesan utama (theme). Jawaban short answer: chorus / refrain."],
+["Verse 2","The city sleeps, the lights are low, / still I carry what I know","Verse kedua: cerita berlanjut, melodi sama dengan verse 1."],
+["Bridge","Maybe falling is how we learn to fly","Bagian yang beda (melodi atau sudut pandang) dekat akhir lagu. Sering jadi titik refleksi atau perubahan."],
+["Outro","Rise up… (fade out)","Penutup lagu, sering mengulang potongan chorus."]];
+$("lyr").innerHTML=L.map((l,i)=>`<button data-i="${i}"><span>${l[0]}</span>${l[1]}</button>`).join("");
+$("lyr").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#lyr button").forEach(x=>x.classList.remove("on"));b.classList.add("on");const l=L[b.dataset.i];$("exp").innerHTML=`<h3>${l[0]}</h3><p>${l[2]}</p>`};
+
+// Track 2
+const A=[["Theme","Ide pokok atau pesan inti lagu (central idea). Contoh: resilience, love and relationships, personal identity, social injustice. Short answer: <b>theme</b>."],
+["Tone vs Mood","<b>Tone</b> = sikap penulis terhadap topiknya (optimistic, sarcastic). <b>Mood</b> = suasana emosional yang dirasakan pendengar. Soal 'emotional atmosphere' → jawab <b>mood</b> (atau tone, tergantung guru; mood paling aman)."],
+["Message / moral value","Pelajaran yang ingin disampaikan, misalnya 'jangan menyerah saat kesulitan'."],
+["Figurative language","Bahasa kiasan: metaphor, simile, personification, dll. Detailnya di Track 3."],
+["Symbolism","Benda, gambar, atau aksi yang mewakili makna lebih dalam. <b>light</b> = hope, <b>rain/storm/grey sky</b> = hardship, <b>journey/road</b> = personal growth, <b>scar</b> = pengalaman pahit yang bikin kuat."],
+["Context","Latar sejarah, budaya, atau situasi penulis. Konteks membantu membuka makna di luar arti literal (bukan karena tiap lagu punya pesan politik)."],
+["Contrast","Membandingkan dua hal yang berlawanan buat menekankan pesan. Gelap vs terang = kesulitan vs harapan (contrast between hardship and hope)."],
+["Repetition","Pengulangan frasa memperkuat pesan dan membangun koneksi emosional dengan pendengar."],
+["Musik + emosi","Musik bisa menyampaikan perasaan tanpa menyebutnya langsung. Tempo memengaruhi emosi, lirik dan melodi saling memperkuat, latar budaya memengaruhi tafsiran. Tidak semua orang menafsirkan lagu dengan cara yang sama."]];
+$("acc").innerHTML=A.map(a=>`<details><summary>${a[0]}</summary><p>${a[1]}</p></details>`).join("");
+
+// Track 3
+const F=[["Simile","Perbandingan pakai like / as","She is as brave as a lion. / Your smile shines like the sun."],
+["Metaphor","Perbandingan tersirat, tanpa like / as","Time is a thief. / My heart is an ocean. / Carrying dreams through years of pain."],
+["Personification","Benda mati diberi sifat manusia","The wind whispered through the trees. / The stars danced."],
+["Hyperbole","Dilebih-lebihkan","I've told you a million times. / I could sleep for a year."],
+["Alliteration","Bunyi konsonan awal yang diulang","Silent stars shine softly."],
+["Onomatopoeia","Kata tiruan bunyi","The bomb went boom. / Bees buzz."],
+["Repetition / Anaphora","Kata/frasa diulang buat penekanan","Rise up, rise up…"],
+["Imagery","Gambaran indrawi (lihat, dengar, rasa)","The cold grey rain on empty streets."],
+["Symbolism","Benda mewakili makna lain","I hold the light I used to know (light = hope)."],
+["Oxymoron","Dua kata berlawanan digabung","Deafening silence. / Bittersweet."],
+["Irony","Kenyataan berlawanan dengan harapan","A fire station burns down."],
+["Pun","Permainan kata yang maknanya ganda","I used to be a banker, but I lost interest."]];
+$("cards").innerHTML=F.map((f,i)=>`<button class="fc" data-i="${i}"><strong>${f[0]}</strong><small>${f[1]}</small></button>`).join("");
+$("cards").onclick=e=>{const b=e.target.closest(".fc");if(!b)return;const f=F[b.dataset.i];const on=b.classList.toggle("flip");b.innerHTML=on?`<strong>${f[0]}</strong><small>Contoh: ${f[2]}</small>`:`<strong>${f[0]}</strong><small>${f[1]}</small>`};
+const G=[["The thunder roared angrily at the town.","Personification"],["Life is a rollercoaster.","Metaphor"],["He runs as fast as the wind.","Simile"],["My bag weighs a ton.","Hyperbole"],["Peter Piper picked a peck of pickled peppers.","Alliteration"],["The clock went tick-tock all night.","Onomatopoeia"],["Hope is a candle in the dark.","Metaphor"],["The leaves danced in the autumn breeze.","Personification"],["Her voice was like velvet.","Simile"],["A white dove appears at the end of the war song (peace).","Symbolism"],["It was an open secret.","Oxymoron"],["She arrived at eight o'clock.","Bukan figurative"]];
+const GO=["Simile","Metaphor","Personification","Hyperbole","Alliteration","Onomatopoeia","Symbolism","Oxymoron","Bukan figurative"];
+let gi=0,gr=0,ga=0,gl=false;
+const showG=()=>{const g=G[gi];gl=false;$("gn").textContent=`Soal ${gi+1} dari ${G.length}`;$("gq").textContent=`"${g[0]}"`;$("go").innerHTML=GO.map(o=>`<button>${o}</button>`).join("");$("gf").textContent="";$("gf").className="fb"};
+$("go").onclick=e=>{const b=e.target.closest("button");if(!b||gl)return;gl=true;ga++;const ans=G[gi][1];const ok=b.textContent===ans;if(ok)gr++;
+ [...$("go").children].forEach(x=>{if(x.textContent===ans)x.classList.add("r")});if(!ok)b.classList.add("w");
+ $("gf").textContent=ok?"Benar!":`Belum tepat. Jawabannya: ${ans}`;$("gf").className="fb "+(ok?"ok":"bad");$("gs").textContent=`Skor: ${gr}/${ga}`};
+$("gnext").onclick=()=>{gi=(gi+1)%G.length;if(gi===0){gr=0;ga=0;$("gs").textContent="Ronde baru!"}showG()};showG();
+
+// Track 4
+const TN=[["Positif","var(--ok)",[["optimistic","optimis"],["hopeful","penuh harapan"],["encouraging","menyemangati"],["uplifting","membangkitkan semangat"],["determined","bertekad kuat"],["defiant","menantang, tidak mau tunduk"],["inspirational","menginspirasi"],["joyful","gembira"],["humorous","lucu"],["playful","jenaka, main-main"]]],
+["Negatif / sedih","var(--bad)",[["melancholic","sendu, murung"],["nostalgic","rindu masa lalu"],["gloomy","suram"],["hopeless","putus asa"],["bitter","getir, kesal"],["sarcastic","menyindir"],["cynical","sinis, tidak percaya"],["mournful","berduka"],["anxious","cemas"],["regretful","menyesal"]]]];
+$("tones").innerHTML=TN.map((g,gi)=>`<div><h3><span class="dot" style="background:${g[1]}"></span>${g[0]}</h3><div class="chips">${g[2].map((w,i)=>`<button data-g="${gi}" data-i="${i}">${w[0]}</button>`).join("")}</div></div>`).join("");
+$("tones").onclick=e=>{const b=e.target.closest("button");if(!b)return;const w=TN[b.dataset.g][2][b.dataset.i];const on=b.classList.toggle("show");b.textContent=on?`${w[0]} = ${w[1]}`:w[0]};
+
+// Track 5
+const P=[["Orientation","<i>Lantern Road</i>, a drama by a young director, tells the story of a village girl who walks to the city to join a music competition."],
+["Interpretive recount","On her journey, she meets kind strangers, loses her violin, and learns to build her own instrument before the big day."],
+["Evaluation (strength)","The film's greatest strength is its <b>breathtaking</b> cinematography and a <b>moving</b> soundtrack that mirrors the heroine's emotions."],
+["Evaluation (weakness)","<b>However</b>, the middle section feels slow, and several side characters are not fully developed."],
+["Evaluative summation","<b>Despite</b> these flaws, <i>Lantern Road</i> is a <b>heartwarming</b>, <b>thought-provoking</b> film. Highly recommended for families and music lovers."]];
+const order=[2,0,4,1,3];let pick=null,got={};
+const showP=()=>{$("para").innerHTML=P.map((p,i)=>`<p data-i="${i}" class="${got[i]?"got":""}"><span class="lab">${got[i]?P[i][0]:"Paragraf "+(i+1)+": ?"}</span>${p[1]}</p>`).join("");
+ $("picks").innerHTML=order.map(i=>`<button data-i="${i}" class="${got[i]?"used":""}">${P[i][0]}</button>`).join("")};
+$("picks").onclick=e=>{const b=e.target.closest("button");if(!b||got[b.dataset.i])return;pick=+b.dataset.i;[...$("picks").children].forEach(x=>x.style.borderColor="");b.style.borderColor="var(--pink)";$("rf").className="fb";$("rf").textContent=`Sekarang klik paragraf untuk "${P[pick][0]}"`};
+$("para").onclick=e=>{const p=e.target.closest("p");if(!p||pick===null)return;const i=+p.dataset.i;
+ if(i===pick){got[i]=1;$("rf").className="fb ok";$("rf").textContent=Object.keys(got).length===5?"Semua benar! Struktur review udah lu kuasai.":"Benar!";}
+ else{$("rf").className="fb bad";$("rf").textContent="Belum pas, coba paragraf lain."}pick=null;showP()};
+$("rreset").onclick=()=>{got={};pick=null;$("rf").textContent="";showP()};showP();
+$("feat").innerHTML=[["Simple present","The film tells… / The story shows…"],["Kata sifat evaluatif","compelling, moving, engaging, thought-provoking, dull, predictable"],["Konjungsi kontras","however, despite, although, while, nevertheless"],["Opini + bukti","Review yang baik berimbang, opini didukung contoh, dan verdict sesuai pembahasan."],["Thought-provoking","= mengajak penonton merenungkan isu penting."],["Verdict","Penilaian akhir penulis review. Short answer: verdict / final judgement / evaluative summation."]].map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join("");
+
+// Track 6
+$("tips").innerHTML=[["Main idea / purpose","Cari kalimat topik. Tujuan review text hampir selalu: to evaluate a work by discussing its qualities and limitations."],["Inference","Jawaban yang masuk akal dari bukti di teks, bukan yang disebut persis."],["Vocabulary in context","Ganti kata di teks dengan opsi jawaban, cek apakah maknanya masih nyambung. Symbolise = represent."],["Kata jebakan","Opsi dengan always, never, only, entirely, completely, all, exactly biasanya salah."],["Multiple answers","Nilai tiap opsi sebagai benar/salah satu per satu, jangan dibandingkan antaropsi."],["According to the passage","Jawaban harus ada dasarnya di teks, bukan dari pengetahuan umum lu."]].map(t=>`<div><h3>${t[0]}</h3>${t[1]}</div>`).join("");
+const TR=[["Menurut teks, kenapa musik penting?",["It <mark>always</mark> presents realistic descriptions of life.","It communicates emotions and can influence social attitudes.","It communicates <mark>only</mark> through instruments."],1,"Opsi lain pakai kata absolut (always, only)."],
+["Apa pendapat reviewer tentang filmnya?",["The film is <mark>entirely</mark> unrealistic.","The film is worthwhile despite certain limitations.","The film should <mark>only</mark> be watched by professionals."],1,"Review yang berimbang biasanya: bagus walaupun ada kekurangan."],
+["Kenapa konteks penting saat menafsirkan lirik?",["<mark>Every</mark> song contains a hidden political message.","Lyrics should <mark>never</mark> be interpreted independently.","It helps reveal meanings beyond literal interpretations."],2,"Kata 'every' dan 'never' tanda opsi jebakan."]];
+let ti=0,tl=false;
+const showT=()=>{const t=TR[ti];tl=false;$("tq").textContent=t[0];$("to").innerHTML=t[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("");$("tf").textContent="";$("tf").className="fb"};
+$("to").onclick=e=>{const b=e.target.closest(".opt");if(!b||tl)return;tl=true;const t=TR[ti],ok=+b.dataset.i===t[2];$("to").children[t[2]].classList.add("r");if(!ok)b.classList.add("w");$("tf").className="fb "+(ok?"ok":"bad");$("tf").textContent=(ok?"Benar! ":"Belum tepat. ")+t[3]};
+$("tnext").onclick=()=>{ti=(ti+1)%TR.length;showT()};showT();
+
+// Track 7
+const D=[["Literary device that compares two things using 'like' or 'as'",["simile"]],["Emotional atmosphere conveyed by a song or text",["mood","tone"]],["Central idea or underlying message of a song",["theme"]],["Section of a song with the most memorable, repeated lines",["chorus","refrain"]],["A review writer's final overall judgement",["verdict","evaluative summation","final judgement","evaluation"]],["Ability to recover after experiencing difficulties",["resilience"]],["Using an object or image to represent a deeper meaning",["symbolism","symbol"]],["Comparison without 'like' or 'as'",["metaphor"]],["Giving human qualities to non-human things",["personification"]],["Repetition of the same consonant sound at the start of words",["alliteration"]],["Extreme exaggeration for effect",["hyperbole"]],["The part of a review that summarises the plot",["interpretive recount","synopsis","summary"]],["Words that imitate sounds",["onomatopoeia"]],["Song section that contrasts with verse and chorus, near the end",["bridge"]]];
+let di=0,dr=0,da=0;
+const showD=()=>{$("dq").innerHTML=`<small>Istilah ${di+1} dari ${D.length}</small>${D[di][0]}`;$("di").value="";$("df").textContent="";$("df").className="fb"};
+const check=()=>{const v=$("di").value.trim().toLowerCase().replace(/[.!]/g,"");if(!v)return;da++;const ok=D[di][1].some(a=>v===a);if(ok)dr++;
+ $("df").className="fb "+(ok?"ok":"bad");$("df").textContent=ok?"Benar!":`Jawaban: ${D[di][1].join(" / ")}`;$("ds").textContent=`Skor: ${dr}/${da}`;setTimeout(()=>{di=(di+1)%D.length;showD()},ok?900:2200)};
+$("dc").onclick=check;$("di").onkeydown=e=>{if(e.key==="Enter")check()};$("dn").onclick=()=>{di=(di+1)%D.length;showD()};showD();
+$("gl").innerHTML=D.map(d=>`<div><b>${d[1][0]}</b><span>${d[0]}</span></div>`).join("");
+
+// Track 8: latihan soal
+const TX=[{
+a:["Text 1 · Paper Boats (lirik)","We used to sail our paper boats\nDown rivers made of summer rain,\nOur laughter was a golden coat\nThat kept us warm through every pain.\nNow the river's running dry,\nThe boats have drifted out of sight,\nBut when I close my tired eyes,\nThose little ships still sail at night."],
+b:["Text 2 · City of Glass (lirik)","We built a city out of glass,\nWhere every face is shining bright,\nWe trade our hearts for things that last\nA season, then we buy the night.\nThe towers whisper, “Spend some more,”\nThe screens all smile but never see,\nA thousand neighbours, every door\nIs locked against the likes of me."],
+c:["Text 3 · Songs of Change","Throughout history, songs have played an important role in social movements. Workers, students and activists have used music to unite people, express frustration and imagine a better future. Because songs are easy to remember and share, their messages can spread quickly across communities.\n\nProtest songs often rely on simple, repeated choruses so that large crowds can sing together. Their lyrics frequently use symbols such as chains, walls or bridges to represent oppression, division or unity. However, the impact of a protest song depends not only on its words but also on the moment in which it is performed. A song that inspires thousands during a demonstration may sound ordinary in a different setting."],
+d:["Text 4 · Album Review: Quiet Machines","Quiet Machines, the second album from indie band Harbour Lights, explores the tension between technology and human connection. Across eleven tracks, the band blends soft acoustic guitars with electronic beats to create a sound that is both warm and futuristic.\n\nThe album's highlight is “Wires”, a gentle ballad whose chorus — “we are closer, but we're far” — captures the loneliness of life online. The lyrics are thoughtful and the vocals are sincere throughout.\n\nNevertheless, the album is not without flaws. Several tracks in the second half sound too similar, and the slow tempo occasionally makes the record feel repetitive.\n\nOverall, Quiet Machines is a thoughtful and atmospheric album. Although it lacks variety, it is well worth a listen for fans of reflective indie music."],
+e:["Text 5 · Film Review: The Last Lighthouse","The Last Lighthouse follows Mara, an elderly lighthouse keeper who refuses to leave her island when the government decides to replace her job with automatic lights. The film is a quiet portrait of loyalty, ageing and change.\n\nThe lead actress delivers a powerful performance, expressing deep emotion with very few words. The cinematography is equally impressive: wide shots of grey seas and lonely cliffs reflect Mara's isolation.\n\nUnfortunately, the script moves slowly, and some viewers may find the long silent scenes difficult to follow. The ending also feels rushed compared to the careful pace of the rest of the film.\n\nEven so, The Last Lighthouse is a beautiful and moving film that rewards patient viewers."]},{
+a:["Text 1 · Seeds (lirik)","They buried me beneath the ground,\nThey thought my story would end there,\nBut in the dark I quietly found\nThe roots to climb toward the air.\nNow every storm that bends my stem\nJust teaches me to stand up tall,\nI'm not afraid of them —\nI'm the seed that survived it all."],
+b:["Text 2 · Static (lirik)","Wake up, scroll down, a perfect day,\nTen thousand friends I've never met,\nI'm living life the proper way —\nWell, that's what all my followers bet.\nMy heart is buffering again,\nI'm loading smiles I never feel,\nOh, isn't it a wonder when\nThe fake looks better than the real?"],
+c:["Text 3 · The Secret of the Hook","Why do some songs stay in our heads for days? Songwriters call the answer “the hook” — a short musical or lyrical phrase designed to catch the listener's attention. Hooks are often placed in the chorus, where they are repeated several times.\n\nResearch on memory suggests that repetition makes information easier to recall. When a melody and a simple phrase are repeated, the brain begins to predict what comes next, and this prediction creates a feeling of satisfaction. Nevertheless, too much repetition can make a song feel boring. Skilled songwriters therefore balance familiarity with surprise, for example by changing the final line of the last chorus or adding a bridge that takes the song in a new direction."],
+d:["Text 4 · Book Review: The Salt Road","The Salt Road by Laila Hartono tells the story of two sisters who travel across a desert to find their missing father. Set in a fictional kingdom, the novel combines adventure with a moving exploration of family loyalty.\n\nHartono's greatest achievement is her vivid language. Her descriptions of burning sand, silent stars and endless dunes make readers feel as if they are walking beside the characters. The relationship between the sisters, full of arguments and quiet forgiveness, feels honest and believable.\n\nHowever, the novel's pace is uneven. The first half is full of action, while the second half slows down with long flashbacks that may test some readers' patience.\n\nIn conclusion, The Salt Road is a memorable debut. Readers who enjoy character-driven adventure stories will find it rewarding."],
+e:["Text 5 · Film Review: Under the Same Sky","Under the Same Sky promised to be the most exciting science-fiction film of the year. With a huge budget and a famous cast, expectations were high. Sadly, the result is disappointing.\n\nThe visual effects are, without doubt, spectacular; the alien cities glow with colour and detail. Yet beautiful images cannot hide a weak story. The characters make decisions that make little sense, and the dialogue is full of clichés such as “We're not so different, you and I.”\n\nThe two-and-a-half-hour running time makes these problems even harder to ignore.\n\nUnless you are a die-hard fan of visual effects, Under the Same Sky is a film you can safely skip."]}];
+// mc: [teks, soal, [benar, salah x4], penjelasan] — urutan opsi diacak saat tampil
+const MC=[[
+["a","What is the central theme of the lyrics?",["Nostalgia for childhood memories that have passed.","The danger of playing near rivers.","The ambition to build a boat-making business.","Anger toward childhood friends.","The fear of summer floods."],"Perahu kertas, tawa masa kecil, dan sungai yang mengering = kerinduan pada masa kecil."],
+["a","Which literary device is used in “Our laughter was a golden coat”?",["Metaphor","Simile","Onomatopoeia","Alliteration","Irony"],"Laughter dibandingkan langsung dengan coat tanpa like/as."],
+["a","“Now the river's running dry” most likely symbolises ...",["childhood and its happy moments fading away.","a drought in the speaker's village.","the speaker's interest in geography.","the end of the rainy season only.","the speaker's fear of water."],"Sungai tempat main perahu = masa kecil; mengering = masa itu berlalu."],
+["a","Which word best describes the tone of the lyrics?",["Nostalgic and tender","Furious and bitter","Sarcastic and mocking","Humorous and playful","Neutral and scientific"],"Kata seperti used to, golden, tired eyes menunjukkan kerinduan lembut."],
+["a","What does “Those little ships still sail at night” suggest?",["The memories remain alive in the speaker's mind.","The speaker still plays with paper boats every night.","Ships are dangerous at night.","The speaker cannot sleep because of noise.","The boats were found again by the river."],"Saat menutup mata (night/dream), kenangan itu masih hidup."],
+["b","What is the main message of the lyrics?",["Modern society is materialistic and leaves people lonely.","Glass is the best material for building cities.","Shopping makes people happier and closer.","Technology always creates true friendships.","Cities should have more tall towers."],"Trade our hearts for things, screens never see, every door locked = kritik materialisme dan kesepian."],
+["b","Which device is used in “The towers whisper, ‘Spend some more’”?",["Personification","Simile","Hyperbole","Onomatopoeia","Alliteration"],"Gedung (benda mati) diberi kemampuan berbisik seperti manusia."],
+["b","“The screens all smile but never see” suggests that technology ...",["seems friendly but offers no real connection.","helps people see each other clearly.","is always honest about people's feelings.","makes everyone smile genuinely.","is too expensive for most people."],"Smile = tampak ramah, never see = tidak benar-benar peduli."],
+["b","The overall tone of the lyrics is ...",["critical and melancholic","cheerful and celebratory","romantic and dreamy","humorous and light-hearted","neutral and informative"],"Mengkritik masyarakat dengan nada sedih dan kesepian."],
+["b","The lines “A thousand neighbours, every door / Is locked against the likes of me” show ...",["isolation despite being surrounded by people.","the speaker's large circle of friends.","the high level of crime in the city.","the speaker's wish to move house.","a celebration of community life."],"Kontras: tetangga banyak, tapi semua pintu tertutup = terasing."],
+["c","What is the main idea of the passage?",["Songs have played an important role in social movements.","Protest songs are always sung by professional musicians.","Music is mainly used for entertainment.","Demonstrations should be held with music.","Songs are difficult to remember and share."],"Kalimat pertama paragraf 1 adalah kalimat topik."],
+["c","Why do protest songs often use simple, repeated choruses?",["So that large crowds can sing together.","Because songwriters lack creativity.","To make the songs longer.","Because complex lyrics are illegal.","So that only activists can understand them."],"Disebut langsung di paragraf 2."],
+["c","In the passage, “chains” is used to represent ...",["oppression","unity","division","freedom","celebration"],"Chains, walls, bridges = oppression, division, unity (urutannya sejajar)."],
+["c","The word “frustration” in paragraph 1 is closest in meaning to ...",["dissatisfaction","satisfaction","curiosity","gratitude","calmness"],"Frustration = rasa kecewa/tidak puas."],
+["c","What can be inferred from the last two sentences?",["The context of a performance affects how a song is received.","Protest songs only work in concert halls.","Lyrics are unimportant in protest songs.","Every protest song becomes famous.","Ordinary songs cannot inspire people."],"Dampak lagu bergantung juga pada momen dan tempatnya."],
+["d","What is the primary purpose of the text?",["To evaluate an album by discussing its strengths and weaknesses.","To tell the history of the band Harbour Lights.","To explain how to record an album.","To advertise concert tickets.","To compare acoustic and electronic music."],"Ciri review: menilai kelebihan + kekurangan, lalu memberi rekomendasi."],
+["d","Which paragraph contains the evaluative summation?",["The last paragraph","The first paragraph","The second paragraph","The third paragraph","None of the paragraphs"],"Paragraf terakhir berisi penilaian akhir dan rekomendasi (Overall…)."],
+["d","Which weakness does the reviewer mention?",["Several tracks sound too similar.","The vocals are insincere.","The lyrics are meaningless.","The album is too short.","The electronic beats are too loud."],"Disebut di paragraf 3."],
+["d","The word “Nevertheless” at the beginning of paragraph 3 signals ...",["a contrast with the previous paragraph","an example","a conclusion","a time sequence","an addition of similar ideas"],"Nevertheless = namun demikian, menandai pergantian ke kelemahan."],
+["d","The lyric “we are closer, but we're far” expresses ...",["a paradox showing loneliness despite connection","an onomatopoeia","a simple fact about distance","a humorous pun","a description of a long journey"],"Dekat tapi jauh = kontradiksi yang bermakna (paradoks)."],
+["e","Which aspect of the film is particularly praised?",["The lead actress's performance","The fast-moving script","The comic dialogue","The ending","The special effects"],"Paragraf 2: powerful performance."],
+["e","“Wide shots of grey seas and lonely cliffs reflect Mara's isolation” shows that ...",["the setting is used to mirror the character's feelings.","the film was made in a real lighthouse.","the weather in the film is always bad.","the director dislikes the sea.","the camera work is poor."],"Latar yang sepi melambangkan kesepian Mara."],
+["e","What does the reviewer criticise about the ending?",["It feels rushed.","It is too long.","It is too happy.","It is predictable.","It is confusing because of the music."],"Paragraf 3: The ending also feels rushed."],
+["e","The phrase “rewards patient viewers” means that ...",["viewers who accept its slow pace will appreciate it.","viewers will receive prizes after watching.","the film is only for elderly people.","the film is short and easy to watch.","viewers should leave early."],"Rewards = memberi kepuasan bagi yang sabar."],
+["e","Which statement best represents the reviewer's overall opinion?",["The film is worth watching despite its slow pace.","The film is a complete failure.","The film is perfect in every way.","The film should only be watched by lighthouse keepers.","The film is funny but shallow."],"Even so… beautiful and moving = bagus walau ada kekurangan."]],[
+["a","What does the “seed” represent in the lyrics?",["A person who grows stronger after being pushed down.","A farmer's plan to plant crops.","A scientific process of photosynthesis.","A garden that was destroyed.","A child who is afraid of the dark."],"Seluruh lirik adalah metafora manusia yang bangkit."],
+["a","“They buried me beneath the ground” most likely means that ...",["others tried to defeat or silence the speaker.","the speaker worked as a gardener.","the speaker was hiding from a storm.","the speaker enjoyed being alone underground.","the speaker was planting trees."],"Dikubur = dijatuhkan/diremehkan orang lain."],
+["a","The overall tone of the lyrics is ...",["defiant and hopeful","sorrowful and hopeless","sarcastic and bitter","playful and silly","calm and indifferent"],"I'm not afraid, survived it all = menantang + penuh harapan."],
+["a","Which literary device runs through the whole lyrics?",["Extended metaphor","Onomatopoeia","Simile","Pun","Oxymoron"],"Penyanyi = benih dari awal sampai akhir: metafora yang berlanjut."],
+["a","“Every storm that bends my stem just teaches me to stand up tall” suggests that ...",["challenges make the speaker stronger.","storms destroy every plant.","the speaker prefers sunny days.","the speaker gives up easily.","the speaker is physically tall."],"Badai = kesulitan, berdiri tegak = makin kuat."],
+["b","What issue do the lyrics mainly address?",["Fake happiness and shallow relationships on social media.","The benefits of waking up early.","How to gain more followers.","The history of the internet.","The importance of physical exercise."],"Scroll, followers, buffering, fake vs real."],
+["b","“Ten thousand friends I've never met” is an example of ...",["irony","onomatopoeia","alliteration","simile","personification"],"Teman tapi tak pernah bertemu: kenyataan bertolak belakang dengan makna friend."],
+["b","Which device is used in “My heart is buffering again”?",["Metaphor","Simile","Hyperbole","Onomatopoeia","Alliteration"],"Hati dibandingkan langsung dengan perangkat yang sedang loading."],
+["b","The tone of the lyrics can best be described as ...",["sarcastic and critical","sincere and joyful","romantic and gentle","fearful and anxious","neutral and factual"],"A perfect day, the proper way diucapkan sambil menyindir."],
+["b","What do the last two lines imply?",["People value appearances more than reality online.","Fake things are always better than real ones.","The speaker loves wonders of nature.","Real life is more exciting than social media.","The speaker wants to delete all apps."],"Pertanyaan retoris yang menyindir: yang palsu terlihat lebih bagus."],
+["c","According to the passage, a “hook” is ...",["a short phrase designed to catch the listener's attention.","the longest part of a song.","the instrumental introduction.","a song that is played on the radio.","the final verse of a song."],"Definisi di paragraf 1."],
+["c","Why does repetition make songs memorable?",["It makes information easier to recall and predict.","It makes songs longer and louder.","It confuses the listener's brain.","It hides weak lyrics.","It replaces the need for melody."],"Paragraf 2: repetisi memudahkan mengingat, otak memprediksi."],
+["c","The word “Nevertheless” in paragraph 2 introduces ...",["a contrasting point","an example","a cause","a definition","a time sequence"],"Setelah keuntungan repetisi, muncul kekurangannya."],
+["c","What is the main purpose of paragraph 2?",["To explain why repetition works and how songwriters avoid boredom.","To list famous songs with hooks.","To describe how to write a bridge.","To criticise songs that repeat lyrics.","To explain the history of research on memory."],"Isi paragraf: alasan repetisi efektif + cara menyeimbangkannya."],
+["c","The word “familiarity” is closest in meaning to ...",["something already known","something new","confusion","difficulty","silence"],"Familiarity vs surprise = yang sudah dikenal vs yang baru."],
+["d","What is the primary purpose of the text?",["To evaluate a novel by discussing its qualities and limitations.","To narrate the life of Laila Hartono.","To explain how to survive in a desert.","To advertise a travel agency.","To describe the history of a kingdom."],"Ada penilaian kelebihan, kekurangan, dan rekomendasi."],
+["d","Which aspect does the reviewer praise the most?",["The author's vivid language","The fast pace of the second half","The historical accuracy","The number of characters","The short length of the novel"],"Greatest achievement is her vivid language."],
+["d","“may test some readers' patience” suggests that the second half ...",["might feel slow or boring for some readers.","contains a difficult exam.","is too exciting to follow.","has many funny scenes.","is the best part of the novel."],"Flashback panjang bikin sebagian pembaca tidak sabar."],
+["d","How is the relationship between the sisters portrayed?",["Realistic, with both conflict and forgiveness.","Perfect, without any problems.","Hostile until the very end.","Unimportant to the story.","Purely comic."],"Full of arguments and quiet forgiveness, honest and believable."],
+["d","The word “debut” in the last paragraph means ...",["a first published work","a final work","a famous award","a book series","a film adaptation"],"Debut = karya pertama."],
+["e","What is the reviewer's overall opinion of the film?",["It is disappointing and not worth watching for most viewers.","It is the best science-fiction film of the year.","It is perfect for all audiences.","It has a strong story but poor visuals.","It is too short to be enjoyable."],"Sadly… disappointing, film you can safely skip."],
+["e","Which aspect of the film does the reviewer praise?",["The visual effects","The story","The dialogue","The characters' decisions","The running time"],"The visual effects are, without doubt, spectacular."],
+["e","“Beautiful images cannot hide a weak story” means that ...",["good visuals do not make up for a poor plot.","the images are too beautiful to watch.","the story is hidden in the images.","the film has no story at all.","the visual effects are weak."],"Visual bagus tidak menutupi cerita yang lemah."],
+["e","Why does the reviewer mention the running time?",["Because it makes the film's weaknesses more noticeable.","Because it is the film's greatest strength.","To recommend watching it twice.","To show that the film is too short.","To compare it with the book."],"Durasi panjang membuat masalah makin sulit diabaikan."],
+["e","Who might still enjoy the film, according to the reviewer?",["Die-hard fans of visual effects","People who love strong stories","Viewers who dislike science fiction","Children only","Film critics"],"Unless you are a die-hard fan of visual effects…"]]];
+// ma: [teks|null, soal, [opsi], [indeks benar]]
+const MA=[[
+[null,"Which sentences contain personification?",["The sun smiled down on us.","The old door groaned as it opened.","He is as tall as a tree.","The camera never lies.","She bought a new guitar."],[0,1,3]],
+[null,"Which sentences are similes?",["Her eyes sparkled like diamonds.","He is a shining star.","The crowd roared like thunder.","Life is a highway.","The water was as cold as ice."],[0,2,4]],
+["b","Which statements about “City of Glass” are supported by the lyrics?",["It criticises materialism.","The speaker feels isolated.","The speaker celebrates shopping.","It uses personification.","It describes a real glass factory."],[0,1,3]],
+[null,"Which are stages in the generic structure of a review text?",["Orientation","Interpretive recount","Evaluation","Evaluative summation","Complication"],[0,1,2,3]],
+[null,"Which words are evaluative adjectives commonly used in reviews?",["breathtaking","predictable","yesterday","compelling","quickly"],[0,1,3]],
+["c","According to “Songs of Change”, which statements are true?",["Songs have been used to unite people.","Songs spread quickly because they are easy to remember.","A protest song's impact depends only on its words.","Bridges can symbolise unity.","Protest songs never use repetition."],[0,1,3]],
+["d","Which weaknesses of Quiet Machines are mentioned?",["Several tracks sound too similar.","The slow tempo makes it feel repetitive.","The vocals are insincere.","The album lacks variety.","The album is too short."],[0,1,3]],
+["e","Which strengths of The Last Lighthouse does the reviewer mention?",["The lead performance","The cinematography","The fast script","The carefully developed ending","Expressing emotion with very few words"],[0,1,4]],
+[null,"Which connectors express contrast?",["However","Although","Furthermore","Despite","Therefore"],[0,1,3]],
+[null,"Which elements help listeners interpret lyrics beyond their literal meaning?",["Symbolism","Context","Tone","The font on the album cover","Figurative language"],[0,1,2,4]],
+[null,"Which sentences are examples of hyperbole?",["I've waited a million years for this.","This bag weighs a ton.","She is taller than her brother.","I'm so hungry I could eat a horse.","The bus arrived late."],[0,1,3]],
+[null,"Which statements about tone are correct?",["Tone shows the writer's attitude.","Tone can be identified from word choice.","The tone of a song is always cheerful.","A song can shift from sad to hopeful.","Tone is the same as rhyme."],[0,1,3]],
+[null,"Which are features of a good review?",["It is balanced.","It supports opinions with examples.","It only summarises the plot.","It gives a recommendation.","It reveals every scene of the story."],[0,1,3]]],[
+["a","Which lines from “Seeds” show the speaker's resilience?",["“But in the dark I quietly found / The roots to climb toward the air”","“every storm that bends my stem / Just teaches me to stand up tall”","“They thought my story would end there”","“I'm the seed that survived it all”","“They buried me beneath the ground”"],[0,1,3]],
+["b","Which statements about “Static” are correct?",["It uses irony to criticise social media.","The speaker is truly happy.","It uses technology words as metaphors.","It ends with a rhetorical question.","It sincerely praises a fake lifestyle."],[0,2,3]],
+[null,"Which sentences are metaphors?",["Time is money.","The classroom was a zoo.","He sings like an angel.","Her words were daggers.","The wind howled all night."],[0,1,3]],
+["c","According to “The Secret of the Hook”, which statements are true?",["Hooks are often placed in the chorus.","Repetition makes information easier to recall.","Too much repetition can be boring.","Songwriters should avoid bridges.","A hook must be longer than a verse."],[0,1,2]],
+["c","How can songwriters balance familiarity with surprise?",["Change the final line of the last chorus.","Add a bridge.","Repeat one line a hundred times.","Remove the melody entirely.","Take the song in a new direction."],[0,1,4]],
+["d","Which statements about The Salt Road are supported by the review?",["It explores family loyalty.","Its descriptive language is vivid.","Its pace is perfectly consistent.","The second half contains flashbacks.","The reviewer does not recommend it."],[0,1,3]],
+["e","Which aspects of Under the Same Sky are criticised?",["The weak story","Characters' illogical decisions","Clichéd dialogue","The visual effects","The long running time"],[0,1,2,4]],
+[null,"Which symbol–meaning pairs are commonly found in songs?",["light – hope","storm – difficulty","road / journey – personal growth","chains – freedom","bridge – connection or unity"],[0,1,2,4]],
+[null,"Which sentences express opinions rather than facts?",["The visual effects are spectacular.","The film is two and a half hours long.","The dialogue is full of clichés.","The novel tells the story of two sisters.","The Salt Road is a memorable debut."],[0,2,4]],
+[null,"Which tone words are negative?",["gloomy","cynical","uplifting","bitter","hopeful"],[0,1,3]],
+[null,"Which questions are useful when analysing a song's message?",["What does the repeated chorus emphasise?","What symbols are used?","How many times does the singer breathe?","In what context was it written?","How does the tone change?"],[0,1,3,4]],
+[null,"Which describe the evaluative summation of a review?",["It gives a final judgement.","It gives a recommendation.","It introduces the title for the first time.","It sums up the overall evaluation.","It retells the whole plot."],[0,1,3]],
+[null,"Which sentences contain onomatopoeia?",["The bees buzzed around the flowers.","The door shut with a loud bang.","The river was calm.","The clock ticked all night.","The sky was grey."],[0,1,3]]]];
+// sa: [soal, [jawaban diterima]]
+const SA=[[
+["What device gives human qualities to non-human things?",["personification"]],
+["What part of a review summarises the plot or content?",["interpretive recount","synopsis","summary","recount"]],
+["What is the repetition of the same consonant sound at the start of nearby words?",["alliteration"]],
+["What is the term for extreme exaggeration for effect?",["hyperbole"]],
+["Which device is used in “Our laughter was a golden coat”?",["metaphor"]],
+["What feeling of longing for the past is expressed in “Paper Boats”?",["nostalgia","nostalgic"]],
+["Which song section usually comes near the end and contrasts with the verse and chorus?",["bridge"]],
+["What part of a review introduces the work, such as its title and creator?",["orientation","introduction"]],
+["What do we call words that imitate sounds?",["onomatopoeia"]],
+["What device combines two contradictory words, as in “deafening silence”?",["oxymoron"]],
+["Which section of a song tells the story and has different lyrics each time?",["verse"]],
+["What one word means a reviewer's final overall judgement?",["verdict","judgement","judgment"]]],[
+["What is a metaphor that continues through a whole song or poem called?",["extended metaphor"]],
+["What is saying the opposite of what you mean in order to mock?",["sarcasm","sarcastic"]],
+["What is a short, catchy phrase designed to grab the listener's attention?",["hook"]],
+["What is the final stage of a review containing the judgement and recommendation?",["evaluative summation","conclusion"]],
+["Which device is used in “The wind howled all night”?",["personification"]],
+["Which device is used in “as brave as a lion”?",["simile"]],
+["What is the term for the writer's attitude toward the subject?",["tone"]],
+["What is an overused phrase that lacks originality called?",["cliche","cliché"]],
+["What is descriptive language that appeals to the senses?",["imagery"]],
+["What device shows a contrast between what is expected and what actually happens?",["irony"]],
+["Which repeated section of a song usually follows each verse?",["chorus","refrain"]],
+["What is the word for an author's or artist's first published work?",["debut"]]]];
+const SETS=[0,1].map(s=>[...MC[s].map(x=>({k:"mc",t:x[0],q:x[1],o:x[2],a:[0],e:x[3]})),...MA[s].map(x=>({k:"ma",t:x[0],q:x[1],o:x[2],a:x[3]})),...SA[s].map(x=>({k:"sa",q:x[0],a:x[1]}))]);
+const perm=(n,seed)=>{const p=[...Array(n).keys()];let x=seed*9301+49297;for(let i=n-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[p[i],p[j]]=[p[j],p[i]]}return p};
+let qset=0,qi=0,QS=[{},{}];try{QS=JSON.parse(localStorage.getItem("inggrisQuiz"))||QS}catch(e){}
+const qsave=()=>{try{localStorage.setItem("inggrisQuiz",JSON.stringify(QS))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.trim().toLowerCase().replace(/[.!“”"]/g,"").replace(/\s+/g," ");
+const LET="ABCDE";let pend=[];
+const secName=k=>k==="mc"?"Section A · Pilihan ganda":k==="ma"?"Section B · Pilih SEMUA jawaban benar":"Section C · Isian singkat (satu kata/frasa)";
+function grade(q,ans){if(q.k==="sa")return q.a.some(a=>norm(a)===norm(ans));const s=[...ans].sort().join();return s===[...q.a].sort().join()}
+function renderQ(){const Q=SETS[qset],st=QS[qset],q=Q[qi],r=st[qi];
+ const done=Object.keys(st).length,right=Object.values(st).filter(v=>v.ok).length;
+ $("qs").textContent=`Set ${qset+1} · Dijawab ${done}/50 · Benar ${right}`;$("qbar").style.width=done*2+"%";
+ $("qgrid").innerHTML=Q.map((_,i)=>`<button data-i="${i}" class="${st[i]?(st[i].ok?"r":"w"):""} ${i===qi?"cur":""}" aria-label="Soal ${i+1}">${i+1}</button>`).join("");
+ let h="";if(q.t){const t=TX[qset][q.t];h+=`<details class="psg" ${window.innerWidth>700||!r?"open":""}><summary>${esc(t[0])}</summary><div>${esc(t[1])}</div></details>`}
+ h+=`<span class="tag">${secName(q.k)}</span><p class="qtx">${qi+1}. ${esc(q.q)}</p>`;
+ if(q.k==="sa"){h+=`<input id="qin" placeholder="Ketik jawaban…" autocomplete="off" value="${r?esc(r.v):""}" ${r?"disabled":""}>`}
+ else{const p=perm(q.o.length,qset*100+qi+7);if(!r)pend=pend.filter(x=>x<q.o.length);
+  h+=`<div class="ol" id="ol">${p.map((oi,pos)=>{let c="";if(r){if(q.a.includes(oi))c="r";else if(r.v.includes(oi))c="w"}else if(pend.includes(oi))c="sel";
+   return `<button data-o="${oi}" class="${c}" ${r?"disabled":""}><b>${LET[pos]}.</b><span>${esc(q.o[oi])}</span></button>`}).join("")}</div>`}
+ if(r){let ex=r.ok?"<b style='color:var(--ok)'>Benar!</b> ":"<b style='color:var(--bad)'>Belum tepat.</b> ";
+  if(q.k==="sa")ex+=`Jawaban: <b>${esc(q.a.join(" / "))}</b>`;
+  else{const p=perm(q.o.length,qset*100+qi+7);ex+="Jawaban: <b>"+q.a.map(a=>LET[p.indexOf(a)]).sort().join(", ")+"</b>. "+(q.e?esc(q.e):"")}
+  h+=`<div class="ex">${ex}</div>`}
+ h+=`<div class="nav"><button id="qprev" ${qi===0?"disabled":""}>← Sebelumnya</button>${r?"":`<button class="pri" id="qchk">Cek jawaban</button>`}<button id="qnx" ${qi===49?"disabled":""}>Berikutnya →</button></div>`;
+ $("qcard").innerHTML=h;
+ if(done===50){const pct=Math.round(right*2);$("qsum").innerHTML=`<div class="sum"><h3>Skor Set ${qset+1}: ${right}/50 (${pct})</h3><p style="margin:0">${pct>=85?"Mantap, lu udah siap!":pct>=70?"Lumayan! Cek lagi nomor yang merah di grid.":"Ulangi materi di track yang salah, terus coba lagi."}</p></div>`}else $("qsum").innerHTML="";
+ const ol=$("ol");if(ol&&!r)ol.onclick=e=>{const b=e.target.closest("button");if(!b)return;const o=+b.dataset.o;
+  if(q.k==="mc")pend=[o];else pend=pend.includes(o)?pend.filter(x=>x!==o):[...pend,o];renderQ()};
+ const chk=$("qchk");if(chk)chk.onclick=()=>{let v;if(q.k==="sa"){v=$("qin").value;if(!v.trim())return}else{if(!pend.length)return;v=pend}
+  st[qi]={v,ok:grade(q,v)};pend=[];qsave();renderQ()};
+ const inp=$("qin");if(inp&&!r){inp.onkeydown=e=>{if(e.key==="Enter")$("qchk").click()}}
+ $("qprev").onclick=()=>{qi--;pend=[];renderQ()};$("qnx").onclick=()=>{qi++;pend=[];renderQ()}}
+$("qgrid").onclick=e=>{const b=e.target.closest("button");if(!b)return;qi=+b.dataset.i;pend=[];renderQ();$("qcard").scrollIntoView({block:"nearest"})};
+$("sets").onclick=e=>{const b=e.target.closest("button");if(!b)return;qset=+b.dataset.s;qi=0;pend=[];[...$("sets").children].forEach(x=>x.classList.toggle("on",x===b));renderQ()};
+const rb=$("qreset");let rArm=false;rb.onclick=()=>{if(!rArm){rArm=true;rb.textContent="Yakin? Klik lagi buat hapus jawaban";setTimeout(()=>{rArm=false;rb.textContent="Ulangi set ini"},3000);return}
+ QS[qset]={};qi=0;pend=[];qsave();rArm=false;rb.textContent="Ulangi set ini";renderQ()};
+renderQ();
+}
+</script>
+</body></html>
