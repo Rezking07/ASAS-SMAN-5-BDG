@@ -5,3 +5,4 @@ Bahan belajar ASAS kelas XII SMA Negeri 5 Bandung dalam bentuk web interaktif. D
 - **PAI** (Pendidikan Agama Islam dan Budi Pekerti): ringkasan 5 bab, kartu hafalan, 2 set quiz (100 soal) → `pai/`
 - **Biologi** (Genetika & Hereditas): 8 bab interaktif, alat hitung persilangan, 2 set quiz (100 soal) → `biologi/`
 - **Matematika Wajib** (Kaidah Pencacahan & Peluang): materi interaktif, 12 latihan cepat, 2 paket soal (100 soal) + paket acak → `matematika/`
+- **Bahasa Indonesia** (Kebahasaan & Isi Teks): ringkasan 16 topik kisi-kisi PAS, cek cepat per topik, 2 set quiz (100 soal) dengan penjelasan tiap pilihan → `bindo/`

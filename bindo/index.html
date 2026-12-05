@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bahasa Indonesia · ASAS SMAN 5 2026</title>
+<link rel="icon" href="../assets/logo-sman5.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: teman belajar yang tegas dan jelas, seperti catatan ringkas anak rajin.
+   IDEA: buku catatan sekolah — tinta merah guru, stabilo kuning, centang "paham".
+   PICTURE: papan progres 16 topik di atas; tiap topik kartu catatan yang bisa dibuka dan diuji.
+   COLOUR and TYPE: merah tinta #b8202a dominan, putih kertas, stabilo #ffe14d aksen; Lexend.
+   LAYOUT: pita merah penuh lebar berisi judul + progres + filter, lalu daftar kartu satu kolom lebar baca. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1d1716,#f3ece9);--mut:light-dark(#6b605d,#b4a7a3);--red:light-dark(#b8202a,#e0505a);--band:light-dark(#b8202a,#5a1116);--card:light-dark(#fff,#211a18);--line:light-dark(#ece4e1,#3a2f2c);--hl:#ffe14d;--ok:light-dark(#1d7a3e,#5fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+mark{background:var(--hl);color:#1d1716;padding:0 3px;border-radius:3px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff}
+.home{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;margin-bottom:10px;opacity:.95}
+.home img{width:28px;height:28px;border-radius:50%;background:#fff}
+header h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+header p{margin:0 0 22px;opacity:.9;max-width:60ch}
+.prog{background:rgba(255,255,255,.14);border-radius:16px;padding:16px 18px}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.prog b{font-size:clamp(28px,5vw,40px);line-height:1}
+.bar{height:14px;background:rgba(255,255,255,.25);border-radius:9px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--hl);border-radius:9px;transition:width .4s}
+.dots{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin-top:12px}
+.dots a{height:26px;border-radius:6px;background:rgba(255,255,255,.18);color:#fff;font-size:12px;display:grid;place-items:center;text-decoration:none}
+.dots a.on{background:var(--hl);color:#1d1716;font-weight:600}
+@media(max-width:600px){.dots{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff}
+.chip[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff;font-weight:600}
+</style>
+<header class="band">
+ <div class="wrap">
+  <a class="home" href="../"><img src="../assets/logo-sman5.png" alt="">← ASAS SMAN 5 2026</a>
+  <h1>Kisi-kisi PAS Bahasa Indonesia</h1>
+  <p>16 topik. Buka tiap topik, baca, jawab cek cepatnya, lalu centang <b>Sudah paham</b>.</p>
+  <div class="prog">
+   <div class="row"><span>Topik dipahami</span><b id="cnt">0/16</b></div>
+   <div class="bar"><i id="fill"></i></div>
+   <div class="dots" id="dots"></div>
+  </div>
+  <div class="tools" role="group" aria-label="Filter topik">
+   <button class="chip" data-f="all" aria-pressed="true">Semua</button>
+   <button class="chip" data-f="pri" aria-pressed="false">Prioritas</button>
+   <button class="chip" data-f="todo" aria-pressed="false">Belum paham</button>
+   <button class="chip" id="exp" aria-pressed="false">Buka semua</button>
+  </div>
+ </div>
+</header>
+
+<style>
+main{padding-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;scroll-margin-top:12px}
+.card.done{border-color:var(--ok)}
+.card summary{list-style:none;display:flex;gap:14px;align-items:center;padding:16px 18px;cursor:pointer;min-height:64px}
+.card summary::-webkit-details-marker{display:none}
+.num{flex:none;width:40px;height:40px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800}
+.card.done .num{background:var(--ok)}
+.ttl{flex:1;font-weight:600;font-size:17px;line-height:1.3}
+.tag{display:inline-block;font-size:12px;font-weight:600;background:var(--hl);color:#1d1716;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.chev{flex:none;transition:transform .2s;color:var(--mut)}
+details[open] .chev{transform:rotate(90deg)}
+.body{padding:0 18px 18px 72px}
+@media(max-width:600px){.body{padding:0 16px 16px}}
+.body ul{padding-left:20px;margin:8px 0}.body li{margin:4px 0}
+.ex{border-left:4px solid var(--red);background:light-dark(#fbf3f2,#2a1f1d);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.no{color:var(--red);text-decoration:line-through}
+.yes{color:var(--ok);font-weight:600}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.quiz{margin-top:16px;border:2px dashed var(--line);border-radius:14px;padding:14px}
+.quiz h4{margin:0 0 8px;font-size:14px;color:var(--red)}
+.quiz p{margin:0 0 10px;font-weight:600}
+.opt{display:block;width:100%;text-align:left;min-height:44px;padding:10px 14px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.opt.r{border-color:var(--ok);background:light-dark(#e6f6ec,#173322)}
+.opt.w{border-color:var(--red);background:light-dark(#fde9ea,#3a1a1c)}
+.fb{font-size:15px;margin-top:6px}
+.mk{display:flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;font-weight:600}
+.mk input{width:24px;height:24px;accent-color:var(--ok)}
+.empty{text-align:center;color:var(--mut);padding:30px}
+</style>
+<main class="band" style="padding-top:28px">
+ <div class="wrap" id="list"></div>
+ <p class="empty" id="empty" hidden>Semua topik di filter ini sudah kamu pahami. Mantap!</p>
+</main>
+
+<style>
+#latihan{border-top:1px solid var(--line)}
+#latihan h2{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 16px}
+.sets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.set{min-height:44px;padding:0 20px;border-radius:22px;border:2px solid var(--red);background:transparent;color:var(--red);font-weight:600}
+.set[aria-pressed=true]{background:var(--red);color:#fff}
+.score{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;margin-bottom:12px}
+.score .g{color:var(--ok)}.score .r{color:var(--red)}.score .m{color:var(--mut)}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qmeta{font-size:14px;color:var(--mut);margin-bottom:8px}
+.tx{background:light-dark(#fffbe0,#2a2615);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.qq{font-weight:600;font-size:17px;margin:0 0 10px}
+.qnav{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:16px}
+.grid button{height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;padding:0}
+.grid button.r{background:var(--ok);border-color:var(--ok);color:#fff}
+.grid button.w{background:var(--red);border-color:var(--red);color:#fff}
+.grid button.cur{outline:3px solid var(--hl);outline-offset:1px}
+.sum{margin-top:16px;background:var(--card);border:2px solid var(--ok);border-radius:16px;padding:16px 18px}
+.sum h3{margin:0 0 6px}
+.sum a{color:var(--red)}
+.reset{margin-top:12px}
+.why{display:block;font-size:14px;font-weight:400;margin-top:4px;color:var(--mut)}
+.opt.r .why{color:var(--ok)}
+</style>
+<section class="band" id="latihan">
+ <div class="wrap">
+  <h2>Latihan 50 soal</h2>
+  <p class="sub">Dua set dengan sebaran sesuai kisi-kisi; 10 soal per set tentang isi teks. Jawabanmu langsung dinilai dan dijelaskan.</p>
+  <div class="sets" role="group" aria-label="Pilih set">
+   <button class="set" data-s="A" aria-pressed="true">Set A</button>
+   <button class="set" data-s="B" aria-pressed="false">Set B</button>
+  </div>
+  <div class="score" id="score"></div>
+  <div class="qbox" id="qbox"></div>
+  <div class="grid" id="grid" aria-label="Nomor soal"></div>
+  <div id="sum"></div>
+  <button class="btn reset" id="reset">Ulangi set ini</button>
+ </div>
+</section>
+
+<style>
+footer{background:var(--band);color:#fff;text-align:center}
+footer p{margin:0 auto;max-width:56ch}
+</style>
+<footer class="band">
+ <p>Semangat PAS-nya! Kerjakan Set A dulu, lalu Set B untuk mengecek ulang topik yang masih sering salah.</p>
+</footer>
+
+<script>
+{
+const T=[
+{t:"Kata yang tepat sesuai situasi (diksi)",b:`<p>Pilih kata yang paling cocok dengan <b>konteks</b> teks, bukan sekadar yang artinya mirip.</p>
+<div class="ex">Korban banjir <mark>mengungsi</mark> ke balai desa. (bukan "pindah" atau "pergi")</div>
+<ul><li><b>meninggal</b> = netral</li><li><b>wafat</b> = hormat</li><li><b>tewas</b> = karena kecelakaan/bencana</li><li><b>gugur</b> = dalam perang/tugas</li></ul>
+<p>Tips: baca kalimat sebelum dan sesudahnya, lalu tanyakan kata mana yang paling pas dengan suasananya.</p>`,
+q:"Sang kakek ___ dengan tenang di usia 90 tahun.",o:["tewas","gugur","wafat","binasa"],a:2,e:"Wafat adalah kata hormat untuk orang yang meninggal dengan wajar. Tewas untuk kecelakaan, gugur untuk perang."},
+{t:"Pola kalimat (SPOK)",b:`<ul><li><b>S (subjek)</b>: yang dibicarakan, berupa kata benda. <mark>Tidak pernah diawali kata depan</mark> (di, dalam, kepada, bagi).</li>
+<li><b>P (predikat)</b>: menjelaskan S, biasanya kata kerja atau kata sifat.</li>
+<li><b>O (objek)</b>: setelah kata kerja me-/memper-, <mark>bisa jadi S kalau dipasifkan</mark>.</li>
+<li><b>Pel (pelengkap)</b>: mirip objek, tapi <mark>tidak bisa dipasifkan</mark>. Biasanya setelah ber-, ter-, atau kata kerja tak transitif.</li>
+<li><b>K (keterangan)</b>: waktu, tempat, cara, alat. Bisa dipindah-pindah.</li></ul>
+<div class="ex">Ibu (S) / membeli (P) / sayur (O) / di pasar (K)<br>Dia (S) / bermain (P) / bola (Pel)</div>`,
+q:"Adik bermain layang-layang di lapangan. Kata \"layang-layang\" berfungsi sebagai…",o:["Objek","Pelengkap","Keterangan","Predikat"],a:1,e:"\"Bermain\" berimbuhan ber- (tak transitif), dan kalimatnya tidak bisa dipasifkan, jadi layang-layang adalah pelengkap."},
+{t:"Kalimat aktif dan pasif",b:`<ul><li>Aktif: imbuhan <b>me-</b> atau <b>ber-</b>.</li><li>Pasif: imbuhan <b>di-</b>, <b>ter-</b>, atau <b>ke-an</b>.</li></ul>
+<div class="ex">Andi menulis surat → Surat <mark>ditulis</mark> oleh Andi.</div>
+<p>Kalau pelakunya <b>saya, kami, kamu, kita</b>, jangan pakai "di-":</p>
+<div class="ex"><span class="yes">Surat itu saya tulis.</span><br><span class="no">Surat itu ditulis oleh saya.</span></div>`,
+q:"Bentuk pasif yang benar dari \"Kami merapikan kelas\" adalah…",o:["Kelas dirapikan oleh kami.","Kelas kami rapikan.","Kelas merapikan kami.","Kelas dirapikan kami."],a:1,e:"Pelaku kata ganti orang pertama (kami) langsung diikuti kata kerja tanpa di-: \"kami rapikan\"."},
+{t:"Kalimat bermakna lain",b:`<p><b>1. Ambigu (bermakna ganda)</b></p>
+<div class="ex">Istri <mark>perwira yang nakal</mark> itu… → yang nakal istrinya atau perwiranya?</div>
+<p>Diperjelas dengan tanda hubung atau menyusun ulang: <i>Istri yang nakal dari perwira itu…</i></p>
+<p><b>2. Kalimat yang maknanya sama (parafrase)</b>: susunan beda, isi tetap.</p>
+<div class="ex">Rudi lebih tinggi daripada Ani = Ani lebih pendek daripada Rudi.</div>`,
+q:"Kalimat mana yang ambigu?",o:["Anjing paman yang galak itu menggonggong.","Paman memelihara anjing yang galak.","Anjing itu menggonggong keras.","Paman yang galak memanggil anjingnya."],a:0,e:"\"Yang galak\" bisa merujuk ke anjing atau ke paman, jadi maknanya ganda."},
+{t:"Kalimat tidak logis",b:`<p>Biasanya karena <mark>subjek tidak mungkin melakukan predikatnya</mark>.</p>
+<div class="ex"><span class="no">Waktu dan tempat kami persilakan.</span> → <span class="yes">Bapak kami persilakan.</span> (waktu tidak bisa dipersilakan)</div>
+<div class="ex"><span class="no">Untuk mempersingkat waktu…</span> → <span class="yes">Untuk menghemat waktu…</span></div>
+<div class="ex"><span class="no">Dalam rapat itu membahas anggaran.</span> → <span class="yes">Rapat itu membahas anggaran.</span> (subjek hilang karena diawali kata depan)</div>`,
+q:"Kalimat yang tidak logis adalah…",o:["Kepada Bapak Kepala Sekolah kami persilakan.","Waktu dan tempat kami persilakan.","Rapat itu membahas anggaran.","Bapak kami persilakan memberi sambutan."],a:1,e:"Waktu dan tempat bukan sesuatu yang bisa dipersilakan berbicara."},
+{t:"Ilustrasi yang sesuai teks",b:`<p>Pilih gambar yang mewakili <mark>gagasan utama</mark> teks, bukan hanya detail kecil.</p>
+<ul><li>Cocokkan <b>tokoh</b> (siapa), <b>tempat</b> (di mana), dan <b>kegiatan</b> (sedang apa).</li><li>Jebakan: gambar yang hanya cocok dengan satu kalimat penjelas.</li></ul>`,
+q:"Teks: \"Warga RT 05 bergotong royong membersihkan selokan agar tidak banjir.\" Ilustrasi yang paling tepat…",o:["Seorang bapak menyapu halaman rumah","Selokan penuh sampah","Banyak warga bersama-sama membersihkan selokan","Truk sampah mengangkut sampah"],a:2,e:"Gagasan utamanya gotong royong (banyak orang) membersihkan selokan."},
+{t:"Paralelisme (kesejajaran bentuk)",b:`<p>Kalau ada rincian, <mark>bentuk imbuhannya harus sama</mark>.</p>
+<div class="ex"><span class="no">Kegiatannya meliputi pendaftaran, menyeleksi, dan pengumuman.</span><br><span class="yes">Kegiatannya meliputi pendaftaran, penyeleksian, dan pengumuman.</span> (semua pe-an)</div>
+<p>Bisa juga semua kata kerja: <i>mendaftar, menyeleksi, dan mengumumkan</i>.</p>`,
+q:"Kalimat yang sejajar (paralel) adalah…",o:["Tugas panitia adalah pendataan, mengumpulkan, dan membagikan bantuan.","Tugas panitia adalah mendata, pengumpulan, dan pembagian bantuan.","Tugas panitia adalah mendata, mengumpulkan, dan membagikan bantuan.","Tugas panitia adalah data, mengumpulkan, dan pembagian bantuan."],a:2,e:"Ketiganya berbentuk me- (mendata, mengumpulkan, membagikan)."},
+{t:"Pola frasa (sebentuk, semakna, sepola)",b:`<p>Lihat <b>jenis kata</b> penyusunnya:</p>
+<table><tr><th>Frasa</th><th>Pola</th><th>Sepola dengan</th></tr>
+<tr><td>rumah mewah</td><td>KB + KS</td><td>baju baru</td></tr>
+<tr><td>sangat indah</td><td>Kket + KS</td><td>agak lambat</td></tr>
+<tr><td>makan nasi</td><td>KK + KB</td><td>minum teh</td></tr>
+<tr><td>di rumah</td><td>Kdepan + KB</td><td>ke sekolah</td></tr></table>
+<p style="font-size:14px;color:var(--mut)">KB = kata benda, KS = kata sifat, KK = kata kerja, Kket = kata keterangan.</p>`,
+q:"Frasa yang sepola dengan \"baju baru\" adalah…",o:["sangat cantik","meja bundar","sedang tidur","di rumah"],a:1,e:"Baju baru = KB + KS. Meja (KB) + bundar (KS) polanya sama."},
+{t:"Kelompok kata berpasangan tetap",b:`<table><tr><td>baik … <mark>maupun</mark></td><td>bukan … <mark>melainkan</mark></td></tr>
+<tr><td>tidak … <mark>tetapi</mark></td><td>antara … <mark>dan</mark></td></tr>
+<tr><td><mark>bergantung pada</mark></td><td><mark>terdiri atas</mark></td></tr>
+<tr><td><mark>sesuai dengan</mark></td><td><mark>berbeda dengan</mark></td></tr>
+<tr><td><mark>disebabkan oleh</mark></td><td><mark>terima kasih atas</mark></td></tr></table>
+<div class="ex"><span class="no">disebabkan karena</span> · <span class="no">bukan … tetapi</span> · <span class="no">baik … ataupun</span> · <span class="no">tergantung dari</span></div>`,
+q:"Bukan aku yang salah, ___ dia.",o:["tetapi","melainkan","namun","maupun"],a:1,e:"Pasangan tetap: bukan … melainkan."},
+{t:"Bahasa hipotesis (pengandaian/dugaan)",b:`<p>Kata penanda: <mark>jika … maka, seandainya, apabila, diduga, diperkirakan, kemungkinan, dimungkinkan</mark>.</p>
+<div class="ex">Jika suhu dinaikkan, maka larutan akan lebih cepat larut.</div>
+<p>Hipotesis = dugaan sementara yang belum terbukti. Kalimat fakta yang sudah pasti <b>bukan</b> hipotesis.</p>`,
+q:"Kalimat yang berupa hipotesis adalah…",o:["Tanaman membutuhkan cahaya matahari.","Jika pupuk ditambah, tanaman diduga tumbuh lebih cepat.","Air mendidih pada suhu 100 °C.","Petani menanam padi di sawah."],a:1,e:"Ada penanda pengandaian (jika) dan dugaan (diduga)."},
+{t:"Mengurutkan kalimat",b:`<ol><li>Cari kalimat yang paling <b>umum</b>, biasanya kalimat pertama.</li>
+<li>Kalimat yang diawali kata rujukan (<mark>hal itu, oleh karena itu, selain itu, akibatnya, -nya</mark>) <b>tidak mungkin jadi kalimat pertama</b>.</li>
+<li>Ikuti urutan waktu atau sebab-akibat.</li></ol>`,
+q:"Kalimat yang paling mungkin menjadi kalimat pertama paragraf adalah…",o:["Hal itu membuat saluran air tersumbat.","Selain itu, plastik sulit terurai.","Sampah plastik menjadi masalah serius di kota besar.","Akibatnya, banjir sering terjadi."],a:2,e:"Kalimat itu umum dan tidak merujuk ke kalimat sebelumnya."},
+{t:"Kalimat efektif",b:`<p><b>Hemat</b>, tidak ada kata mubazir:</p>
+<ul><li><span class="no">naik ke atas</span> → <span class="yes">naik</span></li>
+<li><span class="no">para siswa-siswa</span> → <span class="yes">para siswa</span></li>
+<li><span class="no">sangat indah sekali</span> → <span class="yes">sangat indah</span></li>
+<li><span class="no">agar supaya</span>, <span class="no">adalah merupakan</span>, <span class="no">demi untuk</span> → pakai salah satu</li></ul>
+<p>Juga: <b>S-P jelas</b> (S tidak diawali kata depan), <b>sejajar</b>, <b>logis</b>, <b>tidak ambigu</b>, dan <b>kata baku</b> (praktik, risiko, jadwal, nasihat, kualitas).</p>`,
+q:"Kalimat yang efektif adalah…",o:["Para siswa-siswa berkumpul di lapangan.","Para siswa berkumpul di lapangan.","Para siswa berkumpul di lapangan agar supaya tertib.","Siswa-siswa para berkumpul di lapangan."],a:1,e:"Tanpa pengulangan makna jamak (para + siswa-siswa) dan tanpa agar supaya."},
+{t:"Konjungsi",b:`<p><b>Intrakalimat</b> (di dalam satu kalimat): dan, atau, tetapi, karena, sehingga, agar, jika, meskipun, ketika.</p>
+<p><b>Antarkalimat</b> (di awal kalimat, <mark>diikuti koma</mark>): Oleh karena itu, Selain itu, Namun, Meskipun demikian, Akibatnya, Kemudian,</p>
+<div class="ex"><span class="no">Tetapi, …</span> / <span class="no">Sehingga, …</span> di awal kalimat → ganti <span class="yes">Namun,</span> / <span class="yes">Akibatnya,</span></div>`,
+q:"Ia sudah belajar keras. ___ nilainya belum memuaskan.",o:["Tetapi","Sehingga","Namun,","Karena"],a:2,e:"Hubungannya berlawanan dan di awal kalimat, jadi pakai konjungsi antarkalimat \"Namun,\"."},
+{t:"Menggabungkan kalimat",b:`<p>Pilih konjungsi sesuai hubungan kedua kalimat:</p>
+<table><tr><th>Hubungan</th><th>Konjungsi</th></tr><tr><td>Menambah</td><td>dan</td></tr><tr><td>Berlawanan</td><td>tetapi, padahal</td></tr><tr><td>Sebab</td><td>karena</td></tr><tr><td>Akibat</td><td>sehingga</td></tr><tr><td>Waktu</td><td>ketika, setelah</td></tr><tr><td>Tujuan</td><td>agar</td></tr></table>
+<div class="ex">Hujan deras. Jalan banjir. → Hujan deras <mark>sehingga</mark> jalan banjir.</div>
+<p>Subjek sama? Tulis sekali saja: <i>Ani belajar. Ani lulus.</i> → <i>Ani belajar sehingga lulus.</i></p>`,
+q:"Gabungan yang tepat dari \"Dina sakit. Dina tidak masuk sekolah.\" adalah…",o:["Dina sakit, tetapi Dina tidak masuk sekolah.","Dina tidak masuk sekolah karena sakit.","Dina sakit agar tidak masuk sekolah.","Dina tidak masuk sekolah padahal sakit."],a:1,e:"Hubungannya sebab-akibat, dan subjek yang sama cukup ditulis sekali."},
+{t:"Isi teks: kalimat & gagasan utama",p:1,b:`<ul><li><b>Kalimat utama</b>: pernyataan <mark>umum</mark> yang dijelaskan kalimat lain.</li>
+<li><b>Kalimat penjelas</b>: hal <b>khusus</b>, yaitu contoh, data, rincian, alasan.</li>
+<li><b>Gagasan utama</b>: inti kalimat utama, dipadatkan jadi frasa.</li></ul>
+<table><tr><th>Letak kalimat utama</th><th>Pola</th></tr><tr><td>Awal paragraf</td><td>Deduktif</td></tr><tr><td>Akhir paragraf</td><td>Induktif</td></tr><tr><td>Awal dan akhir</td><td>Campuran</td></tr></table>
+<p>Trik: tanya "seluruh paragraf ini membicarakan apa?" Kalimat yang menjawabnya itulah kalimat utama. Kalimat yang diawali <mark>Jadi, Dengan demikian, Oleh karena itu</mark> biasanya kalimat utama di akhir paragraf.</p>`,
+q:"\"(1) Olahraga memberi banyak manfaat bagi tubuh. (2) Olahraga melancarkan peredaran darah. (3) Selain itu, olahraga menguatkan otot. (4) Tidur pun menjadi lebih nyenyak.\" Pola paragraf ini…",o:["Induktif","Deduktif","Campuran","Tidak ada kalimat utama"],a:1,e:"Kalimat utama ada di awal (kalimat 1), sisanya penjelas, jadi deduktif."},
+{t:"Huruf kapital",b:`<p><b>Kapital untuk:</b> awal kalimat, nama orang, hari/bulan/hari raya, nama Tuhan dan kata ganti-Nya (-Mu, Engkau), nama lembaga, geografi + nama diri (<i>Sungai Citarum</i>).</p>
+<p><b>Gelar/jabatan</b> kapital kalau diikuti nama: <i>Gubernur Jawa Barat</i>, tetapi <i>ia menjadi gubernur</i>. <b>Bapak/Ibu</b> kapital saat menyapa: <i>"Silakan, Bu."</i></p>
+<p><b>Judul buku</b>: tiap kata kapital, kecuali di, ke, dari, dan, yang, untuk (yang tidak di awal).</p>
+<div class="ex">Jebakan: <mark>bahasa Indonesia</mark>, <mark>suku Sunda</mark> (b/s kecil) · <mark>gula jawa</mark>, <mark>pisang ambon</mark> (nama jenis) · <mark>mandi di sungai</mark> (tanpa nama diri)</div>`,
+q:"Penulisan huruf kapital yang benar adalah…",o:["Kami belajar Bahasa Indonesia setiap hari senin.","Kami belajar bahasa Indonesia setiap hari Senin.","Kami belajar bahasa indonesia setiap Hari Senin.","Kami Belajar Bahasa Indonesia setiap hari Senin."],a:1,e:"\"bahasa\" huruf kecil, \"Indonesia\" dan nama hari \"Senin\" kapital."}
+];
+const PRI=[9,11,14];
+T.forEach((x,i)=>{if(PRI.includes(i))x.p=1});
+let done={};try{done=JSON.parse(localStorage.getItem('pasbi-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('pasbi-done',JSON.stringify(done))}catch(e){}};
+const list=document.getElementById('list');
+const chev='<svg class="chev" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+list.innerHTML=T.map((x,i)=>`<details class="card" id="t${i+1}" data-i="${i}">
+<summary><span class="num">${i+1}</span><span class="ttl">${x.t}${x.p?`<span class="tag">${i===14?'± 10 soal':'Prioritas'}</span>`:''}</span>${chev}</summary>
+<div class="body">${x.b}
+<div class="quiz"><h4>Cek cepat</h4><p>${x.q}</p>${x.o.map((o,j)=>`<button class="opt" data-j="${j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div class="fb" aria-live="polite"></div></div>
+<label class="mk"><input type="checkbox" class="ck"> Sudah paham</label></div></details>`).join('');
+document.getElementById('dots').innerHTML=T.map((x,i)=>`<a href="#t${i+1}" data-d="${i}" aria-label="Topik ${i+1}">${i+1}</a>`).join('');
+let filter='all';
+function refresh(){
+ const n=Object.values(done).filter(Boolean).length;
+ document.getElementById('cnt').textContent=n+'/16';
+ document.getElementById('fill').style.width=(n/16*100)+'%';
+ let shown=0;
+ document.querySelectorAll('.card').forEach(c=>{const i=+c.dataset.i,d=!!done[i];c.classList.toggle('done',d);c.querySelector('.ck').checked=d;
+  const vis=filter==='all'||(filter==='pri'&&T[i].p)||(filter==='todo'&&!d);c.hidden=!vis;if(vis)shown++;});
+ document.querySelectorAll('.dots a').forEach(a=>a.classList.toggle('on',!!done[a.dataset.d]));
+ document.getElementById('empty').hidden=shown>0;
+}
+list.addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b)return;
+ const card=b.closest('.card'),x=T[card.dataset.i],q=b.closest('.quiz'),j=+b.dataset.j;
+ q.querySelectorAll('.opt').forEach(o=>{o.classList.remove('r','w');if(+o.dataset.j===x.a&&j===x.a)o.classList.add('r')});
+ if(j===x.a){b.classList.add('r');q.querySelector('.fb').innerHTML='<b class="yes">Benar!</b> '+x.e;}
+ else{b.classList.add('w');q.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.j===x.a)o.classList.add('r')});q.querySelector('.fb').innerHTML='<b style="color:var(--red)">Belum tepat.</b> Jawaban benar: '+String.fromCharCode(65+x.a)+'. '+x.e;}
+});
+list.addEventListener('change',e=>{if(!e.target.classList.contains('ck'))return;const i=e.target.closest('.card').dataset.i;done[i]=e.target.checked;save();refresh();});
+document.querySelectorAll('.chip[data-f]').forEach(c=>c.addEventListener('click',()=>{filter=c.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(k=>k.setAttribute('aria-pressed',k===c));refresh();}));
+const exp=document.getElementById('exp');
+exp.addEventListener('click',()=>{const open=exp.getAttribute('aria-pressed')!=='true';exp.setAttribute('aria-pressed',open);exp.textContent=open?'Tutup semua':'Buka semua';document.querySelectorAll('.card').forEach(c=>c.open=open);});
+document.getElementById('dots').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const c=document.getElementById(a.getAttribute('href').slice(1));if(c){c.hidden=false;c.open=true;}});
+refresh();
+}
+</script>
+<script>
+{
+const TN=["","Diksi","SPOK","Aktif-pasif","Makna lain","Tidak logis","Ilustrasi","Paralelisme","Pola frasa","Pasangan tetap","Hipotesis","Urutan kalimat","Kalimat efektif","Konjungsi","Gabung kalimat","Isi teks","Huruf kapital"];
+const TX={
+P1:"(1) Membaca buku memberi banyak manfaat bagi pelajar. (2) Dengan membaca, wawasan seseorang menjadi lebih luas. (3) Kosakata juga bertambah sehingga kemampuan menulis meningkat. (4) Selain itu, membaca melatih konsentrasi dan daya ingat.",
+P2:"(1) Setiap pagi jalan raya dipenuhi kendaraan pribadi. (2) Asap knalpot membuat udara terasa pengap. (3) Banyak warga mengeluhkan batuk dan sesak napas. (4) Jadi, polusi udara di kota ini sudah mengganggu kesehatan warga.",
+P3:"(1) Gotong royong merupakan budaya yang harus dijaga. (2) Dengan gotong royong, pekerjaan berat terasa ringan. (3) Warga pun menjadi lebih akrab satu sama lain. (4) Oleh karena itu, budaya gotong royong perlu terus dilestarikan.",
+P4:"(1) Sampah plastik menjadi ancaman serius bagi lingkungan laut. (2) Setiap tahun, jutaan ton plastik terbuang ke lautan. (3) Banyak penyu dan ikan mati karena menelan plastik. (4) Plastik juga sulit terurai hingga ratusan tahun.",
+P5:"(1) Andi selalu datang paling pagi ke sekolah. (2) Ia mengerjakan tugas tepat waktu. (3) Ia juga tidak pernah lupa membawa perlengkapan belajar. (4) Dengan demikian, Andi adalah siswa yang disiplin.",
+P6:"(1) Teknologi digital mengubah cara siswa belajar. (2) Materi pelajaran kini dapat diakses melalui internet. (3) Siswa juga bisa berdiskusi dengan guru lewat aplikasi daring. (4) Jadi, teknologi digital telah membawa perubahan besar dalam kegiatan belajar."};
+const K=["Kalimat (1)","Kalimat (2)","Kalimat (3)","Kalimat (4)"];
+const S={A:[
+[1,"","Harga cabai di pasar ___ tajam menjelang Lebaran.",["melonjak","melompat","meloncat","menaik"],0,"Melonjak lazim dipakai untuk harga yang naik tajam."],
+[1,"","Sikap siswa itu sangat ___ ketika berbicara dengan gurunya.",["angkuh","lancang","santun","kasar"],2,"Konteks berbicara dengan guru menuntut sikap santun (sopan)."],
+[1,"","Hujan turun sejak pagi. Jalanan ___ sehingga kendaraan berjalan pelan.",["kering","tergenang air","berdebu","retak"],1,"Akibat hujan seharian yang membuat kendaraan pelan adalah jalan tergenang air."],
+[2,"","Pola kalimat “Para petani menanam padi di sawah setiap musim hujan” adalah…",["S-P-O-K","S-P-Pel-K-K","S-P-O-K-K","S-P-K-O"],2,"Para petani (S), menanam (P), padi (O), di sawah (K tempat), setiap musim hujan (K waktu)."],
+[2,"","Kakak menjadi guru di Bandung. Kata “guru” berfungsi sebagai…",["Objek","Pelengkap","Subjek","Keterangan"],1,"“Menjadi” tidak bisa dipasifkan (tidak ada “guru dijadi”), jadi “guru” adalah pelengkap."],
+[2,"","Subjek kalimat “Di sekolah itu sedang diadakan lomba” adalah…",["Di sekolah itu","sedang","diadakan","lomba"],3,"Subjek tidak diawali kata depan. Yang diadakan adalah lomba, jadi lomba = S."],
+[3,"","Bentuk pasif dari “Guru memeriksa tugas siswa” adalah…",["Tugas siswa diperiksa oleh guru.","Tugas siswa memeriksa guru.","Guru diperiksa tugas siswa.","Tugas siswa guru periksa oleh."],0,"Objek (tugas siswa) pindah ke depan, me- menjadi di-, pelaku ditandai “oleh”."],
+[3,"","Kalimat berikut yang termasuk kalimat pasif adalah…",["Ayah membaca koran.","Rina berlari pagi.","Jendela itu terbuka oleh angin.","Adik menangis keras."],2,"Imbuhan ter- pada “terbuka” menandai kalimat pasif."],
+[3,"","Bentuk aktif dari “Soal itu kamu kerjakan dengan teliti” adalah…",["Soal itu dikerjakan kamu dengan teliti.","Kamu mengerjakan soal itu dengan teliti.","Kamu dikerjakan soal itu dengan teliti.","Soal itu mengerjakan kamu dengan teliti."],1,"Pelaku (kamu) kembali ke depan dan kata kerja memakai me-: mengerjakan."],
+[4,"","Kalimat yang bermakna ganda (ambigu) adalah…",["Mobil baru milik dokter itu mogok.","Mobil dokter yang baru itu mogok.","Dokter baru itu memiliki mobil.","Mobil itu mogok di jalan."],1,"“Yang baru” bisa merujuk ke mobil atau ke dokter."],
+[4,"","Kalimat yang maknanya sama dengan “Tidak semua siswa mengikuti upacara” adalah…",["Semua siswa tidak mengikuti upacara.","Tidak ada siswa yang mengikuti upacara.","Sebagian siswa tidak mengikuti upacara.","Semua siswa mengikuti upacara."],2,"“Tidak semua” berarti ada sebagian yang tidak ikut."],
+[5,"","Kalimat yang tidak logis adalah…",["Untuk mempersingkat waktu, acara kita mulai.","Untuk menghemat waktu, acara kita mulai.","Acara kita mulai tepat pukul delapan.","Pembawa acara membuka kegiatan."],0,"Waktu tidak bisa dipersingkat; yang tepat menghemat waktu."],
+[5,"","Perbaikan kalimat “Bagi yang membawa motor harus diparkir di halaman belakang” adalah…",["Yang membawa motor harus diparkir di halaman belakang.","Motor harus diparkir di halaman belakang.","Bagi motor harus diparkir di halaman belakang.","Bagi yang membawa motor, diparkir di halaman belakang."],1,"Yang diparkir adalah motor, bukan orangnya, dan subjek tidak boleh diawali “bagi”."],
+[5,"","Kesalahan kalimat “Dalam buku itu menjelaskan cara menanam padi” adalah…",["Tidak memiliki subjek karena diawali kata depan","Tidak memiliki predikat","Tidak memiliki objek","Salah memakai kata menanam"],0,"“Dalam” membuat subjek hilang. Perbaikan: Buku itu menjelaskan cara menanam padi."],
+[6,"","Teks: “Para nelayan berangkat melaut saat dini hari dan pulang membawa hasil tangkapan ketika matahari terbit.” Ilustrasi yang tepat…",["Perahu nelayan merapat ke pantai saat fajar membawa ikan","Anak-anak bermain di pantai siang hari","Pasar ikan di tengah kota","Kapal pesiar di tengah laut"],0,"Tokoh nelayan, waktu matahari terbit, dan kegiatan pulang membawa tangkapan semuanya cocok."],
+[6,"","Teks: “Siswa kelas XII menanam pohon di sekitar sekolah untuk memperingati Hari Bumi.” Ilustrasi yang tepat…",["Guru mengajar di kelas","Siswa berseragam menanam bibit pohon di halaman sekolah","Pohon besar di hutan","Petani menanam padi di sawah"],1,"Tokoh (siswa), tempat (sekolah), dan kegiatan (menanam pohon) sesuai teks."],
+[7,"","Kalimat yang memenuhi kesejajaran bentuk adalah…",["Ia senang membaca, tulisan, dan berenang.","Ia senang bacaan, menulis, dan renang.","Ia senang membaca, penulisan, dan berenang.","Ia senang membaca, menulis, dan berenang."],3,"Ketiganya kata kerja: membaca, menulis, berenang."],
+[7,"","Langkah membuat kompos: pengumpulan sampah, ___, dan penyimpanan.",["mencacah sampah","pencacahan sampah","dicacah sampahnya","cacah sampah"],1,"Rincian lain berbentuk pe-an, jadi pakai “pencacahan”."],
+[7,"","Kalimat yang TIDAK paralel adalah…",["Ayah membaca koran, menyiram tanaman, dan mencuci mobil.","Kegiatan itu berupa penyuluhan, pelatihan, dan mendampingi warga.","Ibu memasak, mencuci, dan menyetrika.","Acara meliputi pembukaan, sambutan, dan penutupan."],1,"“Mendampingi” seharusnya “pendampingan” agar sejajar dengan penyuluhan dan pelatihan."],
+[8,"","Frasa yang sepola dengan “sangat pintar” adalah…",["anak pintar","agak jauh","buku tebal","di kelas"],1,"Sangat pintar = kata keterangan + kata sifat, sama dengan agak (Kket) + jauh (KS)."],
+[8,"","Frasa “membaca buku” berpola…",["KK + KB","KB + KS","KS + KB","Kdepan + KB"],0,"Membaca (kata kerja) + buku (kata benda)."],
+[8,"","Kelompok frasa yang sepola adalah…",["rumah besar – jalan sempit – air jernih","rumah besar – sangat besar – di rumah","makan nasi – kursi kayu – agak lambat","ke pasar – sedang tidur – baju merah"],0,"Ketiganya KB + KS."],
+[9,"","Keberhasilan itu ___ pada usaha kita sendiri.",["tergantung","bergantung","tergantung dari","bergantung dari"],1,"Pasangan baku: bergantung pada."],
+[9,"","Baik siswa ___ guru wajib hadir dalam upacara.",["ataupun","dan","maupun","serta"],2,"Pasangan tetap: baik … maupun."],
+[9,"","Kalimat yang menggunakan pasangan kata dengan tepat adalah…",["Banjir itu disebabkan karena hujan deras.","Banjir itu disebabkan oleh hujan deras.","Banjir itu disebabkan dari hujan deras.","Banjir itu disebabkan sebab hujan deras."],1,"Pasangan baku: disebabkan oleh."],
+[10,"","Penanda bahasa hipotesis dalam kalimat “Diperkirakan, jumlah pengunjung akan meningkat jika harga tiket diturunkan” adalah…",["Diperkirakan … jika","jumlah pengunjung","akan meningkat","harga tiket"],0,"“Diperkirakan” menandai dugaan dan “jika” menandai pengandaian."],
+[10,"","Kalimat yang BUKAN hipotesis adalah…",["Seandainya hujan turun, panen akan berhasil.","Diduga, polusi menyebabkan penyakit pernapasan.","Indonesia merdeka pada 17 Agustus 1945.","Apabila sampah dipilah, kemungkinan banjir berkurang."],2,"Itu fakta sejarah yang pasti, bukan dugaan atau pengandaian."],
+[11,"","Urutkan: (1) Akibatnya, banyak siswa terlambat. (2) Pagi itu hujan turun sangat deras. (3) Oleh karena itu, guru memberi kelonggaran. (4) Jalan menuju sekolah tergenang air.",["2-4-1-3","4-2-1-3","2-1-4-3","1-2-4-3"],0,"Hujan (2) → jalan tergenang (4) → siswa terlambat (1) → guru memberi kelonggaran (3)."],
+[11,"","Kalimat yang TIDAK mungkin menjadi kalimat pertama paragraf adalah…",["Harga bahan pokok naik pekan ini.","Pemerintah meluncurkan program baru.","Hal tersebut membuat warga resah.","Sekolah kami mengadakan bazar."],2,"“Hal tersebut” merujuk ke kalimat sebelumnya, jadi tidak bisa di awal."],
+[12,"","Kalimat yang efektif adalah…",["Mereka naik ke atas panggung.","Mereka naik panggung.","Mereka naik ke atas di panggung.","Mereka pada naik ke atas panggung."],1,"“Naik” sudah berarti ke atas, jadi “ke atas” mubazir."],
+[12,"","Kalimat yang TIDAK efektif adalah…",["Kita harus saling bantu-membantu.","Kita harus saling membantu.","Kita harus bantu-membantu.","Kita harus tolong-menolong."],0,"“Saling” dan bentuk ulang “bantu-membantu” sama-sama bermakna timbal balik (pleonasme)."],
+[12,"","Kalimat yang memakai kata baku adalah…",["Ia mengikuti praktek di laboratorium.","Resiko pekerjaan itu besar.","Jadwal ujian sudah diumumkan.","Kwalitas barang itu bagus."],2,"Bentuk baku: praktik, risiko, jadwal, kualitas."],
+[13,"","Ia rajin berolahraga ___ tubuhnya sehat.",["agar","sehingga","meskipun","tetapi"],1,"Tubuh sehat adalah akibat dari rajin berolahraga."],
+[13,"","Banyak warga membuang sampah sembarangan. ___ sungai menjadi tercemar.",["Sehingga,","Tetapi,","Akibatnya,","Karena,"],2,"Di awal kalimat dan menyatakan akibat: konjungsi antarkalimat “Akibatnya,”."],
+[13,"","Yang termasuk konjungsi antarkalimat adalah…",["karena","meskipun","agar","Selain itu"],3,"“Selain itu” dipakai di awal kalimat dan diikuti koma."],
+[14,"","Gabungan yang tepat dari “Rani belajar dengan tekun. Rani mendapat juara kelas.” adalah…",["Rani belajar dengan tekun sehingga mendapat juara kelas.","Rani belajar dengan tekun agar Rani juara kelas.","Rani belajar dengan tekun, tetapi mendapat juara kelas.","Rani mendapat juara kelas meskipun belajar dengan tekun."],0,"Hubungan sebab-akibat, dan subjek yang sama cukup ditulis sekali."],
+[14,"","Gabungan yang tepat dari “Ayah pulang kerja. Ibu sedang memasak.” adalah…",["Ayah pulang kerja sehingga ibu sedang memasak.","Ketika ayah pulang kerja, ibu sedang memasak.","Ayah pulang kerja agar ibu memasak.","Ayah pulang kerja karena ibu sedang memasak."],1,"Hubungannya waktu (bersamaan), jadi pakai “ketika”."],
+[14,"","Gabungan yang tepat dari “Jalan itu sudah diperbaiki. Jalan itu masih sering macet.” adalah…",["Jalan itu sudah diperbaiki sehingga masih sering macet.","Jalan itu sudah diperbaiki karena masih sering macet.","Jalan itu sudah diperbaiki, tetapi masih sering macet.","Jalan itu sudah diperbaiki agar masih sering macet."],2,"Hubungannya berlawanan, jadi pakai “tetapi”."],
+[16,"","Penulisan huruf kapital yang benar adalah…",["Kami berlibur ke danau Toba bulan Juli.","Kami berlibur ke Danau Toba bulan Juli.","Kami berlibur ke Danau toba bulan juli.","Kami Berlibur ke Danau Toba Bulan Juli."],1,"Danau Toba adalah nama geografi diri, dan Juli nama bulan."],
+[16,"","Penulisan huruf kapital yang benar adalah…",["Pak Ridwan diangkat menjadi Kepala Sekolah.","Pak ridwan diangkat menjadi kepala sekolah.","Pak Ridwan diangkat menjadi kepala sekolah.","pak Ridwan diangkat menjadi kepala sekolah."],2,"Jabatan tidak diikuti nama orang atau instansi, jadi huruf kecil."],
+[15,"P1","Kalimat utama paragraf tersebut adalah…",K,0,"Kalimat (1) paling umum; kalimat lain merinci manfaat membaca."],
+[15,"P1","Gagasan utama paragraf tersebut adalah…",["wawasan yang luas","kosakata bertambah","manfaat membaca buku bagi pelajar","melatih konsentrasi"],2,"Gagasan utama = inti kalimat utama (kalimat 1)."],
+[15,"P1","Pola pengembangan paragraf tersebut adalah…",["Induktif","Deduktif","Campuran","Naratif"],1,"Kalimat utama di awal paragraf, jadi deduktif."],
+[15,"P1","Kalimat (3) pada paragraf tersebut berfungsi sebagai…",["Kalimat utama","Kalimat penjelas","Kalimat simpulan","Kalimat pengantar"],1,"Kalimat (3) merinci salah satu manfaat membaca."],
+[15,"P2","Kalimat utama paragraf tersebut adalah…",K,3,"Kalimat (4) diawali “Jadi” dan menyimpulkan seluruh isi paragraf."],
+[15,"P2","Pola pengembangan paragraf tersebut adalah…",["Induktif","Deduktif","Campuran","Deskriptif"],0,"Kalimat utama di akhir paragraf, jadi induktif."],
+[15,"P2","Kalimat penjelas yang berisi dampak polusi bagi kesehatan adalah…",K,2,"Kalimat (3) menyebut batuk dan sesak napas."],
+[15,"P3","Pola pengembangan paragraf tersebut adalah…",["Deduktif","Induktif","Campuran","Deskriptif"],2,"Gagasan utama ada di awal (1) dan ditegaskan lagi di akhir (4)."],
+[15,"P3","Gagasan utama paragraf tersebut adalah…",["pekerjaan terasa ringan","pentingnya menjaga budaya gotong royong","warga menjadi akrab","kerja bakti setiap minggu"],1,"Kalimat (1) dan (4) sama-sama membahas menjaga atau melestarikan gotong royong."],
+[15,"","Ciri kalimat penjelas adalah…",["Berisi pernyataan paling umum","Selalu di awal paragraf","Diawali kata jadi","Berisi rincian, contoh, atau data"],3,"Kalimat penjelas berisi hal khusus yang mendukung kalimat utama."]
+],B:[
+[1,"","Tim sepak bola sekolah kami berhasil ___ lawan dengan skor 3–0.",["menghancurkan","membunuh","menaklukkan","merusak"],2,"Dalam pertandingan, kata yang wajar adalah menaklukkan (mengalahkan)."],
+[1,"","Gunung itu ___ awan panas sehingga warga diungsikan.",["menyemburkan","menumpahkan","mengalirkan","menuangkan"],0,"Gunung api lazim disebut menyemburkan awan panas."],
+[1,"","Udara di puncak gunung terasa sangat ___ sehingga kami memakai jaket tebal.",["gerah","dingin","panas","lembap"],1,"Memakai jaket tebal menunjukkan udara dingin."],
+[2,"","Andi membeli buku di toko kemarin sore. Frasa “kemarin sore” berfungsi sebagai…",["Objek","Pelengkap","Keterangan","Predikat"],2,"Menyatakan waktu, jadi keterangan waktu."],
+[2,"","Pola kalimat “Ibu memasak sayur asam” adalah…",["S-P-Pel","S-P-O","S-P-K","S-P-O-K"],1,"Ibu (S), memasak (P), sayur asam (O; bisa dipasifkan: sayur asam dimasak ibu)."],
+[2,"","Pola kalimat “Penduduk desa itu bertani” adalah…",["S-P-O","S-P-Pel","S-P-K","S-P"],3,"Penduduk desa itu (S), bertani (P). Tidak ada unsur lain."],
+[3,"","Bentuk aktif dari “Rumah itu dibangun oleh warga” adalah…",["Warga membangun rumah itu.","Rumah itu membangun warga.","Warga dibangun rumah itu.","Rumah itu warga bangun oleh."],0,"Pelaku (warga) ke depan, di- menjadi me-."],
+[3,"","Kalimat pasif yang benar dengan pelaku “saya” adalah…",["Buku itu dibaca oleh saya.","Buku itu sudah saya baca.","Buku itu saya dibaca.","Buku itu membaca saya."],1,"Pelaku orang pertama langsung diikuti kata kerja tanpa di-."],
+[3,"","Kalimat berikut yang termasuk kalimat aktif adalah…",["Surat itu dikirim kemarin.","Lampu itu terpasang di dinding.","Adik menggambar pemandangan.","Kue itu dimakan kakak."],2,"“Menggambar” berimbuhan me-, subjeknya pelaku."],
+[4,"","Kalimat yang bermakna ganda (ambigu) adalah…",["Ibu membeli tiga ekor ayam.","Kami membeli buku sejarah baru.","Pak guru menulis surat.","Rina pergi ke pasar."],1,"“Buku sejarah baru” bisa berarti bukunya yang baru atau sejarahnya yang baru."],
+[4,"","Kalimat yang maknanya sama dengan “Doni lebih rajin daripada Budi” adalah…",["Budi lebih rajin daripada Doni.","Budi kurang rajin dibandingkan Doni.","Doni dan Budi sama rajinnya.","Doni kurang rajin daripada Budi."],1,"Kalau Doni lebih rajin, berarti Budi kurang rajin dibanding Doni."],
+[5,"","Kalimat yang tidak logis adalah…",["Penonton bersorak setelah gol tercipta.","Pertandingan itu menonton ribuan orang.","Ribuan orang menonton pertandingan itu.","Gol tercipta pada menit ke-80."],1,"Pertandingan tidak mungkin menonton orang; yang benar orang menonton pertandingan."],
+[5,"","Perbaikan kalimat “Dengan adanya pasar baru itu memudahkan warga” adalah…",["Dengan adanya pasar baru itu dimudahkan warga.","Dengan pasar baru memudahkan warga.","Pasar baru itu memudahkan warga.","Adanya dengan pasar baru itu memudahkan warga."],2,"Hilangkan “dengan” agar subjek (pasar baru itu) muncul."],
+[5,"","Kalimat “Rumah itu dijual karena pindah ke luar kota” tidak logis. Perbaikannya…",["Rumah itu pindah ke luar kota.","Pemilik rumah itu menjualnya karena pindah ke luar kota.","Rumah itu dijual karena dipindah ke luar kota.","Karena pindah, rumah itu dijual sendiri."],1,"Yang pindah adalah pemiliknya, bukan rumahnya."],
+[6,"","Teks: “Petugas pemadam kebakaran berjuang memadamkan api yang melahap pasar tradisional.” Ilustrasi yang tepat…",["Pedagang berjualan di pasar","Mobil pemadam diparkir di kantor","Warga berbelanja sayur","Petugas menyemprotkan air ke bangunan pasar yang terbakar"],3,"Tokoh petugas, tempat pasar, dan kegiatan memadamkan api cocok semua."],
+[6,"","Teks: “Seorang nenek merajut syal di beranda rumahnya sambil menunggu cucunya pulang sekolah.” Ilustrasi yang tepat…",["Nenek memasak di dapur","Nenek merajut di beranda rumah","Anak sekolah di kelas","Nenek berjalan di taman"],1,"Kegiatan (merajut) dan tempat (beranda) sesuai teks."],
+[7,"","Pemerintah berupaya meningkatkan pendidikan, kesehatan, dan ___ masyarakat.",["menyejahterakan","kesejahteraan","sejahtera","disejahterakan"],1,"Pendidikan dan kesehatan kata benda (ke-an/pe-an), jadi pakai kesejahteraan."],
+[7,"","Kalimat yang paralel adalah…",["Penulisan, penyuntingan, dan pencetakan buku memakan waktu.","Penulisan, penyuntingan, dan mencetak buku memakan waktu.","Menulis, penyuntingan, dan pencetakan buku memakan waktu.","Penulisan, menyunting, dan mencetak buku memakan waktu."],0,"Ketiganya berbentuk pe-an."],
+[7,"","Kalimat yang TIDAK paralel adalah…",["Ia pandai menyanyi, menari, dan melukis.","Kami menyapu, mengepel, dan merapikan kelas.","Program itu mencakup pembinaan, pelatihan, dan memantau atlet.","Rapat membahas anggaran, jadwal, dan tempat."],2,"“Memantau” seharusnya “pemantauan”."],
+[8,"","Frasa yang sepola dengan “di sekolah” adalah…",["sangat jauh","rumah besar","sedang makan","ke pasar"],3,"Kata depan + kata benda."],
+[8,"","Frasa “sedang belajar” berpola…",["KB + KS","Kket + KK","KK + KB","KS + KB"],1,"Sedang (kata keterangan) + belajar (kata kerja)."],
+[8,"","Frasa yang polanya BERBEDA adalah…",["gadis cantik","rumah mewah","mobil baru","sedang tidur"],3,"Tiga lainnya KB + KS, sedangkan “sedang tidur” Kket + KK."],
+[9,"","Kami mengucapkan terima kasih ___ bantuan Bapak.",["atas","kepada","untuk","bagi"],0,"Pasangan baku: terima kasih atas (sesuatu); terima kasih kepada (orang)."],
+[9,"","Kelas kami terdiri ___ 36 siswa.",["dari","oleh","atas","pada"],2,"Bentuk yang diajarkan sebagai baku: terdiri atas."],
+[9,"","Kalimat yang menggunakan pasangan kata dengan tepat adalah…",["Hasil ujian ini berbeda dari dengan sebelumnya.","Ia bukan siswa malas, tetapi siswa rajin.","Antara saya dan dia tidak ada masalah.","Baik siswa ataupun guru hadir."],2,"Antara … dan. Yang lain seharusnya bukan … melainkan, baik … maupun."],
+[10,"","Kalimat yang berupa hipotesis adalah…",["Bumi berputar pada porosnya.","Seandainya jam belajar ditambah, nilai siswa kemungkinan meningkat.","Siswa belajar di kelas.","Matahari terbit di timur."],1,"Ada penanda pengandaian (seandainya) dan dugaan (kemungkinan)."],
+[10,"","Kata yang menandai dugaan dalam bahasa hipotesis adalah…",["dilaksanakan","diberitahukan","diumumkan","diperkirakan"],3,"Diperkirakan menyatakan sesuatu yang belum pasti."],
+[11,"","Urutkan: (1) Setelah itu, masukkan mi ke dalam air mendidih. (2) Pertama, didihkan air dalam panci. (3) Terakhir, tiriskan mi dan campur dengan bumbu. (4) Tunggu sekitar tiga menit hingga mi matang.",["1-2-4-3","2-1-4-3","2-4-1-3","2-1-3-4"],1,"Pertama (2) → setelah itu (1) → tunggu (4) → terakhir (3)."],
+[11,"","Kalimat yang paling tepat menjadi kalimat pertama paragraf adalah…",["Sepeda menjadi alat transportasi favorit pelajar.","Selain itu, harganya murah.","Oleh karena itu, banyak pelajar memilihnya.","Hal itu karena sepeda tidak memerlukan bensin."],0,"Kalimat umum tanpa kata rujukan ke kalimat sebelumnya."],
+[12,"","Kalimat yang efektif adalah…",["Sejak dari pagi ia belum makan.","Sejak dari mulai pagi ia belum makan.","Sejak pagi ia belum makan.","Sedari sejak pagi ia belum makan."],2,"“Sejak” dan “dari” bermakna sama, cukup salah satu."],
+[12,"","Kalimat yang TIDAK efektif adalah…",["Banyak warga hadir di acara itu.","Banyak warga-warga yang hadir di acara itu.","Para warga hadir di acara itu.","Warga yang hadir banyak sekali."],1,"“Banyak” sudah jamak, jadi bentuk ulang “warga-warga” mubazir."],
+[12,"","Kalimat yang memakai kata baku adalah…",["Ia meminta nasehat kepada gurunya.","Ia meminta nashat kepada gurunya.","Ia meminta nasihad kepada gurunya.","Ia meminta nasihat kepada gurunya."],3,"Bentuk baku: nasihat."],
+[13,"","___ hujan turun deras, para siswa tetap mengikuti upacara.",["Karena","Meskipun","Sehingga","Agar"],1,"Hubungan berlawanan (hujan, tetapi tetap upacara): meskipun."],
+[13,"","Ibu menabung setiap bulan ___ kelak dapat membeli rumah.",["sehingga","karena","agar","padahal"],2,"“Kelak dapat membeli rumah” adalah tujuan, jadi agar."],
+[13,"","Penulisan konjungsi antarkalimat yang benar adalah…",["Ia sakit. Tetapi, ia tetap masuk sekolah.","Ia sakit. Sehingga ia tidak masuk sekolah.","Ia sakit namun, ia tetap masuk sekolah.","Ia sakit. Namun, ia tetap masuk sekolah."],3,"“Namun” di awal kalimat diikuti koma; “Tetapi” dan “Sehingga” tidak di awal kalimat."],
+[14,"","Gabungan yang tepat dari “Adik menangis. Mainannya rusak.” adalah…",["Adik menangis agar mainannya rusak.","Adik menangis sehingga mainannya rusak.","Adik menangis karena mainannya rusak.","Adik menangis, padahal mainannya rusak."],2,"Mainan rusak adalah sebab adik menangis."],
+[14,"","Gabungan yang tepat dari “Kami tiba di stasiun. Kereta sudah berangkat.” adalah…",["Ketika kami tiba di stasiun, kereta sudah berangkat.","Kami tiba di stasiun agar kereta berangkat.","Kami tiba di stasiun karena kereta sudah berangkat.","Kami tiba di stasiun sehingga kereta berangkat."],0,"Hubungan waktu: ketika."],
+[14,"","Gabungan yang tepat dari “Pak Budi kaya. Pak Budi hidup sederhana.” adalah…",["Pak Budi kaya sehingga hidup sederhana.","Meskipun kaya, Pak Budi hidup sederhana.","Pak Budi kaya, lalu hidup sederhana.","Pak Budi kaya agar hidup sederhana."],1,"Hubungan berlawanan (kaya tetapi sederhana): meskipun."],
+[16,"","Penulisan huruf kapital yang benar adalah…",["Ia lahir pada hari Kamis, 3 maret 2008.","Ia lahir pada Hari Kamis, 3 Maret 2008.","Ia lahir pada hari Kamis, 3 Maret 2008.","ia lahir pada hari kamis, 3 Maret 2008."],2,"Nama hari dan bulan kapital; kata “hari” huruf kecil."],
+[16,"","Penulisan judul yang benar adalah…",["Pengaruh media sosial terhadap remaja","Pengaruh Media Sosial terhadap Remaja","Pengaruh Media Sosial Terhadap Remaja","PENGARUH Media sosial Terhadap remaja"],1,"Tiap kata kapital, kecuali kata depan seperti “terhadap” yang tidak di awal."],
+[15,"P4","Kalimat utama paragraf tersebut adalah…",K,0,"Kalimat (1) umum; kalimat lain memberi data dan contoh."],
+[15,"P4","Gagasan utama paragraf tersebut adalah…",["jutaan ton plastik","penyu mati","plastik sulit terurai","ancaman sampah plastik bagi laut"],3,"Inti kalimat utama (kalimat 1)."],
+[15,"P4","Kalimat (3) pada paragraf tersebut berisi…",["Kalimat utama","Contoh dampak sampah plastik (kalimat penjelas)","Kesimpulan paragraf","Pertanyaan"],1,"Kalimat (3) memberi contoh akibat, yaitu hewan laut mati."],
+[15,"P4","Pernyataan yang TIDAK sesuai dengan isi paragraf adalah…",["Plastik mengancam kehidupan laut.","Plastik mudah terurai dalam beberapa hari.","Hewan laut dapat mati karena plastik.","Jutaan ton plastik terbuang ke laut."],1,"Teks menyebut plastik sulit terurai hingga ratusan tahun."],
+[15,"P5","Kalimat utama paragraf tersebut adalah…",K,3,"Kalimat (4) diawali “Dengan demikian” dan menyimpulkan."],
+[15,"P5","Pola pengembangan paragraf tersebut adalah…",["Deduktif","Campuran","Induktif","Naratif"],2,"Kalimat utama di akhir paragraf."],
+[15,"P5","Gagasan utama paragraf tersebut adalah…",["Andi datang pagi","Andi siswa yang disiplin","tugas tepat waktu","perlengkapan belajar"],1,"Inti kalimat utama (kalimat 4)."],
+[15,"P6","Pola pengembangan paragraf tersebut adalah…",["Deduktif","Induktif","Naratif","Campuran"],3,"Gagasan utama di awal (1) dan ditegaskan di akhir (4)."],
+[15,"P6","Kalimat penjelas pada paragraf tersebut adalah…",["Kalimat (1) dan (4)","Kalimat (2) dan (3)","Kalimat (1) dan (2)","Kalimat (3) dan (4)"],1,"Kalimat (2) dan (3) memberi contoh perubahan cara belajar."],
+[15,"P6","Letak kalimat utama paragraf tersebut adalah…",["Awal paragraf saja","Akhir paragraf saja","Awal dan akhir paragraf","Tengah paragraf"],2,"Paragraf campuran: kalimat utama di awal dan akhir."]
+]};
+const W={A:[
+["","melompat dipakai untuk gerakan tubuh, bukan harga","meloncat juga gerakan fisik, tidak lazim untuk harga","menaik tidak baku; yang lazim naik atau melonjak"],
+["angkuh = sombong, tidak pantas kepada guru","lancang = tidak sopan","","kasar berlawanan dengan sikap yang diharapkan"],
+["kering bertentangan dengan hujan seharian","","berdebu terjadi saat kemarau","retak bukan akibat langsung hujan dan tidak menjelaskan kendaraan pelan"],
+["kurang satu K: “setiap musim hujan” juga keterangan","padi bukan pelengkap karena bisa dipasifkan (padi ditanam)","","urutan salah: padi (O) ada sebelum di sawah (K)"],
+["objek harus bisa jadi subjek kalimat pasif; “guru” tidak bisa","","subjeknya “kakak”","yang jadi keterangan adalah “di Bandung”"],
+["diawali kata depan “di”, jadi keterangan tempat","“sedang” kata keterangan, bagian dari predikat","“diadakan” adalah predikat",""],
+["","maknanya terbalik dan masih aktif (me-)","yang diperiksa tugas, bukan guru","susunannya kacau"],
+["“membaca” (me-) = aktif","“berlari” (ber-) = aktif","","“menangis” (me-) = aktif"],
+["masih pasif, dan pelaku “kamu” tidak boleh dipakai dengan di-","","“kamu” bukan yang dikerjakan","maknanya terbalik: soal tidak mengerjakan"],
+["jelas: mobilnya yang baru","","jelas: dokternya yang baru","tidak ada unsur bermakna ganda"],
+["berarti semua tidak ikut, maknanya lebih luas","sama dengan “semua tidak ikut”","","berlawanan: semua ikut"],
+["","logis: waktu memang bisa dihemat","logis: waktunya jelas","logis: pembawa acara membuka kegiatan"],
+["orang yang membawa motor masih “diparkir”, tidak logis","","“bagi” di depan subjek tetap salah","subjek tetap tidak jelas dan orangnya yang diparkir"],
+["","predikatnya ada: “menjelaskan”","objeknya ada: “cara menanam padi”","kata “menanam” sudah tepat"],
+["","anak-anak dan siang hari tidak sesuai teks","pasar di kota tidak dibahas di teks","kapal pesiar bukan perahu nelayan"],
+["kegiatan mengajar tidak ada di teks","","hutan bukan sekitar sekolah dan tidak ada siswa","tokoh dan tanamannya tidak sesuai"],
+["“tulisan” kata benda di antara kata kerja","“bacaan” dan “renang” tidak sejajar dengan “menulis”","“penulisan” (pe-an) di antara kata kerja",""],
+["“mencacah” kata kerja, padahal yang lain kata benda pe-an","","“dicacah” bentuk pasif, tidak sejajar","“cacah” kata dasar, tidak sejajar"],
+["paralel: semuanya kata kerja me-","","paralel: semuanya me-","paralel: semuanya kata benda"],
+["anak pintar = KB + KS","","buku tebal = KB + KS","di kelas = Kdepan + KB"],
+["","membaca bukan kata benda, buku bukan kata sifat","membaca bukan kata sifat","tidak ada kata depan"],
+["","campuran: KB+KS, Kket+KS, Kdepan+KB","campuran: KK+KB, KB+KB, Kket+KS","campuran: Kdepan+KB, Kket+KK, KB+KS"],
+["“tergantung” kurang baku","","“tergantung dari” tidak baku","pasangannya “pada”, bukan “dari”"],
+["“baik … ataupun” tidak baku","“dan” bukan pasangan “baik”","","“serta” bukan pasangan “baik”"],
+["“disebabkan karena” pleonasme (penyebab dobel)","","“disebabkan dari” bukan pasangan tetap","“disebabkan sebab” juga dobel"],
+["","“jumlah pengunjung” adalah subjek","“akan meningkat” predikat, bukan penanda dugaan","“harga tiket” hanya subjek anak kalimat"],
+["“seandainya” = pengandaian, jadi hipotesis","“diduga” = dugaan, jadi hipotesis","","“apabila” dan “kemungkinan” = hipotesis"],
+["","(4) tidak bisa mendahului penyebabnya, yaitu hujan (2)","akibat (1) muncul sebelum jalan tergenang (4)","(1) diawali “Akibatnya”, tidak bisa jadi kalimat pertama"],
+["kalimat umum, bisa di awal","kalimat umum, bisa di awal","","kalimat umum, bisa di awal"],
+["“ke atas” mubazir dengan “naik”","","“ke atas” dan “di” sama-sama mubazir","“pada” tidak baku dan “ke atas” mubazir"],
+["","efektif","efektif: bentuk ulang sudah bermakna timbal balik","efektif"],
+["“praktek” tidak baku; yang baku praktik","“resiko” tidak baku; yang baku risiko","","“kwalitas” tidak baku; yang baku kualitas"],
+["“agar” menyatakan tujuan, padahal tubuh sehat di sini adalah hasil","","“meskipun” menyatakan pertentangan, tidak cocok","“tetapi” menyatakan pertentangan, tidak cocok"],
+["“sehingga” konjungsi intrakalimat, tidak di awal kalimat","“tetapi” menyatakan pertentangan dan tidak di awal kalimat","","“karena” menyatakan sebab, bukan akibat"],
+["konjungsi intrakalimat","konjungsi intrakalimat","konjungsi intrakalimat",""],
+["","“agar” = tujuan, dan Rani ditulis dua kali","“tetapi” = pertentangan, padahal hubungannya sebab-akibat","“meskipun” = pertentangan, tidak logis"],
+["tidak ada hubungan sebab-akibat","","ayah pulang bukan supaya ibu memasak","ibu memasak bukan penyebab ayah pulang"],
+["“sehingga” = akibat; perbaikan jalan tidak menyebabkan macet","“karena” mengubah makna; hubungan aslinya pertentangan","","“agar” = tujuan, tidak logis"],
+["“danau” harus kapital karena diikuti nama diri","","“Toba” dan “Juli” harus kapital","“Berlibur” dan “Bulan” tidak perlu kapital"],
+["jabatan tidak diikuti nama, jadi harus huruf kecil","“Ridwan” nama orang, harus kapital","","“pak” di awal kalimat harus kapital"],
+["","(2) merinci manfaat: wawasan","(3) merinci manfaat: kosakata","(4) merinci manfaat: konsentrasi"],
+["hanya isi kalimat (2)","hanya isi kalimat (3)","","hanya isi kalimat (4)"],
+["induktif = kalimat utama di akhir","","campuran = kalimat utama di awal dan akhir","naratif adalah jenis teks, bukan pola letak kalimat utama"],
+["kalimat utama paragraf ini adalah kalimat (1)","","kalimat simpulan biasanya diawali “jadi” atau “dengan demikian”","bukan pengantar; isinya rincian manfaat"],
+["(1) fakta khusus tentang kendaraan","(2) rincian akibat asap","(3) rincian keluhan warga",""],
+["","deduktif = kalimat utama di awal","campuran = kalimat utama di awal dan akhir","deskriptif adalah jenis paragraf, bukan pola letak"],
+["(1) tentang kendaraan, belum dampak kesehatan","(2) tentang udara pengap, belum keluhan kesehatan","","(4) adalah kalimat utama"],
+["deduktif hanya di awal, padahal (4) menegaskan lagi","induktif hanya di akhir, padahal (1) sudah menyatakannya","","deskriptif bukan pola letak kalimat utama"],
+["hanya isi kalimat (2)","","hanya isi kalimat (3)","tidak disebut dalam teks"],
+["itu ciri kalimat utama","kalimat penjelas biasanya sesudah kalimat utama, bukan selalu di awal","kata “jadi” menandai kalimat utama di akhir",""]
+],B:[
+["“menghancurkan” terlalu kasar untuk pertandingan","“membunuh” tidak sesuai konteks olahraga","","“merusak” dipakai untuk benda"],
+["","“menumpahkan” untuk cairan dari wadah","“mengalirkan” untuk air atau lahar, bukan awan","“menuangkan” untuk cairan dari wadah"],
+["“gerah” = panas pengap, tidak perlu jaket","","“panas” bertentangan dengan jaket tebal","“lembap” tidak menjelaskan alasan memakai jaket"],
+["objeknya adalah “buku”","tidak ada pelengkap di kalimat ini","","predikatnya adalah “membeli”"],
+["“sayur asam” bisa dipasifkan, jadi objek, bukan pelengkap","","“sayur asam” bukan keterangan","tidak ada keterangan"],
+["“bertani” tidak diikuti objek","tidak ada pelengkap","tidak ada keterangan",""],
+["","maknanya terbalik","warga tidak dibangun","susunannya tidak gramatikal"],
+["pelaku “saya” tidak boleh dipakai dengan di- … oleh","","“saya” + “dibaca”: imbuhan di- tidak boleh","bentuk aktif dan maknanya terbalik"],
+["“dikirim” = pasif di-","“terpasang” = pasif ter-","","“dimakan” = pasif di-"],
+["jumlah dan bendanya jelas","","jelas","jelas"],
+["maknanya terbalik","","berbeda: berarti sama rajin","maknanya terbalik"],
+["logis","","logis: ini bentuk yang benar","logis"],
+["“dengan” masih membuat subjek hilang","“dengan” di awal, subjek tetap hilang","","susunannya kacau"],
+["rumah tidak bisa pindah sendiri","","masih terkesan rumahnya yang dipindah","rumah tidak bisa menjual dirinya sendiri"],
+["tidak ada kebakaran","mobil diparkir, bukan sedang memadamkan api","kegiatan belanja tidak sesuai",""],
+["kegiatan dan tempatnya berbeda","","tokoh dan tempatnya tidak sesuai","kegiatan dan tempatnya berbeda"],
+["kata kerja, tidak sejajar dengan kata benda","","kata sifat, tidak sejajar","kata kerja pasif, tidak sejajar"],
+["","“mencetak” (me-) tidak sejajar dengan pe-an","“menulis” (me-) tidak sejajar","“menyunting” dan “mencetak” tidak sejajar dengan “penulisan”"],
+["paralel: semuanya kata kerja","paralel: semuanya me-","","paralel: semuanya kata benda"],
+["Kket + KS","KB + KS","Kket + KK",""],
+["“sedang” bukan KB, “belajar” bukan KS","","“belajar” bukan KB","“sedang” bukan KS"],
+["KB + KS","KB + KS","KB + KS",""],
+["","“kepada” dipakai untuk orang, bukan untuk bantuan","“untuk” bukan pasangan tetap terima kasih","“bagi” bukan pasangan tetap terima kasih"],
+["“dari” sering dipakai, tetapi yang diajarkan sebagai baku adalah “atas”","“oleh” bukan pasangan “terdiri”","","“pada” bukan pasangan “terdiri”"],
+["“dari dengan” dobel; cukup “berbeda dengan”","“bukan” harus berpasangan dengan “melainkan”","","“baik” harus berpasangan dengan “maupun”"],
+["fakta ilmiah, bukan dugaan","","fakta umum","fakta alam"],
+["“dilaksanakan” = kegiatan yang pasti","“diberitahukan” = penyampaian, bukan dugaan","“diumumkan” = penyampaian, bukan dugaan",""],
+["(1) diawali “Setelah itu”, tidak bisa jadi pertama","","menunggu mi matang sebelum mi dimasukkan, tidak logis","“Terakhir” (3) harus paling akhir"],
+["","“Selain itu” merujuk kalimat sebelumnya","“Oleh karena itu” merujuk kalimat sebelumnya","“Hal itu” merujuk kalimat sebelumnya"],
+["“sejak” dan “dari” bermakna sama","“dari mulai” juga mubazir","","“sedari” dan “sejak” bermakna sama"],
+["efektif","","efektif","efektif"],
+["“nasehat” tidak baku","salah ejaan","salah ejaan",""],
+["“karena” = sebab, tidak cocok","","“sehingga” tidak di awal kalimat dan bukan akibat","“agar” = tujuan, tidak logis"],
+["“sehingga” = akibat, padahal maksudnya tujuan","“karena” = sebab, tidak logis","","“padahal” = pertentangan, tidak cocok"],
+["“Tetapi” tidak dipakai di awal kalimat","“Sehingga” tidak dipakai di awal kalimat","“namun” di tengah kalimat dan letak komanya salah",""],
+["menangis bukan supaya mainan rusak","“sehingga” membalik sebab-akibat","","“padahal” = pertentangan, tidak cocok"],
+["","“agar” tidak logis","“karena” tidak logis","“sehingga” tidak logis"],
+["kaya bukan penyebab hidup sederhana","","“lalu” = urutan waktu, bukan pertentangan","“agar” tidak logis"],
+["“maret” harus kapital","kata “hari” tidak perlu kapital","","“ia” di awal kalimat dan “kamis” harus kapital"],
+["setiap kata dalam judul harus kapital","","“terhadap” kata depan, harus huruf kecil","penulisan kapitalnya tidak konsisten"],
+["","(2) data jumlah plastik","(3) contoh dampak","(4) rincian sifat plastik"],
+["hanya isi kalimat (2)","hanya isi kalimat (3)","hanya isi kalimat (4)",""],
+["kalimat utamanya adalah (1)","","tidak ada kalimat simpulan di paragraf ini","bukan kalimat tanya"],
+["sesuai kalimat (1)","","sesuai kalimat (3)","sesuai kalimat (2)"],
+["(1) contoh perilaku disiplin","(2) contoh perilaku disiplin","(3) contoh perilaku disiplin",""],
+["deduktif = kalimat utama di awal","campuran = kalimat utama di awal dan akhir","","naratif bukan pola letak kalimat utama"],
+["hanya isi kalimat (1)","","hanya isi kalimat (2)","hanya isi kalimat (3)"],
+["deduktif hanya di awal","induktif hanya di akhir","naratif bukan pola letak kalimat utama",""],
+["(1) dan (4) adalah kalimat utama","","(1) adalah kalimat utama","(4) adalah kalimat utama"],
+["di akhir juga ada penegasan","di awal juga ada kalimat utama","","bagian tengah berisi penjelas"]
+]};
+let cur='A',idx=0,ans={A:[],B:[]};
+try{const s=JSON.parse(localStorage.getItem('pasbi-quiz')||'null');if(s&&s.A&&s.B)ans=s}catch(e){}
+const save=()=>{try{localStorage.setItem('pasbi-quiz',JSON.stringify(ans))}catch(e){}};
+const $=id=>document.getElementById(id);
+function render(){
+ const Q=S[cur],q=Q[idx],a=ans[cur][idx],L="ABCD";
+ const done=a!=null;
+ $('qbox').innerHTML=`<div class="qmeta">Soal ${idx+1} dari ${Q.length} · Topik ${q[0]}: ${TN[q[0]]}</div>
+ ${q[1]?`<div class="tx">${TX[q[1]]}</div>`:''}
+ <p class="qq">${q[2]}</p>
+ ${q[3].map((o,j)=>`<button class="opt${done&&j===q[4]?' r':''}${done&&j===a&&a!==q[4]?' w':''}" data-j="${j}"${done?' aria-disabled="true"':''}>${L[j]}. ${o}${done?`<span class="why">${j===q[4]?'✓ Benar: '+q[5]:'✗ Salah: '+W[cur][idx][j]}</span>`:''}</button>`).join('')}
+ <div class="fb" aria-live="polite">${done?(a===q[4]?'<b class="yes">Benar!</b> ':'<b style="color:var(--red)">Salah.</b> Jawaban benar: '+L[q[4]]+'. ')+'Baca alasan di tiap pilihan di atas.':''}</div>
+ <div class="qnav"><button class="btn" id="prev"${idx===0?' disabled':''}>Sebelumnya</button><button class="btn pri" id="next"${idx===Q.length-1?' disabled':''}>Berikutnya</button></div>`;
+ $('grid').innerHTML=Q.map((x,i)=>{const v=ans[cur][i];return `<button data-i="${i}" class="${v==null?'':(v===x[4]?'r':'w')}${i===idx?' cur':''}" aria-label="Soal ${i+1}">${i+1}</button>`}).join('');
+ const r=Q.filter((x,i)=>ans[cur][i]===x[4]).length,n=Q.filter((x,i)=>ans[cur][i]!=null).length;
+ $('score').innerHTML=`<span class="g">Benar ${r}</span><span class="r">Salah ${n-r}</span><span class="m">Belum ${Q.length-n}</span>`;
+ if(n===Q.length){
+  const wr={};Q.forEach((x,i)=>{if(ans[cur][i]!==x[4])wr[x[0]]=(wr[x[0]]||0)+1});
+  const ks=Object.keys(wr).sort((p,q2)=>wr[q2]-wr[p]);
+  $('sum').innerHTML=`<div class="sum"><h3>Nilai Set ${cur}: ${r*2}</h3><p>${ks.length?'Ulangi materi topik ini: '+ks.map(k=>`<a href="#t${k}" data-t="${k}">${k}. ${TN[k]}</a> (${wr[k]} salah)`).join(', ')+'.':'Sempurna, semua benar!'}</p></div>`;
+ }else $('sum').innerHTML='';
+}
+$('qbox').addEventListener('click',e=>{
+ if(e.target.id==='prev'&&idx>0){idx--;render();return}
+ if(e.target.id==='next'&&idx<S[cur].length-1){idx++;render();return}
+ const b=e.target.closest('.opt');if(!b||ans[cur][idx]!=null)return;
+ ans[cur][idx]=+b.dataset.j;save();render();
+});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;idx=+b.dataset.i;render();$('qbox').scrollIntoView({block:'nearest'})});
+$('sum').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const c=document.getElementById('t'+a.dataset.t);if(c){c.hidden=false;c.open=true}});
+document.querySelectorAll('.set').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.s;idx=0;document.querySelectorAll('.set').forEach(k=>k.setAttribute('aria-pressed',k===b));render()}));
+$('reset').addEventListener('click',()=>{ans[cur]=[];idx=0;save();render()});
+render();
+}
+</script>
+</body>
+</html>
