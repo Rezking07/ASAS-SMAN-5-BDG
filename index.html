@@ -4,37 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASAS SMAN 5 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo-sman5.png">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1325);--ink:light-dark(#141a2b,#e9ecf5);--mut:light-dark(#5a6278,#9aa3bb);--lap:light-dark(#17367a,#7ea2ff);--card:light-dark(#f3f6fc,#141d36);--line:light-dark(#dde3f0,#25304f);--gold:light-dark(#b8861c,#e2b54e)}
+/* VOICE: rapi dan bangga sekolah, seperti sampul buku saku angkatan
+   IDEA: sampul buku belajar SMAN 5 — warna hijau-kuning dari lambang sekolah
+   PICTURE: lambang sekolah di tengah sampul dengan cincin ornamen
+   COLOUR+TYPE: hijau #0b5a32, kuning #f2c230, putih; Literata + Plus Jakarta Sans
+   LAYOUT: sampul penuh lebar, lalu daftar mapel dan cara belajar dalam satu kolom 880px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1510);--ink:light-dark(#13201a,#e8f1ec);--mut:light-dark(#56665d,#9db3a6);--grn:light-dark(#0b5a32,#5fd398);--grnd:#073d22;--yel:#f2c230;--card:light-dark(#f2f7f3,#12241a);--line:light-dark(#d9e6dd,#21392b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
-header{background:#0f2557;color:#fff;padding:44px max(5vw,16px) 36px}
-header .w,main{max-width:760px;margin:0 auto}
-h1{font:700 clamp(32px,7vw,48px)/1.05 Literata,serif;margin:0 0 10px}
-header p{margin:0;color:#c9d4f2;max-width:50ch}
-main{padding:28px max(5vw,16px) 60px}
-h2{font-size:15px;color:var(--mut);font-weight:600;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-a.m{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:120px}
-a.m:hover,a.m:focus-visible{border-color:var(--gold);outline:none}
-a.m b{display:block;font:700 22px Literata,serif;color:var(--lap)}
-a.m span{color:var(--mut);font-size:14px}
-a.m i{display:inline-block;margin-top:10px;font-style:normal;font-size:13px;font-weight:600;color:var(--gold)}
-footer{color:var(--mut);font-size:13px;margin-top:32px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+.w{max-width:880px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="w">
+
+<style>
+.cover{background:radial-gradient(120% 90% at 50% 0%,#0f7a44 0%,var(--grnd) 70%);color:#fff;position:relative;overflow:hidden;text-align:center}
+.cover svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.12}
+.cover .w{position:relative;padding-top:clamp(36px,7vw,64px);padding-bottom:clamp(36px,6vw,56px)}
+.logo{width:132px;height:132px;margin:0 auto 22px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(242,194,48,.9),0 0 0 14px rgba(255,255,255,.12),0 18px 40px rgba(0,0,0,.35)}
+.logo img{width:96px;height:96px;object-fit:contain}
+.kicker{display:inline-block;background:rgba(242,194,48,.16);color:var(--yel);border:1px solid rgba(242,194,48,.45);border-radius:20px;padding:4px 14px;font-size:14px;font-weight:600;margin-bottom:14px}
+.cover h1{font-size:clamp(34px,8vw,56px)}
+.cover p{margin:12px auto 0;max-width:46ch;color:#cfe6d8}
+.by{margin-top:22px;display:inline-flex;align-items:center;gap:10px;background:rgba(0,0,0,.22);border-radius:30px;padding:8px 16px 8px 8px;font-size:14px}
+.by b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--yel);color:var(--grnd);font-size:13px}
+.by span{text-align:left;line-height:1.3}.by small{display:block;color:#a9cdb8}
+</style>
+<header class="cover">
+<svg class="pat" aria-hidden="true"><defs><pattern id="p" width="56" height="56" patternUnits="userSpaceOnUse"><g fill="none" stroke="#f2c230" stroke-width="1"><rect x="14" y="14" width="28" height="28"/><rect x="14" y="14" width="28" height="28" transform="rotate(45 28 28)"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
+<div class="w">
+<div class="logo"><img src="assets/logo-sman5.png" alt="Lambang SMA Negeri 5 Bandung"></div>
+<span class="kicker">SMA Negeri 5 Bandung · Kelas XII</span>
 <h1>ASAS SMAN 5 2026</h1>
-<p>Bahan belajar Asesmen Sumatif Akhir Semester kelas XII: ringkasan materi, kartu hafalan, dan quiz interaktif.</p>
-</div></header>
-<main>
-<h2>Mata pelajaran</h2>
-<div class="grid">
-<a class="m" href="pai/"><b>PAI</b><span>Pendidikan Agama Islam dan Budi Pekerti · 5 bab</span><br><i>Materi + quiz 50 soal →</i></a>
+<p>Bahan belajar Asesmen Sumatif Akhir Semester: ringkasan materi, kartu hafalan, dan quiz interaktif per mata pelajaran.</p>
+<div class="by"><b>RR</b><span>Raden Rezky Alifiano Khalfani<small>Penyusun</small></span></div>
 </div>
-<footer>Dibuat untuk belajar mandiri. Materi mengikuti kisi-kisi kelas XII.</footer>
+</header>
+
+<style>
+main{padding:36px 0 20px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.sh h2{font-size:26px}.sh span{color:var(--mut);font-size:14px}
+.mapel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.mapel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--yel)}
+.mapel:hover,.mapel:focus-visible{border-color:var(--grn);transform:translateY(-2px);outline:none}
+.mapel small{color:var(--grn);font-weight:700;font-size:13px}
+.mapel h3{font-size:clamp(24px,5vw,30px);margin:4px 0 6px}
+.mapel p{margin:0 0 14px;color:var(--mut)}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stats span{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.go{width:56px;height:56px;border-radius:50%;background:var(--grn);color:var(--bg);display:grid;place-items:center;font-size:24px;font-weight:700}
+.bab{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.bab i{font-style:normal;font-size:13px;color:var(--mut);background:var(--bg);border-radius:8px;padding:3px 9px;border:1px dashed var(--line)}
+@media(max-width:600px){.mapel{grid-template-columns:1fr}.go{display:none}}
+</style>
+<main class="w">
+<div class="sh"><h2>Mata pelajaran</h2><span>1 mapel tersedia</span></div>
+<a class="mapel" href="pai/">
+<div>
+<small>PAI</small>
+<h3>Pendidikan Agama Islam dan Budi Pekerti</h3>
+<p>Lima bab sesuai kisi-kisi ASAS kelas XII, lengkap dengan dalil, tips menjawab, dan contoh hitungan mawaris.</p>
+<div class="stats"><span>5 bab</span><span>30 kartu hafalan</span><span>Quiz 50 soal</span></div>
+<div class="bab"><i>Sabar</i><i>Cabang Iman</i><i>Munafik & Keras Hati</i><i>Mawaris</i><i>Peradaban Islam</i></div>
+</div>
+<span class="go" aria-hidden="true">→</span>
+</a>
 </main>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:26px 0 0}
+.step{border-top:3px solid var(--grn);padding:14px 2px 0}
+.step b{display:block;font:700 18px Literata,serif;margin-bottom:4px}
+.step p{margin:0;color:var(--mut);font-size:15px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 36px;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+footer img{width:28px;height:28px;vertical-align:middle;margin-right:8px;border-radius:50%;background:#fff}
+</style>
+<section class="w">
+<div class="sh"><h2>Cara belajar</h2></div>
+<div class="steps">
+<div class="step"><b>Baca ringkasan</b><p>Pelajari tiap bab, perhatikan dalil dan kotak tips berwarna kuning.</p></div>
+<div class="step"><b>Uji hafalan</b><p>Ketuk kartu hafalan di akhir bab, lalu tandai bab yang sudah paham.</p></div>
+<div class="step"><b>Kerjakan quiz</b><p>Tekan “Saya siap”, kerjakan 50 soal, lalu ulangi soal yang salah.</p></div>
+</div>
+<footer><span><img src="assets/logo-sman5.png" alt="">ASAS SMAN 5 2026</span><span>Disusun oleh Raden Rezky Alifiano Khalfani</span></footer>
+</section>
 </body>
 </html>
