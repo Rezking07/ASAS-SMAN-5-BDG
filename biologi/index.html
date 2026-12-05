@@ -112,7 +112,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .chk .fb{margin-top:10px;font-size:15px}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
 .pager .btn{flex:1;max-width:260px;white-space:nowrap}
-@media(max-width:420px){.pager .btn{font-size:14px;padding-inline:10px}}
+@media(max-width:420px){.pager .btn{font-size:14px;padding:8px 10px;white-space:normal;line-height:1.25}}
 .out{font-family:ui-monospace,Menlo,monospace;font-size:20px;letter-spacing:.12em;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0}
 .out small{display:block;font-family:Inter,sans-serif;letter-spacing:0;font-size:12px;color:var(--mute)}
 .bars div{display:grid;grid-template-columns:7.5em 1fr 4.5em;align-items:center;gap:8px;margin:6px 0;font-size:14px}
@@ -170,6 +170,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .exp.show{display:block}
 .exp strong{display:block;margin-bottom:4px}
 .nav{display:flex;gap:10px;margin-top:16px;justify-content:space-between}
+.nav .btn{flex:1 1 0;max-width:240px}@media(max-width:420px){.nav .btn{padding:8px 6px;font-size:14px;white-space:normal;line-height:1.25}}
 .btn{padding:12px 18px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn:disabled{opacity:.4;cursor:default}
@@ -330,8 +331,8 @@ stage.innerHTML=`<article class="card"><span class="tag">${q.t}</span>
 ${q.img?`<div class="qimg" data-src="img/${q.img}.webp"><img src="img/${q.img}.webp" alt="Gambar soal ${S.cur+1}"><span>Ketuk untuk memperbesar</span></div>`:''}
 <div class="opts">${p.map((oi,k)=>{let c='';if(a!=null){if(oi===0)c='right';else if(oi===a)c='wrong'}return`<button class="opt ${c}" data-o="${oi}" ${a!=null?'disabled':''}><b>${L[k]}</b><span>${q.o[oi]}</span></button>`}).join('')}</div>
 <div class="exp ${a!=null?'show':''}"><strong style="color:${a===0?'var(--ok)':'var(--red)'}">${a===0?'Benar!':'Kurang tepat.'} Jawaban: ${L[p.indexOf(0)]}. ${q.o[0]}</strong>${q.e}</div>
-<div class="nav"><button class="btn" id="prev" ${S.cur===0?'disabled':''}>← Sebelumnya</button>
-<button class="btn pri" id="next">${S.cur===S.order.length-1?'Lihat skor':'Berikutnya →'}</button></div></article>`;
+<div class="nav"><button class="btn" id="prev" ${S.cur===0?'disabled':''}>←&nbsp;Sebelumnya</button>
+<button class="btn pri" id="next">${S.cur===S.order.length-1?'Lihat skor':'Berikutnya&nbsp;→'}</button></div></article>`;
 head();save()}
 function result(){
 const [b]=tally(),n=S.order.length,miss=S.order.filter(i=>S.ans[i]!==0);
@@ -595,7 +596,7 @@ function showLesson(i){cur=Math.max(0,Math.min(LESSONS.length-1,i));seen.add(cur
  $('steps').innerHTML=LESSONS.map((l,k)=>`<button data-k="${k}" class="${k===cur?'on':''} ${seen.has(k)&&k!==cur?'seen':''}"><i>${k+1}</i>${l.t}</button>`).join('');
  const L=LESSONS[cur];
  $('lesson').innerHTML=`<article class="lesson"><span class="tag">Bab ${cur+1} dari ${LESSONS.length}</span>${L.h}
- <div class="pager"><button class="btn" data-go="-1" ${cur===0?'disabled':''}>← Bab sebelumnya</button>${cur<LESSONS.length-1?`<button class="btn pri" data-go="1">Bab berikutnya →</button>`:''}</div></article>`;
+ <div class="pager"><button class="btn" data-go="-1" ${cur===0?'disabled':''}>←&nbsp;Bab sebelumnya</button>${cur<LESSONS.length-1?`<button class="btn pri" data-go="1">Bab berikutnya&nbsp;→</button>`:''}</div></article>`;
  if(L.init)LABS[L.init]();if(L.extra)LABS[L.extra]();
  $('steps').querySelector('.on').scrollIntoView({inline:'center',block:'nearest'});
 }

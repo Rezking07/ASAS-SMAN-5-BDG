@@ -24,7 +24,9 @@ button,select,input{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:8px 14px;font-weight:700}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 select,input{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:6px 10px}
-.f{font-family:Literata,Georgia,serif;background:var(--hl);padding:1px 8px;border-radius:6px;white-space:nowrap;color:var(--ink)}
+.f{font-family:Literata,Georgia,serif;background:var(--hl);padding:1px 8px;border-radius:6px;white-space:nowrap;color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.frow{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:480px){.f{white-space:normal;padding:1px 4px;overflow-wrap:anywhere}}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -244,7 +246,7 @@ details ol{margin:4px 0;padding-left:22px}
 <section class="card" id="dasar">
 <span class="tag">Kisi-kisi no. 11, 12, 13, 18</span>
 <h3>Peluang dasar, komplemen &amp; frekuensi harapan</h3>
-<p><span class="f">P(A) = n(A) / n(S)</span> &nbsp; <span class="f">P(A') = 1 − P(A)</span> &nbsp; <span class="f">Fh = n × P(A)</span></p>
+<p class="frow"><span class="f">P(A) = n(A) / n(S)</span><span class="f">P(A') = 1 − P(A)</span><span class="f">Fh = n × P(A)</span></p>
 <div class="ex"><b>Saling lepas (tidak mungkin terjadi bersamaan).</b> Kotak berisi 5 merah, 3 biru, 2 hijau. Diambil satu, peluang merah atau biru = 5/10 + 3/10 = <b>4/5</b>.</div>
 <div class="ex"><b>Frekuensi harapan.</b> Kartu bernomor 1–10 diambil satu lalu dikembalikan, diulang 50 kali. Harapan muncul bilangan prima (2, 3, 5, 7) = 50 × 4/10 = <b>20 kali</b>.</div>
 <div class="ex"><b>Tabel frekuensi.</b> Peluang = frekuensi kategori ÷ jumlah semua frekuensi. Baca syaratnya dengan teliti: "lebih dari 70" berarti nilai 70 tidak ikut.</div>

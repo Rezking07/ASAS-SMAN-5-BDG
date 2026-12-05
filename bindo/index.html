@@ -116,7 +116,8 @@ td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
 .qmeta{font-size:14px;color:var(--mut);margin-bottom:8px}
 .tx{background:light-dark(#fffbe0,#2a2615);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:15px}
 .qq{font-weight:600;font-size:17px;margin:0 0 10px}
-.qnav{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+.qnav{display:flex;gap:8px;justify-content:space-between;margin-top:14px}.qnav .btn{flex:1 1 0;max-width:220px}
+@media(max-width:420px){.qnav .btn{padding:0 10px}}
 .btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
 .btn.pri{background:var(--red);border-color:var(--red);color:#fff}
 .btn:disabled{opacity:.4;cursor:default}
@@ -210,7 +211,7 @@ q:"Frasa yang sepola dengan \"baju baru\" adalah…",o:["sangat cantik","meja bu
 <tr><td><mark>disebabkan oleh</mark></td><td><mark>terima kasih atas</mark></td></tr></table>
 <div class="ex"><span class="no">disebabkan karena</span> · <span class="no">bukan … tetapi</span> · <span class="no">baik … ataupun</span> · <span class="no">tergantung dari</span></div>`,
 q:"Bukan aku yang salah, ___ dia.",o:["tetapi","melainkan","namun","maupun"],a:1,e:"Pasangan tetap: bukan … melainkan."},
-{t:"Bahasa hipotesis (pengandaian/dugaan)",b:`<p>Kata penanda: <mark>jika … maka, seandainya, apabila, diduga, diperkirakan, kemungkinan, dimungkinkan</mark>.</p>
+{t:"Bahasa hipotesis (pengandaian/\u200bdugaan)",b:`<p>Kata penanda: <mark>jika … maka, seandainya, apabila, diduga, diperkirakan, kemungkinan, dimungkinkan</mark>.</p>
 <div class="ex">Jika suhu dinaikkan, maka larutan akan lebih cepat larut.</div>
 <p>Hipotesis = dugaan sementara yang belum terbukti. Kalimat fakta yang sudah pasti <b>bukan</b> hipotesis.</p>`,
 q:"Kalimat yang berupa hipotesis adalah…",o:["Tanaman membutuhkan cahaya matahari.","Jika pupuk ditambah, tanaman diduga tumbuh lebih cepat.","Air mendidih pada suhu 100 °C.","Petani menanam padi di sawah."],a:1,e:"Ada penanda pengandaian (jika) dan dugaan (diduga)."},
