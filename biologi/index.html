@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biologi · ASAS SMAN 5 2026</title>
+<link rel="icon" href="../assets/logo-sman5.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tenang, jelas, seperti buku catatan lab yang rapi
+   IDEA: lembar plat ilmiah — materi bergaya catatan, quiz seperti kartu ujian
+   PICTURE: heliks DNA di header; diagram asli Wikimedia di soal bergambar
+   COLOUR and TYPE: putih, tinta gelap, prussian #0b4f8a, carmine #c1121f; Literata + Inter
+   LAYOUT: satu kolom ramah ponsel, tab Materi | Quiz, kartu soal satu per layar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf1);--mute:light-dark(#5a6270,#9aa3b2);--line:light-dark(#e2e6ec,#252b35);--panel:light-dark(#f3f6fa,#171c24);--blue:light-dark(#0b5a32,#5fd398);--red:light-dark(#c1121f,#ff6b74);--ok:light-dark(#1b7a43,#5fd18f);--okbg:light-dark(#e8f5ee,#13281d);--badbg:light-dark(#fdecee,#2c1518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.15;text-wrap:balance;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+:root header{background:radial-gradient(120% 90% at 30% 0%,#0f7a44 0%,#073d22 75%)}
+header .wrap{padding-top:28px;padding-bottom:22px;position:relative;z-index:1}
+header p{margin:6px 0 0;opacity:.85;max-width:34em;font-size:15px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:#fff;text-decoration:none}
+.brand img{width:52px;height:52px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 0 0 3px #f2c230}
+.brand span{font-size:14px;line-height:1.3;font-weight:600}.brand small{display:block;color:#a9cdb8;font-weight:500}
+.credit2{margin-top:12px;font-size:13px;color:#a9cdb8}
+header h1{font-size:clamp(28px,6vw,42px)}
+.helix{position:absolute;right:-20px;top:0;height:100%;width:min(48%,380px);opacity:.35}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px}
+nav.tabs a{flex:1;text-align:center;padding:13px 8px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;min-height:48px}
+nav.tabs a[aria-current=page]{color:var(--blue);border-color:var(--blue)}
+</style>
+<header>
+<svg class="helix" viewBox="0 0 200 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+<path d="M60 -10 C160 40,160 60,60 110 S-40 180,60 230 S160 300,60 350"/>
+<path d="M140 -10 C40 40,40 60,140 110 S240 180,140 230 S40 300,140 350"/>
+</g>
+<g stroke="#ffd166" stroke-width="4" stroke-linecap="round">
+<line x1="75" y1="20" x2="125" y2="20"/><line x1="100" y1="55" x2="112" y2="55"/><line x1="72" y1="88" x2="128" y2="88"/>
+<line x1="72" y1="135" x2="128" y2="135"/><line x1="96" y1="170" x2="104" y2="170"/><line x1="72" y1="205" x2="128" y2="205"/>
+<line x1="72" y1="255" x2="128" y2="255"/><line x1="94" y1="290" x2="106" y2="290"/>
+</g></svg>
+<div class="wrap">
+<a class="brand" href="../"><img src="../assets/logo-sman5.png" alt="Lambang SMA Negeri 5 Bandung"><span>← ASAS SMAN 5 2026<small>SMA Negeri 5 Bandung · Kelas XII</small></span></a>
+<h1>Biologi · Genetika &amp; Hereditas</h1>
+<p>8 bab interaktif sesuai 20 indikator kisi-kisi PSAS Biologi XII: baca, utak-atik alatnya, jawab cek cepat, lalu latihan 2 set quiz (100 soal).</p>
+<div class="credit2">Disusun oleh Raden Rezky Alifiano Khalfani</div>
+</div>
+</header>
+<nav class="tabs" aria-label="Bagian"><div class="wrap">
+<a href="#materi" id="tab-materi">Materi</a>
+<a href="#quiz" id="tab-quiz">Quiz 100 soal</a>
+</div></nav>
+
+<style>
+#materi{padding-top:14px;padding-bottom:40px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+.steps button{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font-size:14px}
+.steps button i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:12px;font-weight:600}
+.steps button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.steps button.on i{color:var(--blue)}
+.steps button.seen i{background:var(--ok);color:#fff}
+.lesson{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lesson h2{font-size:clamp(24px,5vw,32px);color:var(--blue);margin:6px 0 4px}
+.lesson .lead{color:var(--mute);margin:0 0 12px}
+.lesson p,.lesson li{max-width:68ch}
+.lesson ul{padding-left:1.2em}
+.box{background:var(--panel);border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.red{border-color:var(--red)}
+.box b{color:var(--blue)}.box.red b{color:var(--red)}
+figure{margin:14px 0}
+figure img{width:100%;max-width:640px;max-height:460px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#fff;display:block;cursor:zoom-in}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.lab{border:1.5px solid var(--blue);border-radius:16px;padding:16px;margin:18px 0;background:light-dark(#f7fafd,#121820)}
+.lab h3{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.lab h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);flex:none}
+.lab .hint{font-size:14px;color:var(--mute);margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}
+.row label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+select,input[type=text],input[type=number]{font:inherit;font-size:16px;padding:9px 10px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.x{font-size:22px;font-weight:700;color:var(--red);padding-bottom:8px}
+.grid{display:grid;gap:4px;margin:8px 0;max-width:520px}
+.grid div{display:grid;place-items:center;text-align:center;padding:8px 2px;border-radius:8px;font-weight:600;font-size:15px;min-height:46px;line-height:1.15}
+.grid .g{background:transparent;color:var(--mute);font-size:14px}
+.grid small{display:block;font-weight:400;font-size:11px;opacity:.85}
+.cy{background:#fbeec4;color:#4a3800}.cg{background:#d6efd0;color:#1c4614}.c0{background:#7b2cbf;color:#fff}.c1{background:#e9d8fd;color:#3c1361}.c2{background:#f3c96b;color:#3a2a00}.c3{background:#8ccf7e;color:#123d0a}
+.cr{background:#c1121f;color:#fff}.cp{background:#f6a5c0;color:#5a0d26}.cw{background:#fff;color:#333;border:1px solid #ccc}
+.res{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.res span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.res b{color:var(--blue)}
+.chk{margin:20px 0;padding:16px;border-radius:14px;background:var(--panel)}
+.chk p{font-weight:600;margin:0 0 10px}
+.chk .opts{display:grid;gap:8px}
+.chk button{text-align:left;padding:11px 14px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.chk button.right{border-color:var(--ok);background:var(--okbg)}.chk button.wrong{border-color:var(--red);background:var(--badbg)}
+.chk .fb{margin-top:10px;font-size:15px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.pager .btn{flex:1;max-width:260px}
+.out{font-family:ui-monospace,Menlo,monospace;font-size:20px;letter-spacing:.12em;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0}
+.out small{display:block;font-family:Inter,sans-serif;letter-spacing:0;font-size:12px;color:var(--mute)}
+.bars div{display:grid;grid-template-columns:7.5em 1fr 4.5em;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.bars i{display:block;height:14px;border-radius:7px;background:var(--blue);transition:width .3s}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.mice{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;min-height:44px}
+.mouse{width:42px;height:30px;border-radius:50% 50% 45% 45%;position:relative;animation:pop .3s ease both}
+.mouse::before,.mouse::after{content:"";position:absolute;top:-6px;width:12px;height:12px;border-radius:50%;background:inherit}
+.mouse::before{left:4px}.mouse::after{right:4px}
+.mouse.ag{background:linear-gradient(135deg,#a0784a,#6b4a2b)}.mouse.bk{background:#1d1d1f}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.pick{display:flex;gap:10px;flex-wrap:wrap}
+.pick button{padding:12px 16px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.ex{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--bg)}
+.ex summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:flex-start;min-height:44px}
+.ex summary::-webkit-details-marker{display:none}
+.ex summary span{flex:none;background:var(--blue);color:#fff;font-size:12px;padding:3px 9px;border-radius:999px;margin-top:2px}
+.ex summary::after{content:"Lihat cara";margin-left:auto;flex:none;font-size:13px;color:var(--blue);font-weight:600}
+.ex[open] summary::after{content:"Tutup"}
+.ex div{padding:0 16px 12px}.ex ol{margin:0;padding-left:1.2em}.ex li{margin:4px 0}
+.trap{border:1.5px dashed var(--red);border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--badbg)}
+.trap b{display:block;color:var(--red);margin-bottom:2px}
+.sum{background:var(--blue);color:#fff;border-radius:14px;padding:14px 18px;margin:20px 0}
+:root .sum{background:light-dark(#0b5a32,#0f3a24)}
+.sum ul{margin:6px 0 0;padding-left:1.2em}.sum b{font-family:Literata,serif;font-size:17px}
+.tw{overflow-x:auto}.lesson table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+.lesson th,.lesson td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.lesson th{background:var(--panel)}
+.big2{font-family:Literata,serif;font-size:28px;color:var(--blue)}
+</style>
+<main id="materi" class="wrap">
+<div class="steps" id="steps"></div>
+<div id="lesson"></div>
+</main>
+
+<style>
+#quiz{padding-top:20px;padding-bottom:48px}
+.bar{height:8px;background:var(--panel);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);gap:8px;flex-wrap:wrap}
+.card{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);margin-top:14px;background:var(--bg);box-shadow:0 2px 10px light-dark(rgba(16,19,26,.06),rgba(0,0,0,.3))}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--blue);background:var(--panel);padding:3px 10px;border-radius:999px}
+.qtext{font-size:18px;font-weight:500;margin:12px 0}
+.qimg{margin:6px 0 14px;cursor:zoom-in}
+.qimg img{width:100%;max-height:340px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;display:block}
+.qimg span{font-size:13px;color:var(--mute)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right b{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--badbg)}.opt.wrong b{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.exp{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--panel);display:none}
+.exp.show{display:block}
+.exp strong{display:block;margin-bottom:4px}
+.nav{display:flex;gap:10px;margin-top:16px;justify-content:space-between}
+.btn{padding:12px 18px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.score{text-align:center;padding:10px 0}
+.big{font-family:Literata,serif;font-size:clamp(52px,14vw,84px);color:var(--blue);line-height:1}
+.rev{margin-top:18px}
+.rev li{margin-bottom:12px}
+.rev .c{color:var(--ok);font-weight:600}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.dots button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12px;padding:0}
+.dots .d-ok{background:var(--ok);color:#fff;border-color:var(--ok)}.dots .d-no{background:var(--red);color:#fff;border-color:var(--red)}.dots .d-cur{outline:2px solid var(--blue)}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:20;padding:16px;cursor:zoom-out}
+#lb.show{display:grid}
+#lb img{max-width:100%;max-height:100%;background:#fff;border-radius:8px}
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.sets button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600}.sets button.on{background:var(--blue);border-color:var(--blue);color:#fff}.sets small{font-size:11px;background:var(--red);color:#fff;padding:1px 6px;border-radius:6px;margin-left:4px}
+.credit{font-size:13px;color:var(--mute);margin-top:28px}
+</style>
+<main id="quiz" class="wrap" hidden>
+<div class="sets" id="sets"><button data-set="0">Paket 1</button><button data-set="1">Paket 2 <small>baru</small></button></div>
+<div class="meta"><span id="pos">Soal 1 dari 50</span><span id="sc">Benar 0 · Salah 0</span></div>
+<div class="bar"><i id="pb"></i></div>
+<div id="stage"></div>
+<div class="dots" id="dots" aria-label="Lompat ke soal"></div>
+<p class="credit">Biologi · ASAS SMAN 5 2026 · Disusun oleh Raden Rezky Alifiano Khalfani.<br>Gambar soal: diagram berlisensi bebas dari Wikimedia Commons (Punnett square, kariotipe, ABO, translasi, roda kodon, dll.). Ketuk gambar untuk memperbesar.</p>
+</main>
+<div id="lb" role="dialog" aria-label="Gambar diperbesar"><img alt=""></div>
+
+<script>
+{
+const QA=[
+{t:"Monohibrid",img:"punnett",q:"Diagram menunjukkan persilangan dua tanaman ercis berbunga ungu heterozigot (Bb × Bb). Perbandingan fenotipe keturunannya adalah…",o:["3 ungu : 1 putih","1 ungu : 1 putih","1 ungu : 2 merah muda : 1 putih","Semua ungu","9 ungu : 7 putih"],e:"BB, Bb, Bb berbunga ungu (B dominan), hanya bb yang putih → 3 : 1."},
+{t:"Hukum Mendel",q:"Hukum Mendel I (hukum segregasi) menyatakan bahwa…",o:["Saat pembentukan gamet, pasangan alel memisah sehingga tiap gamet hanya membawa satu alel","Alel dari gen yang berbeda bergabung secara bebas saat pembentukan gamet","Gen-gen pada kromosom yang sama selalu diwariskan bersama","Sifat dominan selalu muncul pada keturunan F2","Frekuensi alel dalam populasi selalu tetap"],e:"Mendel I = segregasi (pemisahan alel). Pilihan kedua adalah Mendel II, pilihan ketiga pautan gen."},
+{t:"Macam persilangan",img:"testcross",q:"Tanaman biji kuning (Yy) disilangkan dengan tanaman biji hijau (yy) seperti pada gambar. Persilangan ini disebut…",o:["Testcross (uji silang)","Backcross","Resiprok","Dihibrid","Persilangan intermediet"],e:"Menyilangkan individu dengan homozigot resesif (yy) untuk menguji genotipenya = testcross. Hasilnya 1 kuning : 1 hijau."},
+{t:"Testcross",q:"Kacang ercis berbiji bulat heterozigot (Bb) di-testcross. Fenotipe keturunannya adalah…",o:["50% bulat : 50% keriput","100% bulat","75% bulat : 25% keriput","25% bulat : 75% keriput","100% keriput"],e:"Bb × bb → Bb (bulat) dan bb (keriput) masing-masing 1/2."},
+{t:"Testcross",q:"Hasil testcross suatu tanaman menghasilkan keturunan 100% berfenotipe dominan. Artinya tanaman yang diuji…",o:["Homozigot dominan (galur murni)","Heterozigot","Homozigot resesif","Mengalami mutasi","Bersifat intermediet"],e:"Jika diuji dengan homozigot resesif dan semua anak dominan, induk pasti hanya menyumbang alel dominan → homozigot dominan."},
+{t:"Macam persilangan",q:"Persilangan antara individu F1 dengan salah satu induknya disebut…",o:["Backcross (silang balik)","Testcross","Resiprok","Monohibrid","Dihibrid"],e:"Backcross = F1 disilangkan dengan induknya. Testcross khusus dengan homozigot resesif."},
+{t:"Dihibrid",q:"Kacang ercis bulat kuning (BbKk) disilangkan dengan sesamanya. Perbandingan fenotipe F2 adalah…",o:["9 : 3 : 3 : 1","1 : 1 : 1 : 1","3 : 1","1 : 2 : 1","9 : 7"],e:"Dihibrid heterozigot × heterozigot → 9 B_K_ : 3 B_kk : 3 bbK_ : 1 bbkk."},
+{t:"Hukum Mendel",img:"mendel2",q:"Diagram menunjukkan alel R/r dan Y/y mengelompok secara bebas saat meiosis sehingga terbentuk empat macam gamet (RY, Ry, rY, ry). Prinsip ini dikenal sebagai…",o:["Hukum Mendel II (asortasi bebas)","Hukum Mendel I (segregasi)","Hukum Hardy-Weinberg","Pautan seks","Pindah silang"],e:"Pengelompokan bebas alel dari gen yang berbeda = Hukum Mendel II, terlihat pada persilangan dihibrid."},
+{t:"Dihibrid",q:"Dari persilangan BbKk × BbKk (B = bulat, K = kuning) diperoleh 160 keturunan. Jumlah keturunan bulat hijau adalah…",o:["30","90","10","60","40"],e:"Bulat hijau (B_kk) = 3/16. 3/16 × 160 = 30."},
+{t:"Dihibrid",q:"Tanaman BbKk (bulat kuning) disilangkan dengan bbkk (keriput hijau). Perbandingan fenotipe keturunannya…",o:["1 : 1 : 1 : 1","9 : 3 : 3 : 1","3 : 1","1 : 2 : 1","Semua bulat kuning"],e:"Testcross dihibrid: gamet BK, Bk, bK, bk × bk → 4 fenotipe sama banyak."},
+{t:"Dihibrid",q:"Tanaman BBKk disilangkan dengan bbkk (B = bulat, K = kuning). Fenotipe keturunannya adalah…",o:["Bulat kuning : bulat hijau = 1 : 1","Bulat kuning : keriput hijau = 1 : 1","Semua bulat kuning","9 : 3 : 3 : 1","1 : 1 : 1 : 1"],e:"BB × bb → semua Bb (bulat). Kk × kk → 1/2 kuning, 1/2 hijau. Jadi bulat kuning : bulat hijau = 1 : 1."},
+{t:"Dihibrid",q:"Tanaman tinggi merah TtMm disilangkan dengan ttMm (T = tinggi, M = merah, dominan penuh). Persentase keturunan tinggi merah adalah…",o:["37,5%","56,25%","25%","50%","75%"],e:"Tinggi (Tt × tt) = 1/2; merah (Mm × Mm) = 3/4. 1/2 × 3/4 = 3/8 = 37,5%."},
+{t:"Dihibrid",q:"Marmut hitam kasar (HHKK) disilangkan dengan marmut putih halus (hhkk). F1 disilangkan sesamanya. Fenotipe kombinasi baru yang muncul di F2 adalah…",o:["Hitam halus dan putih kasar","Hitam kasar dan putih halus","Hanya hitam kasar","Abu-abu agak kasar","Hanya putih halus"],e:"Fenotipe induk: hitam kasar dan putih halus. Kombinasi baru (rekombinan): hitam halus (H_kk) dan putih kasar (hhK_)."},
+{t:"Gamet",q:"Jumlah macam gamet yang dibentuk individu bergenotipe AaBbCC adalah…",o:["4","2","6","8","3"],e:"Rumus 2ⁿ, n = jumlah pasangan heterozigot. Aa dan Bb heterozigot, CC tidak → 2² = 4."},
+{t:"Gamet",q:"Susunan kromosom sel sperma manusia normal adalah…",o:["22A + X atau 22A + Y","22A + XY","44A + XY","23A + X","44A + X atau 44A + Y"],e:"Sperma haploid: 22 autosom + satu kromosom seks (X atau Y)."},
+{t:"Gamet",q:"Susunan kromosom sel telur (ovum) manusia normal adalah…",o:["22A + X","22A + XX","44A + XX","22A + Y","23A + X"],e:"Perempuan XX, jadi semua ovum membawa 22 autosom + X."},
+{t:"Albino",img:"resesif",q:"Gambar menunjukkan pewarisan sifat autosomal resesif, misalnya albinisme, dari dua orang tua normal pembawa (Aa × Aa). Kemungkinan anak albino adalah…",o:["25%","50%","75%","0%","100%"],e:"Aa × Aa → AA, Aa, Aa, aa. Albino (aa) = 1/4 = 25%."},
+{t:"Albino",q:"Seorang laki-laki albino menikah dengan perempuan normal yang ibunya albino. Persentase anak mereka yang menderita albinisme adalah…",o:["50%","25%","75%","100%","0%"],e:"Perempuan normal dengan ibu albino pasti Aa. aa × Aa → Aa : aa = 1 : 1 → 50% albino."},
+{t:"Intermediet",img:"snapdragon",q:"Gambar menunjukkan persilangan bunga Antirrhinum majus merah × putih yang menghasilkan F1 merah muda. Jika F1 disilangkan sesamanya, perbandingan fenotipe F2 adalah…",o:["1 merah : 2 merah muda : 1 putih","3 merah : 1 putih","Semua merah muda","1 merah : 1 putih","9 : 3 : 3 : 1"],e:"Dominan tidak sempurna: Mm × Mm → MM (merah), 2 Mm (merah muda), mm (putih)."},
+{t:"Intermediet",q:"Pada sifat dominan tidak sempurna, bunga merah muda (Mm) disilangkan dengan bunga putih (mm). Persentase keturunan merah muda adalah…",o:["50%","25%","75%","100%","0%"],e:"Mm × mm → Mm (merah muda) : mm (putih) = 1 : 1 → 50%."},
+{t:"Golongan darah",img:"abo",q:"Berdasarkan gambar, golongan darah yang sel darah merahnya memiliki antigen A dan B, sedangkan plasmanya tidak memiliki antibodi adalah…",o:["AB","O","A","B","Semua golongan"],e:"Golongan AB punya kedua antigen dan tidak punya anti-A maupun anti-B."},
+{t:"Golongan darah",q:"Prinsip pewarisan golongan darah sistem ABO adalah…",o:["Alel ganda: Iᴬ dan Iᴮ kodominan, keduanya dominan terhadap i","Satu gen dua alel dengan dominansi penuh","Terpaut kromosom X","Dominan tidak sempurna antara Iᴬ dan i","Polimeri tiga gen"],e:"ABO dikendalikan tiga alel (alel ganda). Iᴬ dan Iᴮ sama kuat (kodominan), i resesif."},
+{t:"Golongan darah",q:"Ayah bergolongan darah A heterozigot dan ibu B heterozigot. Kemungkinan golongan darah anak-anaknya…",o:["A, B, AB, dan O masing-masing 25%","Hanya A dan B","Hanya AB","A dan B masing-masing 50%","AB 50% dan O 50%"],e:"Iᴬi × Iᴮi → IᴬIᴮ (AB), Iᴬi (A), Iᴮi (B), ii (O), masing-masing 1/4."},
+{t:"Golongan darah",q:"Seorang anak bergolongan darah O, ibunya bergolongan A. Kemungkinan genotipe ayahnya adalah…",o:["Iᴬi, Iᴮi, atau ii","Hanya IᴬIᴬ","IᴬIᴮ","IᴮIᴮ atau IᴬIᴮ","Hanya IᴬIᴮ atau ii"],e:"Anak O (ii) menerima i dari ayah dan ibu. Ayah harus membawa i: Iᴬi, Iᴮi, atau ii."},
+{t:"Talasemia",q:"Talasemia dikendalikan gen Th (penyebab) dan th (normal): ThTh = mayor (letal), Thth = minor, thth = normal. Penderita talasemia minor menikah dengan orang normal. Persentase anaknya…",o:["50% talasemia minor : 50% normal","100% talasemia minor","25% mayor : 50% minor : 25% normal","100% normal","75% normal : 25% minor"],e:"Thth × thth → Thth : thth = 1 : 1."},
+{t:"Talasemia",q:"Dengan notasi yang sama (ThTh mayor, Thth minor, thth normal), dua penderita talasemia minor menikah. Kemungkinan anak menderita talasemia mayor…",o:["25%","50%","75%","0%","100%"],e:"Thth × Thth → ThTh 1/4, Thth 2/4, thth 1/4. Mayor = 25%."},
+{t:"Kodon",q:"Kodon pada mRNA adalah AUG. Antikodon pada tRNA yang sesuai adalah…",o:["UAC","TAC","AUG","CAU","GUA"],e:"Antikodon berpasangan dengan kodon: A↔U, U↔A, G↔C. AUG → UAC. Di RNA tidak ada timin (T)."},
+{t:"Kodon",q:"Urutan basa mRNA: GCA – UUC – AGG. Antikodon tRNA yang membaca kodon tersebut berturut-turut adalah…",o:["CGU – AAG – UCC","CGT – AAG – TCC","GCA – UUC – AGG","CGU – AAC – UCC","GCU – AAG – UGG"],e:"G↔C, C↔G, A↔U: GCA→CGU, UUC→AAG, AGG→UCC."},
+{t:"Kodon",q:"Rantai DNA cetakan (template) memiliki urutan basa TAC. Antikodon tRNA yang akan berpasangan dengan kodon hasil transkripsinya adalah…",o:["UAC","AUG","ATG","TAC","GUA"],e:"DNA TAC → mRNA AUG (transkripsi) → antikodon UAC. Antikodon sama dengan urutan DNA cetakan, hanya T diganti U."},
+{t:"Kodon",img:"kodon",q:"Gunakan roda kodon pada gambar (dibaca dari tengah ke luar). Kodon AUG mengkode asam amino…",o:["Metionin (kodon start)","Isoleusin","Treonin","Lisin","Kodon stop"],e:"A (tengah) → U → G menunjuk Met (M) dengan tanda segitiga Start."},
+{t:"Kodon",img:"kodon",q:"Berdasarkan roda kodon pada gambar, kodon berikut yang merupakan kodon stop adalah…",o:["UAA","AUG","UUU","GGA","CAU"],e:"Kodon stop (tanda kotak) adalah UAA, UAG, dan UGA. UUU = Phe, GGA = Gly, CAU = His."},
+{t:"Sintesis protein",img:"ribosom",q:"Pada gambar proses translasi, molekul yang bertugas mengangkut asam amino ke ribosom adalah…",o:["tRNA","mRNA","rRNA","DNA","Polipeptida"],e:"tRNA membawa asam amino dan memiliki antikodon yang cocok dengan kodon mRNA di ribosom."},
+{t:"DNA dan RNA",img:"dnarna",q:"Berdasarkan gambar, basa nitrogen yang hanya dimiliki RNA adalah…",o:["Urasil","Timin","Adenin","Guanin","Sitosin"],e:"RNA memakai urasil (U) sebagai pengganti timin (T) pada DNA."},
+{t:"DNA dan RNA",q:"Pernyataan yang benar tentang perbedaan DNA dan RNA adalah…",o:["DNA rantai ganda dengan gula deoksiribosa, RNA rantai tunggal dengan gula ribosa","DNA rantai tunggal dengan gula ribosa, RNA rantai ganda","DNA mengandung urasil, RNA mengandung timin","Kadar DNA berubah-ubah, kadar RNA tetap","DNA hanya di sitoplasma, RNA hanya di inti"],e:"DNA: ganda, deoksiribosa, A-T-G-C, kadar tetap. RNA: tunggal, ribosa, A-U-G-C, kadar berubah."},
+{t:"Penyusun DNA",img:"dnakimia",q:"Pada gambar struktur kimia DNA, ‘tulang punggung’ (backbone) rantai DNA tersusun atas…",o:["Gula deoksiribosa dan gugus fosfat","Basa purin dan pirimidin","Gula ribosa dan basa nitrogen","Asam amino dan fosfat","Ikatan hidrogen"],e:"Backbone = selang-seling gula deoksiribosa dan fosfat; basa nitrogen berada di bagian dalam."},
+{t:"Penyusun DNA",img:"dnakimia",q:"Perhatikan gambar. Jumlah ikatan hidrogen antara guanin (G) dan sitosin (C) adalah…",o:["3","2","1","4","5"],e:"G≡C dihubungkan 3 ikatan hidrogen, A=T dihubungkan 2."},
+{t:"Penyusun DNA",q:"Satu nukleotida DNA tersusun atas…",o:["Gula deoksiribosa, gugus fosfat, dan basa nitrogen","Gula ribosa, gugus fosfat, dan basa nitrogen","Asam amino, gula, dan fosfat","Gula deoksiribosa dan basa nitrogen saja","Protein histon dan fosfat"],e:"Nukleotida = gula pentosa (deoksiribosa untuk DNA) + fosfat + basa nitrogen. Gula + basa saja disebut nukleosida."},
+{t:"Penyusun DNA",q:"Suatu segmen DNA mengandung 30% adenin. Kadar sitosin pada segmen tersebut adalah…",o:["20%","30%","40%","70%","15%"],e:"A = T = 30% → A + T = 60%. G + C = 40%, G = C → C = 20%."},
+{t:"Hardy-Weinberg",q:"Persamaan hukum Hardy-Weinberg untuk frekuensi genotipe adalah…",o:["p² + 2pq + q² = 1","p + q = 2","p² + q² = 1","2p + 2q = 1","p² − 2pq + q² = 0"],e:"p² (homozigot dominan) + 2pq (heterozigot) + q² (homozigot resesif) = 1, dengan p + q = 1."},
+{t:"Hardy-Weinberg",q:"Di suatu daerah terdapat 1 orang albino di antara 10.000 penduduk. Persentase penduduk normal pembawa (carrier) albino adalah…",o:["1,98%","0,01%","1%","98,01%","19,8%"],e:"q² = 0,0001 → q = 0,01 → p = 0,99. 2pq = 2 × 0,99 × 0,01 = 0,0198 = 1,98%."},
+{t:"Hardy-Weinberg",q:"Dalam suatu populasi, 36% individu bergenotipe homozigot resesif (aa). Frekuensi genotipe heterozigot (Aa) adalah…",o:["48%","16%","24%","36%","64%"],e:"q² = 0,36 → q = 0,6 → p = 0,4. 2pq = 2 × 0,4 × 0,6 = 0,48."},
+{t:"Hardy-Weinberg",q:"Hukum Hardy-Weinberg berlaku pada populasi yang memenuhi syarat…",o:["Populasi besar, kawin acak, tanpa mutasi, migrasi, dan seleksi","Populasi kecil dan terisolasi","Sering terjadi mutasi dan migrasi","Perkawinan hanya antarkerabat","Ada seleksi alam yang kuat"],e:"Keseimbangan Hardy-Weinberg butuh populasi besar, kawin acak, dan tidak ada mutasi, migrasi, maupun seleksi."},
+{t:"Kromosom",img:"kariotipe",q:"Kariotipe pada gambar menunjukkan susunan kromosom…",o:["Laki-laki normal, 44A + XY","Perempuan normal, 44A + XX","Laki-laki sindrom Down, 45A + XY","Perempuan sindrom Turner, 44A + X","Laki-laki sindrom Klinefelter, 44A + XXY"],e:"Terdapat 22 pasang autosom dan sepasang kromosom seks X/Y (Y lebih kecil) → laki-laki normal, 46 kromosom."},
+{t:"Kromosom",q:"Pernyataan yang benar mengenai kromosom manusia adalah…",o:["Sel tubuh memiliki 46 kromosom: 22 pasang autosom dan 1 pasang gonosom","Sel tubuh memiliki 23 kromosom yang semuanya autosom","Sel gamet bersifat diploid dengan 46 kromosom","Laki-laki memiliki 23 pasang autosom","Gonosom hanya dimiliki oleh laki-laki"],e:"Sel somatis diploid 2n = 46 = 44 autosom + 2 gonosom. Gamet haploid n = 23."},
+{t:"Kromosom seks",q:"Pernyataan yang benar mengenai kromosom seks adalah…",o:["Kromosom Y lebih kecil dari X dan membawa gen penentu jenis kelamin laki-laki","Kromosom X hanya dimiliki perempuan","Kromosom seks tidak membawa gen selain penentu jenis kelamin","Ibu yang menentukan jenis kelamin anak","Perempuan bergonosom XY"],e:"Laki-laki XY, perempuan XX. Y kecil, membawa gen SRY. X membawa banyak gen lain (misalnya hemofilia, buta warna). Sperma (X/Y) menentukan jenis kelamin."},
+{t:"Pautan seks",img:"xlinked",q:"Gambar menunjukkan pewarisan hemofilia dari ayah normal dan ibu carrier. Kemungkinan anak laki-laki mereka menderita hemofilia (dari seluruh anak laki-laki) adalah…",o:["50%","25%","100%","0%","75%"],e:"XᴴXʰ × XᴴY. Anak laki-laki: XᴴY atau XʰY → 1/2 menderita."},
+{t:"Pautan seks",q:"Seorang laki-laki menderita hemofilia sekaligus buta warna (kedua gen resesif terpaut pada kromosom X yang sama: Xʰᶜ Y). Pernyataan yang benar tentang gamet yang dihasilkannya adalah…",o:["50% gamet Xʰᶜ membawa kedua gen resesif, 50% gamet Y tidak membawa gen tersebut","Semua gamet membawa gen hemofilia dan buta warna","Terbentuk 4 macam gamet: Xʰ, Xᶜ, Y, dan Xʰᶜ","Gen hemofilia dan buta warna terletak pada kromosom Y","Gamet Y membawa gen buta warna"],e:"Kedua gen terpaut di X yang sama, jadi diwariskan bersama. Pembentukan gamet memisahkan X dan Y → 2 macam gamet sama banyak."},
+{t:"Pautan seks",q:"Perempuan normal carrier buta warna menikah dengan laki-laki buta warna. Persentase anak perempuan buta warna (dari seluruh anak) adalah…",o:["25%","50%","0%","75%","100%"],e:"Misalkan C normal, c buta warna. Ibu XCXc (carrier) × XcY → XCXc, XcXc, XCY, XcY. Anak perempuan buta warna (XcXc) = 1 dari 4 = 25%."},
+{t:"Tikus agouti",q:"Warna agouti (A) dominan terhadap hitam (a). Peneliti ingin memastikan apakah seekor tikus agouti termasuk galur murni. Strategi persilangan yang tepat adalah…",o:["Testcross dengan tikus hitam (aa)","Menyilangkan dengan tikus agouti lain","Backcross dengan induk agouti","Menyilangkan dengan tikus agouti heterozigot","Membiarkan kawin acak dalam populasi"],e:"Untuk menguji genotipe individu dominan, silangkan dengan homozigot resesif (aa)."},
+{t:"Tikus agouti",q:"Hasil uji silang seekor tikus agouti dengan tikus hitam (aa) menghasilkan 12 anak agouti dan 11 anak hitam. Kesimpulan yang tepat adalah…",o:["Tikus agouti tersebut heterozigot (Aa), bukan galur murni","Tikus agouti tersebut homozigot (AA), galur murni","Tikus hitam tersebut heterozigot","Terjadi mutasi warna","Warna agouti bersifat intermediet"],e:"Munculnya anak hitam (aa) ≈ 1 : 1 berarti induk agouti menyumbang alel a → Aa. Galur murni (AA) akan menghasilkan 100% agouti."}
+];
+
+const QB=[
+{t:"Hukum Mendel",img:"mendel7",q:"Gambar menunjukkan tujuh sifat beda yang diamati Mendel. Alasan Mendel memilih tanaman ini adalah…",o:["Kacang ercis mudah dibudidayakan, cepat berbuah, dan memiliki sifat beda yang mencolok","Kacang ercis tidak dapat menyerbuk sendiri","Kacang ercis hanya memiliki satu sifat beda","Kacang ercis berumur sangat panjang","Kacang ercis tidak memiliki alel resesif"],e:"Ercis (Pisum sativum) cepat berbuah, bisa menyerbuk sendiri maupun disilangkan, dan sifat bedanya jelas (bulat-keriput, kuning-hijau, tinggi-pendek)."},
+{t:"Monohibrid",img:"punnett",q:"Pada diagram, individu bergenotipe Bb disebut…",o:["Heterozigot","Homozigot dominan","Homozigot resesif","Galur murni","Resesif"],e:"Bb punya dua alel berbeda → heterozigot (hibrid). BB dan bb homozigot."},
+{t:"Monohibrid",q:"Perbandingan genotipe F2 pada persilangan monohibrid dominan penuh (Bb × Bb) adalah…",o:["1 : 2 : 1","3 : 1","1 : 1","9 : 3 : 3 : 1","2 : 1"],e:"BB : Bb : bb = 1 : 2 : 1. Rasio fenotipenya 3 : 1."},
+{t:"Monohibrid",q:"Tanaman tinggi (TT) disilangkan dengan tanaman pendek (tt). Dari F2 diperoleh 400 tanaman. Jumlah tanaman pendek adalah…",o:["100","200","300","400","0"],e:"F1 Tt × Tt → tt = 1/4. 1/4 × 400 = 100."},
+{t:"Testcross",img:"testcross",q:"Jika tanaman biji kuning yang diuji pada gambar ternyata bergenotipe YY, hasil testcross-nya adalah…",o:["100% biji kuning (Yy)","50% kuning : 50% hijau","75% kuning : 25% hijau","100% biji hijau","25% kuning : 75% hijau"],e:"YY × yy → semua Yy → 100% kuning. Itu tanda galur murni."},
+{t:"Testcross",q:"Marmut hitam diuji silang dengan marmut putih (hh) dan menghasilkan 50% hitam dan 50% putih. Genotipe marmut hitam tersebut adalah…",o:["Hh","HH","hh","HHhh","Tidak dapat ditentukan"],e:"Muncul anak putih (hh) → induk hitam membawa h → Hh. Hh × hh → 1 : 1."},
+{t:"Macam persilangan",q:"Persilangan ♀ bunga merah × ♂ bunga putih, kemudian dilanjutkan ♀ bunga putih × ♂ bunga merah, disebut persilangan…",o:["Resiprok","Testcross","Backcross","Dihibrid","Intermediet"],e:"Resiprok = persilangan kebalikan; jenis kelamin induk ditukar."},
+{t:"Dihibrid",img:"mendel2",q:"Berdasarkan diagram, jumlah macam gamet yang dibentuk tanaman RrYy adalah…",o:["4","2","8","16","1"],e:"Dua pasang heterozigot → 2² = 4 gamet: RY, Ry, rY, ry."},
+{t:"Dihibrid",q:"Ercis bulat kuning homozigot (BBKK) disilangkan dengan keriput hijau (bbkk). Fenotipe F1-nya adalah…",o:["100% bulat kuning (BbKk)","100% keriput hijau","Bulat kuning : keriput hijau = 1 : 1","9 : 3 : 3 : 1","Bulat hijau dan keriput kuning"],e:"BBKK hanya menghasilkan gamet BK, bbkk hanya bk → F1 semua BbKk (bulat kuning)."},
+{t:"Dihibrid",q:"Dari persilangan BbKk × BbKk diperoleh 320 tanaman. Jumlah tanaman keriput hijau (bbkk) adalah…",o:["20","60","180","80","40"],e:"bbkk = 1/16. 1/16 × 320 = 20."},
+{t:"Dihibrid",q:"Tanaman BbKk (bulat kuning) disilangkan dengan Bbkk (bulat hijau). Perbandingan fenotipe bulat kuning : bulat hijau : keriput kuning : keriput hijau adalah…",o:["3 : 3 : 1 : 1","9 : 3 : 3 : 1","1 : 1 : 1 : 1","3 : 1 : 3 : 1","1 : 2 : 1 : 2"],e:"Bb × Bb → bulat ¾, keriput ¼. Kk × kk → kuning ½, hijau ½. Hasil: 3/8, 3/8, 1/8, 1/8 = 3 : 3 : 1 : 1."},
+{t:"Dihibrid",q:"Persilangan AaBb × aabb. Persentase keturunan bergenotipe aabb adalah…",o:["25%","6,25%","12,5%","50%","75%"],e:"Aa × aa → aa ½; Bb × bb → bb ½. ½ × ½ = ¼ = 25%."},
+{t:"Dihibrid",q:"Peluang munculnya keturunan aabbcc dari persilangan AaBbCc × AaBbCc adalah…",o:["1/64","1/16","1/8","1/32","1/4"],e:"Tiap gen: aa = ¼. ¼ × ¼ × ¼ = 1/64."},
+{t:"Gamet",q:"Gamet yang dihasilkan oleh individu bergenotipe BBKk adalah…",o:["BK dan Bk","BK, Bk, bK, dan bk","Bk dan bK","BB dan Kk","BK saja"],e:"BB hanya menyumbang B; Kk menyumbang K atau k → BK dan Bk (2¹ = 2 gamet)."},
+{t:"Hukum Mendel",q:"Hukum Mendel II (asortasi bebas) menyatakan bahwa…",o:["Alel dari gen yang berbeda bergabung secara bebas saat pembentukan gamet","Pasangan alel memisah saat pembentukan gamet","Frekuensi alel dalam populasi selalu tetap","Gen pada kromosom yang sama selalu diwariskan bersama","Sifat resesif tidak pernah muncul lagi"],e:"Mendel II = pengelompokan bebas, dibuktikan pada persilangan dihibrid."},
+{t:"Intermediet",img:"snapdragon",q:"Pada F2 bunga Antirrhinum dalam gambar, perbandingan genotipe sama dengan perbandingan fenotipe (1 : 2 : 1). Hal ini terjadi karena…",o:["Sifat warna bunga bersifat dominan tidak sempurna (intermediet)","Terjadi pautan gen","Gen warna terletak pada kromosom seks","Terjadi mutasi pada F1","Alel merah dominan penuh"],e:"Pada intermediet heterozigot punya fenotipe sendiri (merah muda), jadi tiap genotipe tampil berbeda."},
+{t:"Intermediet",q:"Bunga merah (MM) disilangkan dengan bunga putih (mm) menghasilkan F1 merah muda. Jika F1 disilangkan dengan bunga putih, fenotipe keturunannya adalah…",o:["1 merah muda : 1 putih","1 merah : 1 putih","Semua merah muda","1 merah : 2 merah muda : 1 putih","3 merah : 1 putih"],e:"Mm × mm → Mm (merah muda) : mm (putih) = 1 : 1."},
+{t:"Intermediet",q:"Dari persilangan dua bunga merah muda (Mm, intermediet) diperoleh 160 tanaman. Jumlah bunga merah muda adalah…",o:["80","40","120","160","60"],e:"Mm × Mm → merah muda (Mm) = 2/4 = ½. ½ × 160 = 80."},
+{t:"Golongan darah",img:"abo",q:"Berdasarkan gambar, plasma darah golongan O mengandung…",o:["Anti-A dan anti-B","Antigen A dan B","Hanya anti-A","Hanya anti-B","Tidak ada antibodi"],e:"Golongan O tidak punya antigen di sel darah merah, tapi plasmanya punya anti-A dan anti-B."},
+{t:"Golongan darah",q:"Ayah bergolongan darah AB dan ibu bergolongan O. Kemungkinan golongan darah anak-anaknya adalah…",o:["A dan B","AB dan O","A, B, AB, dan O","Hanya AB","Hanya O"],e:"IᴬIᴮ × ii → Iᴬi (A) dan Iᴮi (B), masing-masing 50%. Tidak mungkin AB atau O."},
+{t:"Golongan darah",q:"Ibu bergolongan darah A heterozigot dan ayah bergolongan O. Peluang anak bergolongan O adalah…",o:["50%","25%","0%","75%","100%"],e:"Iᴬi × ii → Iᴬi : ii = 1 : 1 → O = 50%."},
+{t:"Gamet",q:"Seorang laki-laki menghasilkan sperma dengan susunan 22A + Y sebanyak…",o:["50% dari seluruh spermanya","25% dari seluruh spermanya","100% dari seluruh spermanya","0%","75% dari seluruh spermanya"],e:"XY memisah saat meiosis → separuh sperma 22A + X, separuh 22A + Y."},
+{t:"Kromosom",img:"kariotipe",q:"Jumlah autosom pada sel tubuh pemilik kariotipe pada gambar adalah…",o:["44 buah (22 pasang)","46 buah (23 pasang)","22 buah","23 buah","2 buah"],e:"Total 46 = 44 autosom + 2 gonosom (XY)."},
+{t:"Kromosom",img:"seldna",q:"Gambar menunjukkan urutan sel → inti → kromosom → DNA. Struktur di dalam inti yang tersusun atas DNA dan protein histon serta menjadi tempat gen disebut…",o:["Kromosom","Nukleolus","Ribosom","Sentriol","Mitokondria"],e:"Kromosom = DNA yang tergulung pada protein histon; gen terletak di lokus kromosom."},
+{t:"Albino",img:"resesif",q:"Pada gambar pewarisan autosomal resesif (Aa × Aa), perbandingan genotipe anak-anaknya adalah…",o:["1 AA : 2 Aa : 1 aa","3 AA : 1 aa","1 AA : 1 aa","2 AA : 1 Aa : 1 aa","Semua Aa"],e:"Aa × Aa → AA, Aa, Aa, aa = 1 : 2 : 1."},
+{t:"Albino",q:"Ayah normal heterozigot menikah dengan ibu albino. Peluang anak mereka normal adalah…",o:["50%","25%","75%","100%","0%"],e:"Aa × aa → Aa (normal) : aa (albino) = 1 : 1."},
+{t:"Albino",q:"Pasangan suami-istri yang keduanya normal memiliki anak albino. Genotipe kedua orang tua tersebut adalah…",o:["Aa × Aa","AA × AA","AA × Aa","aa × aa","AA × aa"],e:"Anak aa menerima a dari ayah dan ibu. Keduanya normal → keduanya Aa (carrier)."},
+{t:"Talasemia",q:"Dengan notasi ThTh = talasemia mayor (letal), Thth = minor, thth = normal, dua penderita talasemia minor menikah. Persentase talasemia minor di antara anak yang lahir hidup adalah…",o:["66,7%","50%","25%","75%","33,3%"],e:"Thth × Thth → ThTh (letal) 1, Thth 2, thth 1. Yang hidup 3 bagian, minor 2 dari 3 = 66,7%."},
+{t:"Talasemia",q:"Dengan notasi yang sama, penderita talasemia minor menikah dengan orang normal dan memiliki 8 anak. Diperkirakan anak yang normal berjumlah…",o:["4","2","6","8","0"],e:"Thth × thth → normal ½. ½ × 8 = 4."},
+{t:"Pautan seks",img:"xlinked",q:"Pada gambar, anak perempuan carrier menerima alel hemofilia (Xʰ) dari…",o:["Ibunya","Ayahnya","Kedua orang tuanya","Kakeknya dari pihak ayah","Kromosom Y ayahnya"],e:"Ayah normal (XᴴY) memberi Xᴴ ke anak perempuan; Xʰ pasti berasal dari ibu carrier."},
+{t:"Pautan seks",img:"royal",q:"Silsilah keluarga Ratu Victoria menunjukkan hemofilia jauh lebih banyak diderita laki-laki. Penyebabnya adalah…",o:["Laki-laki hanya memiliki satu kromosom X sehingga satu alel resesif langsung muncul","Gen hemofilia terletak pada kromosom Y","Hemofilia bersifat dominan pada laki-laki","Perempuan tidak memiliki kromosom X","Hemofilia diwariskan lewat autosom"],e:"Laki-laki XY: satu Xʰ langsung hemofilia. Perempuan perlu dua Xʰ, kalau hanya satu jadi carrier."},
+{t:"Pautan seks",img:"ishihara",q:"Kartu tes pada gambar dipakai untuk mendeteksi buta warna. Kelainan ini diwariskan secara…",o:["Resesif terpaut kromosom X","Dominan autosomal","Resesif autosomal","Terpaut kromosom Y","Dominan tidak sempurna"],e:"Buta warna (seperti hemofilia) dikendalikan gen resesif di kromosom X."},
+{t:"Pautan seks",q:"Perempuan normal homozigot (XᴴXᴴ) menikah dengan laki-laki hemofilia (XʰY). Kemungkinan anak-anak mereka adalah…",o:["Semua anak laki-laki normal dan semua anak perempuan carrier","50% anak laki-laki hemofilia","Semua anak perempuan hemofilia","Semua anak normal tanpa carrier","25% anak hemofilia"],e:"Anak laki-laki dapat Xᴴ dari ibu → normal. Anak perempuan dapat Xʰ dari ayah → carrier XᴴXʰ."},
+{t:"Pautan seks",q:"Perempuan carrier hemofilia menikah dengan laki-laki hemofilia. Persentase anak yang menderita hemofilia (dari seluruh anak) adalah…",o:["50%","25%","75%","100%","0%"],e:"XᴴXʰ × XʰY → XᴴXʰ, XʰXʰ, XᴴY, XʰY. Penderita: XʰXʰ dan XʰY = 2/4 = 50%."},
+{t:"Pautan seks",q:"Perempuan buta warna (XᶜXᶜ, c = buta warna) menikah dengan laki-laki normal. Kemungkinan anak laki-laki mereka…",o:["100% buta warna","50% buta warna","100% normal","25% buta warna","100% carrier"],e:"Anak laki-laki pasti menerima X dari ibu, sedangkan ibu hanya punya Xᶜ → semua anak laki-laki buta warna."},
+{t:"Pautan seks",q:"Perempuan normal pembawa hemofilia sekaligus buta warna bergenotipe X(HC)X(hc), kedua gen terpaut tanpa pindah silang. Gamet yang dibentuknya adalah…",o:["X(HC) dan X(hc)","X(H), X(h), X(C), dan X(c)","X(Hc) dan X(hC)","Hanya X(hc)","X(HC), X(hc), dan Y"],e:"Gen terpaut di kromosom yang sama diwariskan bersama → 2 gamet: X(HC) dan X(hc), masing-masing 50%."},
+{t:"Kodon",q:"Urutan kodon mRNA: AUG – GCU – UAA. Antikodon tRNA berturut-turut adalah…",o:["UAC – CGA – AUU","TAC – CGA – ATT","AUG – GCU – UAA","UAC – CGU – AUU","UAG – CGA – AUA"],e:"A↔U, G↔C: AUG→UAC, GCU→CGA, UAA→AUU. (UAA kodon stop, biasanya tidak dibaca tRNA, tapi pasangan basanya tetap AUU.)"},
+{t:"Kodon",q:"Urutan DNA cetakan TAC – GGA. mRNA hasil transkripsinya adalah…",o:["AUG – CCU","ATG – CCT","UAC – GGA","AUG – CCA","TAC – CCU"],e:"Transkripsi: T→A, A→U, C→G, G→C. TAC→AUG, GGA→CCU."},
+{t:"Kodon",img:"kodon",q:"Berdasarkan roda kodon pada gambar, kodon UGG mengkode asam amino…",o:["Triptofan (Trp)","Sistein (Cys)","Glisin (Gly)","Kodon stop","Tirosin (Tyr)"],e:"U (tengah) → G → G menunjuk Trp (W). UGA adalah stop, UGU/UGC adalah Cys."},
+{t:"Kodon",q:"Kodon yang berfungsi menghentikan proses translasi adalah…",o:["UAG","AUG","GUA","UGG","CAG"],e:"Kodon stop: UAA, UAG, UGA. AUG justru kodon start."},
+{t:"Sintesis protein",img:"transkripsi",q:"Proses pada gambar, yaitu pembentukan RNA dari DNA cetakan oleh enzim RNA polimerase, disebut…",o:["Transkripsi, terjadi di inti sel","Translasi, terjadi di ribosom","Replikasi, terjadi di sitoplasma","Translasi, terjadi di inti sel","Transkripsi, terjadi di ribosom"],e:"Transkripsi (DNA → mRNA) berlangsung di inti; translasi (mRNA → protein) di ribosom."},
+{t:"Penyusun DNA",img:"dnakimia",q:"Basa nitrogen pada gambar yang termasuk golongan pirimidin adalah…",o:["Sitosin dan timin","Adenin dan guanin","Adenin dan timin","Guanin dan sitosin","Adenin dan sitosin"],e:"Pirimidin (cincin tunggal): sitosin, timin (dan urasil di RNA). Purin (cincin ganda): adenin, guanin."},
+{t:"Penyusun DNA",q:"Suatu segmen DNA tersusun atas 600 nukleotida dan mengandung 20% adenin. Jumlah nukleotida guanin adalah…",o:["180","120","240","300","60"],e:"A = T = 20% → G = C = 30%. 30% × 600 = 180."},
+{t:"DNA dan RNA",q:"RNA yang membawa kode genetik (kodon) dari inti sel ke ribosom adalah…",o:["mRNA","tRNA","rRNA","DNA","snRNA"],e:"mRNA (messenger) membawa kodon; tRNA membawa asam amino; rRNA penyusun ribosom."},
+{t:"Hardy-Weinberg",img:"hwgrafik",q:"Berdasarkan grafik, frekuensi genotipe heterozigot (2pq) mencapai nilai tertinggi 0,5 ketika…",o:["p = q = 0,5","p = 1 dan q = 0","p = 0 dan q = 1","p = 0,9 dan q = 0,1","p = 0,25 dan q = 0,75"],e:"2pq = 2 × 0,5 × 0,5 = 0,5, puncak kurva hijau pada grafik."},
+{t:"Hardy-Weinberg",q:"Frekuensi alel resesif (q) dalam suatu populasi adalah 0,3. Frekuensi genotipe homozigot dominan adalah…",o:["0,49","0,09","0,42","0,7","0,21"],e:"p = 1 − 0,3 = 0,7 → p² = 0,49."},
+{t:"Hardy-Weinberg",q:"Dalam populasi 10.000 orang terdapat 16% albino. Jumlah orang normal carrier adalah…",o:["4.800","1.600","3.600","2.400","6.400"],e:"q² = 0,16 → q = 0,4 → p = 0,6 → 2pq = 0,48 → 0,48 × 10.000 = 4.800."},
+{t:"Hardy-Weinberg",q:"Faktor berikut yang menyebabkan hukum Hardy-Weinberg tidak berlaku adalah…",o:["Terjadi mutasi","Populasi berukuran besar","Perkawinan terjadi secara acak","Tidak ada migrasi","Tidak ada seleksi alam"],e:"Mutasi, migrasi, seleksi, populasi kecil, dan kawin tidak acak mengubah frekuensi alel."},
+{t:"Tikus agouti",img:"tikus",q:"Tikus agouti seperti pada gambar diuji silang dengan tikus hitam (aa) dan menghasilkan 30 anak yang semuanya agouti. Genotipe tikus agouti tersebut kemungkinan besar…",o:["AA (galur murni)","Aa","aa","AAa","Tidak bisa disimpulkan sama sekali"],e:"Testcross 100% dominan dengan jumlah anak banyak → induk AA."},
+{t:"Tikus agouti",q:"Dua tikus agouti heterozigot (Aa × Aa) dikawinkan. Persentase anak berwarna hitam adalah…",o:["25%","50%","75%","0%","100%"],e:"Aa × Aa → aa = ¼ = 25%."}
+];
+const SETS=[QA,QB];let set=0;try{set=+localStorage.getItem('psasbio12set')||0}catch(e){}if(!SETS[set])set=0;
+let Q=SETS[set];
+const L="ABCDE",KEY0="psasbio12",KEY=()=>set?KEY0+'b':KEY0;
+const stage=document.getElementById('stage'),dots=document.getElementById('dots');
+let S;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function fresh(ids){return{order:ids||shuffle(Q.map((_,i)=>i)),perm:{},ans:{},cur:0,done:false}}
+function loadS(){try{S=JSON.parse(localStorage.getItem(KEY()))}catch(e){S=null}
+if(!S||!Array.isArray(S.order)||S.order.length!==Q.length||S.order.some(i=>!Q[i]))S=fresh()}
+loadS();
+const save=()=>{try{localStorage.setItem(KEY(),JSON.stringify(S))}catch(e){}};
+const perm=qi=>S.perm[qi]||(S.perm[qi]=shuffle([0,1,2,3,4]));
+function tally(){let b=0,s=0;S.order.forEach(i=>{if(S.ans[i]!=null){S.ans[i]===0?b++:s++}});return[b,s]}
+function head(){const [b,s]=tally(),n=S.order.length;
+document.getElementById('pos').textContent=S.done?'Selesai':`Soal ${S.cur+1} dari ${n}`;
+document.getElementById('sc').textContent=`Benar ${b} · Salah ${s}`;
+document.getElementById('pb').style.width=((b+s)/n*100)+'%';
+dots.innerHTML=S.order.map((qi,k)=>{const a=S.ans[qi];return`<button data-k="${k}" class="${a==null?'':a===0?'d-ok':'d-no'}${!S.done&&k===S.cur?' d-cur':''}" aria-label="Soal ${k+1}">${k+1}</button>`}).join('')}
+function render(){
+if(S.done)return result();
+const qi=S.order[S.cur],q=Q[qi],p=perm(qi),a=S.ans[qi];
+stage.innerHTML=`<article class="card"><span class="tag">${q.t}</span>
+<p class="qtext">${S.cur+1}. ${q.q}</p>
+${q.img?`<div class="qimg" data-src="img/${q.img}.webp"><img src="img/${q.img}.webp" alt="Gambar soal ${S.cur+1}"><span>Ketuk untuk memperbesar</span></div>`:''}
+<div class="opts">${p.map((oi,k)=>{let c='';if(a!=null){if(oi===0)c='right';else if(oi===a)c='wrong'}return`<button class="opt ${c}" data-o="${oi}" ${a!=null?'disabled':''}><b>${L[k]}</b><span>${q.o[oi]}</span></button>`}).join('')}</div>
+<div class="exp ${a!=null?'show':''}"><strong style="color:${a===0?'var(--ok)':'var(--red)'}">${a===0?'Benar!':'Kurang tepat.'} Jawaban: ${L[p.indexOf(0)]}. ${q.o[0]}</strong>${q.e}</div>
+<div class="nav"><button class="btn" id="prev" ${S.cur===0?'disabled':''}>← Sebelumnya</button>
+<button class="btn pri" id="next">${S.cur===S.order.length-1?'Lihat skor':'Berikutnya →'}</button></div></article>`;
+head();save()}
+function result(){
+const [b]=tally(),n=S.order.length,miss=S.order.filter(i=>S.ans[i]!==0);
+const msg=b/n>=.85?'Mantap, siap ujian!':b/n>=.7?'Bagus, tinggal poles sedikit.':'Ulangi materi lalu coba lagi soal yang salah.';
+stage.innerHTML=`<article class="card score"><div class="big">${Math.round(b/n*100)}</div><p><b>${b} benar dari ${n} soal.</b> ${msg}</p>
+<div class="nav" style="justify-content:center;flex-wrap:wrap">${miss.length?`<button class="btn pri" id="redo">Ulangi ${miss.length} soal salah/terlewat</button>`:''}<button class="btn" id="restart">Mulai ulang (acak)</button></div></article>
+${miss.length?`<div class="card rev"><h3>Soal yang perlu diulang</h3><ol>${miss.map(i=>`<li>${Q[i].q}<br><span class="c">${Q[i].o[0]}</span><br><small>${Q[i].e}</small></li>`).join('')}</ol></div>`:''}`;
+head();save()}
+stage.addEventListener('click',ev=>{
+const o=ev.target.closest('.opt'),im=ev.target.closest('.qimg');
+if(o&&!o.disabled){S.ans[S.order[S.cur]]=+o.dataset.o;render();return}
+if(im){const lb=document.getElementById('lb');lb.querySelector('img').src=im.dataset.src;lb.classList.add('show');return}
+if(ev.target.id==='prev'&&S.cur>0){S.cur--;render();scrollTo({top:0})}
+if(ev.target.id==='next'){if(S.cur<S.order.length-1)S.cur++;else S.done=true;render();scrollTo({top:0})}
+if(ev.target.id==='redo'){S=fresh(shuffle(S.order.filter(i=>S.ans[i]!==0)));render()}
+if(ev.target.id==='restart'){S=fresh();render()}
+});
+dots.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;S.done=false;S.cur=+b.dataset.k;render();scrollTo({top:0})});
+document.getElementById('lb').addEventListener('click',e=>e.currentTarget.classList.remove('show'));
+addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('show')});
+
+/* ===== MATERI INTERAKTIF ===== */
+const $=id=>document.getElementById(id);
+const sup=s=>s.replace(/\^(\w+)/g,'<sup>$1</sup>');
+const fig=(src,cap)=>`<figure><img src="img/${src}.webp" alt="${cap}" data-zoom="img/${src}.webp" loading="lazy"><figcaption>${cap} · Sumber: Wikimedia Commons. Ketuk untuk memperbesar.</figcaption></figure>`;
+const sel=(id,opts,v)=>`<select id="${id}">${opts.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`;
+const norm=(a,b)=>a<=b?a+b:b+a; /* huruf besar dulu (kode ASCII lebih kecil) */
+const ratio=m=>{const e=Object.entries(m),g=e.reduce((x,[,v])=>{const f=(a,b)=>b?f(b,a%b):a;return f(x,v)},0);return e.map(([k,v])=>[k,v/g,v])};
+const chk=(q,o,a,ex)=>`<div class="chk" data-a="${a}"><p>Cek cepat: ${q}</p><div class="opts">${o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb"></div><template>${ex}</template></div>`;
+
+/* Punnett generik: gametes P1 & P2 (array string), cell(g1,g2)->{txt,sub,cls,key} */
+function punnett(el,g1,g2,cell){
+ const n=g1.length,cnt={};
+ let h=`<div class="g">♀ \\ ♂</div>`+g2.map(g=>`<div class="g">${sup(g)}</div>`).join('');
+ g1.forEach(a=>{h+=`<div class="g">${sup(a)}</div>`;g2.forEach(b=>{const c=cell(a,b);cnt[c.key]=(cnt[c.key]||0)+1;h+=`<div class="${c.cls}">${sup(c.txt)}<small>${c.sub}</small></div>`})});
+ el.querySelector('.grid').style.gridTemplateColumns=`repeat(${g2.length+1},minmax(0,1fr))`;
+ el.querySelector('.grid').innerHTML=h;
+ const tot=g1.length*g2.length;
+ el.querySelector('.res').innerHTML=ratio(cnt).map(([k,r,v])=>`<span><b>${r}</b> ${k} · ${(Math.round(v/tot*1000)/10).toLocaleString('id-ID')}%</span>`).join('')+`<span>Rasio fenotipe: <b>${ratio(cnt).map(x=>x[1]).join(' : ')}</b></span>`;
+}
+const gam=g=>[g[0],g[1]];
+const LABS={
+mono(){const el=$('lab-mono'),f=()=>{const p1=$('m1').value,p2=$('m2').value,mode=$('m3').value;
+ punnett(el,gam(p1),gam(p2),(a,b)=>{const g=norm(a,b);
+  if(mode==='Dominan penuh'){const d=g.includes('B');return{txt:g,sub:d?'ungu':'putih',cls:d?'c0':'c1',key:d?'ungu':'putih'}}
+  const k=g==='BB'?['merah','cr']:g==='Bb'?['merah muda','cp']:['putih','cw'];return{txt:g,sub:k[0],cls:k[1],key:k[0]}})};
+ el.addEventListener('change',f);f()},
+di(){const el=$('lab-di'),f=()=>{const A=$('d1').value,B=$('d2').value,C=$('d3').value,D=$('d4').value;
+ const gm=(x,y)=>[x[0]+y[0],x[0]+y[1],x[1]+y[0],x[1]+y[1]];
+ punnett(el,gm(A,B),gm(C,D),(a,b)=>{const g1=norm(a[0],b[0]),g2=norm(a[1],b[1]);const s=g1.includes('B'),k=g2.includes('K');
+  const key=(s?'bulat':'keriput')+' '+(k?'kuning':'hijau');return{txt:g1+g2,sub:key,cls:['c2','c3','cy','cg'][(s?0:2)+(k?0:1)],key}})};
+ el.addEventListener('change',f);f()},
+abo(){const el=$('lab-abo'),al={'IᴬIᴬ':['Iᴬ','Iᴬ'],'Iᴬi':['Iᴬ','i'],'IᴮIᴮ':['Iᴮ','Iᴮ'],'Iᴮi':['Iᴮ','i'],'IᴬIᴮ':['Iᴬ','Iᴮ'],'ii':['i','i']};
+ const f=()=>{punnett(el,al[$('a1').value],al[$('a2').value],(a,b)=>{const g=[a,b].sort((x,y)=>x==='i'?1:y==='i'?-1:x<y?-1:1).join('');const t=g.includes('Iᴬ')&&g.includes('Iᴮ')?'AB':g.includes('Iᴬ')?'A':g.includes('Iᴮ')?'B':'O';
+  return{txt:g,sub:'gol. '+t,cls:{A:'c2',B:'c3',AB:'c0',O:'c1'}[t],key:'gol. '+t}})};
+ el.addEventListener('change',f);f()},
+sex(){const el=$('lab-sex');el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const y=b.dataset.s==='Y';
+ el.querySelector('.out').innerHTML=`22A + X (ovum) + 22A + ${y?'Y':'X'} (sperma) = <b>44A + X${y?'Y':'X'}</b><small>${y?'Anak laki-laki. Kromosom Y datang dari ayah.':'Anak perempuan. Ovum selalu membawa X.'}</small>`})},
+xl(){const el=$('lab-xl'),M={'Normal (XᴴXᴴ)':['Xᴴ','Xᴴ'],'Carrier (XᴴXʰ)':['Xᴴ','Xʰ'],'Penderita (XʰXʰ)':['Xʰ','Xʰ']},F={'Normal (XᴴY)':['Xᴴ','Y'],'Penderita (XʰY)':['Xʰ','Y']};
+ const f=()=>{punnett(el,M[$('x1').value],F[$('x2').value],(a,b)=>{if(b==='Y'){const s=a==='Xʰ';return{txt:a+'Y',sub:s?'laki penderita':'laki normal',cls:s?'cr':'c3',key:s?'laki-laki penderita':'laki-laki normal'}}
+  const n=[a,b].filter(x=>x==='Xʰ').length;const t=n===0?['XᴴXᴴ','perempuan normal','c3']:n===2?['XʰXʰ','perempuan penderita','cr']:['XᴴXʰ','perempuan carrier','cp'];return{txt:t[0],sub:t[1],cls:t[2],key:t[1]}})};
+ el.addEventListener('change',f);f()},
+codon(){const el=$('lab-codon'),f=()=>{const raw=$('c1').value.toUpperCase().replace(/[^ACGTU]/g,'');const mode=$('c2').value;const out=el.querySelector('.out2');
+ if(!raw){out.innerHTML='<p class="hint">Ketik basa dulu, misalnya TAC atau AUG.</p>';return}
+ const comp={A:'U',T:'A',U:'A',G:'C',C:'G'},dcomp={A:'T',T:'A',G:'C',C:'G',U:'A'};
+ let dna,mrna;if(mode==='DNA cetakan'){dna=raw.replace(/U/g,'T');mrna=[...dna].map(c=>comp[c]).join('')}else{mrna=raw.replace(/T/g,'U');dna=[...mrna].map(c=>dcomp[c]).join('')}
+ const anti=[...mrna].map(c=>comp[c]).join('');const sp=s=>s.match(/.{1,3}/g).join(' ');
+ out.innerHTML=`<div class="out"><small>DNA cetakan</small>${sp(dna)}</div><div class="out"><small>mRNA (kodon) — hasil transkripsi</small>${sp(mrna)}</div><div class="out"><small>tRNA (antikodon) — saat translasi</small>${sp(anti)}</div>${/^AUG/.test(mrna)?'<p class="hint">AUG = kodon start (metionin).</p>':''}`};
+ el.addEventListener('input',f);el.addEventListener('change',f);f()},
+chargaff(){const el=$('lab-cg'),f=()=>{let a=Math.min(50,Math.max(0,+$('g1').value||0));const g=50-a;
+ el.querySelector('.bars').innerHTML=[['Adenin (A)',a],['Timin (T)',a],['Guanin (G)',g],['Sitosin (C)',g]].map(([k,v])=>`<div><span>${k}</span><i style="width:${v*2}%"></i><em>${v}%</em></div>`).join('')};
+ el.addEventListener('input',f);f()},
+hw(){const el=$('lab-hw'),f=()=>{const q2=+$('h1').value/100,q=Math.sqrt(q2),p=1-q,r=x=>(Math.round(x*10000)/100).toLocaleString('id-ID');
+ $('h1v').textContent=r(q2)+'%';
+ el.querySelector('.bars').innerHTML=[['q (alel a)',q],['p (alel A)',p],['p² (AA)',p*p],['2pq carrier',2*p*q],['q² (aa)',q2]].map(([k,v])=>`<div><span>${k}</span><i style="width:${v*100}%"></i><em>${r(v)}%</em></div>`).join('');
+ el.querySelector('.hint2').innerHTML=`q = √${(Math.round(q2*10000)/10000).toLocaleString('id-ID')} = ${(Math.round(q*10000)/10000).toLocaleString('id-ID')} → p = 1 − q = ${(Math.round(p*10000)/10000).toLocaleString('id-ID')} → 2pq = <b>${r(2*p*q)}%</b>`};
+ el.addEventListener('input',f);f()},
+mouse(){const el=$('lab-mouse');let hid,pups=[];const reset=()=>{hid=Math.random()<.5?'AA':'Aa';pups=[];draw('')};
+ const draw=msg=>{el.querySelector('.mice').innerHTML=pups.map(p=>`<span class="mouse ${p}" title="${p==='ag'?'agouti':'hitam'}"></span>`).join('');
+  const a=pups.filter(p=>p==='ag').length;el.querySelector('.tally').textContent=pups.length?`Anak: ${a} agouti, ${pups.length-a} hitam`:'Belum ada anak.';el.querySelector('.fb2').innerHTML=msg};
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.k==='cross'){for(let i=0;i<6;i++)pups.push(hid==='AA'||Math.random()<.5?'ag':'bk');draw('')}
+  if(b.dataset.k==='new')reset();
+  if(b.dataset.g){const ok=b.dataset.g===hid;draw(`<b style="color:${ok?'var(--ok)':'var(--red)'}">${ok?'Tepat!':'Belum tepat.'}</b> Tikus misteri ini <b>${hid}</b>. ${hid==='Aa'?'Begitu muncul satu anak hitam (aa), pasti induknya menyumbang alel a.':'Semua anak agouti karena induk hanya punya alel A. Makin banyak anak, makin yakin.'} Tekan “Tikus baru” untuk main lagi.`)}});
+ reset()}
+};
+
+const ex=(judul,isi)=>`<details class="ex"><summary><span>Contoh soal</span>${judul}</summary><div>${isi}</div></details>`;
+const trap=t=>`<div class="trap"><b>Jebakan ujian</b>${t}</div>`;
+const sum=items=>`<div class="sum"><b>Ringkasan 1 menit</b><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`;
+const LESSONS=[
+{t:"Istilah & Mendel I",init:'mono',h:`
+<h2>Hukum Mendel I: alel memisah</h2><p class="lead">Fondasi semua soal persilangan. Kalau bab ini nempel, bab lain tinggal turunan.</p>
+${fig('mendel7','Tujuh sifat beda kacang ercis yang dipakai Mendel: bentuk & warna biji, warna bunga, bentuk & warna polong, letak bunga, tinggi batang')}
+<p>Gregor Mendel menyilangkan kacang ercis (<i>Pisum sativum</i>) karena tanaman ini cepat berbuah, bisa menyerbuk sendiri, dan punya sifat beda yang jelas seperti di gambar: bulat lawan keriput, kuning lawan hijau, tinggi lawan pendek.</p>
+<div class="tw"><table><tr><th>Istilah</th><th>Arti</th><th>Contoh</th></tr>
+<tr><td>Alel</td><td>Bentuk lain dari satu gen</td><td>B dan b</td></tr>
+<tr><td>Dominan</td><td>Alel yang menutupi pasangannya (huruf besar)</td><td>B = ungu</td></tr>
+<tr><td>Resesif</td><td>Alel yang tertutup (huruf kecil)</td><td>b = putih</td></tr>
+<tr><td>Homozigot</td><td>Pasangan alel sama</td><td>BB, bb</td></tr>
+<tr><td>Heterozigot</td><td>Pasangan alel beda (hibrid)</td><td>Bb</td></tr>
+<tr><td>Genotipe</td><td>Susunan gen (tidak terlihat)</td><td>Bb</td></tr>
+<tr><td>Fenotipe</td><td>Sifat yang tampak</td><td>Bunga ungu</td></tr>
+<tr><td>P, F1, F2</td><td>Induk, keturunan ke-1, keturunan ke-2</td><td>F1 × F1 → F2</td></tr></table></div>
+<div class="box"><b>Hukum Mendel I (segregasi):</b> saat pembentukan gamet (meiosis), pasangan alel <i>memisah secara bebas</i>, jadi tiap gamet cuma membawa satu alel. Bb → 50% gamet B, 50% gamet b. Dibuktikan lewat persilangan <b>monohibrid</b>.</div>
+${fig('punnett','Kotak Punnett Bb × Bb. Perhatikan: gamet ditulis di pinggir, isi kotak = gabungan gamet. Hanya bb yang putih')}
+<div class="lab" id="lab-mono"><h3>Coba sendiri: kotak Punnett monohibrid</h3><p class="hint">Ganti genotipe induk, kotaknya langsung berubah. Coba BB × bb, lalu Bb × Bb.</p>
+<div class="row"><label>Induk 1${sel('m1',['BB','Bb','bb'],'Bb')}</label><span class="x">×</span><label>Induk 2${sel('m2',['BB','Bb','bb'],'Bb')}</label><label>Jenis dominansi${sel('m3',['Dominan penuh','Tidak sempurna'],'Dominan penuh')}</label></div>
+<div class="grid"></div><div class="res"></div></div>
+${ex('Ercis bulat (BB) disilangkan dengan keriput (bb). F1 disilangkan sesamanya. Berapa persen F2 yang keriput?',`<ol><li>P: BB × bb → semua gamet B dan b → F1 = <b>Bb</b> (100% bulat).</li><li>F1 × F1: Bb × Bb → BB, Bb, Bb, bb.</li><li>Keriput = bb = 1 dari 4 = <b>25%</b>.</li></ol>`)}
+${trap('Rasio <b>genotipe</b> Bb × Bb = 1 : 2 : 1, rasio <b>fenotipe</b> = 3 : 1. Baca soalnya minta yang mana.')}
+${chk('Bb × bb menghasilkan rasio fenotipe…',['3 : 1','1 : 1','1 : 2 : 1','Semua dominan'],1,'Bb menghasilkan gamet B dan b, bb hanya b → Bb : bb = 1 : 1. Setel kotak di atas untuk membuktikannya.')}
+${chk('Hukum Mendel I disebut juga hukum…',['Asortasi bebas','Segregasi','Hardy-Weinberg','Pautan'],1,'Mendel I = segregasi (pemisahan alel). Mendel II = asortasi bebas.')}
+${sum(['Huruf besar dominan, kecil resesif.','Mendel I: alel memisah saat bikin gamet → tiap gamet 1 alel.','Bb × Bb → genotipe 1:2:1, fenotipe 3:1.'])}`},
+
+{t:"Testcross & macam persilangan",h:`
+<h2>Testcross: membongkar genotipe tersembunyi</h2><p class="lead">BB dan Bb kelihatan sama persis. Satu-satunya cara memastikan: silangkan dengan bb.</p>
+${fig('testcross','Testcross Yy × yy: biji kuning heterozigot × biji hijau. Hasil 2 kuning (Yy) : 2 hijau (yy)')}
+<p>Kenapa harus dengan homozigot resesif? Karena bb cuma menyumbang alel b yang “diam”, jadi fenotipe anak murni memperlihatkan alel apa saja yang dimiliki induk yang diuji.</p>
+<div class="tw"><table><tr><th>Induk diuji</th><th>× bb</th><th>Hasil</th><th>Kesimpulan</th></tr>
+<tr><td>BB</td><td>B × b</td><td>100% dominan</td><td>Homozigot, galur murni</td></tr>
+<tr><td>Bb</td><td>B, b × b</td><td>1 dominan : 1 resesif</td><td>Heterozigot</td></tr></table></div>
+<h3>Macam-macam persilangan</h3>
+<div class="tw"><table><tr><th>Persilangan</th><th>Artinya</th><th>Contoh</th></tr>
+<tr><td>Monohibrid</td><td>1 sifat beda</td><td>Bb × Bb</td></tr>
+<tr><td>Dihibrid</td><td>2 sifat beda</td><td>BbKk × BbKk</td></tr>
+<tr><td>Testcross (uji silang)</td><td>Dengan individu <b>homozigot resesif</b></td><td>B_ × bb</td></tr>
+<tr><td>Backcross (silang balik)</td><td>F1 dengan salah satu <b>induknya</b></td><td>F1 Bb × P BB</td></tr>
+<tr><td>Resiprok</td><td>Jenis kelamin induk ditukar</td><td>♀ merah × ♂ putih, lalu ♀ putih × ♂ merah</td></tr></table></div>
+${ex('Hasil testcross tanaman ercis ungu: 48 ungu dan 52 putih. Apa genotipe tanaman ungu itu?',`<ol><li>Testcross berarti dikawinkan dengan bb.</li><li>Muncul anak putih (bb) → induk ungu pasti punya alel b.</li><li>Rasio ≈ 1 : 1 → induk ungu <b>Bb</b> (heterozigot).</li></ol>`)}
+${trap('Backcross bisa sekaligus testcross <i>kalau</i> induk yang dipakai homozigot resesif. Tapi definisi backcross tetap “dengan induknya”.')}
+${chk('F1 disilangkan dengan induknya sendiri. Ini disebut…',['Testcross','Backcross','Resiprok','Dihibrid'],1,'Backcross = silang balik dengan induk. Testcross khusus dengan homozigot resesif.')}
+${chk('Testcross menghasilkan 100% fenotipe dominan. Individu yang diuji…',['Heterozigot','Homozigot resesif','Homozigot dominan','Mutan'],2,'Tidak ada anak resesif → induk tidak punya alel resesif → homozigot dominan (galur murni).')}
+${sum(['Testcross = kawin dengan homozigot resesif.','100% dominan → homozigot; 1:1 → heterozigot.','Backcross = dengan induk, resiprok = jenis kelamin dibalik.'])}`},
+
+{t:"Dihibrid & Mendel II",init:'di',h:`
+<h2>Hukum Mendel II: dua sifat bergabung bebas</h2><p class="lead">Rasio 9 : 3 : 3 : 1 paling sering keluar. Di sini lu lihat sendiri dari mana angkanya.</p>
+${fig('mendel2','Meiosis tanaman RrYy: alel R/r dan Y/y mengelompok bebas → 4 macam gamet (RY, Ry, rY, ry) → kotak 4 × 4')}
+<div class="box"><b>Hukum Mendel II (asortasi bebas):</b> saat pembentukan gamet, alel dari gen yang berbeda bergabung secara bebas. BbKk → 4 gamet sama banyak: BK, Bk, bK, bk. Dibuktikan lewat persilangan <b>dihibrid</b>.</div>
+<p><b>Cara cepat menulis gamet</b> (metode garpu): pasangkan tiap alel gen pertama dengan tiap alel gen kedua. B → K atau k; b → K atau k. Hasilnya BK, Bk, bK, bk.</p>
+<div class="lab" id="lab-di"><h3>Coba sendiri: kotak dihibrid 4 × 4</h3><p class="hint">B = bulat, b = keriput; K = kuning, k = hijau. Warna kotak = kelompok fenotipe. Hitung warnanya!</p>
+<div class="row"><label>Induk 1 bentuk${sel('d1',['BB','Bb','bb'],'Bb')}</label><label>warna${sel('d2',['KK','Kk','kk'],'Kk')}</label><span class="x">×</span><label>Induk 2 bentuk${sel('d3',['BB','Bb','bb'],'Bb')}</label><label>warna${sel('d4',['KK','Kk','kk'],'Kk')}</label></div>
+<div class="grid"></div><div class="res"></div></div>
+<div class="box"><b>Trik tanpa kotak (kali-kali):</b> pecah per sifat, cari peluangnya, lalu kalikan.<br>Bb × Bb → bulat ¾, keriput ¼. Kk × Kk → kuning ¾, hijau ¼.<br>Bulat kuning = ¾ × ¾ = 9/16; bulat hijau = ¾ × ¼ = 3/16; dst.<br><b>Jumlah macam gamet = 2ⁿ</b> (n = pasangan heterozigot). AaBbCC → 2² = 4.</div>
+${ex('Dari BbKk × BbKk diperoleh 160 tanaman. Berapa yang bulat hijau?',`<ol><li>Bulat hijau = B_kk = ¾ × ¼ = 3/16.</li><li>3/16 × 160 = <b>30 tanaman</b>.</li></ol>`)}
+${ex('TtMm × ttMm (T tinggi, M merah). Berapa persen tinggi merah?',`<ol><li>Tt × tt → tinggi ½.</li><li>Mm × Mm → merah ¾.</li><li>½ × ¾ = 3/8 = <b>37,5%</b>.</li></ol>`)}
+<p><b>Kombinasi baru (rekombinan):</b> pada HHKK (hitam kasar) × hhkk (putih halus), F2 memunculkan fenotipe yang tidak ada di induk: <b>hitam halus</b> dan <b>putih kasar</b>.</p>
+${trap('BbKk × bbkk bukan 9:3:3:1, tapi <b>1:1:1:1</b> (testcross dihibrid). Rasio 9:3:3:1 hanya untuk heterozigot × heterozigot.')}
+${chk('Setel kotak di atas menjadi Bb Kk × bb kk. Rasio fenotipenya…',['9 : 3 : 3 : 1','1 : 1 : 1 : 1','3 : 1','1 : 2 : 1'],1,'Testcross dihibrid menghasilkan 4 fenotipe sama banyak, 1 : 1 : 1 : 1.')}
+${chk('Jumlah macam gamet dari AaBbCc adalah…',['3','6','8','16'],2,'Tiga pasang heterozigot → 2³ = 8.')}
+${sum(['Mendel II: alel beda gen bergabung bebas.','BbKk × BbKk → 9:3:3:1; BbKk × bbkk → 1:1:1:1.','Gamet = 2ⁿ; pakai trik kali-kali biar cepat.'])}`},
+
+{t:"Intermediet & ABO",init:'abo',h:`
+<h2>Dominan tidak sempurna &amp; golongan darah</h2><p class="lead">Dua kasus yang hasilnya “melenceng” dari rasio Mendel biasa.</p>
+${fig('snapdragon','Bunga Antirrhinum majus. Kiri: merah × putih → F1 merah muda semua. Kanan: F1 × F1 → 1 merah : 2 merah muda : 1 putih')}
+<p><b>Intermediet (dominan tidak sempurna):</b> alel dominan tidak bisa menutupi alel resesif sepenuhnya, jadi heterozigot tampil <i>di tengah-tengah</i>. Akibatnya rasio fenotipe = rasio genotipe = <b>1 : 2 : 1</b>. Coba pilih “Tidak sempurna” di kotak Bab 1.</p>
+${ex('Bunga merah muda (Mm) disilangkan dengan bunga putih (mm). Berapa persen merah muda?',`<ol><li>Mm × mm → Mm, mm.</li><li>Mm = merah muda = <b>50%</b>, mm = putih 50%, merah 0%.</li></ol>`)}
+${fig('abo','Golongan darah: antigen ada di permukaan sel darah merah, antibodi ada di plasma')}
+<div class="box"><b>ABO = alel ganda:</b> satu gen dengan 3 alel: I<sup>A</sup>, I<sup>B</sup>, i. I<sup>A</sup> dan I<sup>B</sup> <b>kodominan</b> (sama kuat, muncul dua-duanya), keduanya dominan terhadap i.</div>
+<div class="tw"><table><tr><th>Golongan</th><th>Genotipe</th><th>Antigen</th><th>Antibodi</th></tr>
+<tr><td>A</td><td>I<sup>A</sup>I<sup>A</sup>, I<sup>A</sup>i</td><td>A</td><td>anti-B</td></tr>
+<tr><td>B</td><td>I<sup>B</sup>I<sup>B</sup>, I<sup>B</sup>i</td><td>B</td><td>anti-A</td></tr>
+<tr><td>AB</td><td>I<sup>A</sup>I<sup>B</sup></td><td>A dan B</td><td>tidak ada</td></tr>
+<tr><td>O</td><td>ii</td><td>tidak ada</td><td>anti-A dan anti-B</td></tr></table></div>
+<div class="lab" id="lab-abo"><h3>Coba sendiri: golongan darah anak</h3><p class="hint">Pilih genotipe ibu dan ayah. Coba Iᴬi × Iᴮi, semua golongan muncul!</p>
+<div class="row"><label>Ibu${sel('a1',['IᴬIᴬ','Iᴬi','IᴮIᴮ','Iᴮi','IᴬIᴮ','ii'],'Iᴬi')}</label><span class="x">×</span><label>Ayah${sel('a2',['IᴬIᴬ','Iᴬi','IᴮIᴮ','Iᴮi','IᴬIᴮ','ii'],'Iᴮi')}</label></div>
+<div class="grid"></div><div class="res"></div></div>
+${trap('Orang tua AB (I<sup>A</sup>I<sup>B</sup>) <b>tidak mungkin</b> punya anak O, karena tidak membawa i. Sebaliknya, anak O pasti dapat i dari kedua orang tua.')}
+${chk('Anak bergolongan O, ibunya A. Genotipe ayah yang mungkin…',['Hanya IᴬIᴬ','Iᴬi, Iᴮi, atau ii','Hanya IᴬIᴮ','IᴮIᴮ'],1,'Anak O = ii, jadi ayah wajib menyumbang i: Iᴬi, Iᴮi, atau ii.')}
+${chk('F1 intermediet Mm × Mm. Persentase F2 berbunga merah (MM)…',['25%','50%','75%','0%'],0,'MM : Mm : mm = 1 : 2 : 1 → merah 25%.')}
+${sum(['Intermediet: heterozigot tampil campuran, F2 = 1:2:1.','ABO: 3 alel, Iᴬ = Iᴮ kodominan, i resesif.','Golongan O = ii, AB tidak punya antibodi.'])}`},
+
+{t:"Kromosom",init:'sex',h:`
+<h2>Kromosom manusia &amp; kromosom seks</h2><p class="lead">Hitungannya sedikit, tapi soal “pernyataan yang benar” sering menjebak.</p>
+${fig('seldna','Dari besar ke kecil: sel → inti sel → kromosom → DNA. Gen adalah potongan DNA yang membawa satu sifat')}
+<p>Kromosom adalah gulungan DNA yang dililit protein histon, terletak di inti sel. Gen berada di kromosom; letak gen di kromosom disebut <b>lokus</b>.</p>
+${fig('kariotipe','Kariotipe laki-laki normal: 22 pasang autosom (nomor 1–22) + sepasang kromosom seks X/Y. Kromosom Y jauh lebih kecil')}
+<div class="tw"><table><tr><th></th><th>Perempuan</th><th>Laki-laki</th></tr>
+<tr><td>Sel tubuh (2n = 46)</td><td>44A + XX</td><td>44A + XY</td></tr>
+<tr><td>Gamet (n = 23)</td><td>Ovum: 22A + X</td><td>Sperma: 22A + X atau 22A + Y</td></tr></table></div>
+<ul><li><b>Autosom</b> = kromosom tubuh, 22 pasang, sama pada laki-laki dan perempuan.</li><li><b>Gonosom</b> = kromosom seks, 1 pasang (XX atau XY).</li><li>Kromosom Y kecil, membawa gen penentu laki-laki (<b>SRY</b>). Kromosom X besar, membawa banyak gen lain termasuk gen hemofilia dan buta warna.</li></ul>
+<div class="lab" id="lab-sex"><h3>Coba sendiri: siapa yang menentukan jenis kelamin?</h3><p class="hint">Ovum selalu membawa X. Pilih sperma yang membuahi.</p>
+<div class="pick"><button data-s="X">Sperma 22A + X</button><button data-s="Y">Sperma 22A + Y</button></div><div class="out" style="font-size:16px;letter-spacing:0">Pilih salah satu sperma.</div></div>
+${trap('Gamet itu <b>haploid</b> (23 kromosom), bukan 46. Dan laki-laki punya <b>22 pasang</b> autosom, bukan 23 pasang.')}
+${chk('Pernyataan yang benar…',['Gamet manusia diploid','Laki-laki punya 23 pasang autosom','Ayah yang menentukan jenis kelamin anak','Kromosom X hanya ada pada perempuan'],2,'Sperma bisa membawa X atau Y, ovum selalu X. Jadi ayah yang menentukan.')}
+${chk('Rumus kromosom sel tubuh perempuan normal…',['22A + XX','44A + XX','44A + XY','23A + X'],1,'Sel tubuh diploid: 44 autosom + XX.')}
+${sum(['46 kromosom = 22 pasang autosom + 1 pasang gonosom.','♀ 44A+XX, ♂ 44A+XY; gamet 23 kromosom.','Sperma X/Y menentukan jenis kelamin anak.'])}`},
+
+{t:"Kelainan menurun",init:'xl',h:`
+<h2>Albino, talasemia, hemofilia, buta warna</h2><p class="lead">Soal cerita paling banyak di sini. Kuncinya: tentukan dulu genotipe orang tua dari ceritanya.</p>
+<h3>Albino (autosomal resesif)</h3>
+${fig('resesif','Dua orang tua normal pembawa (Aa × Aa): 1 normal, 2 pembawa, 1 penderita (25%)')}
+<p>Normal = AA atau Aa, albino = <b>aa</b> (tidak bisa membentuk pigmen melanin). Karena gennya di autosom, laki-laki dan perempuan berpeluang sama.</p>
+${ex('Laki-laki albino menikah dengan perempuan normal yang ibunya albino. Berapa persen anak albino?',`<ol><li>Laki-laki albino = <b>aa</b>.</li><li>Perempuan normal tapi ibunya albino (aa) → ia pasti dapat a dari ibunya → <b>Aa</b>.</li><li>aa × Aa → Aa : aa = 1 : 1 → <b>50% albino</b>.</li></ol>`)}
+<h3>Talasemia</h3>
+<div class="box"><b>Notasi umum buku SMA:</b> ThTh = talasemia mayor (letal/berat), Thth = talasemia minor, thth = normal.<br>Minor × normal → <b>50% minor : 50% normal</b>.<br>Minor × minor → 25% mayor : 50% minor : 25% normal.<br><i>Cek notasi yang dipakai gurumu; soal biasanya menuliskannya.</i></div>
+<h3>Hemofilia &amp; buta warna (resesif terpaut X)</h3>
+<p>Hemofilia = darah sukar membeku. Buta warna = tidak bisa membedakan warna tertentu (biasanya merah-hijau). Gen keduanya ada di <b>kromosom X</b>. Laki-laki cuma punya satu X, jadi satu alel resesif langsung muncul. Itu sebabnya penderita kebanyakan laki-laki.</p>
+${fig('ishihara','Kartu tes Ishihara: mata normal membaca angka 74, penderita buta warna merah-hijau biasanya membaca 21')}
+${fig('xlinked','Ibu carrier × ayah normal: anak laki-laki 50% penderita, anak perempuan 50% carrier')}
+${fig('royal','Contoh nyata: hemofilia menurun dari Ratu Victoria (carrier, Xx) ke banyak keturunan laki-laki keluarga kerajaan Eropa (kotak xY)')}
+<div class="lab" id="lab-xl"><h3>Coba sendiri: pewarisan terpaut X</h3><p class="hint">Berlaku untuk hemofilia (H/h) dan buta warna (C/c).</p>
+<div class="row"><label>Ibu${sel('x1',['Normal (XᴴXᴴ)','Carrier (XᴴXʰ)','Penderita (XʰXʰ)'],'Carrier (XᴴXʰ)')}</label><span class="x">×</span><label>Ayah${sel('x2',['Normal (XᴴY)','Penderita (XʰY)'],'Normal (XᴴY)')}</label></div>
+<div class="grid"></div><div class="res"></div></div>
+<div class="box red"><b>Gamet penderita ganda:</b> laki-laki hemofilia + buta warna (X<sup>hc</sup>Y, kedua gen di X yang sama) → hanya 2 macam gamet: 50% X<sup>hc</sup> (bawa keduanya) dan 50% Y (tidak bawa). Gennya tidak dipisah karena terpaut di kromosom yang sama.</div>
+${trap('Bedakan “persentase anak laki-laki penderita <b>dari seluruh anak</b>” (25%) dengan “<b>dari anak laki-laki</b>” (50%) untuk kasus ibu carrier × ayah normal.')}
+${chk('Ibu carrier buta warna × ayah buta warna. Persentase anak perempuan buta warna dari seluruh anak…',['0%','25%','50%','100%'],1,'X<sup>C</sup>X<sup>c</sup> × X<sup>c</sup>Y → X<sup>C</sup>X<sup>c</sup>, X<sup>c</sup>X<sup>c</sup>, X<sup>C</sup>Y, X<sup>c</sup>Y. Perempuan buta warna 1 dari 4 = 25%.')}
+${chk('Dua orang normal pembawa albino (Aa × Aa). Peluang anak normal pembawa…',['25%','50%','75%','100%'],1,'AA : Aa : aa = 1 : 2 : 1 → pembawa (Aa) = 2/4 = 50%.')}
+${sum(['Albino: autosomal resesif aa.','Talasemia (notasi Th): minor × normal → 50% minor.','Hemofilia & buta warna: resesif terpaut X, laki-laki lebih sering kena.'])}`},
+
+{t:"DNA, RNA & kodon",init:'codon',h:`
+<h2>DNA, RNA, kodon &amp; antikodon</h2><p class="lead">Separuh hafalan, separuh satu jenis hitungan: menentukan antikodon.</p>
+${fig('dnakimia','Struktur kimia DNA: “tulang punggung” gula deoksiribosa + fosfat di luar, pasangan basa di dalam. A–T 2 ikatan hidrogen, G–C 3')}
+<p><b>Penyusun DNA:</b> nukleotida = <b>gula deoksiribosa + gugus fosfat + basa nitrogen</b>. Basa purin (cincin ganda): adenin (A), guanin (G). Basa pirimidin (cincin tunggal): sitosin (C), timin (T). Bentuknya heliks ganda (model Watson-Crick, 1953).</p>
+<div class="lab" id="lab-cg"><h3>Coba sendiri: aturan Chargaff</h3><p class="hint">%A = %T dan %G = %C. Ubah kadar adenin.</p>
+<div class="row"><label>Kadar adenin (%)<input id="g1" type="number" min="0" max="50" value="30"></label></div><div class="bars"></div></div>
+${fig('dnarna','RNA (kiri) rantai tunggal dengan urasil; DNA (kanan) heliks ganda dengan timin')}
+<div class="tw"><table><tr><th></th><th>DNA</th><th>RNA</th></tr><tr><td>Rantai</td><td>Ganda, panjang</td><td>Tunggal, pendek</td></tr><tr><td>Gula</td><td>Deoksiribosa</td><td>Ribosa</td></tr><tr><td>Basa</td><td>A T G C</td><td>A U G C</td></tr><tr><td>Kadar</td><td>Tetap</td><td>Berubah sesuai aktivitas sintesis protein</td></tr><tr><td>Tempat</td><td>Inti, mitokondria, kloroplas</td><td>Inti, sitoplasma, ribosom</td></tr><tr><td>Fungsi</td><td>Pembawa informasi genetik</td><td>Sintesis protein (mRNA, tRNA, rRNA)</td></tr></table></div>
+<h3>Sintesis protein: transkripsi → translasi</h3>
+${fig('transkripsi','Transkripsi di inti sel: RNA polimerase membaca rantai DNA cetakan (antisense) dan membuat mRNA (hijau)')}
+${fig('ribosom','Translasi di ribosom: tRNA membawa asam amino, antikodonnya menempel pada kodon mRNA, asam amino dirangkai jadi protein')}
+<div class="box"><b>Alur:</b> DNA cetakan —<i>transkripsi</i>→ mRNA (kodon, 3 basa) —<i>translasi</i>→ tRNA (antikodon) membawa asam amino → protein.<br>Pasangan basa di RNA: <b>A↔U, G↔C</b>. Kodon AUG → antikodon <b>UAC</b>.<br>Kodon start: <b>AUG</b> (metionin). Kodon stop: <b>UAA, UAG, UGA</b>.</div>
+<div class="lab" id="lab-codon"><h3>Coba sendiri: pengubah kodon</h3><p class="hint">Ketik urutan basa. Coba juga pilih “DNA cetakan” lalu ketik TAC.</p>
+<div class="row"><label>Yang diketahui${sel('c2',['mRNA (kodon)','DNA cetakan'],'mRNA (kodon)')}</label><label>Urutan basa<input id="c1" type="text" value="GCAUUCAGG" autocomplete="off" autocapitalize="characters"></label></div><div class="out2"></div></div>
+${fig('kodon','Roda kodon: baca dari tengah ke luar. Contoh A → U → G = Met (start); U → A → A = stop')}
+${trap('Antikodon itu RNA, jadi <b>tidak ada T</b>. Kalau pilihan jawaban ada huruf T untuk antikodon, langsung coret.')}
+${chk('Kodon AUG, antikodonnya…',['TAC','UAC','AUG','CAU'],1,'A↔U, U↔A, G↔C → UAC. TAC salah karena RNA tidak punya timin.')}
+${chk('Jika DNA mengandung 20% guanin, kadar timinnya…',['20%','30%','40%','60%'],1,'G = C = 20% → G + C = 40% → A + T = 60% → T = 30%.')}
+${sum(['Nukleotida = deoksiribosa + fosfat + basa.','DNA ganda/deoksiribosa/T; RNA tunggal/ribosa/U.','Antikodon = pasangan kodon (A↔U, G↔C). AUG start; UAA, UAG, UGA stop.'])}`},
+
+{t:"Hardy-Weinberg & agouti",init:'hw',h:`
+<h2>Hardy-Weinberg &amp; pemurnian tikus agouti</h2><p class="lead">Bab penutup: satu rumus untuk populasi dan satu strategi percobaan.</p>
+<div class="box"><b>p + q = 1</b> dan <b>p² + 2pq + q² = 1</b><br>p = frekuensi alel dominan (A), q = alel resesif (a).<br>p² = AA, 2pq = Aa (carrier), q² = aa.</div>
+${fig('hwgrafik','Grafik frekuensi genotipe: carrier (2pq, hijau) paling banyak 50% ketika p = q = 0,5')}
+<p><b>Langkah pasti benar:</b> (1) cari yang diketahui, biasanya q² (yang resesif terlihat); (2) q = √q²; (3) p = 1 − q; (4) hitung yang ditanya.</p>
+${ex('1 dari 10.000 penduduk albino. Berapa persen penduduk normal carrier?',`<ol><li>q² = 1/10.000 = 0,0001 → q = 0,01.</li><li>p = 1 − 0,01 = 0,99.</li><li>2pq = 2 × 0,99 × 0,01 = 0,0198 = <b>1,98%</b>.</li></ol>`)}
+<div class="lab" id="lab-hw"><h3>Coba sendiri: kalkulator Hardy-Weinberg</h3><p class="hint">Geser untuk mengubah persentase individu resesif (aa).</p>
+<label style="font-size:14px;font-weight:600">q² (aa) = <span id="h1v"></span><input id="h1" type="range" min="0.01" max="64" step="0.01" value="36"></label>
+<div class="bars"></div><p class="hint hint2"></p></div>
+<p><b>Syarat keseimbangan:</b> populasi besar, kawin acak, tidak ada mutasi, tidak ada migrasi, tidak ada seleksi alam. Kalau syarat ini dilanggar, frekuensi alel berubah, artinya terjadi evolusi.</p>
+<h3 style="margin-top:22px">Pemurnian tikus agouti</h3>
+${fig('tikus','Kiri: tikus berbulu agouti (cokelat keabuan, tiap helai bulu berpita). Warna agouti dominan terhadap hitam')}
+<p>Agouti (A) dominan atas hitam (a). Tikus agouti bisa AA atau Aa, tampilannya sama. Untuk memastikan galur murni:</p>
+<ol><li>Silangkan tikus agouti dengan tikus <b>hitam (aa)</b> → testcross.</li><li>Semua anak agouti (dan jumlahnya banyak) → induk <b>AA</b>, galur murni, dipakai untuk pembiakan.</li><li>Muncul anak hitam (≈ 1 : 1) → induk <b>Aa</b>, disingkirkan dari program pemurnian.</li></ol>
+<div class="lab" id="lab-mouse"><h3>Game: tebak genotipe tikus misteri</h3><p class="hint">Silangkan tikus agouti misteri dengan tikus hitam (aa), lihat anaknya, lalu tebak.</p>
+<div class="pick"><button data-k="cross">Silangkan dengan aa (+6 anak)</button><button data-k="new">Tikus baru</button></div>
+<div class="mice"></div><p class="tally hint"></p>
+<div class="pick"><button data-g="AA">Tebak: AA (galur murni)</button><button data-g="Aa">Tebak: Aa</button></div><p class="fb2"></p></div>
+${trap('Di Hardy-Weinberg, jangan langsung pakai persentase penderita sebagai q. Penderita = <b>q²</b>, akarkan dulu!')}
+${chk('36% populasi bergenotipe aa. Frekuensi heterozigot…',['16%','24%','48%','64%'],2,'q² = 0,36 → q = 0,6 → p = 0,4 → 2pq = 0,48 = 48%.')}
+${chk('Uji silang tikus agouti menghasilkan 12 agouti dan 11 hitam. Artinya tikus agouti itu…',['AA, galur murni','Aa, bukan galur murni','aa','Mengalami mutasi'],1,'Munculnya anak hitam berarti induk agouti menyumbang alel a → Aa.')}
+${sum(['p + q = 1; p² + 2pq + q² = 1; mulai dari q².','Syarat: populasi besar, kawin acak, tanpa mutasi/migrasi/seleksi.','Pemurnian agouti: testcross dengan aa; 100% agouti → AA.'])}
+<a href="#quiz" style="display:inline-block;margin-top:10px;background:var(--red);color:#fff;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:600">Materi selesai, gas ke Quiz 100 soal →</a>`}
+];
+LESSONS[6].extra='chargaff';LESSONS[7].extra='mouse';
+
+let cur=0,seen=new Set();
+try{const m=JSON.parse(localStorage.getItem('psasbio12m'));if(m){cur=m.c||0;seen=new Set(m.s||[])}}catch(e){}
+function showLesson(i){cur=Math.max(0,Math.min(LESSONS.length-1,i));seen.add(cur);
+ try{localStorage.setItem('psasbio12m',JSON.stringify({c:cur,s:[...seen]}))}catch(e){}
+ $('steps').innerHTML=LESSONS.map((l,k)=>`<button data-k="${k}" class="${k===cur?'on':''} ${seen.has(k)&&k!==cur?'seen':''}"><i>${k+1}</i>${l.t}</button>`).join('');
+ const L=LESSONS[cur];
+ $('lesson').innerHTML=`<article class="lesson"><span class="tag">Bab ${cur+1} dari ${LESSONS.length}</span>${L.h}
+ <div class="pager"><button class="btn" data-go="-1" ${cur===0?'disabled':''}>← Bab sebelumnya</button>${cur<LESSONS.length-1?`<button class="btn pri" data-go="1">Bab berikutnya →</button>`:''}</div></article>`;
+ if(L.init)LABS[L.init]();if(L.extra)LABS[L.extra]();
+ $('steps').querySelector('.on').scrollIntoView({inline:'center',block:'nearest'});
+}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){showLesson(+b.dataset.k);scrollTo({top:0})}});
+$('lesson').addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){showLesson(cur+ +g.dataset.go);scrollTo({top:0});return}
+ const z=e.target.closest('[data-zoom]');if(z){const lb=$('lb');lb.querySelector('img').src=z.dataset.zoom;lb.classList.add('show');return}
+ const o=e.target.closest('.chk button');if(o){const box=o.closest('.chk');if(box.dataset.done)return;box.dataset.done=1;const a=+box.dataset.a,i=+o.dataset.i;
+  box.querySelectorAll('button').forEach(b=>{if(+b.dataset.i===a)b.classList.add('right');else if(b===o)b.classList.add('wrong')});
+  box.querySelector('.fb').innerHTML=`<b style="color:${i===a?'var(--ok)':'var(--red)'}">${i===a?'Mantap, benar!':'Belum tepat.'}</b> `+box.querySelector('template').innerHTML}
+});
+
+function paintSets(){document.querySelectorAll('#sets button').forEach(b=>b.classList.toggle('on',+b.dataset.set===set))}
+document.getElementById('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set=+b.dataset.set;Q=SETS[set];try{localStorage.setItem('psasbio12set',set)}catch(e){}loadS();paintSets();render()});
+paintSets();
+function route(){const v=location.hash.slice(1)==='quiz'?'quiz':'materi';
+document.getElementById('materi').hidden=v!=='materi';document.getElementById('quiz').hidden=v!=='quiz';
+document.getElementById('tab-materi').removeAttribute('aria-current');document.getElementById('tab-quiz').removeAttribute('aria-current');
+document.getElementById('tab-'+v).setAttribute('aria-current','page');
+if(v==='quiz')render();else showLesson(cur)}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
