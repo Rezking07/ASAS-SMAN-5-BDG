@@ -242,29 +242,30 @@ nav a{transition:background .2s,color .2s}
 .panel.on{animation:slide .38s cubic-bezier(.2,.7,.2,1)}@keyframes slide{from{opacity:0;transform:translateX(var(--dx,0)) translateY(var(--dy,8px))}}
 </style>
 <nav class="scroll" aria-label="Bab" id="nav"><a href="#dinamis">1 Listrik dinamis</a><a href="#statis">2 Listrik statis</a><a href="#kapasitor">3 Kapasitor</a><a href="#magnet">4 Medan magnet</a><a href="#lorentz">5 Gaya Lorentz</a><a href="#induksi">6 Induksi EM</a><a href="#ac">7 Listrik AC</a><a href="#latihan">★ Latihan soal</a></nav>
+<main id="isi">
 <section id="dinamis" class="wrap panel">
   <span class="tag" style="background:#2457ff">Bab 1</span>
   <h2>Listrik dinamis: hambatan, Kirchhoff, daya</h2>
 <div class="lab" style="--c:light-dark(#1d4ed8,#8fb0ff)">
   <h3>Lab: rangkaian hambatan</h3>
   <div class="labgrid">
-    <div class="viz"><svg id="v1" viewBox="0 0 360 215" aria-label="Simulasi rangkaian hambatan"></svg><p class="hint">Titik kuning = arus. Makin cepat, makin besar arusnya.</p></div>
+    <div class="viz"><svg id="v1" viewBox="0 0 360 215" role="img" aria-label="Simulasi rangkaian hambatan"></svg><p class="hint">Titik kuning = arus. Makin cepat, makin besar arusnya.</p></div>
     <div class="ctl">
       <div class="seg" data-g="m1"><button class="on" data-v="seri">Seri</button><button data-v="paralel">Paralel</button></div>
-      <label>R₁ <span id="o_r1"></span></label><input type="range" id="r1" min="1" max="20" value="2">
-      <label>R₂ <span id="o_r2"></span></label><input type="range" id="r2" min="1" max="20" value="3">
-      <label>R₃ <span id="o_r3"></span></label><input type="range" id="r3" min="1" max="20" value="6">
-      <label>Tegangan V <span id="o_v1"></span></label><input type="range" id="vv1" min="1" max="24" value="12">
+      <label for="r1">R₁ <span id="o_r1"></span></label><input type="range" id="r1" min="1" max="20" value="2">
+      <label for="r2">R₂ <span id="o_r2"></span></label><input type="range" id="r2" min="1" max="20" value="3">
+      <label for="r3">R₃ <span id="o_r3"></span></label><input type="range" id="r3" min="1" max="20" value="6">
+      <label for="vv1">Tegangan V <span id="o_v1"></span></label><input type="range" id="vv1" min="1" max="24" value="12">
     </div>
   </div>
-  <div class="out" id="out1"></div>
+  <div class="out" aria-live="polite" id="out1"></div>
   <div class="sub" id="sub1"></div>
 </div>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=rangkaian+seri+paralel+hambatan" target="_blank" rel="noopener">rangkaian seri paralel hambatan</a><a href="https://www.google.com/search?tbm=isch&amp;q=jembatan+wheatstone" target="_blank" rel="noopener">jembatan wheatstone</a><a href="https://www.google.com/search?tbm=isch&amp;q=hukum+kirchhoff+loop+rangkaian" target="_blank" rel="noopener">hukum kirchhoff loop rangkaian</a></div></div><h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
 
   <div class="two">
     <div class="fig2">
-      <svg viewBox="0 0 450 230" aria-label="Rangkaian seri dan paralel">
+      <svg viewBox="0 0 450 230" role="img" aria-label="Rangkaian seri dan paralel">
         <g stroke="currentColor" stroke-width="2.5" fill="none" color="#0e1a2b" style="color:var(--ink)">
           <text x="10" y="24" fill="currentColor" stroke="none" font-weight="700" font-size="15">SERI — arus sama</text>
           <path d="M20 60H60"/><path d="M60 60l6-10 8 20 8-20 8 20 8-20 6 10" stroke="#2457ff"/><path d="M104 60H150"/><path d="M150 60l6-10 8 20 8-20 8 20 8-20 6 10" stroke="#2457ff"/><path d="M194 60H240"/><path d="M240 60l6-10 8 20 8-20 8 20 8-20 6 10" stroke="#2457ff"/><path d="M284 60H330"/>
@@ -279,7 +280,7 @@ nav a{transition:background .2s,color .2s}
       </svg>
     </div>
     <div class="fig2">
-      <svg viewBox="0 0 420 230" aria-label="Jembatan Wheatstone seimbang">
+      <svg viewBox="0 0 420 230" role="img" aria-label="Jembatan Wheatstone seimbang">
         <g style="color:var(--ink)" stroke="currentColor" stroke-width="2.5" fill="none">
           <text x="10" y="24" fill="currentColor" stroke="none" font-weight="700" font-size="15">Jembatan Wheatstone</text>
           <path d="M40 125H70"/><path d="M350 125H380"/>
@@ -305,7 +306,7 @@ nav a{transition:background .2s,color .2s}
   </div>
 
   <div class="fig2 wide">
-    <svg viewBox="0 0 690 260" aria-label="Cara membuat persamaan loop Kirchhoff">
+    <svg viewBox="0 0 690 260" role="img" aria-label="Cara membuat persamaan loop Kirchhoff">
       <g style="color:var(--ink)" stroke="currentColor" stroke-width="2.5" fill="none">
         <path d="M80 60H260"/><path d="M260 60l6-10 8 20 8-20 8 20 8-20 6 10"/><path d="M304 60H480V200H330"/>
         <path d="M330 200l-6-10-8 20-8-20-8 20-8-20-6 10"/><path d="M286 200H130"/>
@@ -344,20 +345,20 @@ nav a{transition:background .2s,color .2s}
 <div class="lab" style="--c:light-dark(#c42b37,#ff8a90)">
   <h3>Lab: gaya Coulomb &amp; titik medan nol</h3>
   <div class="labgrid">
-    <div class="viz"><svg id="v2" viewBox="0 0 360 170" aria-label="Simulasi dua muatan"></svg><p class="hint">Titik kuning = tempat medan listrik bernilai nol.</p></div>
+    <div class="viz"><svg id="v2" viewBox="0 0 360 170" role="img" aria-label="Simulasi dua muatan"></svg><p class="hint">Titik kuning = tempat medan listrik bernilai nol.</p></div>
     <div class="ctl">
-      <label>q₁ <span id="o_q1"></span></label><input type="range" id="q1" min="-10" max="10" value="4">
-      <label>q₂ <span id="o_q2"></span></label><input type="range" id="q2" min="-10" max="10" value="9">
-      <label>Jarak r <span id="o_d2"></span></label><input type="range" id="d2" min="2" max="20" value="10">
+      <label for="q1">q₁ <span id="o_q1"></span></label><input type="range" id="q1" min="-10" max="10" value="4">
+      <label for="q2">q₂ <span id="o_q2"></span></label><input type="range" id="q2" min="-10" max="10" value="9">
+      <label for="d2">Jarak r <span id="o_d2"></span></label><input type="range" id="d2" min="2" max="20" value="10">
     </div>
   </div>
-  <div class="out" id="out2"></div>
+  <div class="out" aria-live="polite" id="out2"></div>
   <div class="sub" id="sub2"></div>
 </div>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=gaya+coulomb+tarik+tolak+muatan" target="_blank" rel="noopener">gaya coulomb tarik tolak muatan</a><a href="https://www.google.com/search?tbm=isch&amp;q=garis+medan+listrik+dua+muatan" target="_blank" rel="noopener">garis medan listrik dua muatan</a></div></div><h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
 
   <div class="fig2 wide">
-    <svg viewBox="0 0 680 270" aria-label="Gaya Coulomb dan titik medan nol">
+    <svg viewBox="0 0 680 270" role="img" aria-label="Gaya Coulomb dan titik medan nol">
       <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c42b37"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2457ff"/></marker></defs>
       <text x="14" y="24" font-weight="700" font-size="15" style="fill:var(--ink)">Sejenis tolak-menolak, tak sejenis tarik-menarik</text>
       <g font-weight="800" font-size="20" text-anchor="middle" fill="#fff">
@@ -389,7 +390,7 @@ nav a{transition:background .2s,color .2s}
 
   <div class="two">
     <div class="fig2">
-      <svg viewBox="0 0 320 260" aria-label="Medan di sudut segitiga sama sisi">
+      <svg viewBox="0 0 320 260" role="img" aria-label="Medan di sudut segitiga sama sisi">
         <path d="M160 80L70 224H250Z" fill="none" style="stroke:var(--ink)" stroke-width="2"/>
         <g fill="#c42b37"><circle cx="160" cy="80" r="13"/><circle cx="70" cy="224" r="13"/><circle cx="250" cy="224" r="13"/></g>
         <g fill="#fff" font-weight="800" text-anchor="middle" font-size="16"><text x="160" y="86">+</text><text x="70" y="230">+</text><text x="250" y="230">+</text></g>
@@ -399,7 +400,7 @@ nav a{transition:background .2s,color .2s}
       </svg>
     </div>
     <div class="fig2">
-      <svg viewBox="0 0 320 240" aria-label="Medan di pusat persegi">
+      <svg viewBox="0 0 320 240" role="img" aria-label="Medan di pusat persegi">
         <rect x="70" y="40" width="180" height="160" fill="none" style="stroke:var(--ink)" stroke-width="2"/>
         <path d="M70 40L250 200M250 40L70 200" style="stroke:var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/>
         <g text-anchor="middle" font-weight="800" fill="#fff" font-size="15">
@@ -430,21 +431,21 @@ nav a{transition:background .2s,color .2s}
 <div class="lab" style="--c:light-dark(#0b7a4f,#5fd3a0)">
   <h3>Lab: kapasitor seri &amp; paralel</h3>
   <div class="labgrid">
-    <div class="viz"><svg id="v3" viewBox="0 0 360 190" aria-label="Simulasi kapasitor"></svg><p class="hint">Ukuran keping ∝ C, jumlah tanda + ∝ muatan Q.</p></div>
+    <div class="viz"><svg id="v3" viewBox="0 0 360 190" role="img" aria-label="Simulasi kapasitor"></svg><p class="hint">Ukuran keping ∝ C, jumlah tanda + ∝ muatan Q.</p></div>
     <div class="ctl">
       <div class="seg" data-g="m3"><button class="on" data-v="seri">Seri</button><button data-v="paralel">Paralel</button></div>
-      <label>C₁ <span id="o_c1"></span></label><input type="range" id="c1" min="1" max="20" value="4">
-      <label>C₂ <span id="o_c2"></span></label><input type="range" id="c2" min="1" max="20" value="12">
-      <label>Tegangan V <span id="o_v3"></span></label><input type="range" id="vv3" min="1" max="24" value="24">
+      <label for="c1">C₁ <span id="o_c1"></span></label><input type="range" id="c1" min="1" max="20" value="4">
+      <label for="c2">C₂ <span id="o_c2"></span></label><input type="range" id="c2" min="1" max="20" value="12">
+      <label for="vv3">Tegangan V <span id="o_v3"></span></label><input type="range" id="vv3" min="1" max="24" value="24">
     </div>
   </div>
-  <div class="out" id="out3"></div>
+  <div class="out" aria-live="polite" id="out3"></div>
   <div class="sub" id="sub3"></div>
 </div>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=kapasitor+keping+sejajar+dielektrik" target="_blank" rel="noopener">kapasitor keping sejajar dielektrik</a><a href="https://www.google.com/search?tbm=isch&amp;q=rangkaian+kapasitor+seri+paralel" target="_blank" rel="noopener">rangkaian kapasitor seri paralel</a></div></div><h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
 
   <div class="fig2 wide">
-    <svg viewBox="0 0 760 230" aria-label="Kapasitor seri, paralel dan keping sejajar">
+    <svg viewBox="0 0 760 230" role="img" aria-label="Kapasitor seri, paralel dan keping sejajar">
       <g style="color:var(--ink)" stroke="currentColor" stroke-width="2.5" fill="none">
         <text x="14" y="26" fill="currentColor" stroke="none" font-weight="700" font-size="15">SERI → Q sama</text>
         <path d="M20 70H70M70 50V90M82 50V90M82 70H140M140 50V90M152 50V90M152 70H200" />
@@ -486,22 +487,22 @@ nav a{transition:background .2s,color .2s}
 <div class="lab" style="--c:light-dark(#13201a,#cfe0d6)">
   <h3>Lab: kalkulator medan magnet</h3>
   <div class="labgrid">
-    <div class="viz"><svg id="v4" viewBox="0 0 360 200" aria-label="Simulasi medan magnet"></svg></div>
+    <div class="viz"><svg id="v4" viewBox="0 0 360 200" role="img" aria-label="Simulasi medan magnet"></svg></div>
     <div class="ctl">
       <div class="seg" data-g="m4"><button class="on" data-v="lurus">Lurus</button><button data-v="lingkar">Lingkar</button><button data-v="sol">Solenoida</button><button data-v="tor">Toroida</button></div>
-      <label>Arus I <span id="o_i4"></span></label><input type="range" id="i4" min="1" max="20" value="5">
-      <label><span id="l_a4">Jarak a</span> <span id="o_a4"></span></label><input type="range" id="a4" min="1" max="40" value="10">
-      <div id="w_n4"><label>Lilitan N <span id="o_n4"></span></label><input type="range" id="n4" min="1" max="1000" value="100"></div>
-      <div id="w_l4"><label>Panjang L <span id="o_l4"></span></label><input type="range" id="l4" min="5" max="100" value="40"></div>
+      <label for="i4">Arus I <span id="o_i4"></span></label><input type="range" id="i4" min="1" max="20" value="5">
+      <label for="a4"><span id="l_a4">Jarak a</span> <span id="o_a4"></span></label><input type="range" id="a4" min="1" max="40" value="10">
+      <div id="w_n4"><label for="n4">Lilitan N <span id="o_n4"></span></label><input type="range" id="n4" min="1" max="1000" value="100"></div>
+      <div id="w_l4"><label for="l4">Panjang L <span id="o_l4"></span></label><input type="range" id="l4" min="5" max="100" value="40"></div>
     </div>
   </div>
-  <div class="out" id="out4"></div>
+  <div class="out" aria-live="polite" id="out4"></div>
   <div class="sub" id="sub4"></div>
 </div>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=kaidah+tangan+kanan+medan+magnet+kawat+lurus" target="_blank" rel="noopener">kaidah tangan kanan medan magnet kawat lurus</a><a href="https://www.google.com/search?tbm=isch&amp;q=medan+magnet+solenoida" target="_blank" rel="noopener">medan magnet solenoida</a><a href="https://www.google.com/search?tbm=isch&amp;q=medan+magnet+kawat+melingkar" target="_blank" rel="noopener">medan magnet kawat melingkar</a></div></div><h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
 
   <div class="fig2 wide">
-    <svg viewBox="0 0 700 270" aria-label="Medan magnet kawat lurus, kawat melingkar dan solenoida">
+    <svg viewBox="0 0 700 270" role="img" aria-label="Medan magnet kawat lurus, kawat melingkar dan solenoida">
       <defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2457ff"/></marker></defs>
       <g font-size="15" font-weight="700" style="fill:var(--ink)"><text x="20" y="26">Kawat lurus</text><text x="250" y="26">Kawat melingkar</text><text x="480" y="26">Solenoida</text></g>
       <!-- straight wire -->
@@ -535,7 +536,7 @@ nav a{transition:background .2s,color .2s}
   </div>
 
   <div class="fig2 wide">
-    <svg viewBox="0 0 640 140" aria-label="Simbol arah masuk dan keluar bidang">
+    <svg viewBox="0 0 640 140" role="img" aria-label="Simbol arah masuk dan keluar bidang">
       <g style="fill:var(--ink)" font-size="14">
         <circle cx="60" cy="60" r="24" fill="none" style="stroke:var(--ink)" stroke-width="2.5"/><circle cx="60" cy="60" r="6"/>
         <text x="100" y="56" font-weight="700">⊙ keluar bidang</text><text x="100" y="76">(ujung panah mendekat)</text>
@@ -556,21 +557,21 @@ nav a{transition:background .2s,color .2s}
 <div class="lab" style="--c:light-dark(#6d28d9,#c4a6ff)">
   <h3>Lab: partikel bermuatan dalam medan magnet</h3>
   <div class="labgrid">
-    <div class="viz"><svg id="v5" viewBox="0 0 360 220" aria-label="Simulasi lintasan partikel"></svg><p class="hint">Medan B masuk bidang (⊗). Lihat arah putarnya saat partikel diganti.</p></div>
+    <div class="viz"><svg id="v5" viewBox="0 0 360 220" role="img" aria-label="Simulasi lintasan partikel"></svg><p class="hint">Medan B masuk bidang (⊗). Lihat arah putarnya saat partikel diganti.</p></div>
     <div class="ctl">
       <div class="seg" data-g="m5"><button class="on" data-v="p">Proton</button><button data-v="e">Elektron</button><button data-v="a">Alfa</button></div>
-      <label>Kecepatan v <span id="o_v5"></span></label><input type="range" id="v5r" min="1" max="50" value="10">
-      <label>Medan B <span id="o_b5"></span></label><input type="range" id="b5" min="1" max="100" value="10">
+      <label for="v5r">Kecepatan v <span id="o_v5"></span></label><input type="range" id="v5r" min="1" max="50" value="10">
+      <label for="b5">Medan B <span id="o_b5"></span></label><input type="range" id="b5" min="1" max="100" value="10">
     </div>
   </div>
-  <div class="out" id="out5"></div>
+  <div class="out" aria-live="polite" id="out5"></div>
   <div class="sub" id="sub5"></div>
 </div>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=kaidah+tangan+kanan+gaya+lorentz" target="_blank" rel="noopener">kaidah tangan kanan gaya lorentz</a><a href="https://www.google.com/search?tbm=isch&amp;q=gaya+magnetik+dua+kawat+sejajar" target="_blank" rel="noopener">gaya magnetik dua kawat sejajar</a><a href="https://www.google.com/search?tbm=isch&amp;q=gerak+partikel+bermuatan+dalam+medan+magnet" target="_blank" rel="noopener">gerak partikel bermuatan dalam medan magnet</a></div></div><h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
 
   <div class="two">
     <div class="fig2">
-      <svg viewBox="0 0 340 260" aria-label="Kaidah tangan kanan untuk gaya Lorentz">
+      <svg viewBox="0 0 340 260" role="img" aria-label="Kaidah tangan kanan untuk gaya Lorentz">
         <rect x="70" y="70" width="150" height="110" rx="20" fill="#7a3cff" fill-opacity=".12" stroke="#7a3cff" stroke-width="2" transform="skewX(-12)"/>
         <text x="196" y="96" text-anchor="middle" font-size="13" fill="#7a3cff" font-weight="700">telapak kanan</text>
         <path d="M120 150V40" stroke="#b45309" stroke-width="4.5" marker-end="url(#mO)"/>
@@ -581,7 +582,7 @@ nav a{transition:background .2s,color .2s}
       </svg>
     </div>
     <div class="fig2">
-      <svg viewBox="0 0 340 260" aria-label="Dua kawat sejajar">
+      <svg viewBox="0 0 340 260" role="img" aria-label="Dua kawat sejajar">
         <g stroke-width="5"><path d="M60 40V200" stroke="#b45309"/><path d="M140 40V200" stroke="#b45309"/><path d="M220 40V200" stroke="#b45309"/><path d="M300 40V200" stroke="#b45309"/></g>
         <g fill="#b45309"><path d="M60 46l-8 14h16z"/><path d="M140 46l-8 14h16z"/><path d="M220 46l-8 14h16z"/><path d="M300 194l-8 -14h16z"/></g>
         <g stroke-width="3"><path d="M66 120H92" stroke="#7a3cff" marker-end="url(#mP)"/><path d="M134 120H108" stroke="#7a3cff" marker-end="url(#mP)"/><path d="M214 120H186" stroke="#7a3cff" marker-end="url(#mP)"/><path d="M306 120H332" stroke="#7a3cff" marker-end="url(#mP)"/></g>
@@ -612,7 +613,7 @@ nav a{transition:background .2s,color .2s}
 <div class="lab" style="--c:light-dark(#a14a06,#ffb066)">
   <h3>Lab: hukum Lenz</h3>
   <div class="labgrid">
-    <div class="viz"><svg id="v6" viewBox="0 0 360 180" aria-label="Simulasi magnet dan kumparan"></svg></div>
+    <div class="viz"><svg id="v6" viewBox="0 0 360 180" role="img" aria-label="Simulasi magnet dan kumparan"></svg></div>
     <div class="ctl">
       <p class="hint" style="margin-top:0">Kutub magnet yang menghadap kumparan:</p>
       <div class="seg" data-g="m6"><button class="on" data-v="U">Utara (U)</button><button data-v="S">Selatan (S)</button></div>
@@ -626,19 +627,19 @@ nav a{transition:background .2s,color .2s}
   <div class="labgrid">
     <div class="ctl">
       <b class="mini">Faraday</b>
-      <label>Lilitan N <span id="o_n6"></span></label><input type="range" id="n6" min="10" max="1000" step="10" value="500">
-      <label>Perubahan fluks ΔΦ <span id="o_f6"></span></label><input type="range" id="f6" min="1" max="100" value="6">
-      <label>Selang waktu Δt <span id="o_t6"></span></label><input type="range" id="t6r" min="1" max="100" value="15">
-      <div class="out" id="out6a"></div>
+      <label for="n6">Lilitan N <span id="o_n6"></span></label><input type="range" id="n6" min="10" max="1000" step="10" value="500">
+      <label for="f6">Perubahan fluks ΔΦ <span id="o_f6"></span></label><input type="range" id="f6" min="1" max="100" value="6">
+      <label for="t6r">Selang waktu Δt <span id="o_t6"></span></label><input type="range" id="t6r" min="1" max="100" value="15">
+      <div class="out" aria-live="polite" id="out6a"></div>
     </div>
     <div class="ctl">
       <b class="mini">Transformator</b>
-      <label>Np <span id="o_np"></span></label><input type="range" id="np" min="50" max="2000" step="50" value="500">
-      <label>Ns <span id="o_ns"></span></label><input type="range" id="ns" min="50" max="2000" step="50" value="100">
-      <label>Vp <span id="o_vp"></span></label><input type="range" id="vp" min="10" max="240" step="10" value="220">
-      <label>Ip <span id="o_ip"></span></label><input type="range" id="ip" min="1" max="50" value="5">
-      <label>Efisiensi η <span id="o_eta"></span></label><input type="range" id="eta" min="50" max="100" value="100">
-      <div class="out" id="out6b"></div>
+      <label for="np">Np <span id="o_np"></span></label><input type="range" id="np" min="50" max="2000" step="50" value="500">
+      <label for="ns">Ns <span id="o_ns"></span></label><input type="range" id="ns" min="50" max="2000" step="50" value="100">
+      <label for="vp">Vp <span id="o_vp"></span></label><input type="range" id="vp" min="10" max="240" step="10" value="220">
+      <label for="ip">Ip <span id="o_ip"></span></label><input type="range" id="ip" min="1" max="50" value="5">
+      <label for="eta">Efisiensi η <span id="o_eta"></span></label><input type="range" id="eta" min="50" max="100" value="100">
+      <div class="out" aria-live="polite" id="out6b"></div>
     </div>
   </div>
   <div class="sub" id="sub6"></div>
@@ -647,7 +648,7 @@ nav a{transition:background .2s,color .2s}
 
   <div class="two">
     <div class="fig2">
-      <svg viewBox="0 0 340 250" aria-label="Fluks magnetik dan sudut normal">
+      <svg viewBox="0 0 340 250" role="img" aria-label="Fluks magnetik dan sudut normal">
         <defs><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>
         <path d="M60 170L200 200L280 140L140 110Z" fill="#b45309" fill-opacity=".2" stroke="#b45309" stroke-width="2.5"/>
         <path d="M170 155V40" stroke="#56627a" stroke-width="3" marker-end="url(#mK)"/>
@@ -658,7 +659,7 @@ nav a{transition:background .2s,color .2s}
       </svg>
     </div>
     <div class="fig2">
-      <svg viewBox="0 0 340 250" aria-label="Batang konduktor bergerak dalam medan magnet">
+      <svg viewBox="0 0 340 250" role="img" aria-label="Batang konduktor bergerak dalam medan magnet">
         <g style="fill:var(--ink)" font-size="16" opacity=".55"><text x="40" y="50">×</text><text x="100" y="50">×</text><text x="160" y="50">×</text><text x="220" y="50">×</text><text x="280" y="50">×</text><text x="40" y="120">×</text><text x="100" y="120">×</text><text x="220" y="120">×</text><text x="280" y="120">×</text><text x="40" y="190">×</text><text x="100" y="190">×</text><text x="160" y="190">×</text><text x="220" y="190">×</text><text x="280" y="190">×</text></g>
         <path d="M30 30H200M30 200H200M30 30V200" style="stroke:var(--ink)" stroke-width="2.5" fill="none"/>
         <rect x="190" y="22" width="14" height="186" fill="#b45309"/>
@@ -678,7 +679,7 @@ nav a{transition:background .2s,color .2s}
   </div>
 
   <div class="fig2 wide">
-    <svg viewBox="0 0 660 230" aria-label="Transformator">
+    <svg viewBox="0 0 660 230" role="img" aria-label="Transformator">
       <rect x="230" y="30" width="200" height="170" rx="6" fill="none" style="stroke:var(--ink)" stroke-width="14" opacity=".8"/>
       <g fill="none" stroke="#2457ff" stroke-width="3.5"><path d="M218 60h24M218 80h24M218 100h24M218 120h24M218 140h24M218 160h24M218 180h24"/></g>
       <g fill="none" stroke="#c42b37" stroke-width="3.5"><path d="M418 70h24M418 95h24M418 120h24M418 145h24M418 170h24"/></g>
@@ -705,25 +706,25 @@ nav a{transition:background .2s,color .2s}
   <h3>Lab: rangkaian seri RLC</h3>
   <div class="labgrid">
     <div class="viz">
-      <svg id="v7w" viewBox="0 0 360 150" aria-label="Grafik tegangan dan arus"></svg>
-      <svg id="v7p" viewBox="0 0 360 170" aria-label="Diagram fasor"></svg>
+      <svg id="v7w" viewBox="0 0 360 150" role="img" aria-label="Grafik tegangan dan arus"></svg>
+      <svg id="v7p" viewBox="0 0 360 170" role="img" aria-label="Diagram fasor"></svg>
     </div>
     <div class="ctl">
-      <label>R <span id="o_r7"></span></label><input type="range" id="r7" min="10" max="200" value="60">
-      <label>L <span id="o_l7"></span></label><input type="range" id="l7" min="5" max="100" value="20">
-      <label>C <span id="o_c7"></span></label><input type="range" id="c7" min="5" max="100" value="20">
-      <label>Frekuensi f <span id="o_f7"></span></label><input type="range" id="f7" min="10" max="200" value="50">
-      <label>V efektif <span id="o_v7"></span></label><input type="range" id="v7r" min="20" max="240" step="10" value="120">
+      <label for="r7">R <span id="o_r7"></span></label><input type="range" id="r7" min="10" max="200" value="60">
+      <label for="l7">L <span id="o_l7"></span></label><input type="range" id="l7" min="5" max="100" value="20">
+      <label for="c7">C <span id="o_c7"></span></label><input type="range" id="c7" min="5" max="100" value="20">
+      <label for="f7">Frekuensi f <span id="o_f7"></span></label><input type="range" id="f7" min="10" max="200" value="50">
+      <label for="v7r">V efektif <span id="o_v7"></span></label><input type="range" id="v7r" min="20" max="240" step="10" value="120">
       <div class="seg" style="margin-top:8px"><button id="res7">Atur ke resonansi</button></div>
     </div>
   </div>
-  <div class="out" id="out7"></div>
+  <div class="out" aria-live="polite" id="out7"></div>
   <div class="sub" id="sub7"></div>
 </div>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=diagram+fasor+rangkaian+RLC" target="_blank" rel="noopener">diagram fasor rangkaian RLC</a><a href="https://www.google.com/search?tbm=isch&amp;q=grafik+tegangan+arus+induktor+kapasitor+fase" target="_blank" rel="noopener">grafik tegangan arus induktor kapasitor fase</a><a href="https://www.google.com/search?tbm=isch&amp;q=resonansi+RLC+grafik" target="_blank" rel="noopener">resonansi RLC grafik</a></div></div><h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
 
   <div class="fig2 wide">
-    <svg viewBox="0 0 680 250" aria-label="Gelombang sinus tegangan AC">
+    <svg viewBox="0 0 680 250" role="img" aria-label="Gelombang sinus tegangan AC">
       <path d="M40 125H660" style="stroke:var(--ink)" stroke-width="1.5"/><path d="M40 20V230" style="stroke:var(--ink)" stroke-width="1.5"/>
       <path id="sw" fill="none" stroke="#0e7490" stroke-width="4"/>
       <path d="M40 45H600" stroke="#c42b37" stroke-dasharray="5 5" stroke-width="1.5"/>
@@ -743,7 +744,7 @@ nav a{transition:background .2s,color .2s}
 
   <div class="two">
     <div class="fig2">
-      <svg viewBox="0 0 340 260" aria-label="Diagram fasor segitiga impedansi">
+      <svg viewBox="0 0 340 260" role="img" aria-label="Diagram fasor segitiga impedansi">
         <defs><marker id="ac2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>
         <path d="M50 200H230" stroke="#56627a" stroke-width="3.5" marker-end="url(#mK)"/>
         <path d="M230 200V60" stroke="#b45309" stroke-width="3.5" marker-end="url(#mO)"/>
@@ -765,7 +766,7 @@ nav a{transition:background .2s,color .2s}
   </div>
 
   <div class="fig2 wide">
-    <svg viewBox="0 0 660 200" aria-label="Kondisi resonansi">
+    <svg viewBox="0 0 660 200" role="img" aria-label="Kondisi resonansi">
       <rect x="10" y="10" width="640" height="180" rx="12" fill="#0e7490" fill-opacity=".1"/>
       <text x="30" y="46" font-size="17" font-weight="800" fill="#0e7490">RESONANSI (XL = XC)</text>
       <g font-size="14.5" style="fill:var(--ink)"><text x="30" y="80">• Z minimum = R → arus maksimum</text><text x="30" y="106">• Arus dan tegangan sefase, cos θ = 1</text><text x="30" y="132">• VL = VC (tidak nol!) saling meniadakan</text></g>
@@ -792,6 +793,7 @@ nav a{transition:background .2s,color .2s}
 </div>
 <div id="qz-end" hidden></div>
 </section>
+</main>
 <p class="swipehint wrap">Geser layar ke kiri/kanan untuk pindah bab</p>
 <button id="sfxbtn" aria-label="Efek suara: nyala (ketuk untuk matikan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
 <div id="lb" role="dialog" aria-label="Gambar diperbesar"><div class="lbbar"><span>Geser / cubit untuk melihat detail</span><button id="lbx" aria-label="Tutup">✕</button></div><div class="lbbody" id="lbb"></div></div>
@@ -807,14 +809,15 @@ const sci=(x,d=2)=>{if(!isFinite(x))return '∞';if(x===0)return '0';const e=Mat
 const tsci=(x,d=2)=>{if(!isFinite(x))return '\\infty';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<5)return num(x,d);return num(x/Math.pow(10,e),d)+'\\times10^{'+e+'}'};
 const out=(id,items)=>{const el=$(id),old=[...el.querySelectorAll('b')].map(b=>b.textContent);el.innerHTML=items.map(([k,v],i)=>`<div><small>${k}</small><b class="${old.length&&old[i]!==String(v)?'bump':''}">${v}</b></div>`).join('')};
 const val=id=>Number($(id).value);
-const lbl=(id,t)=>{const e=$('o_'+id);if(e)e.textContent=t};
+const lbl=(id,t)=>{const e=$('o_'+id);if(!e)return;e.textContent=t;const l=e.closest('label'),i=l&&l.htmlFor&&$(l.htmlFor);if(i)i.setAttribute('aria-valuetext',t)};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const seg={m1:'seri',m3:'seri',m4:'lurus',m5:'p',m6:'U'};
 const redraw={};
 
 document.querySelectorAll('.seg[data-g]').forEach(g=>{
+  g.setAttribute('role','group');g.querySelectorAll('button').forEach(x=>{x.type='button';x.setAttribute('aria-pressed',x.classList.contains('on'))});
   g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    g.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
     seg[g.dataset.g]=b.dataset.v;SFX.click();const f=redraw[g.dataset.g];if(f)f();});
 });
 const fill=el=>el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');
