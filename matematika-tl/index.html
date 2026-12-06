@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matematika TL · ASAS SMAN 5 2026</title>
+<link rel="icon" href="../assets/logo-sman5.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700;7..72,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: catatan belajar yang tegas dan jelas, satu keluarga dengan halaman ASAS SMAN 5 lainnya
+   IDEA: buku grafik limit & turunan di kertas milimeter: kurva, lubang, dan garis singgung bisa digeser sendiri
+   PICTURE: sampul hijau SMAN 5 berisi peta 8 bab + rangkuman rumus; tiap bab dibuka dengan lab grafik
+   COLOUR+TYPE: hijau SMAN 5 #0b5a32, kuning #f2c230/#ffe28a, satu warna per bab; Literata + Plus Jakarta Sans, rumus KaTeX
+   LAYOUT: sampul, tab bab lengket, satu bab per layar, rangkuman rumus, latihan 2 set × 50 soal di tab terakhir */
+:root{color-scheme:light dark;--bg:light-dark(#f4f8f5,#0a1510);--ink:light-dark(#13201a,#e8f1ec);--mute:light-dark(#56665d,#9db3a6);--line:light-dark(#d9e6dd,#21392b);--blue:light-dark(#0b5a32,#5fd398);--red:light-dark(#d62839,#ff6b78);--hi:light-dark(#ffe28a,#6e5a17);--card:light-dark(#ffffff,#12241a);--grid:light-dark(#e6efe9,#13261c);--green:light-dark(#17733f,#5fd394);--sg:light-dark(#0b5a32,#5fd398)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(26px,5vw,38px)}h3{font-size:19px;margin-top:1.4em}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+.f{font-family:"JetBrains Mono",monospace;font-size:15px}
+mark{background:var(--hi);color:inherit;padding:0 3px;border-radius:3px}
+svg text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+window.KX={macros:{"\\u":"\\,\\mathrm{#1}"}};
+window.KP=t=>t.replace(/(\d),(\d)/g,'$1{,}$2');
+window.M=el=>{if(!el||!window.renderMathInElement)return;try{renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false,macros:KX.macros,preProcess:KP})}catch(e){}};
+window.SUBS={};
+window.setSub=(id,arr)=>{SUBS[id]=arr;const el=document.getElementById(id);if(!el)return;
+  if(!window.katex){el.innerHTML=arr.map(()=>'<div class="eq">…</div>').join('');return}
+  el.innerHTML=arr.map(()=>'<div class="eq"></div>').join('');
+  [...el.children].forEach((d,i)=>{try{katex.render('\\displaystyle '+KP(arr[i]),d,{throwOnError:false,macros:KX.macros})}catch(e){d.textContent=arr[i]}})};
+document.addEventListener('DOMContentLoaded',()=>{M(document.body);for(const k in SUBS)setSub(k,SUBS[k])});
+/* ---- efek suara (Web Audio, tanpa file) ---- */
+window.SFX=(()=>{let ctx=null,muted=false;try{muted=localStorage.getItem('asasmtl-mute')==='1'}catch(e){}
+ const ac=()=>{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx};
+ const tone=(f,t0,d,type='sine',v=.18,f2)=>{const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)};
+ const noise=(d,v=.12)=>{const c=ac();if(!c)return;const b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1);const n=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime;n.buffer=b;fl.type='bandpass';fl.frequency.setValueAtTime(400,t);fl.frequency.exponentialRampToValueAtTime(2400,t+d);fl.Q.value=1.2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);n.connect(fl).connect(g).connect(c.destination);n.start()};
+ const P={click:()=>tone(900,0,.05,'triangle',.08),tab:()=>{tone(620,0,.07,'sine',.09);tone(930,.05,.08,'sine',.07)},
+  ok:()=>{tone(660,0,.12,'sine',.18);tone(990,.09,.22,'sine',.16)},
+  no:()=>{tone(220,0,.16,'square',.07,170);tone(165,.12,.22,'square',.06,130)},
+  done:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.28,'triangle',.14)),
+  fanfare:()=>{[523,659,784].forEach((f,i)=>tone(f,i*.11,.25,'triangle',.15));[1047,1319].forEach(f=>tone(f,.36,.6,'sine',.11))},
+  whoosh:()=>noise(.7,.16),zap:()=>tone(1400,0,.18,'sawtooth',.05,300)};
+ const api={muted:()=>muted,toggle(){muted=!muted;try{localStorage.setItem('asasmtl-mute',muted?'1':'0')}catch(e){}if(!muted)P.click();return muted}};
+ for(const k in P)api[k]=()=>{if(!muted)try{P[k]()}catch(e){}};return api})();
+</script>
+<style>
+.katex{font-size:1.08em}
+.f{font-family:inherit!important;font-size:16px!important;white-space:normal!important;text-align:center;padding:10px 12px!important;line-height:2.1}
+.f .katex{font-size:1.18em}.f .gap{display:inline-block;width:32px}
+.sub{font-family:inherit!important;background:var(--hi);padding:10px 14px!important}
+.sub .eq{overflow-x:auto;overflow-y:hidden;padding:4px 0;font-size:16px}
+.sub .eq+.eq{border-top:1px dashed color-mix(in srgb,var(--ink) 25%,transparent)}
+.steps li{line-height:2}.steps li .katex{font-size:1.12em}
+.qopts .katex,.opts .katex{font-size:1.15em}
+.qtext .katex{font-size:1.06em}
+.final .katex{font-size:1.1em}
+.katex-display{margin:.3em 0}
+body{padding-bottom:64px}#sfxbtn{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;width:44px;height:44px;opacity:.92;border-radius:50%;border:2px solid #f2c230;background:#073d22;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .15s}
+#sfxbtn:active{transform:scale(.92)}#sfxbtn:focus-visible{outline:3px solid #f2c230;outline-offset:2px}
+#sfxbtn svg{width:24px;height:24px}#sfxbtn .x{display:none}#sfxbtn.off .x{display:block}#sfxbtn.off .w{display:none}
+</style>
+<style>
+/* diagram selalu di atas "kertas" terang supaya label berwarna tetap terbaca di mode gelap */
+.fig2,.viz svg,.qfig,#lb .lbbody>*{color-scheme:light}
+.fig2{background:#fff;border-color:#d9e6dd}
+.viz svg{background:#fbfdfb;border-color:#d9e6dd}
+.seg button.on{color:light-dark(#fff,#0a1510)!important}
+.ctl label span:last-child{color:var(--c)}
+</style>
+<style>
+/* tambahan halaman Matematika TL */
+.lead{font-size:17px;max-width:74ch;margin:0 0 8px}
+.mini{margin:4px 0 8px;font-size:17px;text-align:center;overflow-x:auto}
+.gl{stroke:#e3ebe6;stroke-width:1}.ax{stroke:#56627a;stroke-width:1.6;fill:none}.tk{font-size:10.5px;fill:#56627a}
+.dsh{stroke:#56627a;stroke-width:1.4;stroke-dasharray:4 4;fill:none}
+.lt{font-size:12.5px;fill:#0e1a2b;paint-order:stroke;stroke:#fbfdfb;stroke-width:4px;stroke-linejoin:round}
+.fig2 .tbl{width:100%;border-collapse:collapse;font-size:15.5px;color:#13201a}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid #d9e6dd;text-align:left;vertical-align:middle}
+.tbl th{font-size:13px;color:#56627a;font-weight:700}.tbl tr:last-child td{border-bottom:0}
+.fig2:has(.tbl){overflow-x:auto;cursor:default}
+.rh{display:flex;align-items:center;gap:10px;font-size:21px;margin:30px 0 10px}
+.rh span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;color:#fff;font:800 16px Literata,Georgia,serif}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.rc{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.rc>b{display:block;margin-bottom:4px}
+.rc .f{display:block;background:var(--grid);border-radius:8px;margin:6px 0;overflow-x:auto;overflow-y:hidden}
+.rc ol{margin:4px 0 0;padding-left:20px}
+.card ol li,.rc ol li{margin:2px 0}
+.sub .eq{font-size:15.5px}
+#c6{accent-color:var(--c)}
+@media print{
+  body{background:#fff!important;padding:0!important}
+  body>*:not(#rumus){display:none!important}
+  #rumus{display:block!important;animation:none!important;padding:0}
+  #rumus .endbar{display:none!important}
+  .rc,.fig2{break-inside:avoid}
+  .rgrid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<style>
+.hero{color:#fff;background:linear-gradient(#ffffff12 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#ffffff12 1px,transparent 1px) 0 0/24px 24px,radial-gradient(120% 90% at 30% 0%,#0f7a44 0%,#073d22 75%);padding:clamp(24px,4vw,48px) 0 clamp(20px,3vw,32px)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:#fff;text-decoration:none;width:max-content;max-width:100%}
+.brand img{width:52px;height:52px;border-radius:50%;background:#fff;padding:5px;object-fit:contain;box-shadow:0 0 0 3px #f2c230;flex:none}
+.brand span{font-size:14px;line-height:1.3;font-weight:600}.brand small{display:block;color:#a9cdb8;font-weight:500;font-size:12px}
+.brand:focus-visible{outline:3px solid #f2c230;outline-offset:4px;border-radius:40px}
+.hero h1{font-size:clamp(32px,6.5vw,50px);margin-bottom:10px}
+.hero p{color:#cfe6d8;max-width:60ch;margin:0 0 8px}
+.hero .credit2{font-size:13px;color:#a9cdb8;margin:0 0 18px}
+.hero .tiles{margin-top:6px}
+.hero .tile{box-shadow:0 4px 0 #0006;border-color:#ffffff2e}
+.hero .prog{display:flex;align-items:center;gap:12px;margin:18px 0 0}.hero .prog .track{flex:1;height:12px;border:0;border-radius:99px;overflow:hidden;background:#ffffff22}#pbar{height:100%;width:0;background:#ffe28a;transition:width .4s}.hero #ptext{font-weight:600;font-size:14px;white-space:nowrap;color:#cfe6d8}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,16px);position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);max-width:none}
+nav a{flex:none;text-decoration:none;color:var(--sg);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;background:var(--card);min-height:44px;display:flex;align-items:center}
+nav a:focus-visible{outline:3px solid #f2c230}
+nav a.cur{background:var(--sg);color:var(--card);border-color:var(--sg)}
+</style>
+<style>
+section{padding:34px 0 10px;scroll-margin-top:70px}
+.tag{display:inline-block;font-weight:700;font-size:13px;color:#fff;border-radius:6px;padding:3px 9px;margin-bottom:8px}
+.fig2{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px;margin:12px 0}
+.fig2 svg{width:100%;height:auto;display:block}
+.fig2.wide svg{min-width:0}.fig2.wide::after{content:"ketuk gambar untuk memperbesar";display:none;font-size:12px;color:var(--mute);padding:4px}
+@media(max-width:620px){.fig2.wide::after{display:block}}
+.cap{font-size:14px;color:var(--mute);margin:6px 4px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:12px 0}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:14px 16px}
+.card>b:first-child{display:block;margin-bottom:4px}
+.card .f{display:block;background:var(--grid);border-radius:8px;padding:8px 10px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.trap{border-left:5px solid var(--red);background:var(--card);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+.trap strong{color:var(--red)}
+.trap ul{margin:6px 0 0;padding-left:20px}
+details{background:var(--card);border:1.5px solid var(--line);border-radius:12px;margin:10px 0}
+summary{cursor:pointer;padding:13px 16px;font-weight:600;min-height:44px;list-style-position:inside}
+summary:focus-visible{outline:3px solid var(--blue)}
+details>div{padding:0 16px 14px;border-top:1px dashed var(--line)}
+.ans{display:inline-block;background:var(--hi);font-weight:700;padding:2px 8px;border-radius:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+</style><style>
+.prog{display:flex;align-items:center;gap:12px;margin:14px 0 0}.prog .track{flex:1;height:12px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--card)}#pbar{height:100%;width:0;background:linear-gradient(90deg,#2457ff,#0e7490);transition:width .4s}#ptext{font-weight:600;font-size:14px;white-space:nowrap}
+nav a.done::after{content:" ✓";color:#0b7a4f;font-weight:800}nav a.cur.done::after{color:inherit}
+.panel{display:none}.panel.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.lab{border:2px solid var(--ink);border-radius:16px;background:var(--card);padding:14px;margin:16px 0;box-shadow:5px 5px 0 var(--c)}
+.lab h3{margin:0 0 10px;font-size:20px}.lab h3::before{content:"⚗ ";color:var(--c)}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:720px){.labgrid{grid-template-columns:minmax(0,1fr)}}
+.viz svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;border:1px solid var(--line);margin-bottom:8px;color:var(--ink)}
+.hint{font-size:13px;color:var(--mute);margin:2px 0 6px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:600;margin-top:8px}.ctl label span:last-child{font-family:"JetBrains Mono",monospace;color:var(--c)}
+
+input[type=range]{width:100%;height:34px;accent-color:var(--c);margin:0;cursor:pointer}
+input[type=range]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{flex:1 1 auto;min-height:44px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;padding:6px 10px}
+.seg button.on,.seg button:active{background:var(--c);border-color:var(--c);color:#fff}.seg button:focus-visible{outline:3px solid var(--blue)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;margin-top:12px}.out div{background:var(--grid);border-radius:10px;padding:8px 11px}.out small{display:block;color:var(--mute);font-size:12.5px}.out b{font:600 16px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.sub{font:500 13.5px "JetBrains Mono",monospace;background:var(--hi);border-radius:10px;padding:9px 12px;margin-top:10px;overflow-x:auto}
+.mini{display:block;font-family:Literata,Georgia,serif;font-size:16px}.explain{font-size:14.5px;background:var(--grid);border-radius:10px;padding:10px 12px;margin-top:12px}
+.bx{fill:var(--card);stroke:#2457ff;stroke-width:2}.bt{font-size:13px;font-weight:700;fill:var(--ink)}.bs{font-size:12px;fill:var(--ink)}.bg{fill:var(--bg)}
+.wire{fill:none;stroke:var(--ink);stroke-width:2.5}.wire2{stroke:var(--ink);stroke-width:2.5}.bat{stroke:var(--ink);stroke-width:3}.axis{stroke:var(--line);stroke-width:2;fill:none}.pt{fill:var(--ink)}.cross{font-size:14px;fill:var(--mute);opacity:.5;text-anchor:middle}
+.flow{fill:none;stroke:#ffbf00;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 15;animation:flow linear infinite}@keyframes flow{to{stroke-dashoffset:-32}}
+.qc{background:var(--card);border:2px dashed var(--ink);border-radius:16px;padding:14px 16px;margin:20px 0}.qc h3{margin-top:0}
+.q p{margin:12px 0 8px;font-weight:600}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+.opts button{min-height:44px;text-align:left;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+.opts button:hover{border-color:var(--ink)}.opts button.ok{background:#0b7a4f;border-color:#0b7a4f;color:#fff}.opts button.no{background:#c42b37;border-color:#c42b37;color:#fff}
+.fb{font-size:14.5px;font-weight:500!important;margin:8px 0 0!important}.fb.good{color:var(--green)}.fb.bad{color:light-dark(#b91c2c,#ff8a90)}
+.endbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}.endbar button{flex:1 1 220px;min-height:48px;border-radius:12px;font:700 15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;border:2px solid var(--ink);background:var(--card);color:var(--ink)}
+.donebtn.on{background:#0b7a4f;border-color:#0b7a4f;color:#fff}.nextbtn{background:var(--sg)!important;border-color:var(--sg)!important;color:var(--card)!important}
+</style><style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;gap:2px;min-height:92px;padding:12px 14px;border-radius:14px;background:var(--t);color:#fff;text-decoration:none;box-shadow:0 4px 0 color-mix(in srgb,var(--t) 60%,#000);transition:transform .15s,box-shadow .15s;border:1px solid rgba(255,255,255,.14)}
+.tile:hover{transform:translateY(-2px);box-shadow:0 6px 0 color-mix(in srgb,var(--t) 60%,#000)}.tile:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--t) 60%,#000)}
+.tile:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tile .tn{font:800 13px Literata,Georgia,serif;opacity:.8}.tile b{font:700 16px Literata,Georgia,serif;line-height:1.15}.tile small{font-size:12.5px;opacity:.88}
+.tile.done::after{content:"✓";position:absolute;top:8px;right:10px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--t);font-weight:800;display:grid;place-items:center;font-size:14px}
+:root[data-theme=dark] .tile[style*="0e1a2b"]{--t:#33415f}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tile[style*="0e1a2b"]{--t:#33415f}}
+</style><style>
+.gimg{margin:14px 0 4px}.gimg b{display:block;font-size:14px;margin-bottom:8px}
+.gimg .row{display:flex;flex-wrap:wrap;gap:8px}
+.gimg a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;transition:border-color .2s,transform .12s}
+.gimg a:hover{border-color:var(--ink)}.gimg a:active{transform:scale(.97)}
+.gimg a::before{content:"";width:14px;height:14px;border-radius:3px;background:conic-gradient(#4285f4 0 25%,#ea4335 0 50%,#fbbc05 0 75%,#34a853 0)}
+</style><style>
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:16px 0}
+.setcard{text-align:left;display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:5px 5px 0 #0b5a32;transition:transform .15s,box-shadow .15s;font:15px "Plus Jakarta Sans",system-ui,sans-serif}
+.setcard:nth-child(2){box-shadow:5px 5px 0 #f2c230}.setcard:hover{transform:translate(-2px,-2px)}.setcard:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.setcard .sl{font:800 28px Literata,Georgia,serif}.setcard b{font-size:16px}.setcard small{color:var(--mute)}
+.mini-track,.qz-head .track{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.mini-track i,.qz-head .track i{display:block;height:100%;background:linear-gradient(90deg,#0b5a32,#2fa866);transition:width .35s}
+.qz-head{position:sticky;top:62px;z-index:3;background:var(--bg);padding:8px 0}
+.qz-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-weight:600;font-size:14px;margin-bottom:6px}.okc{color:var(--mute)}
+.qcard{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px;margin:10px 0;animation:up .3s ease}@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.qtag{display:inline-block;background:var(--t);color:#fff;font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px}
+.qtext{font-size:17px;line-height:1.55;margin:10px 0}
+.qfig{background:#fff;border-radius:12px;border:1px solid var(--line);padding:8px;margin:10px 0;color:#0e1a2b;cursor:zoom-in;position:relative}.qfig::after{content:'ketuk untuk memperbesar';display:block;text-align:right;font-size:11.5px;color:#56627a;margin-top:2px}
+.qsvg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}.qimg{display:block;max-width:100%;max-height:300px;margin:0 auto}
+.qsvg .ft{font:13.5px "Plus Jakarta Sans",system-ui,sans-serif;fill:#0e1a2b}.qsvg .fw{fill:none;stroke:#0e1a2b;stroke-width:2.5}.qsvg .fr{fill:#fff;stroke:#2457ff;stroke-width:2}.qsvg .fb{stroke:#0e1a2b;stroke-width:3}.qsvg .fbg{fill:#fff}.qsvg .fc{stroke:#0b7a4f;stroke-width:4}.qsvg .fd{stroke:#56627a;stroke-width:1.5;fill:none;stroke-dasharray:4 4}.qsvg .fdot{fill:#0e1a2b}.qsvg .fd2{stroke:#56627a;stroke-width:1.2}.qsvg .fgrid{stroke:#d9e0ee;stroke-width:1}.qsvg .fx{fill:#8a96b3}.qsvg .halo{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.qopts{display:grid;gap:8px}
+.qopts button{display:flex;gap:12px;align-items:center;text-align:left;min-height:50px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,transform .12s}
+.qopts button:hover:not(:disabled){border-color:var(--ink)}.qopts button:active:not(:disabled){transform:scale(.98)}
+.qopts .ol{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--grid)}
+.qopts button.ok{background:#0b7a4f;border-color:#0b7a4f;color:#fff}.qopts button.no{background:#c42b37;border-color:#c42b37;color:#fff}.qopts button.ok .ol,.qopts button.no .ol{background:rgba(0,0,0,.22);color:#fff}
+.qopts button.dim{opacity:.55}.qopts button:disabled{cursor:default}
+.popin{animation:pop .4s ease}.shakein{animation:shake .4s ease}
+.qexp{margin-top:12px;background:var(--grid);border-radius:12px;padding:12px 14px;font-size:15.5px;animation:up .3s ease}.qexp .g{color:var(--green)}.qexp .r{color:light-dark(#b91c2c,#ff8a90)}
+.qnav{display:flex;gap:10px}.qnav button,.linkbtn{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}.qnav .prim{background:var(--sg);border-color:var(--sg);color:var(--card)}.qnav button:disabled{opacity:.4}
+.linkbtn{display:block;width:100%;margin-top:10px;border-style:dashed}
+.gridwrap{margin-top:12px}.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;padding-top:10px}
+.qgrid button{min-height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}.qgrid .g{background:#0b7a4f;color:#fff;border-color:#0b7a4f}.qgrid .r{background:#c42b37;color:#fff;border-color:#c42b37}.qgrid .cur{outline:3px solid var(--blue);outline-offset:1px}
+.score-big{display:flex;align-items:baseline;gap:6px;margin:16px 0 4px}.score-big b{font:800 72px Literata,Georgia,serif;line-height:1}.score-big span{font:700 28px Literata,Georgia,serif;color:var(--mute)}
+.verdict{font-size:17px;font-weight:600}
+.per{display:grid;gap:8px;margin:16px 0}.prow{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}.ptr{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.ptr i{display:block;height:100%;border-radius:99px;transition:width .6s}.prow b{text-align:right}
+</style><style>
+.steps{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding:6px 0 6px 34px;border-bottom:1px dashed var(--line);line-height:1.5;overflow-wrap:anywhere}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(st);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:var(--card);border:1.5px solid var(--ink);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.stl{font-size:13px;font-weight:700;color:var(--mute);margin-top:6px}
+.final{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--hi)}
+.fb .steps{color:var(--ink);font-weight:400}
+.zoomable{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(10,14,25,.88);display:none;flex-direction:column}
+#lb.on{display:flex}#lb .lbbar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;color:#fff;font-weight:600}
+#lb button{min-height:44px;min-width:44px;border-radius:10px;border:0;background:#fff;color:#0e1a2b;font:700 16px "Plus Jakarta Sans",system-ui,sans-serif}
+#lb .lbbody{flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}
+#lb .lbbody>*{display:block;width:max(100%,760px);height:auto;background:#fff;border-radius:12px;padding:10px;color:#0e1a2b}
+#lb .lbbody svg text{fill:#0e1a2b}
+</style><style>
+html{scroll-behavior:smooth;interpolate-size:allow-keywords}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:36px}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--c) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.22)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--c)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.seg button{transition:background .2s,color .2s,border-color .2s,transform .12s}.seg button:active{transform:scale(.96)}
+.out b{display:inline-block}.bump{animation:bump .4s ease}@keyframes bump{from{color:var(--c);transform:scale(1.07)}}
+.out div{transition:background .3s}
+.lab{transition:box-shadow .25s,transform .25s}.lab:focus-within{box-shadow:8px 8px 0 var(--c)}
+summary{list-style:none;display:flex;gap:10px;align-items:center}summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg);transition:transform .25s}
+details[open]>summary::before{transform:rotate(45deg)}
+details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}details[open]::details-content{height:auto}
+details{transition:border-color .2s}details[open]{border-color:var(--ink)}
+.opts button{transition:background .2s,border-color .2s,transform .12s}.opts button:active{transform:scale(.98)}
+.opts button.ok{animation:pop .4s ease}.opts button.no{animation:shake .4s ease}
+@keyframes pop{50%{transform:scale(1.05)}}@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.score{font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:600;color:var(--mute);margin-left:6px}
+.hero a{cursor:pointer}.hero a rect{transition:filter .2s,transform .2s;transform-box:fill-box;transform-origin:center}.hero a:hover rect,.hero a:focus rect{filter:brightness(1.12);transform:scale(1.03)}
+.swipehint{display:none;text-align:center;font-size:13px;color:var(--mute);margin:4px 0 0}@media(pointer:coarse){.swipehint{display:block}}
+.endbar button{transition:transform .12s,background .2s}.endbar button:active{transform:scale(.97)}
+nav a{transition:background .2s,color .2s}
+.panel.on{animation:slide .38s cubic-bezier(.2,.7,.2,1)}@keyframes slide{from{opacity:0;transform:translateX(var(--dx,0)) translateY(var(--dy,8px))}}
+</style>
+<header class="hero"><div class="wrap">
+<a class="brand" href="../"><img src="../assets/logo-sman5.png" alt="Lambang SMA Negeri 5 Bandung"><span>← ASAS SMAN 5 2026<small>SMA Negeri 5 Bandung · Kelas XII</small></span></a>
+<h1>Matematika Tingkat Lanjut · Limit &amp; Turunan</h1>
+<p>Bahan belajar PSAS Matematika TL kelas XII sesuai 20 indikator kisi-kisi. Tiap bab punya lab grafik yang bisa digeser, ringkasan materi, jebakan soal, contoh berlangkah, dan cek pemahaman. Ada tab rangkuman rumus lengkap, plus 2 set latihan (100 soal) dengan pembahasan per langkah.</p>
+<p class="credit2">Disusun oleh Raden Rezky Alifiano Khalfani</p>
+<div class="tiles"><a class="tile" href="#lim1" style="--t:#2457ff"><span class="tn">1</span><b>Limit aljabar</b><small>substitusi, faktor, sifat</small></a><a class="tile" href="#lim2" style="--t:#c42b37"><span class="tn">2</span><b>Limit bentuk akar</b><small>kali sekawan</small></a><a class="tile" href="#lim3" style="--t:#7a3cff"><span class="tn">3</span><b>Limit tak hingga</b><small>pangkat tertinggi, ∞ − ∞</small></a><a class="tile" href="#lim4" style="--t:#0b7a4f"><span class="tn">4</span><b>Kontinuitas</b><small>fungsi potongan, parameter</small></a><a class="tile" href="#tur1" style="--t:#b45309"><span class="tn">5</span><b>Turunan dasar</b><small>pangkat, akar, nilai f′(a)</small></a><a class="tile" href="#tur2" style="--t:#0e7490"><span class="tn">6</span><b>Kali, bagi, rantai</b><small>aturan turunan</small></a><a class="tile" href="#tur3" style="--t:#1f2a44"><span class="tn">7</span><b>Garis singgung</b><small>gradien, f″, sejajar</small></a><a class="tile" href="#tur4" style="--t:#9d174d"><span class="tn">8</span><b>Stasioner &amp; ekstrem</b><small>monoton, keuntungan</small></a><a class="tile" href="#rumus" style="--t:#8a5a00"><span class="tn">Σ</span><b>Rangkuman rumus</b><small>semua rumus 1 halaman</small></a><a class="tile" href="#latihan" style="--t:#073d22"><span class="tn">★</span><b>Latihan soal</b><small>2 set × 50 soal</small></a></div>
+<div class="prog"><div class="track"><div id="pbar"></div></div><span id="ptext">0 dari 8 bab selesai</span></div>
+</div></header>
+
+<nav class="scroll" aria-label="Bab" id="nav"><a href="#lim1">1 Limit aljabar</a><a href="#lim2">2 Bentuk akar</a><a href="#lim3">3 Limit tak hingga</a><a href="#lim4">4 Kontinuitas</a><a href="#tur1">5 Turunan dasar</a><a href="#tur2">6 Kali, bagi, rantai</a><a href="#tur3">7 Garis singgung</a><a href="#tur4">8 Stasioner</a><a href="#rumus">Σ Rumus</a><a href="#latihan">★ Latihan soal</a></nav>
+
+<!-- ===================== BAB 1 ===================== -->
+<section id="lim1" class="wrap panel">
+  <span class="tag" style="background:#2457ff">Bab 1 · Indikator 1, 2, 3, 8</span>
+  <h2>Limit fungsi aljabar: substitusi, pemfaktoran, sifat limit</h2>
+  <p class="lead">Limit bertanya: <b>kalau $x$ makin dekat ke $a$, nilai $f(x)$ makin dekat ke berapa?</b> Nilai $f(a)$ sendiri boleh tidak ada. Itulah kenapa pecahan $\dfrac{0}{0}$ masih bisa punya limit.</p>
+<div class="lab" style="--c:light-dark(#1d4ed8,#8fb0ff)">
+  <h3>Lab: mendekati "lubang" grafik</h3>
+  <div class="labgrid">
+    <div class="viz"><svg id="v1" viewBox="0 0 360 240" aria-label="Grafik fungsi rasional dengan lubang"></svg><p class="hint">Lingkaran kosong = lubang (fungsi tidak terdefinisi di $x=a$). Titik merah dan biru = nilai $f(x)$ dari kiri dan kanan.</p></div>
+    <div class="ctl">
+      <p class="mini">$f(x)=\dfrac{(x-a)(x-r)}{x-a}$</p>
+      <label>Titik tujuan a <span id="o_a1"></span></label><input type="range" id="a1" min="-2" max="4" value="2">
+      <label>Akar lain r <span id="o_r1"></span></label><input type="range" id="r1" min="-3" max="3" value="-1">
+      <label>Jarak ke a (h) <span id="o_h1"></span></label><input type="range" id="h1" min="0" max="4" value="0">
+      <p class="hint">Geser h ke kanan: $x$ makin dekat ke $a$.</p>
+    </div>
+  </div>
+  <div class="out" id="out1"></div>
+  <div class="sub" id="sub1"></div>
+</div>
+<div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=grafik+limit+fungsi+lubang+removable+discontinuity" target="_blank" rel="noopener">grafik limit dengan lubang</a><a href="https://www.google.com/search?tbm=isch&amp;q=limit+fungsi+aljabar+pemfaktoran" target="_blank" rel="noopener">limit pemfaktoran</a><a href="https://www.google.com/search?tbm=isch&amp;q=metode+horner+pembagian+polinomial" target="_blank" rel="noopener">metode Horner</a></div></div>
+<h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
+
+  <div class="fig2 wide">
+    <svg viewBox="0 0 700 250" aria-label="Alur menyelesaikan limit x menuju a">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0e1a2b"/></marker></defs>
+      <g font-size="14" fill="#0e1a2b">
+        <rect x="10" y="95" width="140" height="60" rx="12" fill="#e8efff" stroke="#2457ff" stroke-width="2"/><text x="80" y="120" text-anchor="middle" font-weight="700">1. Substitusi</text><text x="80" y="140" text-anchor="middle" font-size="12.5">masukkan x = a</text>
+        <path d="M150 125H200" stroke="#0e1a2b" stroke-width="2" marker-end="url(#ah)"/>
+        <rect x="205" y="20" width="180" height="56" rx="12" fill="#e6f5ec" stroke="#0b7a4f" stroke-width="2"/><text x="295" y="44" text-anchor="middle" font-weight="700">Hasil angka biasa</text><text x="295" y="64" text-anchor="middle" font-size="12.5">→ itulah limitnya</text>
+        <rect x="205" y="97" width="180" height="56" rx="12" fill="#fff3d6" stroke="#b45309" stroke-width="2"/><text x="295" y="121" text-anchor="middle" font-weight="700">Hasil 0/0</text><text x="295" y="141" text-anchor="middle" font-size="12.5">bentuk tak tentu, lanjut</text>
+        <rect x="205" y="174" width="180" height="56" rx="12" fill="#fde8ea" stroke="#c42b37" stroke-width="2"/><text x="295" y="198" text-anchor="middle" font-weight="700">Hasil k/0 (k ≠ 0)</text><text x="295" y="218" text-anchor="middle" font-size="12.5">→ ±∞ / tidak ada</text>
+        <path d="M200 125L205 48M200 125V125M200 125L205 202" stroke="#0e1a2b" stroke-width="2" fill="none"/>
+        <path d="M385 125H430" stroke="#0e1a2b" stroke-width="2" marker-end="url(#ah)"/>
+        <rect x="435" y="60" width="255" height="130" rx="12" fill="#fff" stroke="#0e1a2b" stroke-width="2"/>
+        <text x="562" y="86" text-anchor="middle" font-weight="700">2. Sederhanakan, lalu substitusi lagi</text>
+        <text x="450" y="112" font-size="13">• polinomial → faktorkan, coret (x − a)</text>
+        <text x="450" y="136" font-size="13">• ada akar → kali sekawan (Bab 2)</text>
+        <text x="450" y="160" font-size="13">• tingkat tiga → Horner dengan x = a</text>
+        <text x="450" y="182" font-size="12" fill="#56627a">cek cepat: L'Hôpital f′(a)/g′(a)</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="cards">
+    <div class="card"><b>Arti limit</b><span class="f">$\displaystyle\lim_{x\to a}f(x)=L$</span>Nilai $f(x)$ mendekati $L$ saat $x$ mendekati $a$ <b>dari kiri dan kanan</b>. Yang dilihat adalah nilai di sekitar $a$, bukan di $a$.</div>
+    <div class="card"><b>Pemfaktoran (bentuk 0/0)</b><span class="f">$\displaystyle\lim_{x\to a}\frac{(x-a)\,g(x)}{(x-a)\,h(x)}=\frac{g(a)}{h(a)}$</span>Kalau substitusi menghasilkan $\tfrac00$, pasti ada faktor $(x-a)$ di pembilang <b>dan</b> penyebut. Coret, lalu substitusi lagi.</div>
+    <div class="card"><b>Rumus faktor yang wajib hafal</b><span class="f">$x^2-a^2=(x-a)(x+a)$</span><span class="f">$x^3-a^3=(x-a)(x^2+ax+a^2)$</span><span class="f">$x^3+a^3=(x+a)(x^2-ax+a^2)$</span></div>
+    <div class="card"><b>Polinomial tingkat tiga</b>Jika $P(a)=0$ maka $(x-a)$ faktor dari $P(x)$. Bagi dengan <mark>Horner</mark> memakai $x=a$ untuk dapat sisa faktor kuadratnya:<span class="f">$P(x)=(x-a)\,Q(x)$</span></div>
+    <div class="card"><b>Sifat operasi limit</b><span class="f">$\lim\,[f\pm g]=\lim f\pm\lim g$</span><span class="f">$\lim\,k\,f=k\lim f$<span class="gap"></span>$\lim\,f\,g=\lim f\cdot\lim g$</span><span class="f">$\lim\dfrac fg=\dfrac{\lim f}{\lim g}\ (\lim g\neq0)$<span class="gap"></span>$\lim f^n=(\lim f)^n$</span>Sifat ini hanya boleh dipakai kalau setiap limitnya <b>ada</b>.</div>
+    <div class="card"><b>Cek cepat: L'Hôpital</b><span class="f">$\displaystyle\lim_{x\to a}\frac{f(x)}{g(x)}=\frac{f'(a)}{g'(a)}$ &nbsp;(jika $\tfrac00$)</span>Turunkan pembilang dan penyebut <b>terpisah</b> (bukan aturan bagi). Cocok untuk mengecek jawaban pilihan ganda setelah belajar Bab 5.</div>
+  </div>
+
+  <div class="two">
+  <div class="fig2">
+    <svg viewBox="0 0 360 240" aria-label="Grafik y sama dengan x tambah 2 dengan lubang di x sama dengan 2">
+      <g stroke="#e3ebe6" stroke-width="1"><path d="M20 20V210M140 20V210M200 20V210M260 20V210M320 20V210M20 30H340M20 60H340M20 90H340M20 120H340M20 150H340M20 180H340"/></g>
+      <path d="M15 210H345M80 15V220" stroke="#56627a" stroke-width="1.6"/>
+      <path d="M32 174L332 24" stroke="#2457ff" stroke-width="3.5" fill="none"/>
+      <path d="M200 210V98M80 90H192" stroke="#56627a" stroke-dasharray="4 4"/>
+      <circle cx="200" cy="90" r="6.5" fill="#fff" stroke="#2457ff" stroke-width="3"/>
+      <g font-size="13" fill="#0e1a2b"><text x="200" y="226" text-anchor="middle">2</text><text x="140" y="226" text-anchor="middle">1</text><text x="72" y="95" text-anchor="end">4</text><text x="72" y="155" text-anchor="end">2</text><text x="212" y="112" font-weight="700" fill="#2457ff">lubang (2, 4)</text><text x="92" y="34" font-weight="700">y = (x² − 4)/(x − 2)</text><text x="92" y="52" font-size="12">sama dengan garis y = x + 2, tapi bolong di x = 2</text></g>
+    </svg>
+  </div>
+  <div class="fig2">
+    <svg viewBox="0 0 360 240" aria-label="Skema Horner membagi polinomial dengan x minus 1">
+      <g font-size="15" fill="#0e1a2b" text-anchor="middle">
+        <text x="180" y="26" font-weight="700" font-size="14">Horner: x³ − 2x² − 5x + 6 dibagi (x − 1)</text>
+        <rect x="18" y="52" width="40" height="34" rx="8" fill="#fff3d6" stroke="#b45309" stroke-width="2"/><text x="38" y="75" font-weight="700">1</text>
+        <path d="M70 46V170M70 136H340" stroke="#0e1a2b" stroke-width="2"/>
+        <text x="110" y="75">1</text><text x="180" y="75">−2</text><text x="250" y="75">−5</text><text x="315" y="75">6</text>
+        <text x="180" y="118" fill="#b45309">1</text><text x="250" y="118" fill="#b45309">−1</text><text x="315" y="118" fill="#b45309">−6</text>
+        <text x="110" y="162" font-weight="700">1</text><text x="180" y="162" font-weight="700">−1</text><text x="250" y="162" font-weight="700">−6</text><text x="315" y="162" font-weight="700" fill="#0b7a4f">0 ✓</text>
+        <text x="180" y="200" font-size="13.5">Hasil bagi: x² − x − 6 = (x − 3)(x + 2)</text>
+        <text x="180" y="222" font-size="12.5" fill="#56627a">turunkan, kalikan 1, jumlahkan ke kolom berikut</text>
+      </g>
+    </svg>
+  </div>
+  </div>
+
+  <div class="trap"><strong>Jebakan yang sering keluar</strong>
+    <ul>
+      <li>Hasil $\tfrac00$ <b>bukan</b> jawaban dan bukan berarti "tidak ada". Itu tanda harus disederhanakan dulu.</li>
+      <li>Hasil $\tfrac{0}{5}=0$ itu jawaban sah. Hasil $\tfrac50$ artinya limit menuju $\pm\infty$ (tidak ada sebagai bilangan real).</li>
+      <li>Hati-hati tanda: $x^2-x-6=(x-3)(x+2)$, bukan $(x+3)(x-2)$. Cek dengan mengalikan balik.</li>
+      <li>Soal "bentuk yang dapat disederhanakan" (indikator 2) biasanya meminta <b>bentuk setelah dicoret</b>, misalnya $\dfrac{x+3}{x+2}$, bukan nilai akhirnya. Baca pertanyaannya.</li>
+    </ul>
+  </div>
+
+  <details><summary><span>Contoh 1: $\displaystyle\lim_{x\to3}\frac{x^2-9}{x^2-x-6}$</span></summary><div><ol class="steps"><li>Substitusi: $\dfrac{9-9}{9-3-6}=\dfrac00$ → faktorkan</li><li>$\dfrac{(x-3)(x+3)}{(x-3)(x+2)}=\dfrac{x+3}{x+2}$</li><li>Substitusi lagi: $\dfrac{3+3}{3+2}=\dfrac65$</li></ol><div class="final">Jawaban: <b>$\tfrac65$</b></div></div></details>
+  <details><summary><span>Contoh 2: $\displaystyle\lim_{x\to2}\frac{x^3-8}{x^2-4}$</span></summary><div><ol class="steps"><li>Substitusi: $\dfrac{8-8}{4-4}=\dfrac00$</li><li>$x^3-8=(x-2)(x^2+2x+4)$ dan $x^2-4=(x-2)(x+2)$</li><li>$\dfrac{x^2+2x+4}{x+2}=\dfrac{4+4+4}{2+2}=\dfrac{12}{4}=3$</li></ol><div class="final">Jawaban: <b>3</b></div></div></details>
+  <details><summary><span>Contoh 3 (tingkat tiga): $\displaystyle\lim_{x\to1}\frac{x^3-2x^2-5x+6}{x^3-1}$</span></summary><div><ol class="steps"><li>Substitusi: pembilang $1-2-5+6=0$, penyebut $0$ → $\tfrac00$</li><li>Horner dengan $x=1$ (lihat gambar): $x^3-2x^2-5x+6=(x-1)(x^2-x-6)$</li><li>$x^3-1=(x-1)(x^2+x+1)$</li><li>$\dfrac{x^2-x-6}{x^2+x+1}=\dfrac{1-1-6}{1+1+1}=\dfrac{-6}{3}=-2$</li></ol><div class="final">Jawaban: <b>−2</b></div></div></details>
+  <details><summary><span>Contoh 4 (sifat limit): $\lim f(x)=3$ dan $\lim g(x)=-2$ untuk $x\to a$. Hitung $\displaystyle\lim_{x\to a}\frac{2f(x)-g(x)}{f(x)\,g(x)+1}$</span></summary><div><ol class="steps"><li>Pakai sifat jumlah, kali konstanta, kali, dan bagi</li><li>Pembilang: $2(3)-(-2)=8$</li><li>Penyebut: $3\times(-2)+1=-5$ (tidak nol, jadi sifat bagi boleh dipakai)</li><li>Hasil: $\dfrac{8}{-5}=-\dfrac85$</li></ol><div class="final">Jawaban: <b>$-\tfrac85$</b></div></div></details>
+<div class="qc" data-b="lim1"></div><div class="endbar"><button class="donebtn" data-b="lim1">Tandai bab ini selesai</button><button class="nextbtn" data-to="lim2">Lanjut: Limit bentuk akar →</button></div></section>
+
+<!-- ===================== BAB 2 ===================== -->
+<section id="lim2" class="wrap panel">
+  <span class="tag" style="background:#c42b37">Bab 2 · Indikator 4</span>
+  <h2>Limit bentuk akar: kalikan dengan bentuk sekawan</h2>
+  <p class="lead">Akar tidak bisa difaktorkan biasa. Triknya: kalikan dengan <b>sekawan</b> supaya akarnya hilang lewat rumus $(\sqrt A-\sqrt B)(\sqrt A+\sqrt B)=A-B$. Setelah itu faktor $(x-a)$ muncul dan bisa dicoret.</p>
+<div class="lab" style="--c:light-dark(#c42b37,#ff8a90)">
+  <h3>Lab: sekawan langkah demi langkah</h3>
+  <div class="labgrid">
+    <div class="viz"><svg id="v2" viewBox="0 0 360 240" aria-label="Grafik limit bentuk akar"></svg><p class="hint">Grafiknya mulus kecuali satu lubang di $x=a$. Tinggi lubang = nilai limit.</p></div>
+    <div class="ctl">
+      <div class="seg" data-g="m2"><button class="on" data-v="atas">Akar di pembilang</button><button data-v="bawah">Akar di penyebut</button></div>
+      <p class="mini" id="f2">…</p>
+      <label>a (x menuju) <span id="o_a2"></span></label><input type="range" id="a2" min="0" max="6" value="3">
+      <label>q = nilai akar di x = a <span id="o_q2"></span></label><input type="range" id="q2" min="1" max="5" value="2">
+    </div>
+  </div>
+  <div class="out" id="out2"></div>
+  <div class="sub" id="sub2"></div>
+</div>
+<div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=limit+bentuk+akar+kali+sekawan" target="_blank" rel="noopener">limit akar kali sekawan</a><a href="https://www.google.com/search?tbm=isch&amp;q=rasionalisasi+bentuk+akar+sekawan" target="_blank" rel="noopener">rasionalisasi sekawan</a></div></div>
+<h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
+
+  <div class="fig2 wide">
+    <svg viewBox="0 0 700 200" aria-label="Langkah kali sekawan">
+      <g font-size="14" fill="#0e1a2b">
+        <rect x="10" y="30" width="200" height="140" rx="14" fill="#fde8ea" stroke="#c42b37" stroke-width="2"/>
+        <text x="110" y="58" text-anchor="middle" font-weight="700">Bentuk awal</text>
+        <text x="110" y="95" text-anchor="middle" font-size="17">√(x+1) − 2</text><path d="M50 106H170" stroke="#0e1a2b" stroke-width="1.5"/><text x="110" y="128" text-anchor="middle" font-size="17">x − 3</text>
+        <text x="110" y="156" text-anchor="middle" font-size="12" fill="#56627a">substitusi x=3 → 0/0</text>
+        <text x="236" y="106" font-size="26" font-weight="700" fill="#c42b37">×</text>
+        <rect x="262" y="30" width="190" height="140" rx="14" fill="#fff" stroke="#0e1a2b" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="357" y="58" text-anchor="middle" font-weight="700">Kali sekawan (= 1)</text>
+        <text x="357" y="95" text-anchor="middle" font-size="17">√(x+1) + 2</text><path d="M297 106H417" stroke="#0e1a2b" stroke-width="1.5"/><text x="357" y="128" text-anchor="middle" font-size="17">√(x+1) + 2</text>
+        <text x="357" y="156" text-anchor="middle" font-size="12" fill="#56627a">tanda tengahnya dibalik</text>
+        <text x="472" y="106" font-size="26" font-weight="700">=</text>
+        <rect x="500" y="30" width="190" height="140" rx="14" fill="#e6f5ec" stroke="#0b7a4f" stroke-width="2"/>
+        <text x="595" y="58" text-anchor="middle" font-weight="700">Akar hilang</text>
+        <text x="595" y="92" text-anchor="middle" font-size="15">(x+1) − 4 = x − 3</text><path d="M525 104H665" stroke="#0e1a2b" stroke-width="1.5"/><text x="595" y="126" text-anchor="middle" font-size="15">(x−3)(√(x+1)+2)</text>
+        <text x="595" y="156" text-anchor="middle" font-size="12.5" fill="#0b7a4f" font-weight="700">coret (x−3) → 1/4</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="cards">
+    <div class="card"><b>Pasangan sekawan</b><span class="f">$\sqrt A-\sqrt B\ \leftrightarrow\ \sqrt A+\sqrt B$</span><span class="f">$\sqrt A-c\ \leftrightarrow\ \sqrt A+c$</span>Hasil kalinya: <span class="f">$(\sqrt A-\sqrt B)(\sqrt A+\sqrt B)=A-B$</span></div>
+    <div class="card"><b>Langkah baku</b><ol style="margin:4px 0 0;padding-left:20px"><li>Substitusi, pastikan $\tfrac00$.</li><li>Kalikan atas-bawah dengan sekawan bagian yang berakar.</li><li>Sederhanakan bagian tanpa akar, keluarkan $(x-a)$.</li><li>Coret $(x-a)$, substitusi lagi.</li></ol></div>
+    <div class="card"><b>Rumus cepat (hasil sekawan)</b><span class="f">$\displaystyle\lim_{x\to a}\frac{x-a}{\sqrt x-\sqrt a}=2\sqrt a$</span><span class="f">$\displaystyle\lim_{x\to a}\frac{\sqrt{x+p}-\sqrt{a+p}}{x-a}=\frac{1}{2\sqrt{a+p}}$</span></div>
+    <div class="card"><b>Akar di atas <i>dan</i> di bawah</b>Kalikan dengan <b>dua</b> sekawan sekaligus. Cara cepat dengan L'Hôpital memakai <span class="f">$\left(\sqrt{u}\right)'=\dfrac{u'}{2\sqrt u}$</span></div>
+  </div>
+
+  <div class="trap"><strong>Jebakan yang sering keluar</strong>
+    <ul>
+      <li>Sekawan dikalikan ke <b>pembilang dan penyebut</b>. Kalau hanya satu, nilai pecahannya berubah.</li>
+      <li>Bagian yang <b>tidak</b> berakar jangan dikali-kalikan: biarkan dalam bentuk faktor $(x-a)\left(\sqrt{\cdots}+c\right)$ supaya mudah dicoret.</li>
+      <li>$\sqrt{x+1}+2$ di $x=3$ bernilai $\sqrt4+2=4$, bukan $2$. Substitusikan ke seluruh bentuk sekawan.</li>
+      <li>Kalau penyebutnya $2x-6$, faktornya $2(x-3)$, jadi angka 2 ikut ke hasil akhir.</li>
+    </ul>
+  </div>
+
+  <details><summary><span>Contoh 1: $\displaystyle\lim_{x\to4}\frac{x-4}{\sqrt x-2}$</span></summary><div><ol class="steps"><li>Substitusi: $\dfrac{0}{2-2}=\dfrac00$</li><li>Kali sekawan: $\dfrac{(x-4)(\sqrt x+2)}{(\sqrt x-2)(\sqrt x+2)}=\dfrac{(x-4)(\sqrt x+2)}{x-4}$</li><li>Coret: $\sqrt x+2$ → $\sqrt4+2=4$</li></ol><div class="final">Jawaban: <b>4</b> (sama dengan rumus cepat $2\sqrt4$)</div></div></details>
+  <details><summary><span>Contoh 2: $\displaystyle\lim_{x\to3}\frac{\sqrt{x+1}-2}{x-3}$</span></summary><div><ol class="steps"><li>Kali sekawan $\sqrt{x+1}+2$: pembilang jadi $(x+1)-4=x-3$</li><li>$\dfrac{x-3}{(x-3)(\sqrt{x+1}+2)}=\dfrac{1}{\sqrt{x+1}+2}$</li><li>$\dfrac{1}{\sqrt4+2}=\dfrac14$</li></ol><div class="final">Jawaban: <b>$\tfrac14$</b></div></div></details>
+  <details><summary><span>Contoh 3 (dua akar): $\displaystyle\lim_{x\to1}\frac{\sqrt{3x+1}-\sqrt{x+3}}{x-1}$</span></summary><div><ol class="steps"><li>Kali sekawan $\sqrt{3x+1}+\sqrt{x+3}$</li><li>Pembilang: $(3x+1)-(x+3)=2x-2=2(x-1)$</li><li>$\dfrac{2(x-1)}{(x-1)\left(\sqrt{3x+1}+\sqrt{x+3}\right)}=\dfrac{2}{\sqrt{3x+1}+\sqrt{x+3}}$</li><li>$\dfrac{2}{\sqrt4+\sqrt4}=\dfrac24=\dfrac12$</li></ol><div class="final">Jawaban: <b>$\tfrac12$</b></div></div></details>
+  <details><summary><span>Contoh 4 (akar atas dan bawah): $\displaystyle\lim_{x\to2}\frac{\sqrt{x+7}-3}{\sqrt{x+2}-2}$</span></summary><div><ol class="steps"><li>Pembilang dikali sekawan: $\sqrt{x+7}-3=\dfrac{x-2}{\sqrt{x+7}+3}$</li><li>Penyebut dikali sekawan: $\sqrt{x+2}-2=\dfrac{x-2}{\sqrt{x+2}+2}$</li><li>Bagi keduanya, $(x-2)$ tercoret: $\dfrac{\sqrt{x+2}+2}{\sqrt{x+7}+3}$</li><li>$\dfrac{2+2}{3+3}=\dfrac46=\dfrac23$</li></ol><div class="final">Jawaban: <b>$\tfrac23$</b></div></div></details>
+<div class="qc" data-b="lim2"></div><div class="endbar"><button class="donebtn" data-b="lim2">Tandai bab ini selesai</button><button class="nextbtn" data-to="lim3">Lanjut: Limit tak hingga →</button></div></section>
+
+<!-- ===================== BAB 3 ===================== -->
+<section id="lim3" class="wrap panel">
+  <span class="tag" style="background:#7a3cff">Bab 3 · Indikator 9</span>
+  <h2>Limit menuju tak hingga: pangkat tertinggi dan rasionalisasi</h2>
+  <p class="lead">Saat $x$ sangat besar, suku dengan <b>pangkat tertinggi</b> menguasai semuanya. Untuk selisih dua akar ($\infty-\infty$), kalikan sekawan dulu supaya bentuknya jadi pecahan.</p>
+<div class="lab" style="--c:light-dark(#6d28d9,#c4a5ff)">
+  <h3>Lab: siapa yang menang saat x makin besar?</h3>
+  <div class="labgrid">
+    <div class="viz"><svg id="v3" viewBox="0 0 360 240" aria-label="Grafik limit tak hingga"></svg><p class="hint">Garis putus-putus ungu = nilai limit (asimtot datar). Sumbu x memakai skala 0 sampai 60.</p></div>
+    <div class="ctl">
+      <div class="seg" data-g="m3"><button class="on" data-v="frac">Pecahan polinomial</button><button data-v="akar">Selisih akar</button></div>
+      <div id="c3a">
+      <label>Pangkat pembilang m <span id="o_m3"></span></label><input type="range" id="m3" min="1" max="3" value="2">
+      <label>Koefisien pembilang a <span id="o_ka3"></span></label><input type="range" id="ka3" min="1" max="6" value="4">
+      <label>Pangkat penyebut n <span id="o_n3"></span></label><input type="range" id="n3" min="1" max="3" value="2">
+      <label>Koefisien penyebut b <span id="o_kb3"></span></label><input type="range" id="kb3" min="1" max="6" value="2">
+      </div>
+      <div id="c3b" hidden>
+      <label>a (koef. x² di kedua akar) <span id="o_p3"></span></label><input type="range" id="p3" min="1" max="9" value="4">
+      <label>b (koef. x akar kiri) <span id="o_b3"></span></label><input type="range" id="b3" min="-8" max="8" value="3">
+      <label>q (koef. x akar kanan) <span id="o_qq3"></span></label><input type="range" id="qq3" min="-8" max="8" value="-5">
+      </div>
+    </div>
+  </div>
+  <div class="out" id="out3"></div>
+  <div class="sub" id="sub3"></div>
+</div>
+<div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=limit+tak+hingga+fungsi+aljabar+asimtot+datar" target="_blank" rel="noopener">limit tak hingga &amp; asimtot datar</a><a href="https://www.google.com/search?tbm=isch&amp;q=limit+tak+hingga+bentuk+akar+rumus+cepat" target="_blank" rel="noopener">limit ∞ bentuk akar</a></div></div>
+<h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
+
+  <div class="fig2 wide">
+    <svg viewBox="0 0 690 210" aria-label="Tiga kasus limit pecahan polinomial">
+      <g font-size="13.5" fill="#0e1a2b">
+        <g transform="translate(10,10)"><rect width="215" height="190" rx="12" fill="#fff" stroke="#d9e0ee"/><path d="M20 150H200M30 20V160" stroke="#56627a" stroke-width="1.5"/><path d="M34 40Q60 140 200 146" stroke="#7a3cff" stroke-width="3" fill="none"/><path d="M30 150H200" stroke="#7a3cff" stroke-dasharray="5 4"/><text x="108" y="178" text-anchor="middle" font-weight="700">m &lt; n → 0</text><text x="120" y="60" font-size="12" text-anchor="middle">(3x+1)/(x²−2)</text></g>
+        <g transform="translate(237,10)"><rect width="215" height="190" rx="12" fill="#fff" stroke="#d9e0ee"/><path d="M20 150H200M30 20V160" stroke="#56627a" stroke-width="1.5"/><path d="M30 80H200" stroke="#7a3cff" stroke-dasharray="5 4"/><path d="M34 140Q70 84 200 81" stroke="#7a3cff" stroke-width="3" fill="none"/><text x="108" y="178" text-anchor="middle" font-weight="700">m = n → a/b</text><text x="120" y="66" font-size="12" text-anchor="middle">y = a/b (koef. terdepan)</text></g>
+        <g transform="translate(464,10)"><rect width="215" height="190" rx="12" fill="#fff" stroke="#d9e0ee"/><path d="M20 150H200M30 20V160" stroke="#56627a" stroke-width="1.5"/><path d="M34 146Q150 140 196 26" stroke="#7a3cff" stroke-width="3" fill="none"/><text x="108" y="178" text-anchor="middle" font-weight="700">m &gt; n → ±∞</text><text x="96" y="60" font-size="12" text-anchor="middle">naik terus</text></g>
+      </g>
+    </svg>
+    <p class="cap">$m$ = pangkat tertinggi pembilang, $n$ = pangkat tertinggi penyebut, $a$ dan $b$ koefisien suku pangkat tertingginya.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card"><b>Pecahan polinomial</b><span class="f">$\displaystyle\lim_{x\to\infty}\frac{ax^m+\cdots}{bx^n+\cdots}=\begin{cases}0 & m<n\\[2pt] \dfrac ab & m=n\\[2pt] \pm\infty & m>n\end{cases}$</span>Alasannya: bagi semua suku dengan $x^n$ (pangkat tertinggi penyebut), dan $\dfrac{k}{x^p}\to0$.</div>
+    <div class="card"><b>Selisih dua akar (∞ − ∞)</b><span class="f">$\displaystyle\lim_{x\to\infty}\left(\sqrt{ax^2+bx+c}-\sqrt{px^2+qx+r}\right)$</span><span class="f">$a=p\ \Rightarrow\ \dfrac{b-q}{2\sqrt a}$</span>$a&gt;p\Rightarrow+\infty$ &nbsp;·&nbsp; $a&lt;p\Rightarrow-\infty$</div>
+    <div class="card"><b>Akar dikurangi bentuk linear</b>Ubah dulu bentuk linear jadi akar: <span class="f">$\sqrt a\,x+d=\sqrt{\left(\sqrt a\,x+d\right)^2}=\sqrt{ax^2+2\sqrt a\,d\,x+d^2}$</span>lalu pakai rumus selisih akar.</div>
+    <div class="card"><b>Kenapa rumusnya begitu? (rasionalisasi)</b>Kali sekawan: <span class="f">$\dfrac{(b-q)x+(c-r)}{\sqrt{ax^2+\cdots}+\sqrt{ax^2+\cdots}}$</span>Bagi dengan $x$: atas → $b-q$, bawah → $\sqrt a+\sqrt a=2\sqrt a$.</div>
+  </div>
+
+  <div class="trap"><strong>Jebakan yang sering keluar</strong>
+    <ul>
+      <li>Yang dibandingkan pangkat <b>tertinggi</b>, bukan suku pertama yang tertulis. $\dfrac{5+3x^2}{1-x^2}$ → $\dfrac{3}{-1}=-3$.</li>
+      <li>Pangkat di dalam akar dibagi dua: $\sqrt{9x^4+x}$ berperilaku seperti $3x^2$.</li>
+      <li>Rumus $\dfrac{b-q}{2\sqrt a}$ hanya berlaku jika koefisien $x^2$ <b>sama</b>. Kalau beda, jawabannya $\pm\infty$.</li>
+      <li>Untuk $\sqrt{ax^2+bx}-\left(\sqrt a\,x+d\right)$, jangan lupa suku $2\sqrt a\,d$ saat mengkuadratkan.</li>
+    </ul>
+  </div>
+
+  <details><summary><span>Contoh 1: $\displaystyle\lim_{x\to\infty}\frac{4x^3-2x+1}{2x^3+5x^2}$</span></summary><div><ol class="steps"><li>Pangkat tertinggi sama ($m=n=3$)</li><li>Limit = perbandingan koefisien terdepan: $\dfrac42=2$</li></ol><div class="final">Jawaban: <b>2</b></div></div></details>
+  <details><summary><span>Contoh 2 (rasionalisasi lengkap): $\displaystyle\lim_{x\to\infty}\left(\sqrt{4x^2+3x-1}-\sqrt{4x^2-5x+2}\right)$</span></summary><div><ol class="steps"><li>Kali sekawan: $\dfrac{(4x^2+3x-1)-(4x^2-5x+2)}{\sqrt{4x^2+3x-1}+\sqrt{4x^2-5x+2}}$</li><li>Pembilang: $8x-3$</li><li>Bagi atas-bawah dengan $x$: $\dfrac{8-\frac3x}{\sqrt{4+\frac3x-\frac1{x^2}}+\sqrt{4-\frac5x+\frac2{x^2}}}\to\dfrac{8}{2+2}$</li><li>Hasil $=2$, sama dengan rumus cepat $\dfrac{3-(-5)}{2\sqrt4}=\dfrac84=2$</li></ol><div class="final">Jawaban: <b>2</b></div></div></details>
+  <details><summary><span>Contoh 3: $\displaystyle\lim_{x\to\infty}\left(\sqrt{9x^2+12x-5}-3x+2\right)$</span></summary><div><ol class="steps"><li>Tulis $-3x+2=-(3x-2)$ dan ubah jadi akar: $(3x-2)^2=9x^2-12x+4$</li><li>Bentuknya jadi $\sqrt{9x^2+12x-5}-\sqrt{9x^2-12x+4}$</li><li>Koefisien $x^2$ sama: $\dfrac{12-(-12)}{2\sqrt9}=\dfrac{24}{6}=4$</li></ol><div class="final">Jawaban: <b>4</b></div></div></details>
+<div class="qc" data-b="lim3"></div><div class="endbar"><button class="donebtn" data-b="lim3">Tandai bab ini selesai</button><button class="nextbtn" data-to="lim4">Lanjut: Kontinuitas →</button></div></section>
+
+<!-- ===================== BAB 4 ===================== -->
+<section id="lim4" class="wrap panel">
+  <span class="tag" style="background:#0b7a4f">Bab 4 · Indikator 10, 11, 18</span>
+  <h2>Keberadaan limit, kontinuitas, dan mencari parameter</h2>
+  <p class="lead">Limit di $x=c$ <b>ada</b> kalau limit kiri sama dengan limit kanan. Fungsi <b>kontinu</b> kalau grafiknya bisa digambar tanpa mengangkat pensil. Dua ide ini dipakai juga untuk mencari huruf yang belum diketahui.</p>
+<div class="lab" style="--c:light-dark(#0b7a4f,#5fd394)">
+  <h3>Lab: sambungkan dua potongan grafik</h3>
+  <div class="labgrid">
+    <div class="viz"><svg id="v4" viewBox="0 0 360 240" aria-label="Grafik fungsi potongan"></svg><p class="hint">Titik penuh = nilai $f(2)$. Titik kosong = ujung yang tidak termasuk.</p></div>
+    <div class="ctl">
+      <p class="mini">$f(x)=\begin{cases}x^2+p, & x&lt;2\\ mx+1, & x\ge2\end{cases}$</p>
+      <label>p <span id="o_p4"></span></label><input type="range" id="p4" min="-7" max="4" value="-2">
+      <label>m <span id="o_m4"></span></label><input type="range" id="m4" min="-2" max="3" value="2">
+      <div class="seg" style="margin-top:12px"><button id="fix4" type="button">Cari p agar kontinu</button></div>
+    </div>
+  </div>
+  <div class="out" id="out4"></div>
+  <div class="sub" id="sub4"></div>
+</div>
+<div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=fungsi+kontinu+dan+diskontinu+grafik" target="_blank" rel="noopener">fungsi kontinu vs diskontinu</a><a href="https://www.google.com/search?tbm=isch&amp;q=limit+kiri+limit+kanan+fungsi+sepotong+sepotong" target="_blank" rel="noopener">limit kiri dan kanan fungsi potongan</a></div></div>
+<h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
+
+  <div class="fig2 wide">
+    <svg viewBox="0 0 690 210" aria-label="Tiga keadaan grafik di x sama dengan c">
+      <g font-size="13.5" fill="#0e1a2b">
+        <g transform="translate(10,10)"><rect width="215" height="190" rx="12" fill="#fff" stroke="#d9e0ee"/><path d="M20 150H200M30 20V160" stroke="#56627a" stroke-width="1.5"/><path d="M34 130Q90 40 120 80T200 50" stroke="#0b7a4f" stroke-width="3" fill="none"/><circle cx="120" cy="80" r="5.5" fill="#0b7a4f"/><path d="M120 85V150" stroke="#56627a" stroke-dasharray="4 4"/><text x="120" y="166" text-anchor="middle" font-size="12">c</text><text x="108" y="184" text-anchor="middle" font-weight="700" fill="#0b7a4f">kontinu</text></g>
+        <g transform="translate(237,10)"><rect width="215" height="190" rx="12" fill="#fff" stroke="#d9e0ee"/><path d="M20 150H200M30 20V160" stroke="#56627a" stroke-width="1.5"/><path d="M34 120L114 70" stroke="#c42b37" stroke-width="3"/><circle cx="120" cy="66" r="5.5" fill="#fff" stroke="#c42b37" stroke-width="2.5"/><path d="M120 110L200 60" stroke="#c42b37" stroke-width="3"/><circle cx="120" cy="110" r="5.5" fill="#c42b37"/><path d="M120 115V150" stroke="#56627a" stroke-dasharray="4 4"/><text x="120" y="166" text-anchor="middle" font-size="12">c</text><text x="108" y="184" text-anchor="middle" font-weight="700" fill="#c42b37">loncat: limit tidak ada</text></g>
+        <g transform="translate(464,10)"><rect width="215" height="190" rx="12" fill="#fff" stroke="#d9e0ee"/><path d="M20 150H200M30 20V160" stroke="#56627a" stroke-width="1.5"/><path d="M34 130L200 50" stroke="#b45309" stroke-width="3"/><circle cx="120" cy="88.6" r="5.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="120" cy="40" r="5.5" fill="#b45309"/><path d="M120 95V150" stroke="#56627a" stroke-dasharray="4 4"/><text x="120" y="166" text-anchor="middle" font-size="12">c</text><text x="108" y="184" text-anchor="middle" font-weight="700" fill="#b45309">limit ada, tapi ≠ f(c)</text></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="cards">
+    <div class="card"><b>Limit kiri dan kanan</b><span class="f">$\displaystyle\lim_{x\to c^-}f(x)$ &nbsp;dan&nbsp; $\displaystyle\lim_{x\to c^+}f(x)$</span>Limit di $c$ <b>ada</b> $\iff$ keduanya ada dan <mark>sama</mark>. Pada fungsi potongan: kiri pakai rumus untuk $x&lt;c$, kanan pakai rumus untuk $x&gt;c$.</div>
+    <div class="card"><b>Syarat kontinu di x = c</b><ol style="margin:4px 0 0;padding-left:20px"><li>$f(c)$ terdefinisi</li><li>$\lim\limits_{x\to c}f(x)$ ada (kiri = kanan)</li><li>$\lim\limits_{x\to c}f(x)=f(c)$</li></ol>Satu syarat gagal → <b>diskontinu</b> di $c$.</div>
+    <div class="card"><b>Parameter di fungsi potongan</b>Agar limit ada / kontinu: samakan nilai kedua potongan di titik sambung. <span class="f">rumus kiri$(c)$ = rumus kanan$(c)$</span>Dua parameter → butuh dua syarat (misalnya kontinu di dua titik).</div>
+    <div class="card"><b>Parameter di bentuk 0/0</b>Jika $\displaystyle\lim_{x\to a}\frac{P(x)}{x-a}=L$ (berhingga), maka:<span class="f">(1) $P(a)=0$ &nbsp;&nbsp;(2) $P'(a)=L$</span>Syarat (1): penyebut menuju 0, jadi pembilang juga <b>harus</b> menuju 0. Syarat (2) dari L'Hôpital atau pemfaktoran.</div>
+  </div>
+
+  <div class="trap"><strong>Jebakan yang sering keluar</strong>
+    <ul>
+      <li>Limit ada <b>tidak</b> menjamin kontinu. Cek juga apakah $f(c)$ sama dengan limitnya (lihat gambar kanan).</li>
+      <li>Perhatikan tanda $&lt;$, $\le$, $&gt;$, $\ge$ untuk menentukan rumus mana yang dipakai menghitung $f(c)$.</li>
+      <li>Kalau penyebut $x^2-9$ (bukan $x-3$), syarat kedua jadi $\dfrac{P'(3)}{2\cdot3}=L$, karena turunan penyebutnya $2x$.</li>
+      <li>Soal limit dengan nilai tertentu tapi bentuk akar: syarat pertama tetap "pembilang = 0 saat $x=a$".</li>
+    </ul>
+  </div>
+
+  <details><summary><span>Contoh 1: $f(x)=\begin{cases}x+3, & x&lt;1\\ x^2+k, & x\ge1\end{cases}$ kontinu di $x=1$. Nilai $k$?</span></summary><div><ol class="steps"><li>Limit kiri: $1+3=4$</li><li>Limit kanan $=f(1)$: $1^2+k=1+k$</li><li>Kontinu → $4=1+k$ → $k=3$</li></ol><div class="final">Jawaban: <b>k = 3</b></div></div></details>
+  <details><summary><span>Contoh 2: $\displaystyle\lim_{x\to1}\frac{x^2+ax+b}{x-1}=4$. Nilai $a$ dan $b$?</span></summary><div><ol class="steps"><li>Penyebut → 0, jadi pembilang harus 0 di $x=1$: $1+a+b=0$</li><li>L'Hôpital: $\dfrac{2x+a}{1}$ di $x=1$ → $2+a=4$ → $a=2$</li><li>$b=-1-a=-3$</li><li>Cek: $\dfrac{x^2+2x-3}{x-1}=\dfrac{(x-1)(x+3)}{x-1}=x+3\to4$ ✓</li></ol><div class="final">Jawaban: <b>a = 2, b = −3</b></div></div></details>
+  <details><summary><span>Contoh 3: $\displaystyle\lim_{x\to3}\frac{x^2+px+q}{x^2-9}=\frac56$. Nilai $p$ dan $q$?</span></summary><div><ol class="steps"><li>Syarat 1: $9+3p+q=0$</li><li>Syarat 2 (L'Hôpital): $\dfrac{2(3)+p}{2(3)}=\dfrac56$ → $6+p=5$ → $p=-1$</li><li>$q=-9-3p=-9+3=-6$</li><li>Cek: $\dfrac{(x-3)(x+2)}{(x-3)(x+3)}=\dfrac{x+2}{x+3}\to\dfrac56$ ✓</li></ol><div class="final">Jawaban: <b>p = −1, q = −6</b></div></div></details>
+  <details><summary><span>Contoh 4 (akar): $\displaystyle\lim_{x\to0}\frac{\sqrt{ax+b}-2}{x}=1$. Nilai $a+b$?</span></summary><div><ol class="steps"><li>Syarat 1: $\sqrt{b}-2=0$ → $b=4$</li><li>Syarat 2: turunan $\sqrt{ax+4}$ di $x=0$ adalah $\dfrac{a}{2\sqrt4}=\dfrac a4$</li><li>$\dfrac a4=1$ → $a=4$, jadi $a+b=8$</li></ol><div class="final">Jawaban: <b>8</b></div></div></details>
+<div class="qc" data-b="lim4"></div><div class="endbar"><button class="donebtn" data-b="lim4">Tandai bab ini selesai</button><button class="nextbtn" data-to="tur1">Lanjut: Turunan dasar →</button></div></section>
+
+<!-- ===================== BAB 5 ===================== -->
+<section id="tur1" class="wrap panel">
+  <span class="tag" style="background:#b45309">Bab 5 · Indikator 6, 7</span>
+  <h2>Turunan dasar: aturan pangkat, bentuk akar, pangkat negatif</h2>
+  <p class="lead">Turunan $f'(x)$ adalah <b>gradien garis singgung</b> grafik di titik $x$, atau laju perubahan $f$. Secara definisi ia adalah limit gradien garis potong saat jarak $h$ menuju 0.</p>
+<div class="lab" style="--c:light-dark(#b45309,#fbbf6a)">
+  <h3>Lab: garis potong berubah jadi garis singgung</h3>
+  <div class="labgrid">
+    <div class="viz"><svg id="v5" viewBox="0 0 360 240" aria-label="Garis potong dan garis singgung"></svg><p class="hint">Oranye = garis potong lewat $x$ dan $x+h$. Hijau putus-putus = garis singgung. Kecilkan $h$ dan lihat keduanya menyatu.</p></div>
+    <div class="ctl">
+      <div class="seg" data-g="m5"><button class="on" data-v="a">x² − 2x</button><button data-v="b">½x³ − 2x</button><button data-v="c">2√x</button></div>
+      <label>Titik x <span id="o_x5"></span></label><input type="range" id="x5" min="0" max="12" value="6">
+      <label>Jarak h <span id="o_h5"></span></label><input type="range" id="h5" min="0" max="5" value="0">
+    </div>
+  </div>
+  <div class="out" id="out5"></div>
+  <div class="sub" id="sub5"></div>
+</div>
+<div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=secant+line+to+tangent+line+derivative" target="_blank" rel="noopener">garis potong menjadi garis singgung</a><a href="https://www.google.com/search?tbm=isch&amp;q=tabel+rumus+turunan+fungsi+aljabar" target="_blank" rel="noopener">tabel rumus turunan</a></div></div>
+<h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
+
+  <div class="cards">
+    <div class="card"><b>Definisi turunan</b><span class="f">$f'(x)=\displaystyle\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$</span>Notasi lain: $y'$, $\dfrac{dy}{dx}$, $\dfrac{d}{dx}f(x)$.</div>
+    <div class="card"><b>Aturan dasar</b><span class="f">$(c)'=0$<span class="gap"></span>$(ax)'=a$</span><span class="f">$\left(ax^n\right)'=a\,n\,x^{n-1}$</span><span class="f">$(u\pm v)'=u'\pm v'$</span>"Pangkat turun jadi pengali, pangkat dikurangi satu."</div>
+    <div class="card"><b>Akar dan pangkat negatif</b>Ubah dulu ke bentuk pangkat:<span class="f">$\sqrt[n]{x^m}=x^{\frac mn}$<span class="gap"></span>$\dfrac{1}{x^n}=x^{-n}$</span>Turunkan, lalu kembalikan ke bentuk akar/pecahan.</div>
+    <div class="card"><b>Nilai turunan di titik</b>Untuk $f'(a)$: <mark>turunkan dulu</mark>, baru substitusi $x=a$.<span class="f">$f(x)=x^3\Rightarrow f'(x)=3x^2\Rightarrow f'(2)=12$</span>Jangan substitusi duluan: $f(2)=8$ lalu $(8)'=0$ itu salah.</div>
+  </div>
+
+  <div class="fig2">
+    <table class="tbl">
+      <thead><tr><th>Bentuk soal</th><th>Ubah ke pangkat</th><th>Turunan</th><th>Bentuk akhir</th></tr></thead>
+      <tbody>
+        <tr><td>$\sqrt x$</td><td>$x^{\frac12}$</td><td>$\tfrac12x^{-\frac12}$</td><td>$\dfrac{1}{2\sqrt x}$</td></tr>
+        <tr><td>$\sqrt{x^3}$</td><td>$x^{\frac32}$</td><td>$\tfrac32x^{\frac12}$</td><td>$\tfrac32\sqrt x$</td></tr>
+        <tr><td>$\sqrt[3]{x^2}$</td><td>$x^{\frac23}$</td><td>$\tfrac23x^{-\frac13}$</td><td>$\dfrac{2}{3\sqrt[3]{x}}$</td></tr>
+        <tr><td>$\dfrac1x$</td><td>$x^{-1}$</td><td>$-x^{-2}$</td><td>$-\dfrac{1}{x^2}$</td></tr>
+        <tr><td>$\dfrac{4}{x^3}$</td><td>$4x^{-3}$</td><td>$-12x^{-4}$</td><td>$-\dfrac{12}{x^4}$</td></tr>
+        <tr><td>$\dfrac{1}{\sqrt x}$</td><td>$x^{-\frac12}$</td><td>$-\tfrac12x^{-\frac32}$</td><td>$-\dfrac{1}{2x\sqrt x}$</td></tr>
+        <tr><td>$x\sqrt x$</td><td>$x^{\frac32}$</td><td>$\tfrac32x^{\frac12}$</td><td>$\tfrac32\sqrt x$</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="trap"><strong>Jebakan yang sering keluar</strong>
+    <ul>
+      <li>Pangkat negatif dikurangi 1 makin negatif: $x^{-2}\to-2x^{-3}$, <b>bukan</b> $-2x^{-1}$.</li>
+      <li>$\dfrac{1}{2x^2}$ itu $\tfrac12x^{-2}$, bukan $(2x)^{-2}$. Angka di depan tidak ikut dipangkatkan.</li>
+      <li>Pecahan seperti $\dfrac{2x^2-3x}{\sqrt x}$ dibagi suku per suku dulu: $2x^{\frac32}-3x^{\frac12}$. Tidak perlu aturan bagi.</li>
+      <li>Hasil pecahan pangkat: $\tfrac32-1=\tfrac12$ dan $-\tfrac12-1=-\tfrac32$.</li>
+    </ul>
+  </div>
+
+  <details><summary><span>Contoh 1: $f(x)=4x^3-5x^2+2x-7$. Nilai $f'(2)$?</span></summary><div><ol class="steps"><li>$f'(x)=12x^2-10x+2$</li><li>$f'(2)=12(4)-10(2)+2=48-20+2=30$</li></ol><div class="final">Jawaban: <b>30</b></div></div></details>
+  <details><summary><span>Contoh 2: $f(x)=6\sqrt x-\dfrac{4}{x^2}$. Nilai $f'(4)$?</span></summary><div><ol class="steps"><li>Bentuk pangkat: $f(x)=6x^{\frac12}-4x^{-2}$</li><li>$f'(x)=3x^{-\frac12}+8x^{-3}=\dfrac{3}{\sqrt x}+\dfrac{8}{x^3}$</li><li>$f'(4)=\dfrac32+\dfrac{8}{64}=\dfrac32+\dfrac18=\dfrac{13}{8}$</li></ol><div class="final">Jawaban: <b>$\tfrac{13}{8}$</b></div></div></details>
+  <details><summary><span>Contoh 3: $f(x)=\dfrac{2x^2-3x}{\sqrt x}$. Nilai $f'(4)$?</span></summary><div><ol class="steps"><li>Bagi suku per suku: $f(x)=2x^{\frac32}-3x^{\frac12}$</li><li>$f'(x)=3x^{\frac12}-\tfrac32x^{-\frac12}=3\sqrt x-\dfrac{3}{2\sqrt x}$</li><li>$f'(4)=3(2)-\dfrac{3}{4}=\dfrac{21}{4}$</li></ol><div class="final">Jawaban: <b>$\tfrac{21}{4}$</b></div></div></details>
+  <details><summary><span>Contoh 4 (definisi): turunan $f(x)=x^2+3x$ dengan limit</span></summary><div><ol class="steps"><li>$f(x+h)=x^2+2xh+h^2+3x+3h$</li><li>$f(x+h)-f(x)=2xh+h^2+3h=h(2x+h+3)$</li><li>$\dfrac{h(2x+h+3)}{h}=2x+h+3\to2x+3$ saat $h\to0$</li></ol><div class="final">Jawaban: <b>$f'(x)=2x+3$</b></div></div></details>
+<div class="qc" data-b="tur1"></div><div class="endbar"><button class="donebtn" data-b="tur1">Tandai bab ini selesai</button><button class="nextbtn" data-to="tur2">Lanjut: Kali, bagi, rantai →</button></div></section>
+
+<!-- ===================== BAB 6 ===================== -->
+<section id="tur2" class="wrap panel">
+  <span class="tag" style="background:#0e7490">Bab 6 · Indikator 5, 12, 14, 15</span>
+  <h2>Aturan perkalian, pembagian, dan rantai</h2>
+  <p class="lead">Untuk fungsi yang tersusun dari dua bagian, turunannya <b>bukan</b> sekadar turunan masing-masing dikali atau dibagi. Ada tiga aturan, dan semuanya memakai $u$ dan $v$.</p>
+<div class="lab" style="--c:light-dark(#0e7490,#67d4e8)">
+  <h3>Lab: kalkulator aturan turunan</h3>
+  <div class="labgrid">
+    <div class="viz"><svg id="v6" viewBox="0 0 360 240" aria-label="Grafik f dan f aksen"></svg><p class="hint">Biru = $f(x)$, merah = $f'(x)$. Saat merah di atas sumbu, biru sedang naik.</p></div>
+    <div class="ctl">
+      <div class="seg" data-g="m6"><button class="on" data-v="kali">Kali</button><button data-v="bagi">Bagi</button><button data-v="rantai">Rantai</button></div>
+      <p class="mini" id="f6">…</p>
+      <label id="l6a">a <span id="o_a6"></span></label><input type="range" id="a6" min="-3" max="3" value="2">
+      <label id="l6b">b <span id="o_b6"></span></label><input type="range" id="b6" min="-4" max="4" value="1">
+      <label id="l6c">c <span id="o_c6"></span></label><input type="range" id="c6" min="-3" max="3" value="1">
+      <label>Hitung di x = <span id="o_x6"></span></label><input type="range" id="x6" min="-2" max="3" value="1">
+    </div>
+  </div>
+  <div class="out" id="out6"></div>
+  <div class="sub" id="sub6"></div>
+</div>
+<div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=aturan+rantai+turunan+chain+rule+diagram" target="_blank" rel="noopener">diagram aturan rantai</a><a href="https://www.google.com/search?tbm=isch&amp;q=turunan+perkalian+dan+pembagian+fungsi+rumus" target="_blank" rel="noopener">rumus turunan kali &amp; bagi</a></div></div>
+<h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
+
+  <div class="cards">
+    <div class="card"><b>Aturan perkalian</b><span class="f">$y=u\cdot v\ \Rightarrow\ y'=u'v+uv'$</span>"Turunan depan × belakang + depan × turunan belakang". Dipakai untuk polinomial × polinomial (indikator 5) dan polinomial × akar (indikator 12).</div>
+    <div class="card"><b>Aturan pembagian</b><span class="f">$y=\dfrac uv\ \Rightarrow\ y'=\dfrac{u'v-uv'}{v^2}$</span>Urutan pembilang <b>tidak boleh dibalik</b>: $u'v$ dulu, baru dikurangi $uv'$.<span class="f">Cepat: $\left(\dfrac{ax+b}{cx+d}\right)'=\dfrac{ad-bc}{(cx+d)^2}$</span></div>
+    <div class="card"><b>Aturan rantai</b><span class="f">$y=\left[g(x)\right]^n\ \Rightarrow\ y'=n\left[g(x)\right]^{n-1}\cdot g'(x)$</span><span class="f">$\left(f\circ g\right)'(x)=f'\!\left(g(x)\right)\cdot g'(x)$</span>Turunkan bagian luar, biarkan isinya, lalu kalikan turunan bagian dalam.</div>
+    <div class="card"><b>Akar dari fungsi</b><span class="f">$\left(\sqrt{g(x)}\right)'=\dfrac{g'(x)}{2\sqrt{g(x)}}$</span><span class="f">$\left(\dfrac{1}{g(x)}\right)'=-\dfrac{g'(x)}{\left[g(x)\right]^2}$</span>Keduanya hasil aturan rantai dengan pangkat $\tfrac12$ dan $-1$.</div>
+  </div>
+
+  <div class="fig2 wide">
+    <svg viewBox="0 0 690 210" aria-label="Diagram aturan rantai seperti bawang">
+      <g font-size="14" fill="#0e1a2b">
+        <ellipse cx="160" cy="105" rx="140" ry="88" fill="#e0f4f8" stroke="#0e7490" stroke-width="2.5"/>
+        <ellipse cx="190" cy="105" rx="78" ry="48" fill="#fff" stroke="#c42b37" stroke-width="2.5"/>
+        <text x="190" y="100" text-anchor="middle" font-weight="700" fill="#c42b37">dalam</text><text x="190" y="120" text-anchor="middle" font-size="15">x² − 3x + 1</text>
+        <text x="62" y="96" text-anchor="middle" font-weight="700" fill="#0e7490">luar</text><text x="62" y="116" text-anchor="middle" font-size="15">( · )⁵</text>
+        <text x="330" y="70" font-weight="700">y = (x² − 3x + 1)⁵</text>
+        <text x="330" y="102">① turunkan luar, isi tetap:</text><text x="350" y="124" font-weight="700" fill="#0e7490">5(x² − 3x + 1)⁴</text>
+        <text x="330" y="152">② kalikan turunan dalam:</text><text x="350" y="174" font-weight="700" fill="#c42b37">× (2x − 3)</text>
+        <text x="560" y="174" font-size="12.5" fill="#56627a">y′ = 5(x² − 3x + 1)⁴(2x − 3)</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="trap"><strong>Jebakan yang sering keluar</strong>
+    <ul>
+      <li>$(uv)'\neq u'v'$ dan $\left(\dfrac uv\right)'\neq\dfrac{u'}{v'}$. Ini kesalahan paling sering.</li>
+      <li>Aturan rantai: jangan lupa <b>× turunan dalam</b>. $\left[(2x+1)^3\right]'=3(2x+1)^2\cdot2$, bukan hanya $3(2x+1)^2$.</li>
+      <li>Pembagian: penyebutnya <b>dikuadratkan</b>, bukan diturunkan.</li>
+      <li>Kalau diminta nilai di satu titik, substitusi setelah rumus turunan lengkap. Tidak perlu menyederhanakan dulu, langsung masukkan angka ke $u, u', v, v'$.</li>
+    </ul>
+  </div>
+
+  <details><summary><span>Contoh 1 (kali): $f(x)=(3x-2)(x^2+4)$. Nilai $f'(1)$?</span></summary><div><ol class="steps"><li>$u=3x-2$, $u'=3$; $v=x^2+4$, $v'=2x$</li><li>$f'(x)=3(x^2+4)+(3x-2)(2x)=9x^2-4x+12$</li><li>$f'(1)=9-4+12=17$</li></ol><div class="final">Jawaban: <b>17</b></div></div></details>
+  <details><summary><span>Contoh 2 (bagi): turunan $f(x)=\dfrac{2x+1}{x-3}$</span></summary><div><ol class="steps"><li>$u=2x+1$, $u'=2$; $v=x-3$, $v'=1$</li><li>$f'(x)=\dfrac{2(x-3)-(2x+1)(1)}{(x-3)^2}$</li><li>$=\dfrac{2x-6-2x-1}{(x-3)^2}=\dfrac{-7}{(x-3)^2}$ (cocok dengan cara cepat $ad-bc=2(-3)-1(1)=-7$)</li></ol><div class="final">Jawaban: <b>$f'(x)=\dfrac{-7}{(x-3)^2}$</b></div></div></details>
+  <details><summary><span>Contoh 3 (rantai): $f(x)=(x^2-3x+1)^5$. Nilai $f'(1)$?</span></summary><div><ol class="steps"><li>$f'(x)=5(x^2-3x+1)^4(2x-3)$</li><li>Di $x=1$: isi $=1-3+1=-1$, turunan dalam $=2-3=-1$</li><li>$f'(1)=5(-1)^4(-1)=-5$</li></ol><div class="final">Jawaban: <b>−5</b></div></div></details>
+  <details><summary><span>Contoh 4 (polinomial × akar): $f(x)=x\sqrt{2x+1}$. Nilai $f'(4)$?</span></summary><div><ol class="steps"><li>$u=x$, $u'=1$; $v=\sqrt{2x+1}$, $v'=\dfrac{2}{2\sqrt{2x+1}}=\dfrac{1}{\sqrt{2x+1}}$</li><li>$f'(x)=\sqrt{2x+1}+\dfrac{x}{\sqrt{2x+1}}=\dfrac{3x+1}{\sqrt{2x+1}}$</li><li>$f'(4)=\dfrac{13}{\sqrt9}=\dfrac{13}{3}$</li></ol><div class="final">Jawaban: <b>$\tfrac{13}{3}$</b></div></div></details>
+  <details><summary><span>Contoh 5 (komposisi): $f(x)=x^3$, $g(x)=2x^2+1$. Nilai $(f\circ g)'(1)$?</span></summary><div><ol class="steps"><li>$(f\circ g)'(x)=f'\!\left(g(x)\right)\cdot g'(x)=3\left(2x^2+1\right)^2\cdot4x$</li><li>Di $x=1$: $g(1)=3$, $g'(1)=4$</li><li>$3(3)^2\times4=108$</li></ol><div class="final">Jawaban: <b>108</b></div></div></details>
+<div class="qc" data-b="tur2"></div><div class="endbar"><button class="donebtn" data-b="tur2">Tandai bab ini selesai</button><button class="nextbtn" data-to="tur3">Lanjut: Garis singgung →</button></div></section>
+
+<!-- ===================== BAB 7 ===================== -->
+<section id="tur3" class="wrap panel">
+  <span class="tag" style="background:#1f2a44">Bab 7 · Indikator 16, 17, 20</span>
+  <h2>Garis singgung, hubungan f′ dan f″</h2>
+  <p class="lead">Gradien garis singgung di $x=a$ sama dengan $f'(a)$. Turunan kedua $f''$ memberi tahu <b>arah lengkung</b> grafik: cekung ke atas atau ke bawah.</p>
+<div class="lab" style="--c:light-dark(#1f2a44,#9fb4e6)">
+  <h3>Lab: geser titik singgung</h3>
+  <div class="labgrid">
+    <div class="viz"><svg id="v7" viewBox="0 0 360 240" aria-label="Garis singgung kurva kubik"></svg><p class="hint">Kurva $f(x)=x^3-3x^2+2$. Hijau = garis singgung, abu putus-putus = garis normal.</p></div>
+    <div class="ctl">
+      <div class="seg" data-g="m7"><button class="on" data-v="titik">Diketahui titik</button><button data-v="grad">Diketahui gradien</button></div>
+      <div id="c7a"><label>Absis titik singgung x₁ <span id="o_x7"></span></label><input type="range" id="x7" min="-10" max="30" value="25"></div>
+      <div id="c7b" hidden><label>Gradien garis m (sejajar y = mx) <span id="o_g7"></span></label><input type="range" id="g7" min="-3" max="9" value="9"></div>
+    </div>
+  </div>
+  <div class="out" id="out7"></div>
+  <div class="sub" id="sub7"></div>
+</div>
+<div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=persamaan+garis+singgung+kurva+turunan" target="_blank" rel="noopener">garis singgung kurva</a><a href="https://www.google.com/search?tbm=isch&amp;q=concave+up+concave+down+second+derivative" target="_blank" rel="noopener">cekung atas &amp; bawah (f″)</a><a href="https://www.google.com/search?tbm=isch&amp;q=garis+singgung+dan+garis+normal" target="_blank" rel="noopener">garis singgung &amp; normal</a></div></div>
+<h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
+
+  <div class="cards">
+    <div class="card"><b>Persamaan garis singgung</b>Di titik $(x_1,\,y_1)$ pada kurva:<span class="f">$m=f'(x_1)$</span><span class="f">$y-y_1=m\,(x-x_1)$</span>Kalau hanya diketahui $x_1$, cari dulu $y_1=f(x_1)$.</div>
+    <div class="card"><b>Sejajar dan tegak lurus</b><span class="f">Sejajar: $m_1=m_2$</span><span class="f">Tegak lurus: $m_1\cdot m_2=-1$</span>Gradien garis $ax+by+c=0$ adalah <span class="f">$m=-\dfrac ab$</span></div>
+    <div class="card"><b>Jika gradien yang diketahui</b><ol style="margin:4px 0 0;padding-left:20px"><li>Tentukan $m$ (dari garis yang sejajar/tegak lurus).</li><li>Selesaikan $f'(x)=m$ → dapat $x_1$ (bisa lebih dari satu).</li><li>$y_1=f(x_1)$, lalu $y-y_1=m(x-x_1)$.</li></ol></div>
+    <div class="card"><b>Turunan kedua</b><span class="f">$f''(x)=\dfrac{d}{dx}\left(f'(x)\right)$</span>$f''&gt;0$: cekung ke atas (∪) &nbsp;·&nbsp; $f''&lt;0$: cekung ke bawah (∩) &nbsp;·&nbsp; $f''=0$ dan berganti tanda: <b>titik belok</b>.</div>
+  </div>
+
+  <div class="fig2">
+    <table class="tbl">
+      <thead><tr><th>Yang diketahui</th><th>Artinya untuk grafik</th></tr></thead>
+      <tbody>
+        <tr><td>$f'(a)$</td><td>gradien garis singgung di $x=a$</td></tr>
+        <tr><td>$f'(a)&gt;0$ / $f'(a)&lt;0$</td><td>grafik sedang naik / turun di $x=a$</td></tr>
+        <tr><td>$f'(a)=0$</td><td>garis singgung mendatar (titik stasioner)</td></tr>
+        <tr><td>$f'(a)=0$ dan $f''(a)&lt;0$</td><td>maksimum lokal (puncak ∩)</td></tr>
+        <tr><td>$f'(a)=0$ dan $f''(a)&gt;0$</td><td>minimum lokal (lembah ∪)</td></tr>
+        <tr><td>$f''(a)=0$, tanda $f''$ berganti</td><td>titik belok (lengkung berubah arah)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="trap"><strong>Jebakan yang sering keluar</strong>
+    <ul>
+      <li>Gradien normal adalah $-\dfrac1m$, bukan $-m$.</li>
+      <li>Garis $2x-y+5=0$ punya gradien $-\dfrac{2}{-1}=2$. Hati-hati tanda $b$.</li>
+      <li>"Sejajar sumbu $x$" artinya $m=0$, sehingga $f'(x)=0$.</li>
+      <li>Persamaan $f'(x)=m$ sering punya <b>dua</b> akar, jadi bisa ada dua garis singgung. Baca apakah soal meminta salah satu atau titik tertentu.</li>
+    </ul>
+  </div>
+
+  <details><summary><span>Contoh 1: garis singgung $y=x^2-3x+4$ di $x=2$</span></summary><div><ol class="steps"><li>$y_1=4-6+4=2$, titik $(2,\,2)$</li><li>$y'=2x-3$ → $m=2(2)-3=1$</li><li>$y-2=1(x-2)$ → $y=x$</li></ol><div class="final">Jawaban: <b>$y=x$</b></div></div></details>
+  <details><summary><span>Contoh 2 (sejajar): garis singgung $y=x^3-2x$ yang sejajar $y=x+5$</span></summary><div><ol class="steps"><li>Sejajar → $m=1$</li><li>$3x^2-2=1$ → $x^2=1$ → $x=1$ atau $x=-1$</li><li>$x=1$: $y=-1$ → $y+1=x-1$ → $y=x-2$</li><li>$x=-1$: $y=1$ → $y-1=x+1$ → $y=x+2$</li></ol><div class="final">Jawaban: <b>$y=x-2$ dan $y=x+2$</b></div></div></details>
+  <details><summary><span>Contoh 3 (tegak lurus): garis singgung $y=x^2-4x+1$ yang tegak lurus $x+2y-5=0$</span></summary><div><ol class="steps"><li>Gradien garis: $m=-\dfrac12$ → gradien singgung $m=2$</li><li>$2x-4=2$ → $x=3$, $y=9-12+1=-2$</li><li>$y+2=2(x-3)$ → $y=2x-8$</li></ol><div class="final">Jawaban: <b>$y=2x-8$</b></div></div></details>
+  <details><summary><span>Contoh 4 (f′ dan f″): $f(x)=x^3-6x^2+9x+1$ di $x=1$</span></summary><div><ol class="steps"><li>$f'(x)=3x^2-12x+9$ → $f'(1)=3-12+9=0$ (garis singgung mendatar)</li><li>$f''(x)=6x-12$ → $f''(1)=-6&lt;0$ (cekung ke bawah)</li><li>Jadi $x=1$ adalah maksimum lokal, nilainya $f(1)=1-6+9+1=5$</li></ol><div class="final">Jawaban: <b>maksimum lokal di (1, 5)</b></div></div></details>
+<div class="qc" data-b="tur3"></div><div class="endbar"><button class="donebtn" data-b="tur3">Tandai bab ini selesai</button><button class="nextbtn" data-to="tur4">Lanjut: Stasioner &amp; ekstrem →</button></div></section>
+
+<!-- ===================== BAB 8 ===================== -->
+<section id="tur4" class="wrap panel">
+  <span class="tag" style="background:#9d174d">Bab 8 · Indikator 13, 19</span>
+  <h2>Titik stasioner, interval monoton, nilai ekstrem, dan keuntungan</h2>
+  <p class="lead">Di puncak dan lembah grafik, garis singgungnya mendatar: $f'(x)=0$. Tanda $f'$ di sekitar titik itu memberi tahu grafik <b>naik</b> atau <b>turun</b>. Ide yang sama dipakai untuk mencari keuntungan maksimum.</p>
+<div class="lab" style="--c:light-dark(#9d174d,#f58ab8)">
+  <h3>Lab: peta naik-turun fungsi kubik</h3>
+  <div class="labgrid">
+    <div class="viz"><svg id="v8" viewBox="0 0 360 250" aria-label="Interval naik turun dan titik ekstrem"></svg><p class="hint">Hijau = naik ($f'&gt;0$), merah = turun ($f'&lt;0$). Pita kuning = interval tertutup untuk ekstrem global.</p></div>
+    <div class="ctl">
+      <div class="seg" data-g="m8"><button class="on" data-v="pos">a &gt; 0</button><button data-v="neg">a &lt; 0</button></div>
+      <p class="mini" id="f8">…</p>
+      <label>Stasioner pertama s₁ <span id="o_s1"></span></label><input type="range" id="s18" min="-3" max="3" value="1">
+      <label>Stasioner kedua s₂ <span id="o_s2"></span></label><input type="range" id="s28" min="-3" max="4" value="3">
+      <label>Interval kiri p <span id="o_ip"></span></label><input type="range" id="ip8" min="-3" max="2" value="0">
+      <label>Interval kanan q <span id="o_iq"></span></label><input type="range" id="iq8" min="0" max="5" value="4">
+    </div>
+  </div>
+  <div class="out" id="out8"></div>
+  <div class="sub" id="sub8"></div>
+</div>
+<div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=titik+stasioner+maksimum+minimum+belok+grafik" target="_blank" rel="noopener">jenis titik stasioner</a><a href="https://www.google.com/search?tbm=isch&amp;q=garis+bilangan+interval+naik+turun+turunan" target="_blank" rel="noopener">garis bilangan naik-turun</a><a href="https://www.google.com/search?tbm=isch&amp;q=marginal+profit+derivative+graph" target="_blank" rel="noopener">grafik keuntungan marginal</a></div></div>
+<h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
+
+  <div class="fig2 wide">
+    <svg viewBox="0 0 690 230" aria-label="Garis bilangan tanda f aksen dan sketsa grafik">
+      <g font-size="14" fill="#0e1a2b">
+        <text x="20" y="28" font-weight="700">f(x) = 2x³ − 9x² + 12x − 3 → f′(x) = 6(x − 1)(x − 2)</text>
+        <path d="M30 80H660" stroke="#0e1a2b" stroke-width="2"/>
+        <circle cx="260" cy="80" r="6" fill="#0e1a2b"/><circle cx="430" cy="80" r="6" fill="#0e1a2b"/>
+        <text x="260" y="106" text-anchor="middle" font-weight="700">1</text><text x="430" y="106" text-anchor="middle" font-weight="700">2</text>
+        <text x="140" y="68" text-anchor="middle" font-size="20" font-weight="800" fill="#0b7a4f">+ + +</text><text x="345" y="68" text-anchor="middle" font-size="20" font-weight="800" fill="#c42b37">− − −</text><text x="550" y="68" text-anchor="middle" font-size="20" font-weight="800" fill="#0b7a4f">+ + +</text>
+        <text x="140" y="128" text-anchor="middle" fill="#0b7a4f" font-weight="700">naik ↗</text><text x="345" y="128" text-anchor="middle" fill="#c42b37" font-weight="700">turun ↘</text><text x="550" y="128" text-anchor="middle" fill="#0b7a4f" font-weight="700">naik ↗</text>
+        <path d="M60 222C140 210 210 150 260 150S380 196 430 196S560 160 640 140" stroke="#9d174d" stroke-width="3.5" fill="none"/>
+        <circle cx="260" cy="150" r="6" fill="#9d174d"/><circle cx="430" cy="196" r="6" fill="#9d174d"/>
+        <text x="260" y="142" text-anchor="middle" font-size="13" font-weight="700">maks lokal (1, 2)</text><text x="430" y="188" text-anchor="middle" font-size="13" font-weight="700" dy="32">min lokal (2, 1)</text>
+        <text x="600" y="210" font-size="12" fill="#56627a">+ ke − = maksimum</text><text x="600" y="226" font-size="12" fill="#56627a">− ke + = minimum</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="cards">
+    <div class="card"><b>Titik stasioner</b><span class="f">$f'(x)=0$</span>Jenisnya: <b>maksimum</b> (tanda $f'$ dari + ke −), <b>minimum</b> (− ke +), <b>belok</b> (tanda tidak berubah). Nilai stasioner = $f(x)$ di titik itu.</div>
+    <div class="card"><b>Interval monoton</b><span class="f">naik: $f'(x)&gt;0$<span class="gap"></span>turun: $f'(x)&lt;0$</span>Langkah: faktorkan $f'(x)$, tandai akarnya di garis bilangan, uji satu angka di tiap daerah.</div>
+    <div class="card"><b>Uji turunan kedua</b><span class="f">$f'(c)=0,\ f''(c)&lt;0\Rightarrow$ maksimum</span><span class="f">$f'(c)=0,\ f''(c)&gt;0\Rightarrow$ minimum</span>Kalau $f''(c)=0$, pakai garis bilangan.</div>
+    <div class="card"><b>Ekstrem global di [a, b]</b>Hitung $f$ di <mark>ujung interval</mark> dan di <mark>titik stasioner yang ada di dalam interval</mark>. Yang terbesar = maksimum global, terkecil = minimum global.</div>
+    <div class="card"><b>Keuntungan dan marginal</b><span class="f">$P(x)=R(x)-C(x)$<span class="gap"></span>$R(x)=\text{harga}\times x$</span><span class="f">marginal: $P'(x)$</span>$P'(x)$ ≈ perubahan keuntungan jika produksi ditambah 1 unit. Keuntungan maksimum saat $P'(x)=0$ dan $P''(x)&lt;0$.</div>
+  </div>
+
+  <div class="trap"><strong>Jebakan yang sering keluar</strong>
+    <ul>
+      <li>Maksimum <b>lokal</b> belum tentu maksimum <b>global</b>. Pada interval tertutup, ujung interval sering memberi nilai terbesar.</li>
+      <li>Titik stasioner di luar interval tidak dihitung untuk ekstrem global.</li>
+      <li>Soal "nilai maksimum" meminta $f(x)$, sedangkan "dicapai saat" meminta $x$. Jangan tertukar.</li>
+      <li>Kalau koefisien $x^3$ negatif, urutan tanda di garis bilangan terbalik: − , + , −.</li>
+      <li>Keuntungan marginal di $x=a$ adalah $P'(a)$, bukan $P(a)$ dan bukan $P(a+1)-P(a)$ (yang itu hanya pendekatannya).</li>
+    </ul>
+  </div>
+
+  <details><summary><span>Contoh 1: interval naik/turun dan ekstrem lokal $f(x)=2x^3-9x^2+12x-3$</span></summary><div><ol class="steps"><li>$f'(x)=6x^2-18x+12=6(x-1)(x-2)$, stasioner di $x=1$ dan $x=2$</li><li>Uji tanda (lihat garis bilangan): naik untuk $x&lt;1$ atau $x&gt;2$, turun untuk $1&lt;x&lt;2$</li><li>$f(1)=2-9+12-3=2$ → maksimum lokal; $f(2)=16-36+24-3=1$ → minimum lokal</li></ol><div class="final">Jawaban: <b>maks lokal (1, 2), min lokal (2, 1)</b></div></div></details>
+  <details><summary><span>Contoh 2: nilai maksimum dan minimum global $f$ di atas pada $[0,\,3]$</span></summary><div><ol class="steps"><li>Kandidat: ujung $x=0$, $x=3$ dan stasioner $x=1$, $x=2$ (semuanya di dalam interval)</li><li>$f(0)=-3$, $f(1)=2$, $f(2)=1$, $f(3)=54-81+36-3=6$</li><li>Terbesar 6 (di $x=3$), terkecil −3 (di $x=0$)</li></ol><div class="final">Jawaban: <b>maks global 6, min global −3</b> (keduanya di ujung interval)</div></div></details>
+  <details><summary><span>Contoh 3 (keuntungan): harga jual Rp150 ribu/unit, biaya $C(x)=2x^3-30x^2+150x+100$ (ribu rupiah)</span></summary><div><ol class="steps"><li>$R(x)=150x$, jadi $P(x)=150x-(2x^3-30x^2+150x+100)=-2x^3+30x^2-100$</li><li>Marginal: $P'(x)=-6x^2+60x$. Di $x=5$: $P'(5)=-150+300=150$ ribu per unit tambahan</li><li>Maksimum: $P'(x)=-6x(x-10)=0$ → $x=10$; $P''(10)=-12(10)+60=-60&lt;0$ ✓</li><li>$P(10)=-2000+3000-100=900$ ribu rupiah</li></ol><div class="final">Jawaban: <b>untung maksimum Rp900.000 saat 10 unit</b></div></div></details>
+<div class="qc" data-b="tur4"></div><div class="endbar"><button class="donebtn" data-b="tur4">Tandai bab ini selesai</button><button class="nextbtn" data-to="rumus">Lanjut: Rangkuman rumus →</button></div></section>
+
+<!-- ===================== RUMUS ===================== -->
+<section id="rumus" class="wrap panel">
+  <span class="tag" style="background:#8a5a00">Rangkuman</span>
+  <h2>Rangkuman rumus lengkap: limit &amp; turunan</h2>
+  <p class="lead">Semua rumus dari 8 bab dalam satu halaman, urut sesuai kisi-kisi. Baca ulang sebelum mengerjakan latihan dan sebelum masuk ruang ujian.</p>
+  <div class="endbar" style="margin-top:4px"><button id="printbtn" type="button">Cetak / simpan PDF halaman rumus</button></div>
+
+  <h3 class="rh"><span style="background:#2457ff">A</span>Limit x → a (Bab 1–2)</h3>
+  <div class="rgrid">
+    <div class="rc"><b>Urutan kerja</b><ol><li>Substitusi $x=a$.</li><li>Angka biasa → selesai. $\tfrac k0$ → $\pm\infty$.</li><li>$\tfrac00$ → faktorkan / kali sekawan / Horner, lalu substitusi lagi.</li></ol></div>
+    <div class="rc"><b>Pemfaktoran</b><span class="f">$x^2-a^2=(x-a)(x+a)$</span><span class="f">$x^2+(p+q)x+pq=(x+p)(x+q)$</span><span class="f">$x^3-a^3=(x-a)(x^2+ax+a^2)$</span><span class="f">$x^3+a^3=(x+a)(x^2-ax+a^2)$</span></div>
+    <div class="rc"><b>Sifat operasi limit</b><span class="f">$\lim(f\pm g)=\lim f\pm\lim g$</span><span class="f">$\lim kf=k\lim f$<span class="gap"></span>$\lim fg=\lim f\cdot\lim g$</span><span class="f">$\lim\dfrac fg=\dfrac{\lim f}{\lim g}$<span class="gap"></span>$\lim f^n=\left(\lim f\right)^n$</span><span class="f">$\lim\sqrt[n]{f}=\sqrt[n]{\lim f}$<span class="gap"></span>$\lim c=c$</span></div>
+    <div class="rc"><b>Bentuk akar (sekawan)</b><span class="f">$(\sqrt A-\sqrt B)(\sqrt A+\sqrt B)=A-B$</span><span class="f">$\displaystyle\lim_{x\to a}\frac{x-a}{\sqrt x-\sqrt a}=2\sqrt a$</span><span class="f">$\displaystyle\lim_{x\to a}\frac{\sqrt{x+p}-\sqrt{a+p}}{x-a}=\frac{1}{2\sqrt{a+p}}$</span></div>
+    <div class="rc"><b>L'Hôpital (cek cepat 0/0)</b><span class="f">$\displaystyle\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}$</span>Pembilang dan penyebut diturunkan terpisah. Masih $\tfrac00$? Turunkan sekali lagi.</div>
+  </div>
+
+  <h3 class="rh"><span style="background:#7a3cff">B</span>Limit x → ∞ (Bab 3)</h3>
+  <div class="rgrid">
+    <div class="rc"><b>Pecahan polinomial</b><span class="f">$\displaystyle\lim_{x\to\infty}\frac{ax^m+\cdots}{bx^n+\cdots}=\begin{cases}0 & m&lt;n\\ \tfrac ab & m=n\\ \pm\infty & m&gt;n\end{cases}$</span><span class="f">$\displaystyle\lim_{x\to\infty}\frac{k}{x^p}=0\ \ (p&gt;0)$</span></div>
+    <div class="rc"><b>Selisih akar</b><span class="f">$\displaystyle\lim_{x\to\infty}\left(\sqrt{ax^2+bx+c}-\sqrt{px^2+qx+r}\right)$</span><span class="f">$a=p:\ \dfrac{b-q}{2\sqrt a}$<span class="gap"></span>$a&gt;p:\ +\infty$<span class="gap"></span>$a&lt;p:\ -\infty$</span></div>
+    <div class="rc"><b>Akar minus linear</b><span class="f">$\displaystyle\lim_{x\to\infty}\left(\sqrt{ax^2+bx+c}-\sqrt a\,x-d\right)=\frac{b-2\sqrt a\,d}{2\sqrt a}$</span>Ingat: $(\sqrt a\,x+d)^2=ax^2+2\sqrt a\,dx+d^2$</div>
+  </div>
+
+  <h3 class="rh"><span style="background:#0b7a4f">C</span>Keberadaan limit, kontinuitas, parameter (Bab 4)</h3>
+  <div class="rgrid">
+    <div class="rc"><b>Limit ada</b><span class="f">$\displaystyle\lim_{x\to c}f(x)\text{ ada}\iff\lim_{x\to c^-}f(x)=\lim_{x\to c^+}f(x)$</span></div>
+    <div class="rc"><b>Kontinu di x = c</b><span class="f">$f(c)\text{ ada}$<span class="gap"></span>$\lim\limits_{x\to c}f(x)\text{ ada}$<span class="gap"></span>$\lim\limits_{x\to c}f(x)=f(c)$</span></div>
+    <div class="rc"><b>Parameter bentuk 0/0</b><span class="f">$\displaystyle\lim_{x\to a}\frac{P(x)}{Q(x)}=L,\ Q(a)=0$</span><span class="f">$\Rightarrow P(a)=0$ dan $\dfrac{P'(a)}{Q'(a)}=L$</span></div>
+  </div>
+
+  <h3 class="rh"><span style="background:#b45309">D</span>Turunan (Bab 5–6)</h3>
+  <div class="rgrid">
+    <div class="rc"><b>Definisi</b><span class="f">$f'(x)=\displaystyle\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$</span></div>
+    <div class="rc"><b>Aturan dasar</b><span class="f">$(c)'=0$<span class="gap"></span>$(ax^n)'=anx^{n-1}$</span><span class="f">$(u\pm v)'=u'\pm v'$<span class="gap"></span>$(k\,u)'=k\,u'$</span><span class="f">$\sqrt[n]{x^m}=x^{\frac mn}$<span class="gap"></span>$\dfrac{1}{x^n}=x^{-n}$</span></div>
+    <div class="rc"><b>Kali dan bagi</b><span class="f">$(uv)'=u'v+uv'$</span><span class="f">$\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$</span><span class="f">$\left(\dfrac{ax+b}{cx+d}\right)'=\dfrac{ad-bc}{(cx+d)^2}$</span></div>
+    <div class="rc"><b>Rantai</b><span class="f">$\left([g(x)]^n\right)'=n[g(x)]^{n-1}g'(x)$</span><span class="f">$(f\circ g)'(x)=f'(g(x))\cdot g'(x)$</span><span class="f">$\left(\sqrt{g}\right)'=\dfrac{g'}{2\sqrt g}$<span class="gap"></span>$\left(\dfrac1g\right)'=-\dfrac{g'}{g^2}$</span></div>
+    <div class="rc"><b>Turunan bentuk akar penting</b><span class="f">$(\sqrt x)'=\dfrac{1}{2\sqrt x}$<span class="gap"></span>$\left(\dfrac1x\right)'=-\dfrac1{x^2}$</span><span class="f">$\left(\dfrac{1}{\sqrt x}\right)'=-\dfrac{1}{2x\sqrt x}$<span class="gap"></span>$(x\sqrt x)'=\tfrac32\sqrt x$</span></div>
+  </div>
+
+  <h3 class="rh"><span style="background:#1f2a44">E</span>Garis singgung dan turunan kedua (Bab 7)</h3>
+  <div class="rgrid">
+    <div class="rc"><b>Garis singgung</b><span class="f">$m=f'(x_1)$<span class="gap"></span>$y_1=f(x_1)$</span><span class="f">$y-y_1=m(x-x_1)$</span><span class="f">normal: $m_n=-\dfrac1m$</span></div>
+    <div class="rc"><b>Hubungan dua garis</b><span class="f">sejajar: $m_1=m_2$ · tegak lurus: $m_1m_2=-1$</span><span class="f">$ax+by+c=0\Rightarrow m=-\dfrac ab$</span><span class="f">$y=mx+c\Rightarrow$ gradien $m$</span></div>
+    <div class="rc"><b>Arti f′ dan f″</b><span class="f">$f'&gt;0$ naik · $f'&lt;0$ turun · $f'=0$ stasioner</span><span class="f">$f''&gt;0$ cekung atas (∪) · $f''&lt;0$ cekung bawah (∩)</span><span class="f">$f''=0$ + ganti tanda → titik belok</span></div>
+  </div>
+
+  <h3 class="rh"><span style="background:#9d174d">F</span>Stasioner, monoton, ekstrem, ekonomi (Bab 8)</h3>
+  <div class="rgrid">
+    <div class="rc"><b>Stasioner dan jenisnya</b><span class="f">$f'(x)=0$</span><span class="f">$f''&lt;0$ maks · $f''&gt;0$ min</span>Garis bilangan $f'$: + → − maks, − → + min, tanda sama → belok.</div>
+    <div class="rc"><b>Ekstrem global pada [a, b]</b>Bandingkan $f(a)$, $f(b)$, dan $f(c)$ untuk tiap stasioner $c$ dengan $a&lt;c&lt;b$.</div>
+    <div class="rc"><b>Ekonomi</b><span class="f">$P(x)=R(x)-C(x)$<span class="gap"></span>$R(x)=p\cdot x$</span><span class="f">marginal: $R'(x)$, $C'(x)$, $P'(x)$</span><span class="f">$P$ maks: $P'(x)=0$, $P''(x)&lt;0$</span></div>
+    <div class="rc"><b>Kubik $f(x)=ax^3+bx^2+cx+d$</b><span class="f">$f'(x)=3ax^2+2bx+c$</span><span class="f">titik belok: $x=-\dfrac{b}{3a}$</span>Dua stasioner jika diskriminan $f'$ positif: $4b^2-12ac&gt;0$.</div>
+  </div>
+
+  <div class="fig2 wide">
+    <svg viewBox="0 0 690 170" aria-label="Peta indikator kisi-kisi ke bab">
+      <g font-size="13" fill="#0e1a2b">
+        <text x="10" y="22" font-weight="700" font-size="14">Peta 20 indikator kisi-kisi → bab di halaman ini</text>
+        <g transform="translate(10,36)">
+          <rect width="160" height="58" rx="10" fill="#e8efff" stroke="#2457ff"/><text x="80" y="24" text-anchor="middle" font-weight="700">Bab 1</text><text x="80" y="44" text-anchor="middle">no. 1, 2, 3, 8</text>
+          <rect x="170" width="160" height="58" rx="10" fill="#fde8ea" stroke="#c42b37"/><text x="250" y="24" text-anchor="middle" font-weight="700">Bab 2</text><text x="250" y="44" text-anchor="middle">no. 4</text>
+          <rect x="340" width="160" height="58" rx="10" fill="#efe7ff" stroke="#7a3cff"/><text x="420" y="24" text-anchor="middle" font-weight="700">Bab 3</text><text x="420" y="44" text-anchor="middle">no. 9</text>
+          <rect x="510" width="160" height="58" rx="10" fill="#e6f5ec" stroke="#0b7a4f"/><text x="590" y="24" text-anchor="middle" font-weight="700">Bab 4</text><text x="590" y="44" text-anchor="middle">no. 10, 11, 18</text>
+        </g>
+        <g transform="translate(10,104)">
+          <rect width="160" height="58" rx="10" fill="#fff3d6" stroke="#b45309"/><text x="80" y="24" text-anchor="middle" font-weight="700">Bab 5</text><text x="80" y="44" text-anchor="middle">no. 6, 7</text>
+          <rect x="170" width="160" height="58" rx="10" fill="#e0f4f8" stroke="#0e7490"/><text x="250" y="24" text-anchor="middle" font-weight="700">Bab 6</text><text x="250" y="44" text-anchor="middle">no. 5, 12, 14, 15</text>
+          <rect x="340" width="160" height="58" rx="10" fill="#e6e9f2" stroke="#1f2a44"/><text x="420" y="24" text-anchor="middle" font-weight="700">Bab 7</text><text x="420" y="44" text-anchor="middle">no. 16, 17, 20</text>
+          <rect x="510" width="160" height="58" rx="10" fill="#fbe6ef" stroke="#9d174d"/><text x="590" y="24" text-anchor="middle" font-weight="700">Bab 8</text><text x="590" y="44" text-anchor="middle">no. 13, 19</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+<div class="endbar"><button class="nextbtn" data-to="latihan">Lanjut: Latihan soal →</button></div></section>
+
+<!-- ===================== LATIHAN ===================== -->
+<section id="latihan" class="wrap panel">
+<span class="tag" style="background:#0b5a32">Latihan</span>
+<h2>Latihan soal: 2 set × 50 soal</h2>
+<p class="cap" style="font-size:15px">Soal disusun mengikuti 20 indikator kisi-kisi PSAS Matematika TL. Set A urut sesuai kisi-kisi, Set B berisi variasi dengan angka dan bentuk baru. Pembahasan muncul setelah kamu menjawab, dan jawabanmu tersimpan di perangkat ini.</p>
+<div id="qz-home"><div id="qz-sets" class="sets"></div></div>
+<div id="qz-run" hidden>
+  <div class="qz-head"><div id="qz-top" class="qz-top"></div><div class="track"><i id="qz-bar"></i></div></div>
+  <div id="qz-card" class="qcard"></div>
+  <div class="qnav"><button id="qz-prev">← Sebelumnya</button><button id="qz-next" class="prim">Soal berikutnya →</button></div>
+  <details id="qz-gridwrap" class="gridwrap"><summary>Peta soal (lompat ke nomor)</summary><div><div id="qz-grid" class="qgrid"></div></div></details>
+  <button id="qz-home-btn" class="linkbtn">Kembali ke pilihan set</button>
+</div>
+<div id="qz-end" hidden></div>
+</section>
+<p class="swipehint wrap">Geser layar ke kiri/kanan untuk pindah bab</p>
+<button id="sfxbtn" aria-label="Efek suara: nyala (ketuk untuk matikan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<div id="lb" role="dialog" aria-label="Gambar diperbesar"><div class="lbbar"><span>Geser / cubit untuk melihat detail</span><button id="lbx" aria-label="Tutup">✕</button></div><div class="lbbody" id="lbb"></div></div>
+<style>.foot{margin-top:40px;border-top:1px solid var(--line);padding:22px max(4vw,16px) 36px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;max-width:1000px;margin-inline:auto}.foot img{width:28px;height:28px;vertical-align:middle;margin-right:8px;border-radius:50%;background:#fff}.foot a{color:var(--sg);font-weight:700}</style>
+<footer class="foot"><span><img src="../assets/logo-sman5.png" alt="">ASAS SMAN 5 2026 · <a href="../">Mapel lain</a></span><span>Disusun oleh Raden Rezky Alifiano Khalfani</span></footer>
+<script>window.__QC={"lim1":[["$\\displaystyle\\lim_{x\\to1}\\frac{x^2-1}{x-1}=\\cdots$",["0","1","2","tidak ada"],2,"Substitusi: $\\tfrac00$ | $\\dfrac{(x-1)(x+1)}{x-1}=x+1$ | $1+1=2$"],["Substitusi langsung menghasilkan $\\tfrac00$. Artinya…",["limitnya 0","limitnya tidak ada","bentuk tak tentu, harus disederhanakan dulu","limitnya 1"],2,"$\\tfrac00$ adalah bentuk tak tentu | Faktorkan atau kali sekawan dulu, baru substitusi lagi"],["$\\lim f(x)=2$ dan $\\lim g(x)=5$. Nilai $\\lim\\left[f(x)\\,g(x)-3\\right]$ adalah…",["7","10","13","−1"],0,"Sifat kali: $2\\times5=10$ | Sifat selisih: $10-3=7$"]],"lim2":[["Bentuk sekawan dari $\\sqrt{x+5}-3$ adalah…",["$\\sqrt{x+5}+3$","$\\sqrt{x-5}-3$","$3-\\sqrt{x+5}$","$\\sqrt{x+5}-3$"],0,"Sekawan = tanda tengahnya dibalik | $\\left(\\sqrt{x+5}-3\\right)\\left(\\sqrt{x+5}+3\\right)=x+5-9=x-4$"],["$\\displaystyle\\lim_{x\\to4}\\frac{\\sqrt x-2}{x-4}=\\cdots$",["$\\tfrac14$","$\\tfrac12$","4","0"],0,"Kali sekawan $\\sqrt x+2$: $\\dfrac{x-4}{(x-4)(\\sqrt x+2)}=\\dfrac{1}{\\sqrt x+2}$ | $\\dfrac{1}{2+2}=\\dfrac14$"],["$\\displaystyle\\lim_{x\\to9}\\frac{x-9}{\\sqrt x-3}=\\cdots$",["3","6","9","0"],1,"Rumus cepat: $2\\sqrt a=2\\sqrt9$ | $=6$"]],"lim3":[["$\\displaystyle\\lim_{x\\to\\infty}\\frac{5x^2+1}{2x^2-x}=\\cdots$",["$\\tfrac52$","5","0","∞"],0,"Pangkat tertinggi sama (2) | Perbandingan koefisien: $\\dfrac52$"],["$\\displaystyle\\lim_{x\\to\\infty}\\frac{x+1}{x^2+3}=\\cdots$",["1","0","∞","$\\tfrac13$"],1,"Pangkat pembilang (1) &lt; penyebut (2) | Hasilnya 0"],["$\\displaystyle\\lim_{x\\to\\infty}\\left(\\sqrt{x^2+4x}-\\sqrt{x^2-2x}\\right)=\\cdots$",["1","2","3","6"],2,"Koefisien $x^2$ sama, $a=1$ | $\\dfrac{b-q}{2\\sqrt a}=\\dfrac{4-(-2)}{2}=3$"]],"lim4":[["Limit fungsi di $x=c$ dikatakan <b>ada</b> jika…",["$f(c)$ terdefinisi","limit kiri = limit kanan","$f(c)=0$","grafik naik di sekitar c"],1,"Limit ada $\\iff$ limit kiri sama dengan limit kanan | $f(c)$ tidak harus ada"],["$f(x)=x+1$ untuk $x&lt;2$ dan $f(x)=x^2-k$ untuk $x\\ge2$. Agar $f$ kontinu di $x=2$, nilai $k=\\cdots$",["1","3","−1","7"],0,"Kiri: $2+1=3$ | Kanan: $4-k$ | $3=4-k$ → $k=1$"],["$\\displaystyle\\lim_{x\\to2}\\frac{x^2+ax-10}{x-2}$ bernilai berhingga. Nilai $a=\\cdots$",["3","5","−3","2"],0,"Penyebut → 0, jadi pembilang harus 0 di $x=2$ | $4+2a-10=0$ → $a=3$"]],"tur1":[["Turunan $f(x)=3x^4$ adalah…",["$12x^3$","$12x^4$","$3x^3$","$7x^3$"],0,"$(ax^n)'=anx^{n-1}$ | $3\\cdot4\\,x^{3}=12x^3$"],["Turunan $f(x)=\\dfrac{1}{x^2}$ adalah…",["$-\\dfrac{2}{x^3}$","$\\dfrac{2}{x}$","$-\\dfrac{1}{2x}$","$-\\dfrac{2}{x}$"],0,"$\\dfrac1{x^2}=x^{-2}$ | Turunan: $-2x^{-3}=-\\dfrac{2}{x^3}$"],["$f(x)=2\\sqrt x$. Nilai $f'(4)=\\cdots$",["$\\tfrac12$","1","2","4"],0,"$f(x)=2x^{\\frac12}$ → $f'(x)=x^{-\\frac12}=\\dfrac{1}{\\sqrt x}$ | $f'(4)=\\dfrac{1}{2}$"]],"tur2":[["Jika $y=u\\cdot v$, maka $y'=\\cdots$",["$u'v'$","$u'v+uv'$","$u'v-uv'$","$\\dfrac{u'}{v'}$"],1,"Aturan perkalian: $(uv)'=u'v+uv'$"],["Turunan $f(x)=(2x+1)^3$ adalah…",["$3(2x+1)^2$","$6(2x+1)^2$","$6(2x+1)^3$","$2(2x+1)^2$"],1,"Aturan rantai: $3(2x+1)^2\\times(2x+1)'$ | $=3(2x+1)^2\\times2=6(2x+1)^2$"],["Turunan $f(x)=\\dfrac{x+1}{x-1}$ adalah…",["$\\dfrac{-2}{(x-1)^2}$","$\\dfrac{2}{(x-1)^2}$","1","$\\dfrac{2x}{(x-1)^2}$"],0,"Cara cepat $\\dfrac{ad-bc}{(cx+d)^2}$ dengan $a=1,b=1,c=1,d=-1$ | $ad-bc=-1-1=-2$"]],"tur3":[["Gradien garis singgung $y=x^2$ di $x=3$ adalah…",["3","6","9","2"],1,"$y'=2x$ | $m=2(3)=6$"],["Garis yang tegak lurus garis bergradien 2 mempunyai gradien…",["2","−2","$\\tfrac12$","$-\\tfrac12$"],3,"$m_1m_2=-1$ | $2\\cdot m_2=-1$ → $m_2=-\\tfrac12$"],["$f'(c)=0$ dan $f''(c)&lt;0$. Titik $x=c$ adalah…",["minimum lokal","maksimum lokal","titik belok","bukan titik stasioner"],1,"$f'(c)=0$ → stasioner | $f''(c)&lt;0$ → cekung ke bawah (∩) → maksimum lokal"]],"tur4":[["Fungsi $f$ naik pada interval yang memenuhi…",["$f(x)&gt;0$","$f'(x)&gt;0$","$f'(x)=0$","$f''(x)&gt;0$"],1,"Naik ⇔ gradien positif ⇔ $f'(x)&gt;0$"],["$f(x)=x^2-6x+1$ mempunyai nilai stasioner…",["−8","3","1","−5"],0,"$f'(x)=2x-6=0$ → $x=3$ | $f(3)=9-18+1=-8$"],["Keuntungan $P(x)=-x^2+20x$ (ribu rupiah). Keuntungan maksimum dicapai saat $x=\\cdots$",["20","10","100","5"],1,"$P'(x)=-2x+20=0$ | $x=10$"]]};window.__QD=[["A","lim1","Nilai $\\displaystyle\\lim_{x\\to2}\\frac{x^2-5x+6}{x^2-4}$ adalah…",null,["$-\\tfrac14$","$\\tfrac14$","$-\\tfrac12$","0","tidak ada"],"Substitusi $x=2$: $\\dfrac{4-10+6}{4-4}=\\dfrac00$ → faktorkan | $\\dfrac{(x-2)(x-3)}{(x-2)(x+2)}=\\dfrac{x-3}{x+2}$ | Substitusi lagi: $\\dfrac{2-3}{2+2}=-\\dfrac14$"],["A","lim1","Nilai $\\displaystyle\\lim_{x\\to-3}\\frac{x^2+x-6}{x^2+5x+6}$ adalah…",null,["5","−5","$\\tfrac15$","0","−1"],"Substitusi: $\\dfrac{9-3-6}{9-15+6}=\\dfrac00$ | $x^2+x-6=(x+3)(x-2)$ dan $x^2+5x+6=(x+3)(x+2)$ | $\\dfrac{x-2}{x+2}$ di $x=-3$: $\\dfrac{-5}{-1}=5$"],["A","lim1","Nilai $\\displaystyle\\lim_{x\\to\\frac12}\\frac{2x^2+3x-2}{4x^2-1}$ adalah…",null,["$\\tfrac54$","$\\tfrac52$","$\\tfrac34$","1","0"],"Substitusi $x=\\tfrac12$: $\\dfrac{\\frac12+\\frac32-2}{1-1}=\\dfrac00$ | $2x^2+3x-2=(2x-1)(x+2)$ dan $4x^2-1=(2x-1)(2x+1)$ | $\\dfrac{x+2}{2x+1}=\\dfrac{\\frac52}{2}=\\dfrac54$"],["A","lim1","Untuk menghitung $\\displaystyle\\lim_{x\\to4}\\frac{x^2-x-12}{x^2-16}$, fungsinya disederhanakan lebih dulu menjadi…",null,["$\\dfrac{x+3}{x+4}$","$\\dfrac{x-3}{x-4}$","$\\dfrac{x+3}{x-4}$","$\\dfrac{x-3}{x+4}$","$\\dfrac{x+4}{x+3}$"],"$x^2-x-12=(x-4)(x+3)$ (cek: $-4\\times3=-12$, $-4+3=-1$) | $x^2-16=(x-4)(x+4)$ | Coret $(x-4)$: $\\dfrac{x+3}{x+4}$"],["A","lim1","Nilai $\\displaystyle\\lim_{x\\to4}\\frac{x^2-x-12}{x^2-16}$ adalah…",null,["$\\tfrac78$","$\\tfrac18$","$\\tfrac74$","0","1"],"Bentuk sederhananya $\\dfrac{x+3}{x+4}$ | Substitusi $x=4$: $\\dfrac{7}{8}$"],["A","lim1","Diketahui $\\displaystyle\\lim_{x\\to2}f(x)=4$ dan $\\displaystyle\\lim_{x\\to2}g(x)=-1$. Nilai $\\displaystyle\\lim_{x\\to2}\\frac{3f(x)-2g(x)}{f(x)+g(x)}$ adalah…",null,["$\\tfrac{14}{3}$","$\\tfrac{10}{3}$","$\\tfrac{14}{5}$","4","2"],"Pakai sifat kali konstanta, selisih, jumlah, dan bagi | Pembilang: $3(4)-2(-1)=12+2=14$ | Penyebut: $4+(-1)=3$ (tidak nol) | Hasil: $\\dfrac{14}{3}$"],["A","lim1","Dengan sifat-sifat limit, nilai $\\displaystyle\\lim_{x\\to1}\\left[(2x+1)^2\\sqrt{x+3}\\right]$ adalah…",null,["18","9","12","36","6"],"Sifat kali: $\\lim(2x+1)^2\\cdot\\lim\\sqrt{x+3}$ | Sifat pangkat: $\\left(\\lim(2x+1)\\right)^2=3^2=9$ | Sifat akar: $\\sqrt{\\lim(x+3)}=\\sqrt4=2$ | Hasil: $9\\times2=18$"],["A","lim2","Nilai $\\displaystyle\\lim_{x\\to9}\\frac{x-9}{\\sqrt x-3}$ adalah…",null,["6","3","9","0","18"],"Substitusi: $\\dfrac00$ → kali sekawan $\\sqrt x+3$ | $\\dfrac{(x-9)(\\sqrt x+3)}{x-9}=\\sqrt x+3$ | $\\sqrt9+3=6$"],["A","lim2","Nilai $\\displaystyle\\lim_{x\\to5}\\frac{\\sqrt{x+4}-3}{x-5}$ adalah…",null,["$\\tfrac16$","$\\tfrac13$","6","0","3"],"Kali sekawan $\\sqrt{x+4}+3$: pembilang jadi $(x+4)-9=x-5$ | $\\dfrac{x-5}{(x-5)\\left(\\sqrt{x+4}+3\\right)}=\\dfrac{1}{\\sqrt{x+4}+3}$ | $\\dfrac{1}{3+3}=\\dfrac16$"],["A","lim2","Nilai $\\displaystyle\\lim_{x\\to2}\\frac{2-\\sqrt{x+2}}{x^2-4}$ adalah…",null,["$-\\tfrac{1}{16}$","$\\tfrac{1}{16}$","$-\\tfrac18$","$-\\tfrac14$","0"],"Kali sekawan $2+\\sqrt{x+2}$: pembilang jadi $4-(x+2)=-(x-2)$ | $\\dfrac{-(x-2)}{(x-2)(x+2)\\left(2+\\sqrt{x+2}\\right)}=\\dfrac{-1}{(x+2)\\left(2+\\sqrt{x+2}\\right)}$ | Di $x=2$: $\\dfrac{-1}{4\\times4}=-\\dfrac{1}{16}$"],["A","tur2","Turunan pertama $f(x)=(2x+3)(x^2-x+4)$ adalah…",null,["$6x^2+2x+5$","$6x^2+2x+11$","$4x-2$","$6x^2-2x+5$","$2(2x-1)$"],"$u=2x+3$, $u'=2$; $v=x^2-x+4$, $v'=2x-1$ | $f'=u'v+uv'=2(x^2-x+4)+(2x+3)(2x-1)$ | $=2x^2-2x+8+4x^2+4x-3$ | $=6x^2+2x+5$"],["A","tur2","Jika $f(x)=(x^2-3)(x^3+2x)$, maka nilai $f'(2)$ adalah…",null,["62","48","14","72","56"],"$u=x^2-3$, $u'=2x$; $v=x^3+2x$, $v'=3x^2+2$ | Di $x=2$: $u=1$, $u'=4$, $v=12$, $v'=14$ | $f'(2)=u'v+uv'=4(12)+1(14)=48+14=62$"],["A","tur1","Turunan pertama $f(x)=4\\sqrt x+\\dfrac3x$ adalah…",null,["$\\dfrac{2}{\\sqrt x}-\\dfrac{3}{x^2}$","$\\dfrac{2}{\\sqrt x}+\\dfrac{3}{x^2}$","$2\\sqrt x-\\dfrac{3}{x^2}$","$\\dfrac{8}{\\sqrt x}-\\dfrac{3}{x^2}$","$\\dfrac{2}{\\sqrt x}-\\dfrac{3}{x}$"],"Bentuk pangkat: $f(x)=4x^{\\frac12}+3x^{-1}$ | $f'(x)=4\\cdot\\tfrac12x^{-\\frac12}+3(-1)x^{-2}$ | $=2x^{-\\frac12}-3x^{-2}=\\dfrac{2}{\\sqrt x}-\\dfrac{3}{x^2}$"],["A","tur1","Jika $f(x)=x^2\\sqrt x-\\dfrac{2}{\\sqrt x}$, maka $f'(4)=\\cdots$",null,["$\\tfrac{161}{8}$","$\\tfrac{159}{8}$","20","$\\tfrac{81}{4}$","$\\tfrac{41}{2}$"],"Bentuk pangkat: $f(x)=x^{\\frac52}-2x^{-\\frac12}$ | $f'(x)=\\tfrac52x^{\\frac32}+x^{-\\frac32}$ | $4^{\\frac32}=8$, jadi $f'(4)=\\tfrac52(8)+\\tfrac18=20+\\tfrac18=\\dfrac{161}{8}$"],["A","tur1","Jika $f(x)=\\dfrac{x^3-4x+1}{x^2}$, maka nilai $f'(1)$ adalah…",null,["3","7","−1","5","1"],"Bagi suku per suku: $f(x)=x-4x^{-1}+x^{-2}$ | $f'(x)=1+4x^{-2}-2x^{-3}=1+\\dfrac{4}{x^2}-\\dfrac{2}{x^3}$ | $f'(1)=1+4-2=3$"],["A","tur1","Diketahui $f(x)=2x^3-4x^2+5x-1$. Nilai $f'(-1)$ adalah…",null,["19","−9","3","15","11"],"$f'(x)=6x^2-8x+5$ | $f'(-1)=6(1)-8(-1)+5=6+8+5=19$"],["A","tur1","Diketahui $f(x)=\\tfrac13x^3-2x^2+7$. Nilai $x$ yang memenuhi $f'(x)=-3$ adalah…",null,["$x=1$ atau $x=3$","$x=-1$ atau $x=-3$","$x=2$","$x=1$ atau $x=-3$","$x=3$ saja"],"$f'(x)=x^2-4x$ | $x^2-4x=-3$ → $x^2-4x+3=0$ | $(x-1)(x-3)=0$ → $x=1$ atau $x=3$"],["A","lim1","Nilai $\\displaystyle\\lim_{x\\to2}\\frac{x^3-3x^2+4}{x^2-4}$ adalah…",null,["0","$\\tfrac34$","$-\\tfrac34$","∞","$\\tfrac14$"],"Substitusi: $\\dfrac{8-12+4}{0}=\\dfrac00$ | Horner $x=2$ pada koefisien $1,-3,0,4$ → $1,-1,-2$ sisa $0$ | $x^3-3x^2+4=(x-2)(x^2-x-2)=(x-2)(x-2)(x+1)$ | $\\dfrac{(x-2)^2(x+1)}{(x-2)(x+2)}=\\dfrac{(x-2)(x+1)}{x+2}$ | Di $x=2$: $\\dfrac{0\\times3}{4}=0$"],["A","lim1","Nilai $\\displaystyle\\lim_{x\\to1}\\frac{x^3+x^2-5x+3}{x^3-3x+2}$ adalah…",null,["$\\tfrac43$","$\\tfrac32$","1","0","$\\tfrac23$"],"Pembilang dan penyebut sama-sama 0 di $x=1$ | Horner $x=1$: $x^3+x^2-5x+3=(x-1)(x^2+2x-3)=(x-1)^2(x+3)$ | Horner $x=1$: $x^3-3x+2=(x-1)(x^2+x-2)=(x-1)^2(x+2)$ | $\\dfrac{x+3}{x+2}$ di $x=1$: $\\dfrac43$"],["A","lim3","Nilai $\\displaystyle\\lim_{x\\to\\infty}\\frac{6x^2-3x+1}{3x^2+5}$ adalah…",null,["2","0","∞","$\\tfrac15$","6"],"Pangkat tertinggi pembilang dan penyebut sama (2) | Bagi semua suku dengan $x^2$: $\\dfrac{6-\\frac3x+\\frac1{x^2}}{3+\\frac5{x^2}}\\to\\dfrac63=2$"],["A","lim3","Nilai $\\displaystyle\\lim_{x\\to\\infty}\\left(\\sqrt{x^2+6x}-x\\right)$ adalah…",null,["3","6","0","1","∞"],"Tulis $x=\\sqrt{x^2}$: bentuknya $\\sqrt{x^2+6x}-\\sqrt{x^2+0x}$ | Koefisien $x^2$ sama ($a=1$) | $\\dfrac{b-q}{2\\sqrt a}=\\dfrac{6-0}{2}=3$"],["A","lim3","Nilai $\\displaystyle\\lim_{x\\to\\infty}\\left(\\sqrt{4x^2-8x+3}-\\sqrt{4x^2+4x-1}\\right)$ adalah…",null,["−3","3","−12","0","−1"],"Koefisien $x^2$ sama, $a=4$ | Rasionalisasi memberi $\\dfrac{-12x+4}{\\sqrt{\\cdots}+\\sqrt{\\cdots}}$ | Bagi dengan $x$: $\\dfrac{-12}{2+2}=-3$"],["A","lim4","Diketahui $f(x)=\\begin{cases}x^2-1, & x&lt;2\\\\ 2x-1, & x\\ge2\\end{cases}$. Pernyataan yang benar tentang $f$ di $x=2$ adalah…",null,["limit ada dan $f$ kontinu di $x=2$","limit tidak ada karena rumusnya berbeda","limit ada, tetapi $f$ tidak kontinu","limit kiri 3, limit kanan 5","$f(2)$ tidak terdefinisi"],"Limit kiri: $2^2-1=3$ | Limit kanan: $2(2)-1=3$ → limit ada, nilainya 3 | $f(2)=2(2)-1=3$ sama dengan limitnya → kontinu | Rumus berbeda tidak otomatis membuat limit tidak ada"],["A","lim4","Diketahui $f(x)=\\begin{cases}3x+1, & x&lt;1\\\\ 5, & x=1\\\\ x^2+3, & x&gt;1\\end{cases}$. Pernyataan yang benar di $x=1$ adalah…",null,["limit ada (bernilai 4), tetapi $f$ tidak kontinu","limit bernilai 5 dan $f$ kontinu","limit tidak ada","limit ada dan $f$ kontinu","limit kiri 4, limit kanan 5"],"Limit kiri: $3(1)+1=4$; limit kanan: $1^2+3=4$ → limit ada, nilainya 4 | Tetapi $f(1)=5\\neq4$ → syarat ketiga kontinu gagal | Jadi limit ada, tidak kontinu (grafiknya berlubang di $(1,\\,4)$)"],["A","lim4","Perhatikan grafik fungsi $f$ berikut. Nilai $\\displaystyle\\lim_{x\\to2^-}f(x)+\\lim_{x\\to2^+}f(x)$ dan keberadaan $\\displaystyle\\lim_{x\\to2}f(x)$ adalah…",["g",{"x":[-1,5],"y":[-2,5],"fns":[["x-1",-1,2,"#2457ff"],["3+(x-2)/2",2,5,"#2457ff"]],"dots":[[2,1,1],[2,3,0]],"note":"titik kosong = tidak termasuk"}],["4, dan limit di $x=2$ tidak ada","4, dan limit di $x=2$ ada","6, dan limit di $x=2$ tidak ada","2, dan limit di $x=2$ tidak ada","3, dan limit di $x=2$ ada"],"Dari kiri, grafik mendekati titik kosong di $y=1$ → limit kiri $=1$ | Dari kanan, grafik mulai dari $y=3$ → limit kanan $=3$ | Jumlah: $1+3=4$ | Kiri $\\neq$ kanan → limit di $x=2$ tidak ada"],["A","lim4","Jika $\\displaystyle\\lim_{x\\to2}\\frac{x^2+ax-6}{x-2}=b$, maka nilai $a+b$ adalah…",null,["6","5","4","7","3"],"Penyebut → 0, jadi pembilang harus 0 di $x=2$: $4+2a-6=0$ → $a=1$ | $\\dfrac{x^2+x-6}{x-2}=\\dfrac{(x-2)(x+3)}{x-2}=x+3$ → $b=5$ | $a+b=1+5=6$"],["A","lim4","Diketahui $\\displaystyle\\lim_{x\\to3}\\frac{ax^2-9}{x-3}$ bernilai berhingga. Nilai limit tersebut adalah…",null,["6","3","9","0","18"],"Syarat: pembilang 0 di $x=3$ → $9a-9=0$ → $a=1$ | $\\dfrac{x^2-9}{x-3}=x+3$ | Di $x=3$: $6$"],["A","lim4","Jika $\\displaystyle\\lim_{x\\to0}\\frac{\\sqrt{x+p}-3}{x}=q$, maka nilai $p\\cdot q$ adalah…",null,["$\\tfrac32$","9","$\\tfrac16$","3","$\\tfrac12$"],"Syarat: $\\sqrt{0+p}-3=0$ → $p=9$ | $\\dfrac{\\sqrt{x+9}-3}{x}\\cdot\\dfrac{\\sqrt{x+9}+3}{\\sqrt{x+9}+3}=\\dfrac{1}{\\sqrt{x+9}+3}$ → $q=\\dfrac16$ | $p\\cdot q=9\\times\\dfrac16=\\dfrac32$"],["A","tur2","Jika $f(x)=(2x-1)\\sqrt{x+3}$, maka nilai $f'(1)$ adalah…",null,["$\\tfrac{17}{4}$","4","$\\tfrac94$","$\\tfrac{15}{4}$","5"],"$u=2x-1$, $u'=2$; $v=\\sqrt{x+3}$, $v'=\\dfrac{1}{2\\sqrt{x+3}}$ | Di $x=1$: $u=1$, $v=2$, $v'=\\tfrac14$ | $f'(1)=u'v+uv'=2(2)+1\\left(\\tfrac14\\right)=\\dfrac{17}{4}$"],["A","tur2","Turunan pertama $f(x)=x^2\\sqrt{2x+1}$ adalah…",null,["$\\dfrac{5x^2+2x}{\\sqrt{2x+1}}$","$\\dfrac{3x^2+2x}{\\sqrt{2x+1}}$","$2x\\sqrt{2x+1}$","$\\dfrac{5x^2+x}{\\sqrt{2x+1}}$","$\\dfrac{x^2}{\\sqrt{2x+1}}$"],"$u=x^2$, $u'=2x$; $v=\\sqrt{2x+1}$, $v'=\\dfrac{2}{2\\sqrt{2x+1}}=\\dfrac{1}{\\sqrt{2x+1}}$ | $f'=2x\\sqrt{2x+1}+\\dfrac{x^2}{\\sqrt{2x+1}}$ | Samakan penyebut: $\\dfrac{2x(2x+1)+x^2}{\\sqrt{2x+1}}=\\dfrac{5x^2+2x}{\\sqrt{2x+1}}$"],["A","tur4","Keuntungan sebuah usaha dinyatakan $P(x)=-x^2+40x-100$ (ribu rupiah) untuk $x$ unit barang. Keuntungan marginal saat $x=15$ adalah…",null,["Rp10.000 per unit","Rp20.000 per unit","Rp275.000 per unit","Rp40.000 per unit","Rp5.000 per unit"],"Keuntungan marginal $=P'(x)=-2x+40$ | $P'(15)=-30+40=10$ (ribu rupiah) | Artinya tambahan 1 unit di sekitar $x=15$ menambah keuntungan sekitar Rp10.000 | Rp275.000 adalah $P(15)$, bukan marginal"],["A","tur4","Harga jual suatu barang Rp50 ribu per unit dan biaya produksi $x$ unit adalah $C(x)=x^2+10x+25$ (ribu rupiah). Keuntungan maksimumnya adalah…",null,["Rp375.000","Rp400.000","Rp20.000","Rp425.000","Rp350.000"],"$P(x)=50x-(x^2+10x+25)=-x^2+40x-25$ | $P'(x)=-2x+40=0$ → $x=20$ | $P(20)=-400+800-25=375$ ribu rupiah"],["A","tur4","Keuntungan $P(x)=-2x^3+15x^2+36x$ (ribu rupiah). Nilai perubahan keuntungan (keuntungan marginal) saat $x=4$ adalah…",null,["60","144","36","96","12"],"$P'(x)=-6x^2+30x+36$ | $P'(4)=-6(16)+30(4)+36=-96+120+36=60$ (ribu rupiah per unit)"],["A","tur2","Turunan pertama $f(x)=\\dfrac{3x-1}{2x+5}$ adalah…",null,["$\\dfrac{17}{(2x+5)^2}$","$\\dfrac{13}{(2x+5)^2}$","$\\dfrac{-17}{(2x+5)^2}$","$\\dfrac32$","$\\dfrac{17}{2x+5}$"],"$u=3x-1$, $u'=3$; $v=2x+5$, $v'=2$ | $f'=\\dfrac{3(2x+5)-(3x-1)(2)}{(2x+5)^2}$ | $=\\dfrac{6x+15-6x+2}{(2x+5)^2}=\\dfrac{17}{(2x+5)^2}$"],["A","tur2","Jika $f(x)=\\dfrac{x^2+1}{x-1}$, maka $f'(3)=\\cdots$",null,["$\\tfrac12$","$\\tfrac52$","2","1","$\\tfrac32$"],"$f'(x)=\\dfrac{2x(x-1)-(x^2+1)(1)}{(x-1)^2}=\\dfrac{x^2-2x-1}{(x-1)^2}$ | $f'(3)=\\dfrac{9-6-1}{4}=\\dfrac24=\\dfrac12$"],["A","tur2","Jika $f(x)=(3x^2-2)^4$, maka nilai $f'(1)$ adalah…",null,["24","4","6","12","96"],"Aturan rantai: $f'(x)=4(3x^2-2)^3\\cdot6x$ | Di $x=1$: $3-2=1$ | $f'(1)=4(1)^3(6)=24$"],["A","tur2","Jika $f(x)=\\sqrt{x^2+5x}$, maka nilai $f'(4)$ adalah…",null,["$\\tfrac{13}{12}$","$\\tfrac{13}{6}$","$\\tfrac{1}{12}$","$\\tfrac{13}{24}$","6"],"$f'(x)=\\dfrac{(x^2+5x)'}{2\\sqrt{x^2+5x}}=\\dfrac{2x+5}{2\\sqrt{x^2+5x}}$ | Di $x=4$: $\\sqrt{16+20}=6$ | $f'(4)=\\dfrac{13}{12}$"],["A","tur2","Diketahui $f(x)=x^2+3x$ dan $g(x)=2x-1$. Nilai $(f\\circ g)'(2)$ adalah…",null,["18","9","10","14","7"],"$(f\\circ g)'(x)=f'\\!\\left(g(x)\\right)\\cdot g'(x)$, dengan $f'(x)=2x+3$ dan $g'(x)=2$ | $g(2)=3$ → $f'(3)=9$ | $(f\\circ g)'(2)=9\\times2=18$"],["A","tur3","Diketahui $f(x)=x^3-6x^2+9x+2$. Pernyataan yang benar untuk titik berabsis $x=3$ adalah…",null,["gradien garis singgungnya 0 dan grafik cekung ke atas (minimum lokal)","gradien garis singgungnya 0 dan grafik cekung ke bawah (maksimum lokal)","gradien garis singgungnya 6 dan grafik naik","gradien garis singgungnya 0 dan merupakan titik belok","gradien garis singgungnya −3 dan grafik turun"],"$f'(x)=3x^2-12x+9$ → $f'(3)=27-36+9=0$ (gradien 0, stasioner) | $f''(x)=6x-12$ → $f''(3)=6&gt;0$ (cekung ke atas) | $f'=0$ dan $f''&gt;0$ → minimum lokal"],["A","tur3","Grafik $f(x)=x^4-4x^3$ berubah kecekungan (titik belok) pada…",null,["$x=0$ dan $x=2$","$x=0$ dan $x=3$","$x=3$ saja","$x=2$ saja","$x=1$"],"$f'(x)=4x^3-12x^2$ | $f''(x)=12x^2-24x=12x(x-2)$ | $f''=0$ di $x=0$ dan $x=2$, dan tanda $f''$ berganti (+, −, +) di keduanya | $x=3$ adalah titik stasioner ($f'=0$), bukan titik belok"],["A","tur3","Persamaan garis singgung kurva $y=2x^2-3x+1$ di titik berabsis 2 adalah…",null,["$y=5x-7$","$y=5x+7$","$y=5x-13$","$y=3x-3$","$y=-5x+13$"],"$y_1=8-6+1=3$, titik $(2,\\,3)$ | $y'=4x-3$ → $m=5$ | $y-3=5(x-2)$ → $y=5x-7$"],["A","tur3","Persamaan garis singgung kurva $y=x^3-2x^2+4$ di titik $(2,\\,4)$ adalah…",null,["$y=4x-4$","$y=4x+4$","$y=8x-12$","$y=4x-12$","$y=-4x+12$"],"$y'=3x^2-4x$ → $m=12-8=4$ | $y-4=4(x-2)$ | $y=4x-4$"],["A","tur3","Persamaan garis singgung kurva $y=\\sqrt{x+5}$ di titik berabsis 4 adalah…",null,["$x-6y+14=0$","$x-6y-14=0$","$x+6y-22=0$","$6x-y-21=0$","$x-3y+5=0$"],"$y_1=\\sqrt9=3$, titik $(4,\\,3)$ | $y'=\\dfrac{1}{2\\sqrt{x+5}}$ → $m=\\dfrac{1}{6}$ | $y-3=\\tfrac16(x-4)$ → kalikan 6: $6y-18=x-4$ | $x-6y+14=0$"],["A","lim4","Jika $\\displaystyle\\lim_{x\\to1}\\frac{x^3+ax+b}{x-1}=5$, maka nilai $2a+b$ adalah…",null,["1","7","−1","4","3"],"Syarat 1: pembilang 0 di $x=1$ → $1+a+b=0$ | Syarat 2 (L'Hôpital): $3x^2+a$ di $x=1$ → $3+a=5$ → $a=2$ | $b=-1-a=-3$ | $2a+b=4-3=1$"],["A","lim4","Jika $\\displaystyle\\lim_{x\\to2}\\frac{ax^2+bx-2}{x^2-4}=\\frac54$, maka nilai $a\\cdot b$ adalah…",null,["−6","6","−1","3","−3"],"Syarat 1: $4a+2b-2=0$ → $2a+b=1$ | Syarat 2: $\\dfrac{2ax+b}{2x}$ di $x=2$ → $\\dfrac{4a+b}{4}=\\dfrac54$ → $4a+b=5$ | Kurangkan: $2a=4$ → $a=2$, $b=-3$ | $a\\cdot b=-6$ (cek: $\\dfrac{(2x+1)(x-2)}{(x-2)(x+2)}\\to\\dfrac54$ ✓)"],["A","tur4","Fungsi $f(x)=x^3-3x^2-9x+5$ turun pada interval…",null,["$-1&lt;x&lt;3$","$x&lt;-1$ atau $x&gt;3$","$-3&lt;x&lt;1$","$x&lt;-3$ atau $x&gt;1$","$1&lt;x&lt;3$"],"$f'(x)=3x^2-6x-9=3(x-3)(x+1)$ | Pembuat nol: $x=-1$ dan $x=3$ | Uji $x=0$: $f'(0)=-9&lt;0$ → daerah tengah turun | Turun: $-1&lt;x&lt;3$"],["A","tur4","Nilai maksimum dan minimum global $f(x)=2x^3-3x^2-12x+1$ pada interval $[-2,\\,3]$ berturut-turut adalah…",null,["8 dan −19","8 dan −8","−3 dan −19","1 dan −19","8 dan −3"],"$f'(x)=6x^2-6x-12=6(x-2)(x+1)$ → stasioner $x=-1$ dan $x=2$ (keduanya di dalam interval) | $f(-2)=-16-12+24+1=-3$; $f(-1)=-2-3+12+1=8$ | $f(2)=16-12-24+1=-19$; $f(3)=54-27-36+1=-8$ | Terbesar 8, terkecil −19"],["A","tur4","Nilai maksimum lokal fungsi $f(x)=-x^3+3x^2+9x-2$ adalah…",null,["25","−7","3","27","23"],"$f'(x)=-3x^2+6x+9=-3(x-3)(x+1)$ → stasioner $x=-1$ dan $x=3$ | Koefisien $x^3$ negatif → tanda $f'$: −, +, − → maksimum di $x=3$ | $f(3)=-27+27+27-2=25$ (sedangkan $f(-1)=-7$ adalah minimum lokal)"],["A","tur3","Persamaan garis singgung kurva $y=x^2-4x+5$ yang sejajar garis $2x-y+3=0$ adalah…",null,["$y=2x-4$","$y=2x+4$","$y=2x-8$","$y=2x+3$","$y=-2x+8$"],"Gradien garis $2x-y+3=0$: $m=-\\dfrac{2}{-1}=2$ → sejajar, $m=2$ | $y'=2x-4=2$ → $x=3$, $y=9-12+5=2$ | $y-2=2(x-3)$ → $y=2x-4$"],["A","tur3","Salah satu persamaan garis singgung kurva $y=x^3-3x+1$ yang sejajar garis $y=9x-2$ adalah…",null,["$y=9x+17$","$y=9x-17$","$y=9x+15$","$y=9x-3$","$y=9x+19$"],"Sejajar → $m=9$ | $3x^2-3=9$ → $x^2=4$ → $x=2$ atau $x=-2$ | $x=2$: $y=3$ → $y=9x-15$ (tidak ada di pilihan) | $x=-2$: $y=-8+6+1=-1$ → $y+1=9(x+2)$ → $y=9x+17$"],["B","lim1","Nilai $\\displaystyle\\lim_{x\\to-2}\\frac{x^2-4}{x^2+5x+6}$ adalah…",null,["−4","4","$-\\tfrac14$","0","−2"],"Substitusi: $\\dfrac{0}{4-10+6}=\\dfrac00$ | $\\dfrac{(x-2)(x+2)}{(x+2)(x+3)}=\\dfrac{x-2}{x+3}$ | Di $x=-2$: $\\dfrac{-4}{1}=-4$"],["B","lim1","Nilai $\\displaystyle\\lim_{x\\to3}\\frac{x^3-27}{x-3}$ adalah…",null,["27","9","18","0","3"],"$x^3-27=(x-3)(x^2+3x+9)$ | Coret: $x^2+3x+9$ | Di $x=3$: $9+9+9=27$"],["B","lim1","Nilai $\\displaystyle\\lim_{x\\to2}\\frac{3x^2-x+1}{x+2}$ adalah…",null,["$\\tfrac{11}{4}$","0","∞","$\\tfrac{13}{4}$","$\\tfrac{11}{2}$"],"Substitusi langsung: $\\dfrac{12-2+1}{2+2}=\\dfrac{11}{4}$ | Hasilnya angka biasa (bukan $\\tfrac00$), jadi itulah limitnya. Tidak perlu difaktorkan"],["B","lim1","Diketahui $\\displaystyle\\lim_{x\\to1}f(x)=-2$ dan $\\displaystyle\\lim_{x\\to1}g(x)=3$. Nilai $\\displaystyle\\lim_{x\\to1}\\frac{\\left[f(x)\\right]^2+4g(x)}{g(x)-f(x)}$ adalah…",null,["$\\tfrac{16}{5}$","$\\tfrac85$","16","$-\\tfrac{16}{5}$","4"],"Pembilang: $(-2)^2+4(3)=4+12=16$ | Penyebut: $3-(-2)=5$ | Hasil: $\\dfrac{16}{5}$"],["B","lim1","Nilai $\\displaystyle\\lim_{x\\to1}\\frac{x^3-1}{x^2+2x-3}$ adalah…",null,["$\\tfrac34$","$\\tfrac14$","$\\tfrac32$","0","1"],"$x^3-1=(x-1)(x^2+x+1)$ dan $x^2+2x-3=(x-1)(x+3)$ | Bentuk sederhana: $\\dfrac{x^2+x+1}{x+3}$ | Di $x=1$: $\\dfrac34$"],["B","lim1","Nilai $\\displaystyle\\lim_{x\\to2}\\frac{x^3-4x^2+x+6}{x^2-x-2}$ adalah…",null,["−1","1","−3","0","3"],"Pembilang di $x=2$: $8-16+2+6=0$ → Horner dengan 2 pada $1,-4,1,6$ → $1,-2,-3$ sisa 0 | Pembilang $=(x-2)(x^2-2x-3)=(x-2)(x-3)(x+1)$ | Penyebut $=(x-2)(x+1)$ | Sisa $x-3$ → di $x=2$: $-1$"],["B","lim1","Untuk $\\displaystyle\\lim_{x\\to2}\\frac{x^2-3x+2}{x-2}$, hasil substitusi langsung dan nilai limitnya berturut-turut adalah…",null,["$\\tfrac00$ dan 1","0 dan 0","$\\tfrac00$ dan tidak ada","$\\tfrac00$ dan −1","1 dan 1"],"Substitusi: $\\dfrac{4-6+2}{0}=\\dfrac00$ | $\\dfrac{(x-1)(x-2)}{x-2}=x-1$ | Di $x=2$: $1$"],["B","lim2","Nilai $\\displaystyle\\lim_{x\\to1}\\frac{\\sqrt x-1}{x-1}$ adalah…",null,["$\\tfrac12$","1","2","0","$\\tfrac14$"],"Kali sekawan $\\sqrt x+1$: $\\dfrac{x-1}{(x-1)(\\sqrt x+1)}=\\dfrac{1}{\\sqrt x+1}$ | Di $x=1$: $\\dfrac12$"],["B","lim2","Nilai $\\displaystyle\\lim_{x\\to3}\\frac{x^2-9}{\\sqrt{x+1}-2}$ adalah…",null,["24","12","6","48","4"],"Kali sekawan $\\sqrt{x+1}+2$: penyebut jadi $(x+1)-4=x-3$ | $\\dfrac{(x-3)(x+3)\\left(\\sqrt{x+1}+2\\right)}{x-3}=(x+3)\\left(\\sqrt{x+1}+2\\right)$ | Di $x=3$: $6\\times4=24$"],["B","lim2","Nilai $\\displaystyle\\lim_{x\\to4}\\frac{3-\\sqrt{2x+1}}{x-4}$ adalah…",null,["$-\\tfrac13$","$\\tfrac13$","$-\\tfrac23$","$-\\tfrac16$","0"],"Kali sekawan $3+\\sqrt{2x+1}$: pembilang jadi $9-(2x+1)=8-2x=-2(x-4)$ | $\\dfrac{-2(x-4)}{(x-4)\\left(3+\\sqrt{2x+1}\\right)}=\\dfrac{-2}{3+\\sqrt{2x+1}}$ | Di $x=4$: $\\dfrac{-2}{3+3}=-\\dfrac13$"],["B","lim2","Nilai $\\displaystyle\\lim_{x\\to0}\\frac{x}{\\sqrt{1+x}-\\sqrt{1-x}}$ adalah…",null,["1","2","$\\tfrac12$","0","∞"],"Kali sekawan $\\sqrt{1+x}+\\sqrt{1-x}$: penyebut jadi $(1+x)-(1-x)=2x$ | $\\dfrac{x\\left(\\sqrt{1+x}+\\sqrt{1-x}\\right)}{2x}=\\dfrac{\\sqrt{1+x}+\\sqrt{1-x}}{2}$ | Di $x=0$: $\\dfrac{1+1}{2}=1$"],["B","lim2","Nilai $\\displaystyle\\lim_{x\\to5}\\frac{\\sqrt{x-1}-2}{\\sqrt{x+4}-3}$ adalah…",null,["$\\tfrac32$","$\\tfrac23$","1","$\\tfrac34$","$\\tfrac43$"],"Pembilang: $\\sqrt{x-1}-2=\\dfrac{x-5}{\\sqrt{x-1}+2}$ | Penyebut: $\\sqrt{x+4}-3=\\dfrac{x-5}{\\sqrt{x+4}+3}$ | Bagi, $(x-5)$ tercoret: $\\dfrac{\\sqrt{x+4}+3}{\\sqrt{x-1}+2}$ | Di $x=5$: $\\dfrac{3+3}{2+2}=\\dfrac32$"],["B","lim2","Nilai $\\displaystyle\\lim_{x\\to2}\\frac{\\sqrt{5x-1}-\\sqrt{2x+5}}{x-2}$ adalah…",null,["$\\tfrac12$","$\\tfrac32$","$\\tfrac16$","3","1"],"Kali sekawan $\\sqrt{5x-1}+\\sqrt{2x+5}$: pembilang jadi $(5x-1)-(2x+5)=3x-6=3(x-2)$ | $\\dfrac{3}{\\sqrt{5x-1}+\\sqrt{2x+5}}$ | Di $x=2$: $\\dfrac{3}{3+3}=\\dfrac12$"],["B","lim3","Nilai $\\displaystyle\\lim_{x\\to\\infty}\\frac{2x^3+x}{5x^4-1}$ adalah…",null,["0","$\\tfrac25$","∞","$\\tfrac15$","−1"],"Pangkat tertinggi pembilang 3, penyebut 4 | $m&lt;n$ → limit $=0$"],["B","lim3","Nilai $\\displaystyle\\lim_{x\\to\\infty}\\frac{1-4x^2}{2x^2+3x}$ adalah…",null,["−2","2","$\\tfrac12$","0","−4"],"Pangkat tertinggi sama (2) | Koefisien $x^2$: pembilang $-4$, penyebut $2$ | $\\dfrac{-4}{2}=-2$ (jangan terkecoh urutan penulisan suku)"],["B","lim3","Nilai $\\displaystyle\\lim_{x\\to\\infty}\\frac{(2x-1)^3}{(x+2)(4x^2-1)}$ adalah…",null,["2","8","$\\tfrac12$","0","∞"],"Pembilang: suku tertinggi $(2x)^3=8x^3$ | Penyebut: $x\\cdot4x^2=4x^3$ | Pangkat sama → $\\dfrac84=2$"],["B","lim3","Nilai $\\displaystyle\\lim_{x\\to\\infty}\\left(\\sqrt{9x^2+6x-1}-3x-1\\right)$ adalah…",null,["0","1","2","$-\\tfrac13$","∞"],"$3x+1=\\sqrt{(3x+1)^2}=\\sqrt{9x^2+6x+1}$ | Bentuknya $\\sqrt{9x^2+6x-1}-\\sqrt{9x^2+6x+1}$ | $\\dfrac{b-q}{2\\sqrt a}=\\dfrac{6-6}{2\\cdot3}=0$"],["B","lim3","Nilai $\\displaystyle\\lim_{x\\to\\infty}\\left(\\sqrt{x^2+3x}-\\sqrt{x^2-5x+2}\\right)$ adalah…",null,["4","8","2","−1","0"],"Koefisien $x^2$ sama, $a=1$ | $\\dfrac{b-q}{2\\sqrt a}=\\dfrac{3-(-5)}{2}=4$"],["B","lim3","Nilai $\\displaystyle\\lim_{x\\to\\infty}\\left(2x-\\sqrt{4x^2-12x+5}\\right)$ adalah…",null,["3","−3","6","0","12"],"$2x=\\sqrt{4x^2}$, jadi bentuknya $\\sqrt{4x^2+0x}-\\sqrt{4x^2-12x+5}$ | $\\dfrac{0-(-12)}{2\\sqrt4}=\\dfrac{12}{4}=3$"],["B","lim4","Agar $f(x)=\\begin{cases}2x+k, & x&lt;3\\\\ x^2-1, & x\\ge3\\end{cases}$ kontinu di $x=3$, nilai $k$ adalah…",null,["2","8","−2","5","14"],"Limit kiri: $6+k$ | Limit kanan $=f(3)=9-1=8$ | $6+k=8$ → $k=2$"],["B","lim4","Fungsi $f(x)=\\begin{cases}x^2+a, & x&lt;1\\\\ bx+1, & 1\\le x&lt;3\\\\ 2x+4, & x\\ge3\\end{cases}$ kontinu di semua bilangan real. Nilai $a+b$ adalah…",null,["6","3","9","4","0"],"Kontinu di $x=3$: $3b+1=2(3)+4=10$ → $b=3$ | Kontinu di $x=1$: $1+a=b+1$ → $a=b=3$ | $a+b=6$"],["B","lim4","Berdasarkan grafik fungsi $f$ berikut, nilai $\\displaystyle\\lim_{x\\to1}f(x)$ dan $f(1)$ berturut-turut adalah…",["g",{"x":[-2,4],"y":[-1,5],"fns":[["x+1",-2,4,"#0b7a4f"]],"dots":[[1,2,1],[1,4,0]],"note":"titik kosong = tidak termasuk"}],["$\\lim=2$ dan $f(1)=4$","$\\lim=4$ dan $f(1)=2$","limit tidak ada dan $f(1)=4$","$\\lim=2$ dan $f(1)=2$","$\\lim=4$ dan $f(1)=4$"],"Dari kiri dan kanan, garis mendekati titik kosong $(1,\\,2)$ → limit $=2$ | Nilai fungsinya ditunjukkan titik penuh $(1,\\,4)$ → $f(1)=4$ | Limit ada, tetapi $f$ tidak kontinu di $x=1$"],["B","lim4","Diketahui $\\displaystyle\\lim_{x\\to2}\\frac{x^2-3x+p}{x-2}$ bernilai berhingga. Nilai limit tersebut adalah…",null,["1","2","−1","0","3"],"Syarat: $4-6+p=0$ → $p=2$ | $\\dfrac{x^2-3x+2}{x-2}=\\dfrac{(x-1)(x-2)}{x-2}=x-1$ | Di $x=2$: $1$"],["B","lim4","Jika $\\displaystyle\\lim_{x\\to-1}\\frac{x^2+ax+b}{x+1}=-4$, maka nilai $a+b$ adalah…",null,["−5","1","−1","5","−3"],"Syarat 1: $1-a+b=0$ | Syarat 2: $2x+a$ di $x=-1$ → $-2+a=-4$ → $a=-2$ | $b=a-1=-3$ | $a+b=-5$"],["B","lim4","Jika $\\displaystyle\\lim_{x\\to4}\\frac{ax-8}{\\sqrt x-2}=b$, maka nilai $a+b$ adalah…",null,["10","8","6","12","4"],"Syarat: $4a-8=0$ → $a=2$ | $\\dfrac{2x-8}{\\sqrt x-2}=\\dfrac{2(x-4)}{\\sqrt x-2}=2\\left(\\sqrt x+2\\right)$ | Di $x=4$: $b=2(2+2)=8$ | $a+b=10$"],["B","lim4","Jika $\\displaystyle\\lim_{x\\to2}\\frac{x^3+px^2+q}{x-2}=16$, maka nilai $q$ adalah…",null,["−12","12","−4","1","−8"],"Syarat 1: $8+4p+q=0$ | Syarat 2: $3x^2+2px$ di $x=2$ → $12+4p=16$ → $p=1$ | $q=-8-4p=-12$"],["B","tur1","Turunan pertama $f(x)=5x^4-3x^2+2x-9$ adalah…",null,["$20x^3-6x+2$","$20x^3-6x$","$20x^3-3x+2$","$5x^3-6x+2$","$20x^4-6x^2+2x$"],"Turunkan suku per suku: $(5x^4)'=20x^3$, $(-3x^2)'=-6x$, $(2x)'=2$, $(-9)'=0$ | $f'(x)=20x^3-6x+2$"],["B","tur1","Turunan pertama $y=\\dfrac{1}{x^3}-\\sqrt x$ adalah…",null,["$-\\dfrac{3}{x^4}-\\dfrac{1}{2\\sqrt x}$","$\\dfrac{3}{x^4}-\\dfrac{1}{2\\sqrt x}$","$-\\dfrac{3}{x^2}-\\dfrac{1}{2\\sqrt x}$","$-\\dfrac{1}{3x^2}-2\\sqrt x$","$-\\dfrac{3}{x^4}+\\dfrac{1}{2\\sqrt x}$"],"$y=x^{-3}-x^{\\frac12}$ | $y'=-3x^{-4}-\\tfrac12x^{-\\frac12}$ | $=-\\dfrac{3}{x^4}-\\dfrac{1}{2\\sqrt x}$"],["B","tur1","Jika $f(x)=6\\sqrt[3]{x^2}$, maka nilai $f'(8)$ adalah…",null,["2","4","8","1","6"],"$f(x)=6x^{\\frac23}$ | $f'(x)=6\\cdot\\tfrac23x^{-\\frac13}=\\dfrac{4}{\\sqrt[3]x}$ | $f'(8)=\\dfrac42=2$"],["B","tur1","Jika $f(x)=(x+2)^2+\\dfrac8x$, maka nilai $f'(2)$ adalah…",null,["6","10","8","2","4"],"$f(x)=x^2+4x+4+8x^{-1}$ | $f'(x)=2x+4-8x^{-2}$ | $f'(2)=4+4-\\dfrac84=8-2=6$"],["B","tur1","Nilai $\\displaystyle\\lim_{h\\to0}\\frac{(2+h)^3-8}{h}$ adalah…",null,["12","8","6","0","4"],"Ini definisi turunan $f(x)=x^3$ di $x=2$, karena $f(2)=8$ | $f'(x)=3x^2$ → $f'(2)=12$ | Cara lain: $(2+h)^3-8=12h+6h^2+h^3$, dibagi $h$ jadi $12+6h+h^2\\to12$"],["B","tur1","Diketahui $f(x)=ax^2+bx$ dengan $f'(1)=7$ dan $f'(2)=11$. Nilai $f(1)$ adalah…",null,["5","7","2","3","11"],"$f'(x)=2ax+b$ | $f'(1)=2a+b=7$ dan $f'(2)=4a+b=11$ | Kurangkan: $2a=4$ → $a=2$, $b=3$ | $f(1)=a+b=5$"],["B","tur2","Turunan pertama $f(x)=(x^2+1)(2x-3)$ adalah…",null,["$6x^2-6x+2$","$4x$","$6x^2-6x-2$","$2x^3-3x^2+2x-3$","$4x^2-6x+2$"],"$u=x^2+1$, $u'=2x$; $v=2x-3$, $v'=2$ | $f'=2x(2x-3)+(x^2+1)(2)$ | $=4x^2-6x+2x^2+2=6x^2-6x+2$"],["B","tur2","Jika $f(x)=(x-1)\\sqrt{x+3}$, maka nilai $f'(1)$ adalah…",null,["2","$\\tfrac14$","$\\tfrac94$","0","4"],"$f'(x)=1\\cdot\\sqrt{x+3}+(x-1)\\cdot\\dfrac{1}{2\\sqrt{x+3}}$ | Di $x=1$: $\\sqrt4+0\\cdot\\tfrac14=2$"],["B","tur2","Jika $f(x)=\\dfrac{x}{x^2+1}$, maka nilai $f'(2)$ adalah…",null,["$-\\tfrac{3}{25}$","$\\tfrac{3}{25}$","$-\\tfrac35$","$\\tfrac15$","$-\\tfrac{1}{25}$"],"$f'(x)=\\dfrac{1\\cdot(x^2+1)-x\\cdot2x}{(x^2+1)^2}=\\dfrac{1-x^2}{(x^2+1)^2}$ | $f'(2)=\\dfrac{1-4}{25}=-\\dfrac{3}{25}$"],["B","tur2","Turunan pertama $f(x)=\\dfrac{4x+1}{1-2x}$ adalah…",null,["$\\dfrac{6}{(1-2x)^2}$","$\\dfrac{2}{(1-2x)^2}$","$\\dfrac{-6}{(1-2x)^2}$","$-2$","$\\dfrac{6}{1-2x}$"],"$u=4x+1$, $u'=4$; $v=1-2x$, $v'=-2$ | $f'=\\dfrac{4(1-2x)-(4x+1)(-2)}{(1-2x)^2}$ | $=\\dfrac{4-8x+8x+2}{(1-2x)^2}=\\dfrac{6}{(1-2x)^2}$"],["B","tur2","Jika $f(x)=(2x-5)^6$, maka nilai $f'(3)$ adalah…",null,["12","6","2","72","1"],"$f'(x)=6(2x-5)^5\\cdot2=12(2x-5)^5$ | Di $x=3$: $2(3)-5=1$ | $f'(3)=12(1)^5=12$"],["B","tur2","Jika $f(x)=\\dfrac{1}{(x^2+3)^2}$, maka nilai $f'(1)$ adalah…",null,["$-\\tfrac{1}{16}$","$\\tfrac{1}{16}$","$-\\tfrac18$","$-\\tfrac{1}{32}$","−4"],"$f(x)=(x^2+3)^{-2}$ | Rantai: $f'(x)=-2(x^2+3)^{-3}\\cdot2x=\\dfrac{-4x}{(x^2+3)^3}$ | $f'(1)=\\dfrac{-4}{4^3}=\\dfrac{-4}{64}=-\\dfrac{1}{16}$"],["B","tur2","Diketahui $f(x)=\\sqrt x$ dan $g(x)=x^3+1$. Nilai $(f\\circ g)'(2)$ adalah…",null,["2","6","1","4","$\\tfrac12$"],"$(f\\circ g)(x)=\\sqrt{x^3+1}$ | Turunannya $\\dfrac{3x^2}{2\\sqrt{x^3+1}}$ | Di $x=2$: $\\dfrac{12}{2\\sqrt9}=\\dfrac{12}{6}=2$"],["B","tur3","Persamaan garis singgung kurva $y=3x^2-2x$ di titik berabsis 1 adalah…",null,["$y=4x-3$","$y=4x+3$","$y=4x-1$","$y=x$","$y=6x-5$"],"$y_1=3-2=1$, titik $(1,\\,1)$ | $y'=6x-2$ → $m=4$ | $y-1=4(x-1)$ → $y=4x-3$"],["B","tur3","Persamaan garis singgung kurva $y=\\dfrac2x$ di titik berabsis 1 adalah…",null,["$y=-2x+4$","$y=2x$","$y=-2x$","$y=-x+3$","$y=2x-4$"],"$y_1=2$, titik $(1,\\,2)$ | $y=2x^{-1}$ → $y'=-2x^{-2}$ → $m=-2$ | $y-2=-2(x-1)$ → $y=-2x+4$"],["B","tur3","Persamaan garis singgung kurva $y=x^2+2x-3$ yang tegak lurus garis $x-4y+1=0$ adalah…",null,["$y=-4x-12$","$y=-4x+12$","$y=4x+12$","$y=-4x-3$","$y=-\\tfrac14x-\\tfrac34$"],"Gradien garis: $m=-\\dfrac{1}{-4}=\\dfrac14$ → tegak lurus: $m_{\\text{singgung}}=-4$ | $2x+2=-4$ → $x=-3$, $y=9-6-3=0$ | $y-0=-4(x+3)$ → $y=-4x-12$"],["B","tur3","Persamaan garis normal kurva $y=x^2-1$ di titik berabsis 1 adalah…",null,["$x+2y-1=0$","$2x-y-2=0$","$x-2y-1=0$","$x+2y+1=0$","$2x+y-2=0$"],"Titik $(1,\\,0)$; $y'=2x$ → gradien singgung $m=2$ | Gradien normal: $-\\dfrac12$ | $y-0=-\\tfrac12(x-1)$ → $2y=-x+1$ → $x+2y-1=0$ | ($2x-y-2=0$ adalah garis singgungnya)"],["B","tur3","Titik belok kurva $y=x^3-3x^2$ adalah…",null,["$(1,\\,-2)$","$(2,\\,-4)$","$(0,\\,0)$","$(1,\\,2)$","$(-1,\\,-4)$"],"$y'=3x^2-6x$, $y''=6x-6$ | $y''=0$ → $x=1$, dan tanda $y''$ berganti dari − ke + | $y(1)=1-3=-2$ → titik belok $(1,\\,-2)$ | $(0,\\,0)$ dan $(2,\\,-4)$ adalah titik stasioner"],["B","tur3","Persamaan garis singgung kurva $y=2x^2-8x+3$ yang sejajar sumbu $x$ adalah…",null,["$y=-5$","$x=2$","$y=3$","$y=-8$","$y=5$"],"Sejajar sumbu $x$ → $m=0$ | $y'=4x-8=0$ → $x=2$ | $y=8-16+3=-5$ → garis $y=-5$"],["B","tur4","Fungsi $f(x)=x^3-12x+4$ naik pada interval…",null,["$x&lt;-2$ atau $x&gt;2$","$-2&lt;x&lt;2$","$x&gt;2$ saja","$x&lt;-4$ atau $x&gt;4$","$x&gt;0$"],"$f'(x)=3x^2-12=3(x-2)(x+2)$ | Pembuat nol $x=\\pm2$; uji $x=0$: $f'(0)=-12&lt;0$ | Tanda: +, −, + → naik untuk $x&lt;-2$ atau $x&gt;2$"],["B","tur4","Gambar berikut adalah grafik <b>turunan</b> $f'(x)$ dari suatu fungsi $f$. Fungsi $f$ turun pada interval…",["g",{"x":[-3,5],"y":[-5,6],"fns":[["x*x-2*x-3",-3,5,"#c42b37"]],"label":"y = f′(x)"}],["$-1&lt;x&lt;3$","$x&lt;-1$ atau $x&gt;3$","$x&lt;1$","$x&gt;1$","$0&lt;x&lt;3$"],"$f$ turun saat $f'(x)&lt;0$, yaitu bagian grafik $f'$ yang berada di <b>bawah</b> sumbu $x$ | Grafik memotong sumbu $x$ di $x=-1$ dan $x=3$, dan berada di bawah sumbu di antaranya | Turun: $-1&lt;x&lt;3$ | (Titik puncak parabola di $x=1$ bukan batas interval)"],["B","tur4","Nilai minimum lokal fungsi $f(x)=x^3-6x^2+9x+1$ adalah…",null,["1","5","3","−1","0"],"$f'(x)=3x^2-12x+9=3(x-1)(x-3)$ | Tanda +, −, + → minimum di $x=3$ | $f(3)=27-54+27+1=1$ | ($f(1)=5$ adalah maksimum lokal)"],["B","tur4","Nilai maksimum $f(x)=x^3-3x$ pada interval $[0,\\,2]$ adalah…",null,["2","0","−2","1","4"],"$f'(x)=3x^2-3=0$ → $x=1$ (di dalam interval) atau $x=-1$ (di luar, tidak dihitung) | $f(0)=0$, $f(1)=-2$, $f(2)=8-6=2$ | Maksimum $=2$ di ujung $x=2$"],["B","tur4","Keuntungan menjual $x$ unit barang adalah $P(x)=-x^3+12x^2+60x$ (ribu rupiah). Agar keuntungan maksimum, banyak barang yang dijual adalah…",null,["10 unit","2 unit","8 unit","20 unit","12 unit"],"$P'(x)=-3x^2+24x+60=-3(x^2-8x-20)=-3(x-10)(x+2)$ | $P'=0$ → $x=10$ ($x=-2$ tidak mungkin) | $P''(x)=-6x+24$ → $P''(10)=-36&lt;0$ → maksimum | Keuntungannya $P(10)=-1000+1200+600=800$ ribu"]];</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const stepHTML=t=>'<ol class="steps">'+t.split('|').map(x=>x.trim()).filter(Boolean).map(x=>`<li>${x}</li>`).join('')+'</ol>';
+const num=(x,d=2)=>{if(!isFinite(x))return x>0?'∞':'−∞';const r=Number(x).toLocaleString('id-ID',{maximumFractionDigits:d});return r.replace('-','−')};
+const tn=(x,d=3)=>{if(!isFinite(x))return x>0?'\\infty':'-\\infty';return Number(x).toLocaleString('id-ID',{maximumFractionDigits:d,useGrouping:false}).replace('−','-')};
+const out=(id,items)=>{const el=$(id),old=[...el.querySelectorAll('b')].map(b=>b.textContent);el.innerHTML=items.map(([k,v],i)=>`<div><small>${k}</small><b class="${old.length&&old[i]!==String(v)?'bump':''}">${v}</b></div>`).join('')};
+const val=id=>Number($(id).value);
+const lbl=(id,t)=>{const e=$('o_'+id);if(e)e.textContent=t};
+const KR=(id,tex)=>{const el=$(id);if(!el)return;if(window.katex){try{katex.render(tex,el,{throwOnError:false,displayMode:false})}catch(e){el.textContent=tex}}else{el.dataset.tex=tex;el.textContent='…'}};
+window.addEventListener('load',()=>{document.querySelectorAll('[data-tex]').forEach(el=>{try{katex.render(el.dataset.tex,el,{throwOnError:false})}catch(e){}})});
+const seg={m2:'atas',m3:'frac',m5:'a',m6:'kali',m7:'titik',m8:'pos'};
+const redraw={};
+document.querySelectorAll('.seg[data-g]').forEach(g=>{
+  g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    seg[g.dataset.g]=b.dataset.v;SFX.click();const f=redraw[g.dataset.g];if(f)f();});
+});
+const fill=el=>el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');
+document.querySelectorAll('input[type=range]').forEach(fill);
+const bind=(ids,f,key)=>{let q=0;const run=()=>{q=0;f()};ids.forEach(i=>$(i).addEventListener('input',e=>{fill(e.target);if(!q)q=requestAnimationFrame(run)}));if(key)redraw[key]=f;f();};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const fr=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(p,q);p/=g;q/=g;return q===1?String(p):(p<0?'-':'')+`\\dfrac{${Math.abs(p)}}{${q}}`};
+const frt=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(p,q);p/=g;q/=g;return q===1?num(p):`${p<0?'−':''}${Math.abs(p)}/${q}`};
+const xp=p=>p===0?'x':p>0?`x+${p}`:`x-${-p}`;
+const sg=n=>n<0?`(${tn(n)})`:tn(n);
+/* polinomial: koefisien dari pangkat tertinggi */
+const P=cs=>{const n=cs.length-1;let s='';cs.forEach((c,i)=>{const k=n-i;if(!c)return;const a=Math.abs(c),sgn=c<0?'-':(s?'+':'');const co=(a===1&&k>0)?'':tn(a);s+=sgn+co+(k===0?'':k===1?'x':`x^{${k}}`)});return s||'0'};
+/* ---------- plotter ---------- */
+const PL=(id,W,H,x0,x1,y0,y1,o={})=>{const L=o.l??30,R=8,T=8,B=o.b??22;
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=y=>T+(y1-y)/(y1-y0)*(H-T-B);
+  const gx=o.gx||1,gy=o.gy||1;let s=`<defs><clipPath id="cp-${id}"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}"/></clipPath></defs>`;
+  for(let x=Math.ceil(x0/gx-1e-9)*gx;x<=x1+1e-9;x+=gx){const xr=Math.round(x*1e6)/1e6;s+=`<path d="M${X(xr).toFixed(1)} ${T}V${H-B}" class="gl"/>`;if(Math.abs(xr)>1e-9||y0>0||y1<0)s+=`<text x="${X(xr).toFixed(1)}" y="${H-B+14}" class="tk" text-anchor="middle">${num(xr)}</text>`}
+  for(let y=Math.ceil(y0/gy-1e-9)*gy;y<=y1+1e-9;y+=gy){const yr=Math.round(y*1e6)/1e6;s+=`<path d="M${L} ${Y(yr).toFixed(1)}H${W-R}" class="gl"/>`;if(Math.abs(yr)>1e-9||x0>0||x1<0)s+=`<text x="${L-4}" y="${(Y(yr)+3.5).toFixed(1)}" class="tk" text-anchor="end">${num(yr)}</text>`}
+  const ax=x0<=0&&x1>=0?X(0):L,ay=y0<=0&&y1>=0?Y(0):H-B;
+  s+=`<path d="M${L} ${ay.toFixed(1)}H${W-R}M${ax.toFixed(1)} ${T}V${H-B}" class="ax"/>`;
+  const span=y1-y0;
+  const fp=(f,attr,a=x0,b=x1,N=360)=>{let d='',pen=false,py=null;for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=f(x);if(!isFinite(y)||y<y0-span||y>y1+span){pen=false;continue}const Yy=Y(y);if(pen&&py!==null&&Math.abs(Yy-py)>H){pen=false}d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Yy.toFixed(1);pen=true;py=Yy}return d?`<path d="${d}" fill="none" ${attr}/>`:''};
+  const line=(m,c,attr)=>`<path d="M${X(x0).toFixed(1)} ${Y(m*x0+c).toFixed(1)}L${X(x1).toFixed(1)} ${Y(m*x1+c).toFixed(1)}" ${attr}/>`;
+  const clip=inner=>`<g clip-path="url(#cp-${id})">${inner}</g>`;
+  const dot=(x,y,c,open,r=5.5)=>`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="${r}" fill="${open?'#fff':c}" stroke="${c}" stroke-width="${open?2.6:1.5}"/>`;
+  const txt=(x,y,t,attr='')=>`<text x="${X(x).toFixed(1)}" y="${Y(y).toFixed(1)}" class="lt" ${attr}>${t}</text>`;
+  return {s,X,Y,fp,line,clip,dot,txt,L,T,R,B,W,H};
+};
+const nice=r=>{const raw=r/6,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p};
+const range=(fs,a,b,lo=-1e9,hi=1e9)=>{let mn=Infinity,mx=-Infinity;fs.forEach(f=>{for(let i=0;i<=200;i++){const y=f(a+(b-a)*i/200);if(isFinite(y)&&y>lo&&y<hi){mn=Math.min(mn,y);mx=Math.max(mx,y)}}});if(!isFinite(mn)){mn=-1;mx=1}if(mx-mn<1){mx+=.5;mn-=.5}const pad=(mx-mn)*.12;return [mn-pad,mx+pad]};
+
+/* ---------- 1. Limit aljabar ---------- */
+const H1=[1,.5,.1,.01,.001];
+function lab1(){
+  const a=val('a1'),r=val('r1'),h=H1[val('h1')],L=a-r;lbl('a1',a);lbl('r1',r);lbl('h1',num(h,3));
+  const f=x=>x-r;const g=PL('v1',360,240,-4,6,-8,8,{gy:2});
+  let s=g.s+g.clip(g.fp(f,'stroke="#2457ff" stroke-width="3.5"')+`<path d="M${g.X(a-h)} ${g.Y(f(a-h))}V${g.Y(0)}M${g.X(a+h)} ${g.Y(f(a+h))}V${g.Y(0)}" class="dsh"/><path d="M${g.L} ${g.Y(L)}H${g.X(a)}" class="dsh"/>`);
+  s+=g.dot(a-h,f(a-h),'#c42b37',false,4.5)+g.dot(a+h,f(a+h),'#2457ff',false,4.5)+g.dot(a,L,'#2457ff',true,6.5);
+  s+=g.txt(a,L+1.4,`lubang (${num(a)}, ${num(L)})`,'text-anchor="middle" font-weight="700" fill="#2457ff"');
+  $('v1').innerHTML=s;
+  out('out1',[[`f(${num(a-h,3)}) dari kiri`,num(f(a-h),3)],[`f(${num(a+h,3)}) dari kanan`,num(f(a+h),3)],[`f(${num(a)})`,'0/0 (tak terdefinisi)'],['Nilai limit',num(L)]]);
+  const num1=P([1,-(a+r),a*r]);
+  setSub('sub1',[`\\lim_{x\\to ${tn(a)}}\\frac{${num1}}{${xp(-a)}}\\;\\to\\;\\frac{${tn(a*a)}-${sg((a+r)*a)}+${sg(a*r)}}{${tn(a)}-${sg(a)}}=\\frac{0}{0}`,`=\\lim_{x\\to ${tn(a)}}\\frac{(${xp(-a)})(${xp(-r)})}{${xp(-a)}}=\\lim_{x\\to ${tn(a)}}(${xp(-r)})`,`=${tn(a)}${r<=0?'+'+tn(-r):'-'+tn(r)}=${tn(L)}`]);
+}
+bind(['a1','r1','h1'],lab1);
+
+/* ---------- 2. Limit akar ---------- */
+function lab2(){
+  const a=val('a2'),q=val('q2'),p=q*q-a,up=seg.m2==='atas';lbl('a2',a);lbl('q2',q);
+  const f=up?x=>(Math.sqrt(x+p)-q)/(x-a):x=>(x-a)/(Math.sqrt(x+p)-q);
+  const L=up?1/(2*q):2*q;
+  const x0=Math.max(a-6,-p),x1=a+6;
+  const yr=up?[-.1,Math.max(1.1,L*1.6)]:[0,range([f],x0+1e-6,x1)[1]];
+  const g=PL('v2',360,240,x0,x1,yr[0],yr[1],{gy:up?.25:nice(yr[1])});
+  let s=g.s+g.clip(g.fp(f,'stroke="#c42b37" stroke-width="3.5"',x0+1e-6,x1)+`<path d="M${g.X(a)} ${g.Y(L)}V${g.H-g.B}M${g.L} ${g.Y(L)}H${g.X(a)}" class="dsh"/>`)+g.dot(a,L,'#c42b37',true,6.5);
+  $('v2').innerHTML=s;
+  const tex=up?`\\displaystyle f(x)=\\frac{\\sqrt{${xp(p)}}-${q}}{${xp(-a)}}`:`\\displaystyle f(x)=\\frac{${xp(-a)}}{\\sqrt{${xp(p)}}-${q}}`;KR('f2',tex);
+  out('out2',[[`f(${num(a-.01,2)})`,num(f(a-.01),4)],[`f(${num(a+.01,2)})`,num(f(a+.01),4)],[`f(${a}) langsung`,'0/0'],['Nilai limit',up?`1/${2*q}`:num(L)]]);
+  const sk=`\\sqrt{${xp(p)}}+${q}`;
+  if(up)setSub('sub2',[`\\lim_{x\\to${a}}\\frac{\\sqrt{${xp(p)}}-${q}}{${xp(-a)}}\\cdot\\frac{${sk}}{${sk}}`,`=\\lim_{x\\to${a}}\\frac{(${xp(p)})-${q*q}}{(${xp(-a)})(${sk})}=\\lim_{x\\to${a}}\\frac{${xp(-a)}}{(${xp(-a)})(${sk})}`,`=\\frac{1}{\\sqrt{${a+p}}+${q}}=\\frac{1}{${q}+${q}}=\\frac{1}{${2*q}}`]);
+  else setSub('sub2',[`\\lim_{x\\to${a}}\\frac{${xp(-a)}}{\\sqrt{${xp(p)}}-${q}}\\cdot\\frac{${sk}}{${sk}}`,`=\\lim_{x\\to${a}}\\frac{(${xp(-a)})(${sk})}{(${xp(p)})-${q*q}}=\\lim_{x\\to${a}}(${sk})`,`=\\sqrt{${a+p}}+${q}=${q}+${q}=${2*q}`]);
+}
+bind(['a2','q2'],lab2,'m2');
+
+/* ---------- 3. Limit tak hingga ---------- */
+const mono=(c,k)=>(c===1&&k>0?'':tn(c))+(k===0?'':k===1?'x':`x^{${k}}`);
+function lab3(){
+  const fracM=seg.m3==='frac';$('c3a').hidden=!fracM;$('c3b').hidden=fracM;
+  let f,L,txt,steps,big;
+  if(fracM){
+    const m=val('m3'),a=val('ka3'),n=val('n3'),b=val('kb3');lbl('m3',m);lbl('ka3',a);lbl('n3',n);lbl('kb3',b);
+    f=x=>(a*Math.pow(x,m)+5)/(b*Math.pow(x,n)+3);
+    L=m<n?0:m===n?a/b:Infinity;
+    const top=`${mono(a,m)}+5`,bot=`${mono(b,n)}+3`,xn=n===1?'x':`x^{${n}}`;
+    steps=[`\\lim_{x\\to\\infty}\\frac{${top}}{${bot}}\\quad(\\text{bagi semua suku dengan }${xn})`];
+    if(m===n)steps.push(`=\\lim_{x\\to\\infty}\\frac{${a}+\\frac{5}{${xn}}}{${b}+\\frac{3}{${xn}}}=\\frac{${a}+0}{${b}+0}=${fr(a,b)}`);
+    else if(m<n)steps.push(`=\\lim_{x\\to\\infty}\\frac{\\frac{${a}}{${n-m===1?'x':`x^{${n-m}}`}}+\\frac{5}{${xn}}}{${b}+\\frac{3}{${xn}}}=\\frac{0+0}{${b}+0}=0`);
+    else steps.push(`=\\lim_{x\\to\\infty}\\frac{${mono(a,m-n)}+\\frac{5}{${xn}}}{${b}+\\frac{3}{${xn}}}=\\frac{\\infty}{${b}}=\\infty`);
+    steps.push(m<n?`m=${m}<n=${n}\\ \\Rightarrow\\ 0`:m===n?`m=n=${m}\\ \\Rightarrow\\ \\frac{a}{b}=${fr(a,b)}`:`m=${m}>n=${n}\\ \\Rightarrow\\ \\infty`);
+    txt=m<n?'0':m===n?frt(a,b):'∞ (naik terus)';
+  }else{
+    const a=val('p3'),b=val('b3'),q=val('qq3');lbl('p3',a);lbl('b3',b);lbl('qq3',q);
+    f=x=>Math.sqrt(a*x*x+b*x+1)-Math.sqrt(a*x*x+q*x+4);
+    const ra=Math.sqrt(a),sq=Number.isInteger(ra);L=(b-q)/(2*ra);
+    const A=P([a,b,1]),B=P([a,q,4]);
+    steps=[`\\lim_{x\\to\\infty}\\left(\\sqrt{${A}}-\\sqrt{${B}}\\right)`,`=\\lim_{x\\to\\infty}\\frac{(${A})-(${B})}{\\sqrt{${A}}+\\sqrt{${B}}}=\\lim_{x\\to\\infty}\\frac{${P([b-q,-3])}}{\\sqrt{${A}}+\\sqrt{${B}}}`,`=\\frac{b-q}{2\\sqrt a}=\\frac{${tn(b)}-${sg(q)}}{2\\sqrt{${a}}}=${sq?fr(b-q,2*ra):`\\frac{${b-q}}{2\\sqrt{${a}}}\\approx ${tn(L,3)}`}`];
+    txt=sq?frt(b-q,2*ra):num(L,3);
+  }
+  let yr=fracM?[0,8]:[Math.min(L,0)-2,Math.max(L,0)+2];
+  const g=PL('v3',360,240,0,60,yr[0],yr[1],{gx:10,gy:nice(yr[1]-yr[0])});
+  let s=g.s+g.clip((isFinite(L)?g.line(0,L,'class="dsh" stroke="#7a3cff" stroke-width="2"'):'')+g.fp(f,'stroke="#7a3cff" stroke-width="3.5"',0,60));
+  if(isFinite(L))s+=g.txt(58,L+(yr[1]-yr[0])*.05,'y = '+txt,'text-anchor="end" font-weight="700" fill="#7a3cff"');
+  $('v3').innerHTML=s;
+  out('out3',[['f(10)',num(f(10),4)],['f(100)',num(f(100),4)],['f(1000)',num(f(1000),4)],['f(10.000)',num(f(1e4),4)],['Limit',txt]]);
+  setSub('sub3',steps);
+}
+bind(['m3','ka3','n3','kb3','p3','b3','qq3'],lab3,'m3');
+
+/* ---------- 4. Kontinuitas ---------- */
+function lab4(){
+  const p=val('p4'),m=val('m4');lbl('p4',p);lbl('m4',m);
+  const fl=x=>x*x+p,fr2=x=>m*x+1,Lk=4+p,Rk=2*m+1;
+  const yr=range([fl],-1,2).concat(range([fr2],2,5));let y0=Math.min(yr[0],yr[2],-1),y1=Math.max(yr[1],yr[3],1);
+  const g=PL('v4',360,240,-1,5,y0,y1,{gy:nice(y1-y0)});
+  let s=g.s+g.clip(g.fp(fl,'stroke="#0b7a4f" stroke-width="3.5"',-1,2)+g.fp(fr2,'stroke="#0e7490" stroke-width="3.5"',2,5)+`<path d="M${g.X(2)} ${g.T}V${g.H-g.B}" class="dsh"/>`);
+  s+=g.dot(2,Lk,'#0b7a4f',true,6)+g.dot(2,Rk,'#0e7490',false,6);
+  $('v4').innerHTML=s;
+  const ok=Lk===Rk;
+  out('out4',[['Limit kiri (x → 2⁻)',num(Lk)],['Limit kanan (x → 2⁺)',num(Rk)],['f(2)',num(Rk)],['Limit di x = 2',ok?'ada = '+num(Lk):'tidak ada'],['Kontinu di x = 2?',ok?'ya ✓':'tidak ✗']]);
+  setSub('sub4',[`\\lim_{x\\to2^-}(x^2${p<0?'':'+'}${tn(p)})=4${p<0?'':'+'}${tn(p)}=${tn(Lk)}`,`\\lim_{x\\to2^+}(${m===1?'':m===-1?'-':tn(m)}x+1)=f(2)=2\\cdot${sg(m)}+1=${tn(Rk)}`,ok?`${tn(Lk)}=${tn(Rk)}\\ \\Rightarrow\\ \\text{limit ada dan kontinu}`:`${tn(Lk)}\\neq${tn(Rk)}\\ \\Rightarrow\\ \\text{loncat, tidak kontinu. Syarat: }4+p=2m+1\\Rightarrow p=${tn(2*m-3)}`]);
+}
+bind(['p4','m4'],lab4);
+$('fix4').addEventListener('click',()=>{const el=$('p4');el.value=2*val('m4')-3;fill(el);SFX.ok();lab4()});
+
+/* ---------- 5. Garis potong → singgung ---------- */
+const H5=[2,1,.5,.1,.01,.001];
+const F5={a:{f:x=>x*x-2*x,d:x=>2*x-2,x:v=>(v-4)/2,r:[-2.5,4.5,-3,12,3],t:'x^2-2x',dt:'2x-2'},
+  b:{f:x=>x*x*x/2-2*x,d:x=>1.5*x*x-2,x:v=>v/4-1.5,r:[-2.5,2.5,-4,4,1],t:'\\tfrac12x^3-2x',dt:'\\tfrac32x^2-2'},
+  c:{f:x=>2*Math.sqrt(x),d:x=>1/Math.sqrt(x),x:v=>v/4+.5,r:[0,5,-1,5,1],t:'2\\sqrt x',dt:'\\dfrac{1}{\\sqrt x}'}};
+function lab5(){
+  const F=F5[seg.m5],x0=F.x(val('x5')),h=H5[val('h5')],[a,b,c,d,gy]=F.r;lbl('x5',num(x0));lbl('h5',num(h,3));
+  const y0=F.f(x0),y1=F.f(x0+h),ms=(y1-y0)/h,mt=F.d(x0);
+  const g=PL('v5',360,240,a,b,c,d,{gy});
+  let s=g.s+g.clip(g.fp(F.f,'stroke="#0e1a2b" stroke-width="3"',Math.max(a,seg.m5==='c'?0:a),b)+g.line(mt,y0-mt*x0,'class="dsh" stroke="#0b7a4f" stroke-width="2.5"')+g.line(ms,y0-ms*x0,'stroke="#b45309" stroke-width="2.5"'));
+  s+=g.dot(x0,y0,'#0e1a2b',false,5)+g.dot(x0+h,y1,'#b45309',false,5);
+  $('v5').innerHTML=s;
+  out('out5',[['f(x)',num(y0,3)],['f(x + h)',num(y1,4)],['Gradien garis potong',num(ms,4)],["f′(x) tepat",num(mt,4)],['Selisih',num(Math.abs(ms-mt),4)]]);
+  setSub('sub5',[`m_{\\text{potong}}=\\frac{f(${tn(x0)}+${tn(h)})-f(${tn(x0)})}{${tn(h)}}=\\frac{${tn(y1,4)}-${sg(Number(y0.toFixed(4)))}}{${tn(h)}}\\approx${tn(ms,4)}`,`f(x)=${F.t}\\ \\Rightarrow\\ f'(x)=${F.dt}`,`f'(${tn(x0)})=${tn(mt,4)}\\quad(\\text{nilai }m_{\\text{potong}}\\text{ saat }h\\to0)`]);
+}
+bind(['x5','h5'],lab5,'m5');
+
+/* ---------- 6. Kali, bagi, rantai ---------- */
+let m6last='';
+function lab6(){
+  const mode=seg.m6;
+  if(mode!==m6last){const c=$('c6');if(mode==='rantai'){c.min=2;c.max=4;if(+c.value<2)c.value=3}else{c.min=-3;c.max=3}fill(c);m6last=mode}
+  const a=val('a6'),b=val('b6'),c=val('c6'),x=val('x6');lbl('a6',a);lbl('b6',b);lbl('c6',c);lbl('x6',x);
+  $('l6c').firstChild.textContent=mode==='rantai'?'n (pangkat) ':'c ';
+  let f,df,tex,st,u,du,v,dv;
+  if(mode==='kali'){
+    f=t=>(a*t+b)*(t*t+c);df=t=>a*(t*t+c)+(a*t+b)*2*t;
+    u=P([a,b]);v=P([1,0,c]);tex=`f(x)=(${u})(${v})`;
+    st=[`u=${u},\\ u'=${tn(a)};\\quad v=${v},\\ v'=2x`,`f'(x)=u'v+uv'=${tn(a)}(${v})+(${u})(2x)`,`f'(x)=${P([3*a,2*b,a*c])}`,`f'(${x})=${tn(a)}\\cdot${sg(x*x+c)}+${sg(a*x+b)}\\cdot${sg(2*x)}=${tn(df(x))}`];
+  }else if(mode==='bagi'){
+    f=t=>(a*t+b)/(t+c);df=t=>(a*c-b)/((t+c)*(t+c));
+    u=P([a,b]);v=P([1,c]);tex=`f(x)=\\dfrac{${u}}{${v}}`;
+    st=[`u=${u},\\ u'=${tn(a)};\\quad v=${v},\\ v'=1`,`f'(x)=\\frac{u'v-uv'}{v^2}=\\frac{${tn(a)}(${v})-(${u})(1)}{(${v})^2}=\\frac{${tn(a*c-b)}}{(${v})^2}`,x+c===0?`x=${x}\\text{ membuat penyebut }0\\text{ (tidak terdefinisi)}`:`f'(${x})=\\frac{${tn(a*c-b)}}{${sg(x+c)}^2}=${fr(a*c-b,(x+c)*(x+c))}`];
+  }else{
+    const n=c;f=t=>Math.pow(a*t*t+b,n);df=t=>n*Math.pow(a*t*t+b,n-1)*2*a*t;
+    const g=P([a,0,b]);tex=`f(x)=(${g})^{${n}}`;
+    st=[`\\text{dalam: }g=${g},\\ g'=${P([2*a,0])}`,`f'(x)=${n}(${g})^{${n-1}}\\cdot(${P([2*a,0])})`,`f'(${x})=${n}\\cdot${sg(a*x*x+b)}^{${n-1}}\\cdot${sg(2*a*x)}=${tn(df(x))}`];
+  }
+  KR('f6',tex);
+  const yr=range([f,df],-3,3,-60,60);const g=PL('v6',360,240,-3,3,yr[0],yr[1],{gy:nice(yr[1]-yr[0])});
+  let s=g.s+g.clip(g.fp(f,'stroke="#2457ff" stroke-width="3.2"',-3,3,600)+g.fp(df,'stroke="#c42b37" stroke-width="2.6" stroke-dasharray="7 5"',-3,3,600)+`<path d="M${g.X(x)} ${g.T}V${g.H-g.B}" class="dsh"/>`);
+  if(isFinite(f(x))&&f(x)>yr[0]&&f(x)<yr[1])s+=g.dot(x,f(x),'#2457ff');
+  $('v6').innerHTML=s;
+  const h=1e-5,nd=(f(x+h)-f(x-h))/(2*h);
+  out('out6',[[`f(${x})`,isFinite(f(x))?num(f(x),3):'tak terdefinisi'],[`f′(${x}) rumus`,isFinite(df(x))?num(df(x),3):'tak terdefinisi'],['Cek numerik',isFinite(nd)&&Math.abs(nd)<1e6?num(nd,3):'—'],['Arah grafik',!isFinite(df(x))?'—':df(x)>0?'naik':df(x)<0?'turun':'datar']]);
+  setSub('sub6',st);
+}
+bind(['a6','b6','c6','x6'],lab6,'m6');
+
+/* ---------- 7. Garis singgung ---------- */
+const f7=x=>x*x*x-3*x*x+2,d7=x=>3*x*x-6*x,dd7=x=>6*x-6;
+const eq=(m,c)=>{const M=Math.abs(m)<1e-9?'':(Math.abs(m-1)<1e-9?'':Math.abs(m+1)<1e-9?'-':tn(m,3))+'x';const C=Math.abs(c)<1e-9?(M?'':'0'):(c<0?'-':(M?'+':''))+tn(Math.abs(c),3);return `y=${M}${C}`};
+function lab7(){
+  const tm=seg.m7==='titik';$('c7a').hidden=!tm;$('c7b').hidden=tm;
+  const g=PL('v7',360,240,-1.5,3.5,-8,8,{gy:2});
+  let lines='',dots='',o=[],st=[];
+  if(tm){
+    const x1=val('x7')/10,y1=f7(x1),m=d7(x1),c=y1-m*x1;lbl('x7',num(x1));
+    lines+=g.line(m,c,'stroke="#0b7a4f" stroke-width="2.8"');
+    if(Math.abs(m)>1e-9){const mn=-1/m;lines+=g.line(mn,y1-mn*x1,'class="dsh"')}else lines+=`<path d="M${g.X(x1)} ${g.T}V${g.H-g.B}" class="dsh"/>`;
+    dots=g.dot(x1,y1,'#1f2a44');
+    const k=dd7(x1);
+    o=[['Titik singgung',`(${num(x1)}, ${num(y1,3)})`],["Gradien m = f′(x₁)",num(m,3)],['Garis singgung',eq(m,c).replace(/\{,\}/g,',').replace(/-/g,'−')],["f″(x₁)",num(k,3)],['Lengkung',k>0?'cekung atas ∪':k<0?'cekung bawah ∩':'titik belok']];
+    st=[`y_1=f(${tn(x1)})=${tn(y1,3)}`,`f'(x)=3x^2-6x\\ \\Rightarrow\\ m=f'(${tn(x1)})=${tn(m,3)}`,`y-${sg(Number(y1.toFixed(3)))}=${tn(m,3)}(x-${sg(x1)})\\ \\Rightarrow\\ ${eq(m,c)}`,`f''(x)=6x-6\\ \\Rightarrow\\ f''(${tn(x1)})=${tn(k,3)}`];
+  }else{
+    const m=val('g7');lbl('g7',m);const D=1+m/3,xs=D<1e-9?[1]:[1-Math.sqrt(D),1+Math.sqrt(D)];
+    xs.forEach((x1,i)=>{const y1=f7(x1),c=y1-m*x1;lines+=g.line(m,c,`stroke="${i?'#0b7a4f':'#b45309'}" stroke-width="2.8"`);dots+=g.dot(x1,y1,'#1f2a44');o.push([`Titik ${i+1}`,`(${num(x1,3)}, ${num(y1,3)})`],[`Garis ${i+1}`,eq(m,c).replace(/-/g,'−')])});
+    st=[`f'(x)=m\\ \\Rightarrow\\ 3x^2-6x=${tn(m)}`,`3x^2-6x${m>0?'-':'+'}${tn(Math.abs(m))}=0\\ \\Rightarrow\\ x=1\\pm\\sqrt{1+\\tfrac{${tn(m)}}{3}}`,xs.length===1?`x=1\\ (\\text{satu titik, akar kembar})`:`x_1\\approx${tn(xs[0],3)},\\quad x_2\\approx${tn(xs[1],3)}`];
+  }
+  $('v7').innerHTML=g.s+g.clip(g.fp(f7,'stroke="#1f2a44" stroke-width="3.2"')+lines)+dots;
+  out('out7',o);setSub('sub7',st);
+}
+bind(['x7','g7'],lab7,'m7');
+
+/* ---------- 8. Stasioner & ekstrem ---------- */
+function lab8(){
+  let s1=val('s18'),s2=val('s28'),p=val('ip8'),q=val('iq8');lbl('s1',s1);lbl('s2',s2);lbl('ip',p);lbl('iq',q);
+  if(s1>s2)[s1,s2]=[s2,s1];if(p>q)[p,q]=[q,p];
+  const k=seg.m8==='pos'?1:-1;
+  const c2=-3*(s1+s2),c1=6*s1*s2;
+  const f=x=>k*(2*x*x*x+c2*x*x+c1*x),df=x=>k*6*(x-s1)*(x-s2),ddf=x=>k*(12*x+2*c2);
+  KR('f8',`f(x)=${k<0?'-':''}(${P([2,c2,c1,0])})`);
+  const x0=Math.min(s1,p)-1.2,x1=Math.max(s2,q)+1.2;
+  const yr=range([f],x0,x1);const g=PL('v8',360,250,x0,x1,yr[0],yr[1],{gy:nice(yr[1]-yr[0])});
+  let s=g.s+`<rect x="${g.X(p)}" y="${g.T}" width="${g.X(q)-g.X(p)}" height="${g.H-g.T-g.B}" fill="#ffe28a" opacity=".45"/>`;
+  let segs='',N=300;let d='',col=null;
+  for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N,c=df(x)>=0?'#0b7a4f':'#c42b37';const pt=g.X(x).toFixed(1)+' '+g.Y(f(x)).toFixed(1);if(c!==col){if(d)segs+=`<path d="${d}L${pt}" stroke="${col}" stroke-width="3.6" fill="none"/>`;d='M'+pt;col=c}else d+='L'+pt}
+  segs+=`<path d="${d}" stroke="${col}" stroke-width="3.6" fill="none"/>`;
+  s+=g.clip(segs);
+  const sts=s1===s2?[s1]:[s1,s2];
+  const kind=x=>{if(s1===s2)return 'belok';const v=ddf(x);return v<0?'maks':'min'};
+  sts.forEach(x=>{s+=g.dot(x,f(x),'#9d174d')+g.txt(x,f(x)+(kind(x)==='min'?-1:1)*(yr[1]-yr[0])*.07,kind(x)+' '+num(f(x)),'text-anchor="middle" font-weight="700"')});
+  const cand=[p,q,...sts.filter(x=>x>p&&x<q)];const vals=cand.map(x=>[x,f(x)]);
+  const mx=vals.reduce((A,B)=>B[1]>A[1]?B:A),mn=vals.reduce((A,B)=>B[1]<A[1]?B:A);
+  s+=`<path d="M${g.X(mx[0])} ${g.Y(mx[1])-14}l-6 -10h12z" fill="#0b5a32"/><path d="M${g.X(mn[0])} ${g.Y(mn[1])+14}l-6 10h12z" fill="#c42b37"/>`;
+  $('v8').innerHTML=s;
+  const inc=k>0?(s1===s2?'semua x':`x < ${num(s1)} atau x > ${num(s2)}`):(s1===s2?'—':`${num(s1)} < x < ${num(s2)}`);
+  const dec=k>0?(s1===s2?'—':`${num(s1)} < x < ${num(s2)}`):(s1===s2?'semua x':`x < ${num(s1)} atau x > ${num(s2)}`);
+  out('out8',[['Titik stasioner',sts.map(x=>`(${num(x)}, ${num(f(x))}) ${kind(x)}`).join(' · ')],['Naik (f′ > 0)',inc],['Turun (f′ < 0)',dec],[`Maks global di [${num(p)}, ${num(q)}]`,`${num(mx[1])} saat x = ${num(mx[0])}`],[`Min global di [${num(p)}, ${num(q)}]`,`${num(mn[1])} saat x = ${num(mn[0])}`]]);
+  setSub('sub8',[`f'(x)=${k<0?'-':''}6(${xp(-s1)})(${xp(-s2)})=0\\ \\Rightarrow\\ x=${s1}${s1===s2?'':`\\ \\text{atau}\\ x=${s2}`}`,s1===s2?`f''(${s1})=0\\ \\text{dan tanda }f'\\text{ tidak berubah}\\Rightarrow\\text{titik belok}`:`f''(x)=${P([12*k,2*c2*k])}:\\quad f''(${s1})=${tn(ddf(s1))},\\ f''(${s2})=${tn(ddf(s2))}`,`\\text{kandidat global: }`+vals.map(([x,y])=>`f(${tn(x)})=${tn(y)}`).join(',\\ ')]);
+}
+bind(['s18','s28','ip8','iq8'],lab8,'m8');
+
+/* ---------- Cek pemahaman ---------- */
+const QC=window.__QC;
+document.querySelectorAll('.qc[data-b]').forEach(box=>{
+  const qs=QC[box.dataset.b];
+  box.innerHTML='<h3>Cek pemahaman <span class="score"></span></h3>'+qs.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><p class="fb"></p></div>`).join('');
+  box.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b)return;const qd=b.closest('.q');if(qd.dataset.done)return;
+    const q=qs[qd.dataset.i],j=Number(b.dataset.j);qd.dataset.done=j===q[2]?'ok':'no';
+    qd.querySelectorAll('button').forEach((x,k)=>{if(k===q[2])x.classList.add('ok');else if(k===j)x.classList.add('no')});
+    const fb=qd.querySelector('.fb');fb.innerHTML=`<b>${j===q[2]?'Benar!':'Belum tepat.'}</b>`+stepHTML(q[3]);M(fb);SFX[j===q[2]?'ok':'no']();fb.className='fb '+(j===q[2]?'good':'bad');
+    const ans=box.querySelectorAll('.q[data-done]').length,ok=box.querySelectorAll('.q[data-done=ok]').length;box.querySelector('.score').textContent=`${ok}/${ans} benar`+(ans===qs.length?(ok===qs.length?' — mantap!':' — baca lagi ringkasannya'):'');});
+});
+
+/* ---------- Tab & progres ---------- */
+const ORDER=['lim1','lim2','lim3','lim4','tur1','tur2','tur3','tur4','rumus','latihan'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let done={};try{done=JSON.parse(localStorage.getItem('asasmtl-done')||'{}')}catch(e){}
+function prog(){const n=ORDER.slice(0,8).filter(k=>done[k]).length;$('pbar').style.width=(n/8*100)+'%';$('ptext').textContent=`${n} dari 8 bab selesai`;
+  document.querySelectorAll('nav a,.tile').forEach(a=>a.classList.toggle('done',!!done[a.hash.slice(1)]));
+  document.querySelectorAll('.donebtn').forEach(b=>{const k=b.dataset.b;b.textContent=done[k]?'✓ Bab ini selesai (ketuk untuk batal)':'Tandai bab ini selesai';b.classList.toggle('on',!!done[k])});}
+document.querySelectorAll('.donebtn').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.b;done[k]=!done[k];if(done[k])SFX.done();else SFX.click();try{localStorage.setItem('asasmtl-done',JSON.stringify(done))}catch(e){}prog();
+  if(done[k]){const nx=ORDER[ORDER.indexOf(k)+1];if(nx)setTimeout(()=>{location.hash=nx},350)}}));
+document.querySelectorAll('.nextbtn').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.to}));
+$('printbtn').addEventListener('click',()=>{SFX.click();window.print()});
+let curIdx=-1;
+function show(){let h=location.hash.slice(1);if(!ORDER.includes(h))h='lim1';const idx=ORDER.indexOf(h),el=$(h),nav=$('nav');
+  el.style.setProperty('--dx',curIdx<0?'0px':(idx>curIdx?'40px':'-40px'));el.style.setProperty('--dy',curIdx<0?'8px':'0px');
+  ORDER.forEach(k=>$(k).classList.toggle('on',k===h));
+  document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+h;a.classList.toggle('cur',on);if(on)nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:reduce?'auto':'smooth'})});
+  if(curIdx>=0){const y=el.getBoundingClientRect().top+scrollY-nav.offsetHeight-8;if(scrollY>y)window.scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
+  if(curIdx>=0&&curIdx!==idx)SFX.tab();curIdx=idx;
+}
+let sx=null,sy=0;
+document.addEventListener('touchstart',e=>{if(e.target.closest('input,.fig2,.viz,nav,.hero,.scroll,.out,.sub,.f,.tbl,.katex-display')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dy)<45){const n=ORDER[curIdx+(dx<0?1:-1)];if(n)location.hash=n}},{passive:true});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=ORDER[curIdx+(e.key==='ArrowRight'?1:-1)];if(n)location.hash=n}});
+window.addEventListener('hashchange',show);show();prog();
+}
+
+</script>
+<script>
+/* ================= LATIHAN SOAL ================= */
+{
+const $=id=>document.getElementById(id);
+/* ---------- gambar grafik soal ---------- */
+const F={
+ g:c=>{const W=360,H=230,L=30,Rr=10,T=10,B=24,[x0,x1]=c.x,[y0,y1]=c.y;
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-Rr),Y=y=>T+(y1-y)/(y1-y0)*(H-T-B);
+  let s=`<defs><clipPath id="qcp"><rect x="${L}" y="${T}" width="${W-L-Rr}" height="${H-T-B}"/></clipPath></defs>`;
+  for(let x=Math.ceil(x0);x<=x1;x++){s+=`<path d="M${X(x)} ${T}V${H-B}" class="fgrid"/>`;if(x)s+=`<text x="${X(x)}" y="${H-B+15}" class="ft" text-anchor="middle" font-size="11.5">${x<0?'−'+(-x):x}</text>`}
+  for(let y=Math.ceil(y0);y<=y1;y++){s+=`<path d="M${L} ${Y(y)}H${W-Rr}" class="fgrid"/>`;if(y)s+=`<text x="${L-5}" y="${Y(y)+4}" class="ft" text-anchor="end" font-size="11.5">${y<0?'−'+(-y):y}</text>`}
+  s+=`<path d="M${L} ${Y(0)}H${W-Rr}M${X(0)} ${T}V${H-B}" stroke="#56627a" stroke-width="1.6"/>`;
+  let curves='';(c.fns||[]).forEach(([ex,a,b,col])=>{const f=new Function('x','return '+ex);let d='';for(let i=0;i<=200;i++){const x=a+(b-a)*i/200;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}curves+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="3.2"/>`});
+  s+=`<g clip-path="url(#qcp)">${curves}</g>`;
+  (c.dots||[]).forEach(([x,y,open])=>{s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5.5" fill="${open?'#fff':'#0e1a2b'}" stroke="#0e1a2b" stroke-width="2.4"/>`});
+  if(c.label)s+=`<text x="${W-Rr-6}" y="${T+16}" class="ft halo" text-anchor="end" font-weight="700">${c.label}</text>`;
+  if(c.note)s+=`<text x="${W-Rr-6}" y="${T+16}" class="ft halo" text-anchor="end" font-size="12">${c.note}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="qsvg">${s}</svg>`}
+};
+const D=window.__QD;
+const TOP={lim1:['Limit aljabar','#2457ff'],lim2:['Limit bentuk akar','#c42b37'],lim3:['Limit tak hingga','#7a3cff'],lim4:['Kontinuitas & parameter','#0b7a4f'],tur1:['Turunan dasar','#b45309'],tur2:['Kali, bagi, rantai','#0e7490'],tur3:['Garis singgung','#1f2a44'],tur4:['Stasioner & ekstrem','#9d174d']};
+const SETS={A:D.filter(d=>d[0]==='A'),B:D.filter(d=>d[0]==='B')};
+/* ---------- state ---------- */
+const KEY='asasmtl-quiz';
+let st={A:{},B:{}};try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.A)st=v}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let cur='A',idx=0,only=null;
+const rng=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>7)>>>0)/4294967296));
+const order=(set,i)=>{const r=rng(set.charCodeAt(0)*977+i*131+7),a=[0,1,2,3,4];for(let k=4;k>0;k--){const j=Math.floor(r()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const list=()=>only||SETS[cur].map((_,i)=>i);
+const L='ABCDE';
+const esc=t=>t;
+const steps=t=>t.includes('|')?t.split('|').map(x=>x.trim()).filter(Boolean):t.split(/(?<=\.)\s+(?=\S)/).flatMap(x=>x.split(/\s(?=→)/)).map(x=>x.trim()).filter(Boolean);
+const stepHTML=t=>'<ol class="steps">'+steps(t).map(x=>`<li>${x}</li>`).join('')+'</ol>';
+
+function home(){
+  $('qz-home').hidden=false;$('qz-run').hidden=true;$('qz-end').hidden=true;
+  $('qz-sets').innerHTML=['A','B'].map(s=>{const a=st[s],n=Object.keys(a).length,ok=Object.entries(a).filter(([i,v])=>v===0).length;
+    return `<button class="setcard" data-s="${s}"><span class="sl">Set ${s}</span><b>${s==='A'?'Urut sesuai 20 indikator kisi-kisi':'Variasi angka dan bentuk baru'}</b><small>50 soal · 8 bab</small><div class="mini-track"><i style="width:${n*2}%"></i></div><small>${n?`${n}/50 dijawab · ${ok} benar`:'Belum dimulai'}</small></button>`}).join('');
+}
+function start(s,keep){cur=s;only=null;if(!keep)st[s]={};save();idx=0;const l=list(),f=l.findIndex(i=>st[s][i]===undefined);idx=f<0?0:f;run()}
+function run(){$('qz-home').hidden=true;$('qz-end').hidden=true;$('qz-run').hidden=false;draw()}
+function draw(){
+  const l=list(),i=l[idx],d=SETS[cur][i],ans=st[cur][i],ord=order(cur,i);
+  const n=Object.keys(st[cur]).length,ok=Object.values(st[cur]).filter(v=>v===0).length;
+  $('qz-top').innerHTML=`<span>Set ${cur}${only?' · ulang yang salah':''}</span><span>Soal ${idx+1}/${l.length}</span><span class="okc">${ok} benar · ${n-ok} salah</span>`;
+  $('qz-bar').style.width=((idx+1)/l.length*100)+'%';
+  const fig=d[3]?(F[d[3][0]]||(()=>''))(...d[3].slice(1)):'';
+  $('qz-card').innerHTML=`<span class="qtag" style="--t:${TOP[d[1]][1]}">${TOP[d[1]][0]}</span><p class="qtext"><b>${i+1}.</b> ${d[2]}</p>${fig?`<div class="qfig">${fig}</div>`:''}<div class="qopts">${ord.map((o,k)=>`<button data-o="${o}" class="${ans===undefined?'':o===0?'ok':o===ans?'no':'dim'}"${ans!==undefined?' disabled':''}><span class="ol">${L[k]}</span><span>${d[4][o]}</span></button>`).join('')}</div><div class="qexp"${ans===undefined?' hidden':''}><b class="${ans===0?'g':'r'}">${ans===0?'Benar!':'Belum tepat.'}</b><div class="stl">Pembahasan:</div>${stepHTML(d[5])}<div class="final">Jawaban: <b>${L[ord.indexOf(0)]}. ${d[4][0]}</b></div></div>`;
+  $('qz-prev').disabled=idx===0;$('qz-next').textContent=idx===l.length-1?'Lihat hasil':'Soal berikutnya →';
+  M($('qz-card'));
+  $('qz-grid').innerHTML=l.map((j,k)=>{const a=st[cur][j];return `<button data-k="${k}" class="${k===idx?'cur ':''}${a===undefined?'':a===0?'g':'r'}">${j+1}</button>`}).join('');
+}
+function pick(o){const l=list(),i=l[idx];if(st[cur][i]!==undefined)return;st[cur][i]=o;save();draw();SFX[o===0?'ok':'no']();
+  const c=$('qz-card').querySelector(o===0?'.ok':'.no');if(c)c.classList.add(o===0?'popin':'shakein');
+  $('qz-card').querySelector('.qexp').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function end(){
+  SFX.fanfare();$('qz-run').hidden=true;$('qz-end').hidden=false;
+  const a=st[cur],all=SETS[cur],n=Object.keys(a).length,ok=Object.values(a).filter(v=>v===0).length,pct=Math.round(ok/50*100);
+  const per=Object.keys(TOP).map(t=>{const ids=all.map((d,i)=>[d,i]).filter(([d])=>d[1]===t);const c=ids.filter(([,i])=>a[i]===0).length;return `<div class="prow"><span>${TOP[t][0]}</span><div class="ptr"><i style="width:${c/ids.length*100}%;background:${TOP[t][1]}"></i></div><b>${c}/${ids.length}</b></div>`}).join('');
+  const wrong=all.map((d,i)=>i).filter(i=>a[i]!==undefined&&a[i]!==0).length;
+  $('qz-end').innerHTML=`<div class="score-big"><b>${ok}</b><span>/50</span></div><p class="verdict">${pct>=85?'Luar biasa, siap ASAS!':pct>=70?'Bagus! Tinggal rapikan bab yang masih merah.':pct>=50?'Lumayan. Ulangi lab dan ringkasan bab yang lemah.':'Pelajari lagi ringkasan tiap bab, lalu coba ulang.'} ${n<50?`(${50-n} soal belum dijawab)`:''}</p><div class="per">${per}</div><div class="endbar">${wrong?`<button id="qz-retry">Ulangi ${wrong} soal yang salah</button>`:''}<button id="qz-again">Ulang Set ${cur} dari awal</button><button id="qz-other">Coba Set ${cur==='A'?'B':'A'}</button><button id="qz-back">Kembali ke pilihan set</button></div>`;
+  const rt=$('qz-retry');if(rt)rt.onclick=()=>{only=all.map((d,i)=>i).filter(i=>a[i]!==undefined&&a[i]!==0);only.forEach(i=>delete st[cur][i]);save();idx=0;run()};
+  $('qz-again').onclick=()=>start(cur,false);$('qz-other').onclick=()=>{const o=cur==='A'?'B':'A';start(o,Object.keys(st[o]).length>0&&Object.keys(st[o]).length<50)};$('qz-back').onclick=home;
+  $('latihan').scrollIntoView({behavior:'smooth'});
+}
+$('qz-sets').addEventListener('click',e=>{const b=e.target.closest('.setcard');if(!b)return;SFX.tab();const s=b.dataset.s,n=Object.keys(st[s]).length;start(s,n>0&&n<50);if(n===50){cur=s;end()}});
+$('qz-card').addEventListener('click',e=>{const b=e.target.closest('.qopts button');if(b&&!b.disabled)pick(Number(b.dataset.o))});
+$('qz-next').onclick=()=>{SFX.click();const l=list();if(idx<l.length-1){idx++;draw();$('qz-run').scrollIntoView({behavior:'smooth',block:'start'})}else end()};
+$('qz-prev').onclick=()=>{SFX.click();if(idx>0){idx--;draw()}};
+$('qz-grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;idx=Number(b.dataset.k);draw();$('qz-gridwrap').open=false});
+$('qz-home-btn').onclick=home;
+document.addEventListener('keydown',e=>{if($('qz-run').hidden||!$('latihan').classList.contains('on'))return;const k=e.key.toUpperCase();const p=L.indexOf(k);if(p>=0){const b=$('qz-card').querySelectorAll('.qopts button')[p];if(b&&!b.disabled)b.click()}if(e.key==='Enter')$('qz-next').click()});
+const lb=$('lb'),lbb=$('lbb');
+const openLB=el=>{lbb.innerHTML='';const c=el.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));lbb.appendChild(c);lb.classList.add('on');document.body.style.overflow='hidden'};
+const closeLB=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+$('lbx').onclick=closeLB;lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB()});
+document.addEventListener('click',e=>{const f=e.target.closest('.fig2.wide, .qfig, .fig2');if(!f||e.target.closest('a,button,input'))return;const el=f.querySelector('svg,img');if(el)openLB(el)});
+if(SETS.A.length!==50||SETS.B.length!==50)console.error('jumlah soal',SETS.A.length,SETS.B.length);
+home();
+const sb=$('sfxbtn');const syncS=()=>{const m=SFX.muted();sb.classList.toggle('off',m);sb.setAttribute('aria-label',m?'Efek suara: mati (ketuk untuk nyalakan)':'Efek suara: nyala (ketuk untuk matikan)')};sb.onclick=()=>{SFX.toggle();syncS()};syncS();
+
+}
+</script>
+</body>
+</html>
