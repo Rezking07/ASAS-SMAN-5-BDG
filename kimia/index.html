@@ -261,6 +261,31 @@ body{padding-bottom:64px}#sfxbtn{position:fixed;right:max(12px,env(safe-area-ins
 .iso.fx [data-sym]{font-weight:700;fill:#13201a}
 </style>
 <style>
+.l3{margin:18px 0 8px;border:2px solid var(--ink);border-radius:16px;background:var(--card);overflow:hidden;box-shadow:6px 6px 0 var(--c,#0b5a32)}
+.l3-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 16px 10px}
+.l3-tag{background:var(--c,#0b5a32);color:#fff;font:800 11.5px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.08em;padding:6px 9px;border-radius:6px}
+.l3-head h3{margin:0;font-size:20px}
+.l3-head small{color:var(--mute);font-size:13px;flex-basis:100%}
+.l3-modes{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.l3-modes button{min-height:38px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:600 13.5px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+.l3-modes button[aria-pressed=true]{background:var(--c,#0b5a32);border-color:var(--c,#0b5a32);color:#fff}
+.l3-stage{position:relative;background:#f4f5f2}
+.l3-poster{display:block;position:relative;width:100%;padding:0;border:0;background:#f4f5f2;cursor:pointer;aspect-ratio:1000/755}
+.l3-poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .3s}
+.l3-poster:hover img,.l3-poster:focus-visible img{transform:scale(1.02);filter:saturate(1.08)}
+.l3-poster:focus-visible{outline:3px solid #f2c230;outline-offset:-3px}
+.l3-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(11,61,34,.92);color:#fff;padding:14px 22px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:800 17px "Plus Jakarta Sans",system-ui,sans-serif;white-space:nowrap}
+.l3-play small{font-weight:500;font-size:12px;color:#cfe6d8}
+.l3 iframe{display:block;width:100%;height:640px;border:0;background:transparent}
+.l3-load{position:absolute;inset:0;display:grid;place-items:center;font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;color:#13201a;background:rgba(244,245,242,.85)}
+.l3-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.l3-foot a{color:var(--sg,#0b5a32);font-weight:700}
+details.lab2d{margin:14px 0;border:1.5px dashed var(--line);border-radius:14px;padding:4px 14px}
+details.lab2d>summary{font-weight:700;padding:10px 0}
+details.lab2d[open]{padding-bottom:12px}
+details.lab2d .lab{margin-top:6px}
+</style>
+<style>
 .runbtn{margin-top:10px;min-height:44px;width:100%;border-radius:10px;border:0;background:var(--c);color:#fff;font:700 15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
 .runbtn:focus-visible{outline:3px solid #f2c230;outline-offset:2px}
 @keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-110px);opacity:0}}
@@ -431,7 +456,7 @@ nav a{transition:background .2s,color .2s}
 <header class="hero"><div class="wrap">
 <a class="brand" href="../"><img src="../assets/logo-sman5.png" alt="Lambang SMA Negeri 5 Bandung"><span>← ASAS SMAN 5 2026<small>SMA Negeri 5 Bandung · Kelas XII</small></span></a>
 <h1>Kimia · Sifat Koligatif, Redoks &amp; Elektrokimia</h1>
-<p>Bahan belajar PAS Kimia kelas XII dari soal "Latihan Persiapan PAS Kimia XII 2026". Tiap bab punya lab yang bisa diatur sendiri, ringkasan materi, jebakan soal, contoh berlangkah, dan cek pemahaman. Reaksi ditulis rapi dengan notasi kimia. Ada rangkuman rumus, plus 2 set latihan (100 soal) dengan pembahasan per langkah.</p>
+<p>Bahan belajar PAS Kimia kelas XII dari soal "Latihan Persiapan PAS Kimia XII 2026". Tiap bab punya lab yang bisa diatur sendiri (termasuk 3 lab 3D dari Lab Kimia Virtual), ringkasan materi, jebakan soal, contoh berlangkah, dan cek pemahaman. Reaksi ditulis rapi dengan notasi kimia. Ada rangkuman rumus, plus 2 set latihan (100 soal) dengan pembahasan per langkah.</p>
 <p class="credit2">Disusun oleh Raden Rezky Alifiano Khalfani</p>
 <div class="tiles"><a class="tile" href="#kons" style="--t:#2457ff"><span class="tn">1</span><b>Konsentrasi &amp; tekanan uap</b><small>m, M, X, Raoult</small></a><a class="tile" href="#tb" style="--t:#c42b37"><span class="tn">2</span><b>ΔTb, ΔTf, osmotik</b><small>van't Hoff, diagram PT</small></a><a class="tile" href="#redoks" style="--t:#7a3cff"><span class="tn">3</span><b>Reaksi redoks</b><small>biloks, penyetaraan</small></a><a class="tile" href="#volta" style="--t:#0b7a4f"><span class="tn">4</span><b>Sel volta</b><small>E°sel, deret volta</small></a><a class="tile" href="#korosi" style="--t:#b45309"><span class="tn">5</span><b>Korosi</b><small>penyebab, pencegahan</small></a><a class="tile" href="#elek" style="--t:#0e7490"><span class="tn">6</span><b>Elektrolisis</b><small>katoda, anoda, penyepuhan</small></a><a class="tile" href="#faraday" style="--t:#9d174d"><span class="tn">7</span><b>Hukum Faraday</b><small>massa, gas, sel seri</small></a><a class="tile" href="#latihan" style="--t:#0b5a32"><span class="tn">★</span><b>Latihan 100 soal</b><small>Set A dari PDF + Set B</small></a></div>
 <div class="prog"><div class="track"><div id="pbar"></div></div><span id="ptext">0 dari 7 bab selesai</span></div>
@@ -651,6 +676,7 @@ nav a{transition:background .2s,color .2s}
 <figcaption class="iso-legend"><span class="iso-keys"><span class="iso-key"><svg class="iso-swatch" data-mark="lit" viewBox="0 0 16 10"><path d="M1 5H15"/></svg>Jarum voltmeter dan titik elektron: yang bergerak saat logam diganti</span><span class="iso-key"><svg class="iso-swatch" data-mark="raised" viewBox="0 0 16 10"><path d="M1 9V3H15V9"/></svg>Elektrode logam dalam larutan ionnya</span></span><span class="iso-caption">Voltmeter nol-tengah membaca E°kanan − E°kiri, jadi jarum ke kanan (+) berarti gelas kanan adalah katoda. Titik-titik pada kabel bergerak searah aliran elektron: dari anoda (logam dengan E° lebih kecil, larut) ke katoda (logam dengan E° lebih besar, ion logamnya mengendap). Jembatan garam berbentuk U mengalirkan ion supaya kedua larutan tetap netral. Warna larutan mengikuti ionnya: Cu²⁺ biru, Ni²⁺ hijau.</span></figcaption></figure></div>
 <div class="out" aria-live="polite" id="outv"></div>
 <div class="sub" id="subv"></div>
+<div class="l3" data-mode="volta" style="--c:#0b7a4f"><div class="l3-head"><span class="l3-tag">LAB 3D</span><h3>Sel volta &amp; baterai buah</h3><small>Ganti elektrode, susun seri, dan nyalakan LED atau kipas. Seret untuk memutar, klik alat untuk mencobanya.</small></div><div class="l3-modes" role="group" aria-label="Pilih percobaan"><button data-m="volta" aria-pressed="true">Sel volta</button><button data-m="buah" aria-pressed="false">Baterai buah</button></div><div class="l3-stage"><button class="l3-poster" type="button" aria-label="Buka lab 3D: Sel volta &amp; baterai buah"><img src="img/l3-volta.webp" alt="Pratinjau model 3D Sel volta &amp; baterai buah" width="1000" height="755" loading="lazy" decoding="async"><span class="l3-play">▶ Buka lab 3D<small>model bisa diputar · ±1,2 MB</small></span></button></div><div class="l3-foot"><span>Dari proyek Lab Kimia Virtual (Raden Rezky Alifiano Khalfani)</span><a class="l3-full" href="lab3d.html#volta" target="_blank" rel="noopener">Buka layar penuh ↗</a></div></div>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=sel+volta+Zn+Cu+jembatan+garam" target="_blank" rel="noopener">sel volta Zn–Cu</a><a href="https://www.google.com/search?tbm=isch&amp;q=deret+volta+kimia" target="_blank" rel="noopener">deret volta</a><a href="https://www.google.com/search?tbm=isch&amp;q=baterai+kering+leclanche+struktur" target="_blank" rel="noopener">baterai Leclanche</a></div></div>
 <h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
   <div class="cards">
@@ -680,7 +706,9 @@ nav a{transition:background .2s,color .2s}
 <section id="korosi" class="wrap panel">
   <span class="tag" style="background:#b45309">Bab 5 · Korosi</span>
   <h2>Korosi besi: penyebab dan pencegahan</h2>
-  <p class="lead">Korosi (perkaratan) adalah <b>sel volta kecil yang terjadi sendiri</b> di permukaan besi. Besi menjadi anoda dan teroksidasi, oksigen yang larut dalam air direduksi di katoda. Karat adalah $\ce{Fe2O3.xH2O}$. Korosi butuh <b>air dan oksigen sekaligus</b>; garam dan asam mempercepatnya.</p>
+  <p class="lead">Korosi (perkaratan) adalah <b>sel volta kecil yang terjadi sendiri</b> di permukaan besi. Besi menjadi anoda dan teroksidasi, oksigen yang larut dalam air direduksi di katoda. Karat adalah <span style="white-space:nowrap">$\ce{Fe2O3.xH2O}$.</span> Korosi butuh <b>air dan oksigen sekaligus</b>; garam dan asam mempercepatnya.</p>
+<div class="l3" data-mode="korosi" style="--c:#b45309"><div class="l3-head"><span class="l3-tag">LAB 3D</span><h3>Rak tabung paku besi</h3><small>Enam tabung seperti soal no. 22. Majukan hari dengan kalender dan lihat paku mana yang berkarat paling cepat.</small></div><div class="l3-stage"><button class="l3-poster" type="button" aria-label="Buka lab 3D: Rak tabung paku besi"><img src="img/l3-korosi.webp" alt="Pratinjau model 3D Rak tabung paku besi" width="1000" height="755" loading="lazy" decoding="async"><span class="l3-play">▶ Buka lab 3D<small>model bisa diputar · ±1,2 MB</small></span></button></div><div class="l3-foot"><span>Dari proyek Lab Kimia Virtual (Raden Rezky Alifiano Khalfani)</span><a class="l3-full" href="lab3d.html#korosi" target="_blank" rel="noopener">Buka layar penuh ↗</a></div></div>
+<details class="lab2d"><summary>Lab cepat 2D: coba cara pencegahan (cat, galvanis, tin plating rusak, Mg)</summary>
 <div class="lab" style="--c:light-dark(#b45309,#ffb36b)">
   <h3>Lab: paku dalam tabung reaksi</h3>
   <div class="labgrid">
@@ -696,6 +724,7 @@ nav a{transition:background .2s,color .2s}
   <div class="out" aria-live="polite" id="out5"></div>
   <div class="sub" id="sub5"></div>
 </div>
+</details>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=percobaan+korosi+paku+tabung+reaksi" target="_blank" rel="noopener">percobaan korosi paku</a><a href="https://www.google.com/search?tbm=isch&amp;q=mekanisme+korosi+besi+anoda+katoda+tetes+air" target="_blank" rel="noopener">mekanisme korosi</a><a href="https://www.google.com/search?tbm=isch&amp;q=perlindungan+katodik+magnesium+pipa" target="_blank" rel="noopener">perlindungan katodik</a></div></div>
 <h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
   <div class="cards">
@@ -731,6 +760,8 @@ nav a{transition:background .2s,color .2s}
   <span class="tag" style="background:#0e7490">Bab 6 · Sel elektrolisis</span>
   <h2>Elektrolisis: reaksi di katoda dan anoda</h2>
   <p class="lead">Kebalikan sel volta: <b>listrik dipakai untuk menjalankan reaksi tidak spontan</b>. Di sel elektrolisis katoda dihubungkan ke kutub <b>negatif</b> sumber listrik (tempat reduksi) dan anoda ke kutub <b>positif</b> (tempat oksidasi). Hafalan tetap: <mark>KaRe-AnOk</mark> (Katoda Reduksi, Anoda Oksidasi).</p>
+<div class="l3" data-mode="elektrolisis" style="--c:#0e7490"><div class="l3-head"><span class="l3-tag">LAB 3D</span><h3>Elektrolisis pipa U</h3><small>Pilih larutan, atur arus, tambahkan fenolftalein, lalu jalankan untuk melihat endapan dan gas sesuai Hukum Faraday.</small></div><div class="l3-stage"><button class="l3-poster" type="button" aria-label="Buka lab 3D: Elektrolisis pipa U"><img src="img/l3-elektrolisis.webp" alt="Pratinjau model 3D Elektrolisis pipa U" width="1000" height="755" loading="lazy" decoding="async"><span class="l3-play">▶ Buka lab 3D<small>model bisa diputar · ±1,2 MB</small></span></button></div><div class="l3-foot"><span>Dari proyek Lab Kimia Virtual (Raden Rezky Alifiano Khalfani)</span><a class="l3-full" href="lab3d.html#elektrolisis" target="_blank" rel="noopener">Buka layar penuh ↗</a></div></div>
+<details class="lab2d"><summary>Lab cepat 2D: 9 larutan dan lelehan (termasuk NaCl leleh dan NaH)</summary>
 <div class="lab" style="--c:light-dark(#0e7490,#67d4ea)">
   <h3>Lab: tebak hasil elektrolisis</h3>
   <div class="labgrid">
@@ -745,6 +776,7 @@ nav a{transition:background .2s,color .2s}
   <div class="out" aria-live="polite" id="out6"></div>
   <div class="sub" id="sub6"></div>
 </div>
+</details>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=elektrolisis+larutan+CuSO4+elektroda+karbon" target="_blank" rel="noopener">elektrolisis CuSO₄</a><a href="https://www.google.com/search?tbm=isch&amp;q=penyepuhan+logam+elektroplating+sendok" target="_blank" rel="noopener">penyepuhan</a><a href="https://www.google.com/search?tbm=isch&amp;q=elektrolisis+NaCl+leleh+sel+downs" target="_blank" rel="noopener">elektrolisis NaCl leleh</a></div></div>
 <h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
   <div class="cards">
@@ -772,7 +804,7 @@ nav a{transition:background .2s,color .2s}
 <section id="faraday" class="wrap panel">
   <span class="tag" style="background:#9d174d">Bab 7 · Hukum Faraday</span>
   <h2>Hukum Faraday: berapa banyak zat yang dihasilkan</h2>
-  <p class="lead">Massa zat yang terbentuk sebanding dengan <b>jumlah muatan listrik</b> yang mengalir. Kuncinya satu: <mark>1 faraday = 1 mol elektron = 96.500 coulomb</mark>.</p>
+  <p class="lead">Massa zat yang terbentuk sebanding dengan <b>jumlah muatan listrik</b> yang mengalir. Kuncinya satu: <mark>1 faraday = 1 mol elektron = 96.500 coulomb</mark>. Mau melihat endapannya tumbuh? Tekan "Jalankan" di Lab 3D elektrolisis pada <a href="#elek">Bab 6</a>.</p>
 <div class="lab" style="--c:light-dark(#9d174d,#f78fbf)">
   <h3>Lab: kalkulator penyepuhan</h3>
   <div class="labgrid">
@@ -933,15 +965,21 @@ function lab1(){
   const nt=val('nt1')/2,np=val('np1'),p0=val('p01'),i=Number(seg.e1);
   lbl('nt1',num(nt)+' mol');lbl('np1',np+' mol');lbl('p01',p0+' mmHg');
   const part=nt*i,Xt=part/(part+np),Xp=1-Xt,P=Xp*p0,dP=p0-P;
-  const r=rnd(7);let s='';
-  s+=`<rect x="40" y="96" width="280" height="134" rx="10" fill="light-dark(#e6f1fb,#13263a)" stroke="#2457ff" stroke-width="2"/>`;
-  s+=`<path d="M40 104H320" stroke="#2457ff" stroke-width="1.2" stroke-dasharray="4 4"/>`;
-  const nb=Math.round(np*1.3),ns=Math.round(part*2.2);
-  const spots=[];for(let k=0;k<nb+ns;k++)spots.push([52+r()*256,112+r()*108]);
-  spots.forEach(([x,y],k)=>{s+=k<nb?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="#7fa6ff" stroke="#2457ff"/>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#13201a"/>`});
-  const nv=Math.round(P/100*22),rv=rnd(3);
-  for(let k=0;k<nv;k++){const x=52+rv()*256,y=18+rv()*68;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="none" stroke="#2457ff" stroke-width="1.6"/>`}
-  s+=`<text x="300" y="30" text-anchor="end" font-size="12.5" fill="currentColor">uap: P = ${num(P,2)} mmHg</text>`;
+  const r=rnd(7);
+  let s=`<defs><radialGradient id="g1w" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#8fb3ff"/><stop offset="1" stop-color="#2457ff"/></radialGradient><radialGradient id="g1s" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#8a948f"/><stop offset=".5" stop-color="#2c3a33"/><stop offset="1" stop-color="#0d1511"/></radialGradient><linearGradient id="g1l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe2ff" stop-opacity=".85"/><stop offset="1" stop-color="#8fb3ff" stop-opacity=".9"/></linearGradient><linearGradient id="g1g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".18" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient><marker id="a1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2457ff"/></marker></defs>`;
+  s+=`<ellipse cx="180" cy="236" rx="132" ry="7" fill="#000" opacity=".08"/>`;
+  s+=`<path d="M58 100V214q0 18 18 18h208q18 0 18-18V100Z" fill="url(#g1l)"/>`;
+  s+=`<path d="M58 100Q180 92 302 100" stroke="#2457ff" stroke-width="1.6" fill="none" opacity=".7"/>`;
+  const nb=Math.round(np*1.3),ns=Math.round(part*2.2),sp=[];
+  for(let k=0;k<nb+ns;k++)sp.push([72+r()*216,112+r()*110]);
+  sp.forEach(([x,y],k)=>{s+=k<nb?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.6" fill="url(#g1w)"/>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.6" fill="url(#g1s)"/>`});
+  // partikel terlarut yang menempati permukaan
+  const blk=Math.min(14,Math.round(Xt*40));for(let k=0;k<blk;k++){const x=70+(k+0.5)*(220/blk);s+=`<circle cx="${x.toFixed(1)}" cy="103" r="5.6" fill="url(#g1s)"/>`}
+  s+=`<path d="M50 30V214q0 26 26 26h208q26 0 26-26V30" fill="url(#g1g)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M44 30H58M302 30H316" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>`;
+  for(let z=130;z<=210;z+=20)s+=`<path d="M300 ${z}H${z%40===10?286:292}" stroke="currentColor" stroke-width="1.2" opacity=".55"/>`;
+  const nv=Math.round(P/100*16),rv=rnd(3);
+  for(let k=0;k<nv;k++){const x=78+rv()*204,y=38+rv()*46;s+=`<path d="M${x.toFixed(1)} ${(y+14).toFixed(1)}V${(y+4).toFixed(1)}" stroke="#2457ff" stroke-width="1.3" marker-end="url(#a1)" opacity=".6"/><circle cx="${x.toFixed(1)}" cy="${(y+18).toFixed(1)}" r="3.6" fill="url(#g1w)" opacity=".85"/>`}
+  s+=`<g font-size="11.5" fill="currentColor"><circle cx="70" cy="14" r="4.6" fill="url(#g1w)"/><text x="80" y="18">pelarut</text><circle cx="142" cy="14" r="5.6" fill="url(#g1s)"/><text x="152" y="18">zat terlarut</text><text x="350" y="18" text-anchor="end" font-weight="700">P = ${num(P,2)} mmHg</text></g>`;
   $('v1').innerHTML=s;
   out('out1',[['Partikel terlarut',`${num(part,2)} mol`],['X zat terlarut',num(Xt,4)],['X pelarut',num(Xp,4)],['Tekanan uap larutan P',`${num(P,2)} mmHg`],['Penurunan ΔP',`${num(dP,2)} mmHg`]]);
   setSub('sub1',[`X_p=\\dfrac{n_p}{n_t\\,i+n_p}=\\dfrac{${tn(np)}}{${tn(nt)}\\times${i}+${tn(np)}}=${tn(Xp,4)}`,`P=X_p\\cdot P^\\circ=${tn(Xp,4)}\\times${p0}=${tn(P,2)}\\ \\text{mmHg}`,`\\Delta P=P^\\circ-P=${tn(dP,2)}\\ \\text{mmHg}`]);
@@ -964,7 +1002,7 @@ function lab2(){
   s+=`<path d="M${sf.toFixed(1)} ${Y760}L${(sf+10).toFixed(1)} ${150+dTf*1.5}Q${((sf+sb)/2).toFixed(1)} ${175+dTf*1.5} ${sb.toFixed(1)} ${Y760}" stroke="#c42b37" stroke-width="3.4" fill="none"/>`;
   s+=`<g stroke="#888" stroke-dasharray="3 4"><path d="M${xf} ${Y760}V${Y}M${xb} ${Y760}V${Y}M${sf.toFixed(1)} ${Y760}V${Y}M${sb.toFixed(1)} ${Y760}V${Y}"/></g>`;
   s+=`<g font-size="11.5" text-anchor="middle" fill="currentColor"><text x="${xf}" y="${Y+15}">0</text><text x="${xb}" y="${Y+15}">100</text><text x="${sf.toFixed(1)}" y="${Y+30}" fill="#c42b37" font-weight="700">${num(-dTf,2)}</text><text x="${sb.toFixed(1)}" y="${Y+30}" fill="#c42b37" font-weight="700">${num(100+dTb,2)}</text></g>`;
-  s+=`<g font-size="12" font-weight="700"><text x="${(xf+sf)/2}" y="40" text-anchor="middle" fill="#c42b37">ΔTf</text><text x="${(xb+sb)/2+4}" y="40" text-anchor="middle" fill="#c42b37">ΔTb</text><text x="180" y="120" text-anchor="middle" fill="#2457ff" font-weight="600">air murni</text><text x="180" y="${136+dTf*1.5}" text-anchor="middle" fill="#c42b37">larutan ${NM2[seg.z2][0]}</text></g>`;
+  s+=`<g font-size="12" font-weight="700"><text x="${(xf+sf)/2}" y="40" text-anchor="middle" fill="#c42b37">ΔTf</text><text x="${(xb+sb)/2+4}" y="40" text-anchor="middle" fill="#c42b37">ΔTb</text><text x="192" y="96" text-anchor="middle" fill="#2457ff" font-weight="600">air murni</text><text x="192" y="113" text-anchor="middle" fill="#c42b37">larutan ${NM2[seg.z2][0]}</text></g>`;
   $('v2').innerHTML=s;
   out('out2',[['Faktor van\'t Hoff i',num(i,2)],['ΔTb',`${num(dTb,3)} °C`],['Titik didih',`${num(100+dTb,3)} °C`],['ΔTf',`${num(dTf,3)} °C`],['Titik beku',`${num(-dTf,3)} °C`],['π (27 °C)',`${num(pi,2)} atm`]]);
   setSub('sub2',[n===1?`i=1\\ (${TX2[seg.z2]}\\ \\text{non-elektrolit})`:`i=1+(n-1)\\alpha=1+(${n}-1)(${tn(a,1)})=${tn(i,2)}`,`\\Delta T_b=0{,}52\\times${tn(m,1)}\\times${tn(i,2)}=${tn(dTb,3)}^\\circ\\text{C}`,`\\Delta T_f=1{,}86\\times${tn(m,1)}\\times${tn(i,2)}=${tn(dTf,3)}^\\circ\\text{C}`,`\\pi=M\\,R\\,T\\,i=${tn(m,1)}\\times0{,}082\\times300\\times${tn(i,2)}=${tn(pi,2)}\\ \\text{atm}`]);
@@ -1082,10 +1120,28 @@ function upd(){
   ro.textContent=same?'E°sel = 0 V · logam sama':`E°sel = ${E.toFixed(2).replace('.',',')} V · jarum ${fmt(e)} V`;
   out('outv',same?[['Hasil','Elektrode sama: tidak ada beda potensial, tidak ada arus']]:[['Anoda (−), oksidasi',an+' larut'],['Katoda (+), reduksi',ka+' mengendap'],['E°sel',E.toFixed(2).replace('.',',')+' V'],['Elektron mengalir',`${an} → kabel → ${ka}`]]);
   if(same)setSub('subv',['E^\\circ_{\\text{sel}}=0']);else{const ia=MT[an][3],ik=MT[ka][3],za=ia.endsWith('+')&&!ia.includes('^')?1:Number(ia.split('^')[1][0]),zk=ik.includes('^')?Number(ik.split('^')[1][0]):1,l=za*zk/(function g(a,b){return b?g(b,a%b):a})(za,zk),ca=l/za,ck=l/zk,cf=n=>n===1?'':n;
-    setSub('subv',[`E^\\circ_{\\text{sel}}=E^\\circ_{\\text{katoda}}-E^\\circ_{\\text{anoda}}=(${tn(MT[ka][0],2)})-(${tn(MT[an][0],2)})=${tn(E,2)}\\ \\text{V}`,`\\ce{${an}|${ia}||${ik}|${ka}}`,`\\ce{${cf(ca)}${an} + ${cf(ck)}${ik} -> ${cf(ca)}${ia} + ${cf(ck)}${ka}}`])}
+    setSub('subv',[`E^\\circ_{\\text{sel}}=E^\\circ_{\\text{katoda}}-E^\\circ_{\\text{anoda}}=(${tn(MT[ka][0],2)})-(${tn(MT[an][0],2)})=${E.toFixed(2).replace('.','{,}')}\\ \\text{V}`,`\\ce{${an}|${ia}||${ik}|${ka}}`,`\\ce{${cf(ca)}${an} + ${cf(ck)}${ik} -> ${cf(ca)}${ia} + ${cf(ck)}${ka}}`])}
   if(!raf)raf=requestAnimationFrame(tick);
 }
 redraw.vl=redraw.vr=upd;upd();
+}
+
+/* ---------- Lab 3D (dari Lab Kimia Virtual) ---------- */
+{
+const fit=(fr)=>{try{const d=fr.contentDocument;if(!d)return;const h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);if(h>200)fr.style.height=(h+6)+'px'}catch(e){}};
+document.querySelectorAll('.l3').forEach(card=>{
+  const stage=card.querySelector('.l3-stage'),poster=card.querySelector('.l3-poster'),img=poster.querySelector('img');
+  let mode=card.dataset.mode,fr=null;
+  const setMode=m=>{mode=m;card.querySelectorAll('.l3-modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));img.src='img/l3-'+m+'.webp';card.querySelector('.l3-full').href='lab3d.html#'+m;
+    if(fr){try{fr.contentWindow.location.hash=m}catch(e){fr.src='lab3d.html?embed=1#'+m}setTimeout(()=>fit(fr),900)}};
+  card.querySelectorAll('.l3-modes button').forEach(b=>{b.type='button';b.addEventListener('click',()=>{SFX.click();setMode(b.dataset.m)})});
+  poster.addEventListener('click',()=>{SFX.tab();
+    fr=document.createElement('iframe');fr.title=card.querySelector('h3').textContent;fr.src='lab3d.html?embed=1#'+mode;fr.setAttribute('allow','fullscreen');
+    const ld=document.createElement('div');ld.className='l3-load';ld.textContent='Memuat lab 3D…';
+    poster.replaceWith(fr);stage.appendChild(ld);
+    fr.addEventListener('load',()=>{ld.remove();fit(fr);try{const d=fr.contentDocument;new ResizeObserver(()=>fit(fr)).observe(d.body)}catch(e){}});
+  });
+});
 }
 
 /* ---------- Cek pemahaman ---------- */
