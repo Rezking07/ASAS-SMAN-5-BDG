@@ -105,6 +105,20 @@ body{padding-bottom:64px}#sfxbtn{position:fixed;right:max(12px,env(safe-area-ins
   .rc,.fig2{break-inside:avoid}
   .rgrid{grid-template-columns:1fr 1fr}
 }
+/* audit: aksesibilitas & mobile */
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#f2c230;color:#073d22;font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+#lb[role=dialog]{}#lbx:focus-visible{outline:3px solid #f2c230;outline-offset:2px}
+.qopts button:focus-visible,.opts button:focus-visible,.endbar button:focus-visible,.setcard:focus-visible,.qnav button:focus-visible,.linkbtn:focus-visible{outline:3px solid #f2c230;outline-offset:2px}
+@media(max-width:620px){
+  .fig2.wide{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .fig2.wide svg{min-width:640px}
+  .fig2.wide::after{content:"geser ke samping atau ketuk untuk memperbesar"!important;display:block}
+  .hero .tiles{grid-template-columns:1fr 1fr;gap:8px}
+  .hero .tile{min-height:0;padding:9px 12px}
+  .hero .tile small{display:none}
+  .hero .tile b{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -262,6 +276,7 @@ details{transition:border-color .2s}details[open]{border-color:var(--ink)}
 nav a{transition:background .2s,color .2s}
 .panel.on{animation:slide .38s cubic-bezier(.2,.7,.2,1)}@keyframes slide{from{opacity:0;transform:translateX(var(--dx,0)) translateY(var(--dy,8px))}}
 </style>
+<a class="skip" href="#isi">Langsung ke materi</a>
 <header class="hero"><div class="wrap">
 <a class="brand" href="../"><img src="../assets/logo-sman5.png" alt="Lambang SMA Negeri 5 Bandung"><span>← ASAS SMAN 5 2026<small>SMA Negeri 5 Bandung · Kelas XII</small></span></a>
 <h1>Matematika Tingkat Lanjut · Limit &amp; Turunan</h1>
@@ -273,6 +288,7 @@ nav a{transition:background .2s,color .2s}
 
 <nav class="scroll" aria-label="Bab" id="nav"><a href="#lim1">1 Limit aljabar</a><a href="#lim2">2 Bentuk akar</a><a href="#lim3">3 Limit tak hingga</a><a href="#lim4">4 Kontinuitas</a><a href="#tur1">5 Turunan dasar</a><a href="#tur2">6 Kali, bagi, rantai</a><a href="#tur3">7 Garis singgung</a><a href="#tur4">8 Stasioner</a><a href="#rumus">Σ Rumus</a><a href="#latihan">★ Latihan soal</a></nav>
 
+<main id="isi">
 <!-- ===================== BAB 1 ===================== -->
 <section id="lim1" class="wrap panel">
   <span class="tag" style="background:#2457ff">Bab 1 · Indikator 1, 2, 3, 8</span>
@@ -281,23 +297,23 @@ nav a{transition:background .2s,color .2s}
 <div class="lab" style="--c:light-dark(#1d4ed8,#8fb0ff)">
   <h3>Lab: mendekati "lubang" grafik</h3>
   <div class="labgrid">
-    <div class="viz"><svg id="v1" viewBox="0 0 360 240" aria-label="Grafik fungsi rasional dengan lubang"></svg><p class="hint">Lingkaran kosong = lubang (fungsi tidak terdefinisi di $x=a$). Titik merah dan biru = nilai $f(x)$ dari kiri dan kanan.</p></div>
+    <div class="viz"><svg id="v1" viewBox="0 0 360 240" role="img" aria-label="Grafik fungsi rasional dengan lubang"></svg><p class="hint">Lingkaran kosong = lubang (fungsi tidak terdefinisi di $x=a$). Titik merah dan biru = nilai $f(x)$ dari kiri dan kanan.</p></div>
     <div class="ctl">
       <p class="mini">$f(x)=\dfrac{(x-a)(x-r)}{x-a}$</p>
-      <label>Titik tujuan a <span id="o_a1"></span></label><input type="range" id="a1" min="-2" max="4" value="2">
-      <label>Akar lain r <span id="o_r1"></span></label><input type="range" id="r1" min="-3" max="3" value="-1">
-      <label>Jarak ke a (h) <span id="o_h1"></span></label><input type="range" id="h1" min="0" max="4" value="0">
+      <label for="a1">Titik tujuan a <span id="o_a1"></span></label><input type="range" id="a1" min="-2" max="4" value="2">
+      <label for="r1">Akar lain r <span id="o_r1"></span></label><input type="range" id="r1" min="-3" max="3" value="-1">
+      <label for="h1">Jarak ke a (h) <span id="o_h1"></span></label><input type="range" id="h1" min="0" max="4" value="0">
       <p class="hint">Geser h ke kanan: $x$ makin dekat ke $a$.</p>
     </div>
   </div>
-  <div class="out" id="out1"></div>
+  <div class="out" aria-live="polite" id="out1"></div>
   <div class="sub" id="sub1"></div>
 </div>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=grafik+limit+fungsi+lubang+removable+discontinuity" target="_blank" rel="noopener">grafik limit dengan lubang</a><a href="https://www.google.com/search?tbm=isch&amp;q=limit+fungsi+aljabar+pemfaktoran" target="_blank" rel="noopener">limit pemfaktoran</a><a href="https://www.google.com/search?tbm=isch&amp;q=metode+horner+pembagian+polinomial" target="_blank" rel="noopener">metode Horner</a></div></div>
 <h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
 
   <div class="fig2 wide">
-    <svg viewBox="0 0 700 250" aria-label="Alur menyelesaikan limit x menuju a">
+    <svg viewBox="0 0 700 250" role="img" aria-label="Alur menyelesaikan limit x menuju a">
       <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0e1a2b"/></marker></defs>
       <g font-size="14" fill="#0e1a2b">
         <rect x="10" y="95" width="140" height="60" rx="12" fill="#e8efff" stroke="#2457ff" stroke-width="2"/><text x="80" y="120" text-anchor="middle" font-weight="700">1. Substitusi</text><text x="80" y="140" text-anchor="middle" font-size="12.5">masukkan x = a</text>
@@ -328,7 +344,7 @@ nav a{transition:background .2s,color .2s}
 
   <div class="two">
   <div class="fig2">
-    <svg viewBox="0 0 360 240" aria-label="Grafik y sama dengan x tambah 2 dengan lubang di x sama dengan 2">
+    <svg viewBox="0 0 360 240" role="img" aria-label="Grafik y sama dengan x tambah 2 dengan lubang di x sama dengan 2">
       <g stroke="#e3ebe6" stroke-width="1"><path d="M20 20V210M140 20V210M200 20V210M260 20V210M320 20V210M20 30H340M20 60H340M20 90H340M20 120H340M20 150H340M20 180H340"/></g>
       <path d="M15 210H345M80 15V220" stroke="#56627a" stroke-width="1.6"/>
       <path d="M32 174L332 24" stroke="#2457ff" stroke-width="3.5" fill="none"/>
@@ -338,7 +354,7 @@ nav a{transition:background .2s,color .2s}
     </svg>
   </div>
   <div class="fig2">
-    <svg viewBox="0 0 360 240" aria-label="Skema Horner membagi polinomial dengan x minus 1">
+    <svg viewBox="0 0 360 240" role="img" aria-label="Skema Horner membagi polinomial dengan x minus 1">
       <g font-size="15" fill="#0e1a2b" text-anchor="middle">
         <text x="180" y="26" font-weight="700" font-size="14">Horner: x³ − 2x² − 5x + 6 dibagi (x − 1)</text>
         <rect x="18" y="52" width="40" height="34" rx="8" fill="#fff3d6" stroke="#b45309" stroke-width="2"/><text x="38" y="75" font-weight="700">1</text>
@@ -376,22 +392,22 @@ nav a{transition:background .2s,color .2s}
 <div class="lab" style="--c:light-dark(#c42b37,#ff8a90)">
   <h3>Lab: sekawan langkah demi langkah</h3>
   <div class="labgrid">
-    <div class="viz"><svg id="v2" viewBox="0 0 360 240" aria-label="Grafik limit bentuk akar"></svg><p class="hint">Grafiknya mulus kecuali satu lubang di $x=a$. Tinggi lubang = nilai limit.</p></div>
+    <div class="viz"><svg id="v2" viewBox="0 0 360 240" role="img" aria-label="Grafik limit bentuk akar"></svg><p class="hint">Grafiknya mulus kecuali satu lubang di $x=a$. Tinggi lubang = nilai limit.</p></div>
     <div class="ctl">
       <div class="seg" data-g="m2"><button class="on" data-v="atas">Akar di pembilang</button><button data-v="bawah">Akar di penyebut</button></div>
       <p class="mini" id="f2">…</p>
-      <label>a (x menuju) <span id="o_a2"></span></label><input type="range" id="a2" min="0" max="6" value="3">
-      <label>q = nilai akar di x = a <span id="o_q2"></span></label><input type="range" id="q2" min="1" max="5" value="2">
+      <label for="a2">a (x menuju) <span id="o_a2"></span></label><input type="range" id="a2" min="0" max="6" value="3">
+      <label for="q2">q = nilai akar di x = a <span id="o_q2"></span></label><input type="range" id="q2" min="1" max="5" value="2">
     </div>
   </div>
-  <div class="out" id="out2"></div>
+  <div class="out" aria-live="polite" id="out2"></div>
   <div class="sub" id="sub2"></div>
 </div>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=limit+bentuk+akar+kali+sekawan" target="_blank" rel="noopener">limit akar kali sekawan</a><a href="https://www.google.com/search?tbm=isch&amp;q=rasionalisasi+bentuk+akar+sekawan" target="_blank" rel="noopener">rasionalisasi sekawan</a></div></div>
 <h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
 
   <div class="fig2 wide">
-    <svg viewBox="0 0 700 200" aria-label="Langkah kali sekawan">
+    <svg viewBox="0 0 700 200" role="img" aria-label="Langkah kali sekawan">
       <g font-size="14" fill="#0e1a2b">
         <rect x="10" y="30" width="200" height="140" rx="14" fill="#fde8ea" stroke="#c42b37" stroke-width="2"/>
         <text x="110" y="58" text-anchor="middle" font-weight="700">Bentuk awal</text>
@@ -441,30 +457,30 @@ nav a{transition:background .2s,color .2s}
 <div class="lab" style="--c:light-dark(#6d28d9,#c4a5ff)">
   <h3>Lab: siapa yang menang saat x makin besar?</h3>
   <div class="labgrid">
-    <div class="viz"><svg id="v3" viewBox="0 0 360 240" aria-label="Grafik limit tak hingga"></svg><p class="hint">Garis putus-putus ungu = nilai limit (asimtot datar). Sumbu x memakai skala 0 sampai 60.</p></div>
+    <div class="viz"><svg id="v3" viewBox="0 0 360 240" role="img" aria-label="Grafik limit tak hingga"></svg><p class="hint">Garis putus-putus ungu = nilai limit (asimtot datar). Sumbu x memakai skala 0 sampai 60.</p></div>
     <div class="ctl">
       <div class="seg" data-g="m3"><button class="on" data-v="frac">Pecahan polinomial</button><button data-v="akar">Selisih akar</button></div>
       <div id="c3a">
-      <label>Pangkat pembilang m <span id="o_m3"></span></label><input type="range" id="m3" min="1" max="3" value="2">
-      <label>Koefisien pembilang a <span id="o_ka3"></span></label><input type="range" id="ka3" min="1" max="6" value="4">
-      <label>Pangkat penyebut n <span id="o_n3"></span></label><input type="range" id="n3" min="1" max="3" value="2">
-      <label>Koefisien penyebut b <span id="o_kb3"></span></label><input type="range" id="kb3" min="1" max="6" value="2">
+      <label for="m3">Pangkat pembilang m <span id="o_m3"></span></label><input type="range" id="m3" min="1" max="3" value="2">
+      <label for="ka3">Koefisien pembilang a <span id="o_ka3"></span></label><input type="range" id="ka3" min="1" max="6" value="4">
+      <label for="n3">Pangkat penyebut n <span id="o_n3"></span></label><input type="range" id="n3" min="1" max="3" value="2">
+      <label for="kb3">Koefisien penyebut b <span id="o_kb3"></span></label><input type="range" id="kb3" min="1" max="6" value="2">
       </div>
       <div id="c3b" hidden>
-      <label>a (koef. x² di kedua akar) <span id="o_p3"></span></label><input type="range" id="p3" min="1" max="9" value="4">
-      <label>b (koef. x akar kiri) <span id="o_b3"></span></label><input type="range" id="b3" min="-8" max="8" value="3">
-      <label>q (koef. x akar kanan) <span id="o_qq3"></span></label><input type="range" id="qq3" min="-8" max="8" value="-5">
+      <label for="p3">a (koef. x² di kedua akar) <span id="o_p3"></span></label><input type="range" id="p3" min="1" max="9" value="4">
+      <label for="b3">b (koef. x akar kiri) <span id="o_b3"></span></label><input type="range" id="b3" min="-8" max="8" value="3">
+      <label for="qq3">q (koef. x akar kanan) <span id="o_qq3"></span></label><input type="range" id="qq3" min="-8" max="8" value="-5">
       </div>
     </div>
   </div>
-  <div class="out" id="out3"></div>
+  <div class="out" aria-live="polite" id="out3"></div>
   <div class="sub" id="sub3"></div>
 </div>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=limit+tak+hingga+fungsi+aljabar+asimtot+datar" target="_blank" rel="noopener">limit tak hingga &amp; asimtot datar</a><a href="https://www.google.com/search?tbm=isch&amp;q=limit+tak+hingga+bentuk+akar+rumus+cepat" target="_blank" rel="noopener">limit ∞ bentuk akar</a></div></div>
 <h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
 
   <div class="fig2 wide">
-    <svg viewBox="0 0 690 210" aria-label="Tiga kasus limit pecahan polinomial">
+    <svg viewBox="0 0 690 210" role="img" aria-label="Tiga kasus limit pecahan polinomial">
       <g font-size="13.5" fill="#0e1a2b">
         <g transform="translate(10,10)"><rect width="215" height="190" rx="12" fill="#fff" stroke="#d9e0ee"/><path d="M20 150H200M30 20V160" stroke="#56627a" stroke-width="1.5"/><path d="M34 40Q60 140 200 146" stroke="#7a3cff" stroke-width="3" fill="none"/><path d="M30 150H200" stroke="#7a3cff" stroke-dasharray="5 4"/><text x="108" y="178" text-anchor="middle" font-weight="700">m &lt; n → 0</text><text x="120" y="60" font-size="12" text-anchor="middle">(3x+1)/(x²−2)</text></g>
         <g transform="translate(237,10)"><rect width="215" height="190" rx="12" fill="#fff" stroke="#d9e0ee"/><path d="M20 150H200M30 20V160" stroke="#56627a" stroke-width="1.5"/><path d="M30 80H200" stroke="#7a3cff" stroke-dasharray="5 4"/><path d="M34 140Q70 84 200 81" stroke="#7a3cff" stroke-width="3" fill="none"/><text x="108" y="178" text-anchor="middle" font-weight="700">m = n → a/b</text><text x="120" y="66" font-size="12" text-anchor="middle">y = a/b (koef. terdepan)</text></g>
@@ -503,22 +519,22 @@ nav a{transition:background .2s,color .2s}
 <div class="lab" style="--c:light-dark(#0b7a4f,#5fd394)">
   <h3>Lab: sambungkan dua potongan grafik</h3>
   <div class="labgrid">
-    <div class="viz"><svg id="v4" viewBox="0 0 360 240" aria-label="Grafik fungsi potongan"></svg><p class="hint">Titik penuh = nilai $f(2)$. Titik kosong = ujung yang tidak termasuk.</p></div>
+    <div class="viz"><svg id="v4" viewBox="0 0 360 240" role="img" aria-label="Grafik fungsi potongan"></svg><p class="hint">Titik penuh = nilai $f(2)$. Titik kosong = ujung yang tidak termasuk.</p></div>
     <div class="ctl">
       <p class="mini">$f(x)=\begin{cases}x^2+p, & x&lt;2\\ mx+1, & x\ge2\end{cases}$</p>
-      <label>p <span id="o_p4"></span></label><input type="range" id="p4" min="-7" max="4" value="-2">
-      <label>m <span id="o_m4"></span></label><input type="range" id="m4" min="-2" max="3" value="2">
+      <label for="p4">p <span id="o_p4"></span></label><input type="range" id="p4" min="-7" max="4" value="-2">
+      <label for="m4">m <span id="o_m4"></span></label><input type="range" id="m4" min="-2" max="3" value="2">
       <div class="seg" style="margin-top:12px"><button id="fix4" type="button">Cari p agar kontinu</button></div>
     </div>
   </div>
-  <div class="out" id="out4"></div>
+  <div class="out" aria-live="polite" id="out4"></div>
   <div class="sub" id="sub4"></div>
 </div>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=fungsi+kontinu+dan+diskontinu+grafik" target="_blank" rel="noopener">fungsi kontinu vs diskontinu</a><a href="https://www.google.com/search?tbm=isch&amp;q=limit+kiri+limit+kanan+fungsi+sepotong+sepotong" target="_blank" rel="noopener">limit kiri dan kanan fungsi potongan</a></div></div>
 <h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
 
   <div class="fig2 wide">
-    <svg viewBox="0 0 690 210" aria-label="Tiga keadaan grafik di x sama dengan c">
+    <svg viewBox="0 0 690 210" role="img" aria-label="Tiga keadaan grafik di x sama dengan c">
       <g font-size="13.5" fill="#0e1a2b">
         <g transform="translate(10,10)"><rect width="215" height="190" rx="12" fill="#fff" stroke="#d9e0ee"/><path d="M20 150H200M30 20V160" stroke="#56627a" stroke-width="1.5"/><path d="M34 130Q90 40 120 80T200 50" stroke="#0b7a4f" stroke-width="3" fill="none"/><circle cx="120" cy="80" r="5.5" fill="#0b7a4f"/><path d="M120 85V150" stroke="#56627a" stroke-dasharray="4 4"/><text x="120" y="166" text-anchor="middle" font-size="12">c</text><text x="108" y="184" text-anchor="middle" font-weight="700" fill="#0b7a4f">kontinu</text></g>
         <g transform="translate(237,10)"><rect width="215" height="190" rx="12" fill="#fff" stroke="#d9e0ee"/><path d="M20 150H200M30 20V160" stroke="#56627a" stroke-width="1.5"/><path d="M34 120L114 70" stroke="#c42b37" stroke-width="3"/><circle cx="120" cy="66" r="5.5" fill="#fff" stroke="#c42b37" stroke-width="2.5"/><path d="M120 110L200 60" stroke="#c42b37" stroke-width="3"/><circle cx="120" cy="110" r="5.5" fill="#c42b37"/><path d="M120 115V150" stroke="#56627a" stroke-dasharray="4 4"/><text x="120" y="166" text-anchor="middle" font-size="12">c</text><text x="108" y="184" text-anchor="middle" font-weight="700" fill="#c42b37">loncat: limit tidak ada</text></g>
@@ -557,14 +573,14 @@ nav a{transition:background .2s,color .2s}
 <div class="lab" style="--c:light-dark(#b45309,#fbbf6a)">
   <h3>Lab: garis potong berubah jadi garis singgung</h3>
   <div class="labgrid">
-    <div class="viz"><svg id="v5" viewBox="0 0 360 240" aria-label="Garis potong dan garis singgung"></svg><p class="hint">Oranye = garis potong lewat $x$ dan $x+h$. Hijau putus-putus = garis singgung. Kecilkan $h$ dan lihat keduanya menyatu.</p></div>
+    <div class="viz"><svg id="v5" viewBox="0 0 360 240" role="img" aria-label="Garis potong dan garis singgung"></svg><p class="hint">Oranye = garis potong lewat $x$ dan $x+h$. Hijau putus-putus = garis singgung. Kecilkan $h$ dan lihat keduanya menyatu.</p></div>
     <div class="ctl">
       <div class="seg" data-g="m5"><button class="on" data-v="a">x² − 2x</button><button data-v="b">½x³ − 2x</button><button data-v="c">2√x</button></div>
-      <label>Titik x <span id="o_x5"></span></label><input type="range" id="x5" min="0" max="12" value="6">
-      <label>Jarak h <span id="o_h5"></span></label><input type="range" id="h5" min="0" max="5" value="0">
+      <label for="x5">Titik x <span id="o_x5"></span></label><input type="range" id="x5" min="0" max="12" value="6">
+      <label for="h5">Jarak h <span id="o_h5"></span></label><input type="range" id="h5" min="0" max="5" value="0">
     </div>
   </div>
-  <div class="out" id="out5"></div>
+  <div class="out" aria-live="polite" id="out5"></div>
   <div class="sub" id="sub5"></div>
 </div>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=secant+line+to+tangent+line+derivative" target="_blank" rel="noopener">garis potong menjadi garis singgung</a><a href="https://www.google.com/search?tbm=isch&amp;q=tabel+rumus+turunan+fungsi+aljabar" target="_blank" rel="noopener">tabel rumus turunan</a></div></div>
@@ -615,17 +631,17 @@ nav a{transition:background .2s,color .2s}
 <div class="lab" style="--c:light-dark(#0e7490,#67d4e8)">
   <h3>Lab: kalkulator aturan turunan</h3>
   <div class="labgrid">
-    <div class="viz"><svg id="v6" viewBox="0 0 360 240" aria-label="Grafik f dan f aksen"></svg><p class="hint">Biru = $f(x)$, merah = $f'(x)$. Saat merah di atas sumbu, biru sedang naik.</p></div>
+    <div class="viz"><svg id="v6" viewBox="0 0 360 240" role="img" aria-label="Grafik f dan f aksen"></svg><p class="hint">Biru = $f(x)$, merah = $f'(x)$. Saat merah di atas sumbu, biru sedang naik.</p></div>
     <div class="ctl">
       <div class="seg" data-g="m6"><button class="on" data-v="kali">Kali</button><button data-v="bagi">Bagi</button><button data-v="rantai">Rantai</button></div>
       <p class="mini" id="f6">…</p>
-      <label id="l6a">a <span id="o_a6"></span></label><input type="range" id="a6" min="-3" max="3" value="2">
-      <label id="l6b">b <span id="o_b6"></span></label><input type="range" id="b6" min="-4" max="4" value="1">
-      <label id="l6c">c <span id="o_c6"></span></label><input type="range" id="c6" min="-3" max="3" value="1">
-      <label>Hitung di x = <span id="o_x6"></span></label><input type="range" id="x6" min="-2" max="3" value="1">
+      <label id="l6a" for="a6">a <span id="o_a6"></span></label><input type="range" id="a6" min="-3" max="3" value="2">
+      <label id="l6b" for="b6">b <span id="o_b6"></span></label><input type="range" id="b6" min="-4" max="4" value="1">
+      <label id="l6c" for="c6">c <span id="o_c6"></span></label><input type="range" id="c6" min="-3" max="3" value="1">
+      <label for="x6">Hitung di x = <span id="o_x6"></span></label><input type="range" id="x6" min="-2" max="3" value="1">
     </div>
   </div>
-  <div class="out" id="out6"></div>
+  <div class="out" aria-live="polite" id="out6"></div>
   <div class="sub" id="sub6"></div>
 </div>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=aturan+rantai+turunan+chain+rule+diagram" target="_blank" rel="noopener">diagram aturan rantai</a><a href="https://www.google.com/search?tbm=isch&amp;q=turunan+perkalian+dan+pembagian+fungsi+rumus" target="_blank" rel="noopener">rumus turunan kali &amp; bagi</a></div></div>
@@ -639,7 +655,7 @@ nav a{transition:background .2s,color .2s}
   </div>
 
   <div class="fig2 wide">
-    <svg viewBox="0 0 690 210" aria-label="Diagram aturan rantai seperti bawang">
+    <svg viewBox="0 0 690 210" role="img" aria-label="Diagram aturan rantai seperti bawang">
       <g font-size="14" fill="#0e1a2b">
         <ellipse cx="160" cy="105" rx="140" ry="88" fill="#e0f4f8" stroke="#0e7490" stroke-width="2.5"/>
         <ellipse cx="190" cy="105" rx="78" ry="48" fill="#fff" stroke="#c42b37" stroke-width="2.5"/>
@@ -677,14 +693,14 @@ nav a{transition:background .2s,color .2s}
 <div class="lab" style="--c:light-dark(#1f2a44,#9fb4e6)">
   <h3>Lab: geser titik singgung</h3>
   <div class="labgrid">
-    <div class="viz"><svg id="v7" viewBox="0 0 360 240" aria-label="Garis singgung kurva kubik"></svg><p class="hint">Kurva $f(x)=x^3-3x^2+2$. Hijau = garis singgung, abu putus-putus = garis normal.</p></div>
+    <div class="viz"><svg id="v7" viewBox="0 0 360 240" role="img" aria-label="Garis singgung kurva kubik"></svg><p class="hint">Kurva $f(x)=x^3-3x^2+2$. Hijau = garis singgung, abu putus-putus = garis normal.</p></div>
     <div class="ctl">
       <div class="seg" data-g="m7"><button class="on" data-v="titik">Diketahui titik</button><button data-v="grad">Diketahui gradien</button></div>
-      <div id="c7a"><label>Absis titik singgung x₁ <span id="o_x7"></span></label><input type="range" id="x7" min="-10" max="30" value="25"></div>
-      <div id="c7b" hidden><label>Gradien garis m (sejajar y = mx) <span id="o_g7"></span></label><input type="range" id="g7" min="-3" max="9" value="9"></div>
+      <div id="c7a"><label for="x7">Absis titik singgung x₁ <span id="o_x7"></span></label><input type="range" id="x7" min="-10" max="30" value="25"></div>
+      <div id="c7b" hidden><label for="g7">Gradien garis m (sejajar y = mx) <span id="o_g7"></span></label><input type="range" id="g7" min="-3" max="9" value="9"></div>
     </div>
   </div>
-  <div class="out" id="out7"></div>
+  <div class="out" aria-live="polite" id="out7"></div>
   <div class="sub" id="sub7"></div>
 </div>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=persamaan+garis+singgung+kurva+turunan" target="_blank" rel="noopener">garis singgung kurva</a><a href="https://www.google.com/search?tbm=isch&amp;q=concave+up+concave+down+second+derivative" target="_blank" rel="noopener">cekung atas &amp; bawah (f″)</a><a href="https://www.google.com/search?tbm=isch&amp;q=garis+singgung+dan+garis+normal" target="_blank" rel="noopener">garis singgung &amp; normal</a></div></div>
@@ -734,24 +750,24 @@ nav a{transition:background .2s,color .2s}
 <div class="lab" style="--c:light-dark(#9d174d,#f58ab8)">
   <h3>Lab: peta naik-turun fungsi kubik</h3>
   <div class="labgrid">
-    <div class="viz"><svg id="v8" viewBox="0 0 360 250" aria-label="Interval naik turun dan titik ekstrem"></svg><p class="hint">Hijau = naik ($f'&gt;0$), merah = turun ($f'&lt;0$). Pita kuning = interval tertutup untuk ekstrem global.</p></div>
+    <div class="viz"><svg id="v8" viewBox="0 0 360 250" role="img" aria-label="Interval naik turun dan titik ekstrem"></svg><p class="hint">Hijau = naik ($f'&gt;0$), merah = turun ($f'&lt;0$). Pita kuning = interval tertutup untuk ekstrem global.</p></div>
     <div class="ctl">
       <div class="seg" data-g="m8"><button class="on" data-v="pos">a &gt; 0</button><button data-v="neg">a &lt; 0</button></div>
       <p class="mini" id="f8">…</p>
-      <label>Stasioner pertama s₁ <span id="o_s1"></span></label><input type="range" id="s18" min="-3" max="3" value="1">
-      <label>Stasioner kedua s₂ <span id="o_s2"></span></label><input type="range" id="s28" min="-3" max="4" value="3">
-      <label>Interval kiri p <span id="o_ip"></span></label><input type="range" id="ip8" min="-3" max="2" value="0">
-      <label>Interval kanan q <span id="o_iq"></span></label><input type="range" id="iq8" min="0" max="5" value="4">
+      <label for="s18">Stasioner pertama s₁ <span id="o_s1"></span></label><input type="range" id="s18" min="-3" max="3" value="1">
+      <label for="s28">Stasioner kedua s₂ <span id="o_s2"></span></label><input type="range" id="s28" min="-3" max="4" value="3">
+      <label for="ip8">Interval kiri p <span id="o_ip"></span></label><input type="range" id="ip8" min="-3" max="2" value="0">
+      <label for="iq8">Interval kanan q <span id="o_iq"></span></label><input type="range" id="iq8" min="0" max="5" value="4">
     </div>
   </div>
-  <div class="out" id="out8"></div>
+  <div class="out" aria-live="polite" id="out8"></div>
   <div class="sub" id="sub8"></div>
 </div>
 <div class="gimg"><b>Lihat gambar di Google</b><div class="row"><a href="https://www.google.com/search?tbm=isch&amp;q=titik+stasioner+maksimum+minimum+belok+grafik" target="_blank" rel="noopener">jenis titik stasioner</a><a href="https://www.google.com/search?tbm=isch&amp;q=garis+bilangan+interval+naik+turun+turunan" target="_blank" rel="noopener">garis bilangan naik-turun</a><a href="https://www.google.com/search?tbm=isch&amp;q=marginal+profit+derivative+graph" target="_blank" rel="noopener">grafik keuntungan marginal</a></div></div>
 <h3 style="font-size:22px;margin-top:26px">Ringkasan materi</h3>
 
   <div class="fig2 wide">
-    <svg viewBox="0 0 690 230" aria-label="Garis bilangan tanda f aksen dan sketsa grafik">
+    <svg viewBox="0 0 690 230" role="img" aria-label="Garis bilangan tanda f aksen dan sketsa grafik">
       <g font-size="14" fill="#0e1a2b">
         <text x="20" y="28" font-weight="700">f(x) = 2x³ − 9x² + 12x − 3 → f′(x) = 6(x − 1)(x − 2)</text>
         <path d="M30 80H660" stroke="#0e1a2b" stroke-width="2"/>
@@ -845,7 +861,7 @@ nav a{transition:background .2s,color .2s}
   </div>
 
   <div class="fig2 wide">
-    <svg viewBox="0 0 690 170" aria-label="Peta indikator kisi-kisi ke bab">
+    <svg viewBox="0 0 690 170" role="img" aria-label="Peta indikator kisi-kisi ke bab">
       <g font-size="13" fill="#0e1a2b">
         <text x="10" y="22" font-weight="700" font-size="14">Peta 20 indikator kisi-kisi → bab di halaman ini</text>
         <g transform="translate(10,36)">
@@ -880,6 +896,7 @@ nav a{transition:background .2s,color .2s}
 </div>
 <div id="qz-end" hidden></div>
 </section>
+</main>
 <p class="swipehint wrap">Geser layar ke kiri/kanan untuk pindah bab</p>
 <button id="sfxbtn" aria-label="Efek suara: nyala (ketuk untuk matikan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
 <div id="lb" role="dialog" aria-label="Gambar diperbesar"><div class="lbbar"><span>Geser / cubit untuk melihat detail</span><button id="lbx" aria-label="Tutup">✕</button></div><div class="lbbody" id="lbb"></div></div>
@@ -894,14 +911,15 @@ const num=(x,d=2)=>{if(!isFinite(x))return x>0?'∞':'−∞';const r=Number(x).
 const tn=(x,d=3)=>{if(!isFinite(x))return x>0?'\\infty':'-\\infty';return Number(x).toLocaleString('id-ID',{maximumFractionDigits:d,useGrouping:false}).replace('−','-')};
 const out=(id,items)=>{const el=$(id),old=[...el.querySelectorAll('b')].map(b=>b.textContent);el.innerHTML=items.map(([k,v],i)=>`<div><small>${k}</small><b class="${old.length&&old[i]!==String(v)?'bump':''}">${v}</b></div>`).join('')};
 const val=id=>Number($(id).value);
-const lbl=(id,t)=>{const e=$('o_'+id);if(e)e.textContent=t};
+const lbl=(id,t)=>{const e=$('o_'+id);if(!e)return;t=String(t).replace(/^-/,'−');e.textContent=t;const l=e.closest('label'),i=l&&l.htmlFor&&$(l.htmlFor);if(i)i.setAttribute('aria-valuetext',t)};
 const KR=(id,tex)=>{const el=$(id);if(!el)return;if(window.katex){try{katex.render(tex,el,{throwOnError:false,displayMode:false})}catch(e){el.textContent=tex}}else{el.dataset.tex=tex;el.textContent='…'}};
 window.addEventListener('load',()=>{document.querySelectorAll('[data-tex]').forEach(el=>{try{katex.render(el.dataset.tex,el,{throwOnError:false})}catch(e){}})});
 const seg={m2:'atas',m3:'frac',m5:'a',m6:'kali',m7:'titik',m8:'pos'};
 const redraw={};
 document.querySelectorAll('.seg[data-g]').forEach(g=>{
+  g.setAttribute('role','group');g.querySelectorAll('button').forEach(x=>{x.type='button';x.setAttribute('aria-pressed',x.classList.contains('on'))});
   g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    g.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
     seg[g.dataset.g]=b.dataset.v;SFX.click();const f=redraw[g.dataset.g];if(f)f();});
 });
 const fill=el=>el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');
@@ -942,7 +960,7 @@ function lab1(){
   s+=g.dot(a-h,f(a-h),'#c42b37',false,4.5)+g.dot(a+h,f(a+h),'#2457ff',false,4.5)+g.dot(a,L,'#2457ff',true,6.5);
   s+=g.txt(a,L+1.4,`lubang (${num(a)}, ${num(L)})`,'text-anchor="middle" font-weight="700" fill="#2457ff"');
   $('v1').innerHTML=s;
-  out('out1',[[`f(${num(a-h,3)}) dari kiri`,num(f(a-h),3)],[`f(${num(a+h,3)}) dari kanan`,num(f(a+h),3)],[`f(${num(a)})`,'0/0 (tak terdefinisi)'],['Nilai limit',num(L)]]);
+  out('out1',[[`f(${num(a-h,3)}) dari kiri`,num(f(a-h),3)],[`f(${num(a+h,3)}) dari kanan`,num(f(a+h),3)],[`f(${num(a)}) langsung`,'0/0'],['Nilai limit',num(L)]]);
   const num1=P([1,-(a+r),a*r]);
   setSub('sub1',[`\\lim_{x\\to ${tn(a)}}\\frac{${num1}}{${xp(-a)}}\\;\\to\\;\\frac{${tn(a*a)}-${sg((a+r)*a)}+${sg(a*r)}}{${tn(a)}-${sg(a)}}=\\frac{0}{0}`,`=\\lim_{x\\to ${tn(a)}}\\frac{(${xp(-a)})(${xp(-r)})}{${xp(-a)}}=\\lim_{x\\to ${tn(a)}}(${xp(-r)})`,`=${tn(a)}${r<=0?'+'+tn(-r):'-'+tn(r)}=${tn(L)}`]);
 }
@@ -1232,8 +1250,8 @@ $('qz-grid').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('qz-home-btn').onclick=home;
 document.addEventListener('keydown',e=>{if($('qz-run').hidden||!$('latihan').classList.contains('on'))return;const k=e.key.toUpperCase();const p=L.indexOf(k);if(p>=0){const b=$('qz-card').querySelectorAll('.qopts button')[p];if(b&&!b.disabled)b.click()}if(e.key==='Enter')$('qz-next').click()});
 const lb=$('lb'),lbb=$('lbb');
-const openLB=el=>{lbb.innerHTML='';const c=el.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));lbb.appendChild(c);lb.classList.add('on');document.body.style.overflow='hidden'};
-const closeLB=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+const openLB=el=>{lbb.innerHTML='';const c=el.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));lbb.appendChild(c);lb.classList.add('on');document.body.style.overflow='hidden';lb.dataset.ret='1';window.__lbRet=document.activeElement;$('lbx').focus()};
+const closeLB=()=>{if(!lb.classList.contains('on'))return;lb.classList.remove('on');document.body.style.overflow='';if(window.__lbRet&&window.__lbRet.focus)window.__lbRet.focus()};
 $('lbx').onclick=closeLB;lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB()});
 document.addEventListener('click',e=>{const f=e.target.closest('.fig2.wide, .qfig, .fig2');if(!f||e.target.closest('a,button,input'))return;const el=f.querySelector('svg,img');if(el)openLB(el)});
 if(SETS.A.length!==50||SETS.B.length!==50)console.error('jumlah soal',SETS.A.length,SETS.B.length);
