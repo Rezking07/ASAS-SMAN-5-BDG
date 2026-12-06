@@ -119,6 +119,9 @@ body{padding-bottom:64px}#sfxbtn{position:fixed;right:max(12px,env(safe-area-ins
   .hero .tile small{display:none}
   .hero .tile b{font-size:15px}
 }
+.anat{margin:16px 0 6px}
+.anat-cap{font-size:15px;margin:0 0 8px;color:var(--mute)}.anat-cap b{color:var(--ink)}
+.anat iframe{display:block;width:100%;height:640px;border:0;border-radius:14px;background:transparent}
 </style>
 </head>
 <body>
@@ -570,6 +573,7 @@ nav a{transition:background .2s,color .2s}
   <span class="tag" style="background:#b45309">Bab 5 · Indikator 6, 7</span>
   <h2>Turunan dasar: aturan pangkat, bentuk akar, pangkat negatif</h2>
   <p class="lead">Turunan $f'(x)$ adalah <b>gradien garis singgung</b> grafik di titik $x$, atau laju perubahan $f$. Secara definisi ia adalah limit gradien garis potong saat jarak $h$ menuju 0.</p>
+<div class="anat"><p class="anat-cap"><b>Alat peraga: pengukur gradien.</b> Geser kursor atau jarimu di atas gambar: ke samping memindahkan titik $x$, ke atas mengecilkan $h$. Perhatikan jarum mendekati tanda hijau.</p><iframe id="anatframe" title="Alat peraga interaktif: pengukur gradien garis potong dan garis singgung" loading="lazy" data-src="alat-gradien" scrolling="no"></iframe></div>
 <div class="lab" style="--c:light-dark(#b45309,#fbbf6a)">
   <h3>Lab: garis potong berubah jadi garis singgung</h3>
   <div class="labgrid">
@@ -1137,6 +1141,11 @@ function lab8(){
 }
 bind(['s18','s28','ip8','iq8'],lab8,'m8');
 
+/* ---------- alat peraga (iframe anatomy) ---------- */
+{const fr=$('anatframe');if(fr){const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+ const fit=()=>{try{const d=fr.contentDocument;if(d&&d.body){const pg=d.querySelector('.iso-page');fr.style.height=Math.ceil(pg.getBoundingClientRect().bottom+d.defaultView.scrollY+8)+'px'}}catch(e){}};
+ fr.addEventListener('load',()=>{fit();setTimeout(fit,500);try{new ResizeObserver(fit).observe(fr.contentDocument.body)}catch(e){}});addEventListener('resize',fit);
+ fr.src=fr.dataset.src+(dark()?'':'-terang')+'.html';}}
 /* ---------- Cek pemahaman ---------- */
 const QC=window.__QC;
 document.querySelectorAll('.qc[data-b]').forEach(box=>{
