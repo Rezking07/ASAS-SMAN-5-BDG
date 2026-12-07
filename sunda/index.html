@@ -337,8 +337,8 @@ const FL={
 m:[["Yudistira","Pandawa cikal","Puntadéwa/Darmakusumah. Jujur, sabar, raja Amarta."],["Bima","Pandawa ka-2","Wérkudara/Bratasena. Gagah, jujur, kuat."],["Arjuna","Pandawa ka-3","Janaka/Pamadé. Kasép, ahli manah (jamparing)."],["Nakula & Sadéwa","Pandawa kembar","Putra Déwi Madrim."],["Déwi Kunti","indung Pandawa","Indung Yudistira, Bima, Arjuna (jeung Karna)."],["Duryudana","cikal Kurawa","Suyudana, raja Astina, sirik ka Pandawa."],["Sangkuni","patih Astina","Mamang Kurawa, licik, tukang ngadu."],["Kresna","raja Dwarawati","Titisan Wisnu, panaséhat Pandawa."],["Gatotkaca","putra Bima","Indungna Arimbi. Otot kawat tulang beusi, bisa hiber."],["Karna","Adipati Awangga","Putra Kunti jeung Batara Surya, mihak Kurawa. Pakarangna Kunta."]],
 p:[["Semar","Lurah Badranaya","Bapa punakawan, wijaksana, jelmaan dewa (Batara Ismaya)."],["Cépot","Astrajingga","Anak cikal, raray beureum, bodor."],["Dawala","Petruk","Irungna panjang, awakna jangkung."],["Gareng","Nala Gareng","Leungeunna cingkeul, sukuna pincang."]],
 r:[["Rama","Ramawijaya","Putra Dasarata ti Ayodya, salaki Sinta."],["Sinta","Déwi Sinta","Pamajikan Rama, diculik Rahwana."],["Rahwana","Dasamuka","Raja Alengka, nyulik Sinta."],["Hanoman","monyét bodas","Utusan Rama ka Alengka."],["Kumbakarna","adi Rahwana","Raksasa gagah, gugur ngabéla lemah cai."],["Wibisana","adi Rahwana","Mihak ka Rama sabab Rahwana salah."],["Laksmana","adi Rama","Satia ngajaga Rama jeung Sinta."]]};
-let done={};try{done=JSON.parse(localStorage.getItem('asassun-done')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('asassun-done',JSON.stringify(done))}catch(e){}};
+let done={};try{done=JSON.parse(localStorage.getItem('asassun-done2')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('asassun-done2',JSON.stringify(done))}catch(e){}};
 const list=document.getElementById('list');
 const chev='<svg class="chev" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const GAME=`<div class="game"><h4>Kaulinan: susun babak pagelaran</h4><p style="margin:0;font-size:15px">Ketok numutkeun urutan nu bener.</p><div class="slots" id="gs"></div><div class="pool" id="gp"></div><div class="fb" id="gf" aria-live="polite"></div></div>`;
@@ -526,8 +526,8 @@ const S={A:[
 /* sebar posisi kunci jawaban A–D sacara rata (diputer, urutan relatif pilihan tetep) */
 for(const k of ['A','B'])S[k].forEach((q,i)=>{const t=(i*3+(k==='A'?1:2)+(i>>2))%4,sh=(t-q[4]+4)%4;q[3]=q[3].map((_,j)=>q[3][(j-sh+4)%4]);q[4]=t;});
 let cur='A',idx=0,ans={A:[],B:[]};
-try{const s=JSON.parse(localStorage.getItem('asassun-quiz')||'null');if(s&&s.A&&s.B)ans=s}catch(e){}
-const save=()=>{try{localStorage.setItem('asassun-quiz',JSON.stringify(ans))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('asassun-quiz2')||'null');if(s&&s.A&&s.B)ans=s}catch(e){}
+const save=()=>{try{localStorage.setItem('asassun-quiz2',JSON.stringify(ans))}catch(e){}};
 const $=id=>document.getElementById(id);
 function render(){
  const Q=S[cur],q=Q[idx],a=ans[cur][idx],L="ABCD";
