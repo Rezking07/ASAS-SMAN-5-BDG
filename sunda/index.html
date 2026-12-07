@@ -81,8 +81,9 @@ header p.credit{font-size:14px;opacity:.85;margin-bottom:18px}
    <button class="chip" data-f="all" aria-pressed="true">Sadaya</button>
    <button class="chip" data-f="todo" aria-pressed="false">Can paham</button>
    <button class="chip" id="exp" aria-pressed="false">Buka sadaya</button>
-   <a class="chip link" href="#latihan">Latihan 2 × 50 soal ↓</a>
+   <a class="chip link" href="#latihan">Latihan soal ↓</a>
   </div>
+  <button class="trb hdr" id="tr2" aria-pressed="false"><span class="sw" aria-hidden="true"></span><span><b>Mode 2 basa</b> · Sunda + arti Indonésia (materi &amp; soal)</span></button>
  </div>
 </header>
 
@@ -163,6 +164,14 @@ th{background:var(--soft)}
 .idl{display:block;font-style:italic;font-weight:400;font-size:.88em;line-height:1.5;color:light-dark(#2f6b8a,#8cc8e6);margin-top:4px;padding-left:10px;border-left:2px solid light-dark(#b9d9ea,#2c5568)}
 .idl::before{content:"ID · ";font-style:normal;font-weight:700;font-size:11px;letter-spacing:.04em}
 .tx .idl{margin-top:10px}
+.idl.blk{margin:-4px 0 12px;font-size:14px}
+.ttl .idl{font-size:12px;margin-top:2px}
+.flow span .idl{color:#cfe6f2;border-color:#6d9db5;font-size:11px}
+.flow span .idl::before,.ttl .idl::before,td .idl::before,th .idl::before,.fc .idl::before{content:none}
+td .idl,th .idl{font-size:13px}
+.fc .idl{font-size:12px}.fc.open .idl{color:#cfe6f2}
+.trb.hdr{margin:14px 0 0;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
+.trb.hdr[aria-pressed=true]{border-color:#8cc8e6}.trb.hdr[aria-pressed=true] .sw{background:#8cc8e6}
 .trb{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;margin:0 0 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font-size:15px}
 .trb .sw{flex:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .2s}
 .trb .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
@@ -386,12 +395,118 @@ list.addEventListener('click',e=>{
  q.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.j===x.a)o.classList.add('r')});
  if(j===x.a)q.querySelector('.fb').innerHTML='<b class="yes">Leres!</b> '+x.e;
  else{b.classList.add('w');q.querySelector('.fb').innerHTML='<b style="color:var(--mar)">Can pas.</b> Jawaban nu bener: '+String.fromCharCode(65+x.a)+'. '+x.e;}
+ if(window.TRON)q.querySelector('.fb').insertAdjacentHTML('beforeend',`<span class="idl gen">${MI[card.dataset.i].e}</span>`);
 });
 list.addEventListener('change',e=>{if(!e.target.classList.contains('ck'))return;const i=e.target.closest('.card').dataset.i;done[i]=e.target.checked;sfx(e.target.checked?'done':'undo');save();refresh();});
 document.querySelectorAll('.chip[data-f]').forEach(c=>c.addEventListener('click',()=>{filter=c.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(k=>k.setAttribute('aria-pressed',k===c));refresh();}));
 const exp=document.getElementById('exp');
 exp.addEventListener('click',()=>{const open=exp.getAttribute('aria-pressed')!=='true';exp.setAttribute('aria-pressed',open);exp.textContent=open?'Tutup sadaya':'Buka sadaya';document.querySelectorAll('.card').forEach(c=>c.open=open);});
 document.getElementById('dots').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const c=document.getElementById(a.getAttribute('href').slice(1));if(c){c.hidden=false;c.open=true;}});
+const MI=[
+{t:"Apa itu tradisi?",s:"arti, istilah, fungsi",u:[
+"<b>Tradisi</b> adalah adat kebiasaan yang diwariskan turun-temurun dari leluhur ke generasi berikutnya, dan masih dilaksanakan masyarakat. Tradisi bisa berupa upacara, kepercayaan, kesenian, atau aturan hidup sehari-hari.",
+"Istilah penting","Istilah","Artinya","","leluhur, nenek moyang","","orang yang dituakan, memimpin upacara adat","Sesajen","makanan/barang yang disediakan dalam upacara sebagai simbol atau syarat","","larangan dari orang tua, sering disertai akibat (<i>nanti…</i>)","Selamatan / hajat","syukuran sambil makan bersama dan berdoa","Berkat","makanan yang dibawa pulang tamu setelah hajat",
+"<b>Contoh pamali:</b> “Jangan duduk di ambang pintu, nanti jauh jodoh.” → maksud sebenarnya: duduk di ambang pintu menghalangi jalan dan tidak sopan.",
+"<b>Pamali itu sering ada logikanya:</b><br>“Jangan menyapu malam hari, nanti seret rezeki” → dulu gelap, barang kecil (uang) bisa tersapu.<br>“Jangan menebang pohon di mata air, nanti kualat” → menjaga sumber air (konservasi).<br>“Jangan makan sambil bicara, nanti tersedak” → keselamatan dan tata krama.",
+"Fungsi tradisi","Menjaga <b>identitas</b> budaya Sunda.","Mempererat <b>silaturahmi</b> dan gotong royong.","Mewariskan <b>nilai-nilai</b>: syukur, hormat kepada orang tua, saling membantu.","Wujud <b>rasa syukur</b> kepada Tuhan Yang Maha Suci.",
+"Tradisi Sunda bisa dibagi tiga: <b>siklus hidup</b> (kehamilan → kelahiran → anak → pernikahan → kematian), <b>pertanian</b> (padi, sawah, ladang), dan <b>kemasyarakatan/keagamaan</b> (laut, pusaka, Maulid)."],
+q:"Kalimat “Jangan makan sambil berdiri” termasuk …",o:["peribahasa","pamali (larangan orang tua)","sisindiran (pantun Sunda)","kakawihan (lagu anak)"],e:"Itu larangan dari orang tua untuk mengajarkan tata krama, disebut pamali."},
+
+{t:"Upacara kehamilan & kelahiran",s:"empat bulanan, tujuh bulanan, mengubur ari-ari, lepas tali pusar, akikah",u:[
+"Upacara","Kapan","Isi kegiatan","Empat bulanan","kehamilan 4 bulan","pengajian & doa, karena pada usia ini ruh ditiupkan","Tujuh bulanan","kehamilan 7 bulan","calon ibu dimandikan dengan <b>air bunga tujuh rupa</b>, ada <b>rujakan</b>, pengajian","Mengubur ari-ari","setelah bayi lahir","mengubur <b>bali</b> (ari-ari/plasenta) di halaman","Lepas tali pusar","tali pusar lepas","selamatan kecil, memberi nama bayi","Akikah / cukuran","umumnya hari ke-7","menyembelih domba (2 untuk laki-laki, 1 untuk perempuan), mencukur rambut bayi sambil marhabanan","Sunatan / khitanan","anak laki-laki","khitan, sering disertai hiburan (sisingaan, kuda renggong)",
+"<b>Ingat:</b> tingkeban = 7 bulan, ngaopat = 4 bulan. Bali = ari-ari, bukan Pulau Bali."],
+q:"Upacara selamatan kehamilan usia tujuh bulan disebut …",o:["ngaopat bulanan (empat bulanan)","puput puseur (lepas tali pusar)","tingkeban (tujuh bulanan)","ngubur bali (mengubur ari-ari)"],e:"Tingkeban dilaksanakan pada kehamilan 7 bulan, calon ibu dimandikan dengan air bunga tujuh rupa."},
+
+{t:"Upacara pernikahan & kematian",s:"dari neundeun omong sampai huap lingkung; dari hari ke-3 sampai ke-1000",u:[
+"Urutan upacara pernikahan adat Sunda","Menitip omongan","Lamaran","Seserahan","Ngeuyeuk seureuh","Akad nikah","Sawer","Injak telur","Buka pintu","Saling menyuapi",
+"Upacara","Keterangan & makna","","orang tua laki-laki “menitipkan omongan”, kesepakatan awal akan menjodohkan","","menanyakan/melamar secara resmi","","mengantar calon pengantin pria beserta barang bawaan ke keluarga perempuan","","malam sebelum akad, dipimpin pangeuyeuk; nasihat tentang rumah tangga","","disawer dengan <b>beras, kunyit, uang receh</b> sambil dilantunkan pupuh; lambang kemakmuran & nasihat","","pria menginjak telur, kakinya dibasuh istri → lambang istri berbakti, suami bertanggung jawab","","tanya-jawab dengan tembang antara pengantin di luar & di dalam pintu","","saling menyuapi → lambang saling menyayangi & berbagi","Melepas merpati","lambang orang tua melepas anaknya hidup mandiri",
+"Selamatan kematian (orang yang meninggal)","Hari ke-3","Hari ke-7","Hari ke-40","Hari ke-100","Satu tahun","Hari ke-1000"],
+q:"Upacara ketika pengantin disawer dengan beras, kunyit, dan uang receh sambil dilantunkan pupuh disebut …",o:["seserahan","sawer","huap lingkung (saling menyuapi)","narosan (lamaran)"],e:"Sawer pengantin: disawer beras, kunyit, dan uang receh sambil ditembangkan pupuh yang isinya nasihat."},
+
+{t:"Upacara pertanian & kemasyarakatan",s:"seren taun, mapag sri, mitembeyan, hajat laut, nyangku, ngalaksa",u:[
+"Upacara","Tempat","Isi","","Cigugur (Kuningan), Kasepuhan Ciptagelar (Sukabumi)","syukuran <b>panen padi</b>; padi dimasukkan ke <b>leuit</b> (lumbung). Di Cigugur tanggal 22 Rayagung (Zulhijah).","","pantura (Indramayu, Cirebon)","“mapag” = menyambut; menyambut Dewi Sri (dewi padi) sebelum panen","","pedesaan","upacara <b>memulai</b> menanam padi (tandur)","","Lelea, Indramayu","diikuti pemuda-pemudi (bujang–lanjang) sebelum musim tanam","","Rancakalong, Sumedang","membuat laksa bersama, syukuran panen","Hajat laut / Nadran (sedekah laut)","Pangandaran, Palabuhanratu, Cirebon","syukuran nelayan; sesajen (misalnya kepala kerbau) <b>dilarung</b> ke laut","","Panjalu, Ciamis","<b>mencuci benda pusaka</b> pada bulan Maulid",
+"<b>Trik hafal:</b> Seren = panen (akhir), Mitembeyan = mulai (awal). Nadran/hajat laut = laut. Nyangku = pusaka."],
+q:"Upacara mencuci benda pusaka di Panjalu, Ciamis, pada bulan Maulid disebut …",o:["Seren Taun","Nyangku","Ngalaksa","Mapag Sri"],e:"Nyangku adalah mencuci (membersihkan) benda pusaka Panjalu, dilaksanakan pada bulan Maulid."},
+
+{t:"Wayang golek & jenisnya",s:"purwa, menak, cepak; beda dengan wayang kulit",u:[
+"<b>Wayang golek</b> adalah wayang tiga dimensi dari <b>kayu</b> (umumnya kayu albasia atau lame), dicat dan diberi baju. Ini kesenian khas Sunda (Jawa Barat). Wayang Indonesia ditetapkan <b>UNESCO</b> sebagai warisan budaya dunia tahun <b>2003</b> (7 November), dan 7 November menjadi <b>Hari Wayang Nasional</b>.",
+"Jenis","Sumber cerita","","Mahabarata & Ramayana (yang paling populer)","","cerita Amir Hamzah (Serat Menak), menyebar bersama Islam","","babad & sejarah, khas Cirebon",
+"","","","Bahan","kayu, 3 dimensi","kulit kerbau, datar","Ditonton","langsung","bayangannya di <b>kelir</b> (layar) dengan lampu <b>blencong</b>",
+"<b>Fungsi wayang:</b> tontonan (hiburan), tuntunan (nasihat/pendidikan), dan tatanan (contoh aturan hidup).",
+"<b>Dalang terkenal:</b> Asep Sunandar Sunarya (Giri Harja 3, Jelekong, Kab. Bandung), terkenal dengan tokoh Cepot yang bisa muntah-muntah dan lawakannya."],
+q:"Wayang golek yang membawakan cerita Mahabarata dan Ramayana disebut wayang golek …",o:["menak","cepak","purwa","kulit"],e:"Wayang golek purwa sumbernya Mahabarata dan Ramayana. Menak = Amir Hamzah, cepak = babad Cirebon."},
+
+{t:"Pertunjukan wayang golek",s:"dalang, nayaga, sinden, alat, babak pertunjukan",u:[
+"Unsur pertunjukan","Unsur","Keterangan","","yang memainkan wayang, mengatur cerita, suara, dan gamelan","","penabuh gamelan","Sinden (penyanyi)","perempuan yang menyanyikan kawih (lagu)","","gamelan pengiring wayang golek","","peti tempat menyimpan wayang","","palu kayu kecil, diketukkan dengan <b>tangan</b> ke kotak","","lempengan logam digantung di kotak, dibunyikan dengan <b>kaki</b> dalang","Gedebog (batang pisang)","batang pisang untuk menancapkan wayang","Kayon / gunungan","wayang berbentuk gunung; dicabut di awal, ditancapkan lagi di akhir",
+"Babak pertunjukan (urutan yang umum)","Gending pembuka","Lagu dalang","Pembukaan cerita","Deskripsi","Dialog","Lawakan & perang","Penutup (kayon ditancap)",
+"<b>Tatalu</b>: gending pembuka sebelum cerita dimulai.","<b>Kakawen</b>: lagu yang dilantunkan dalang, memakai <b>bahasa Kawi</b> dicampur Sunda, menggambarkan suasana.","<b>Murwa</b>: pembukaan cerita, dalang memperkenalkan negara dan lakon.","<b>Nyandra</b>: dalang mendeskripsikan keadaan tokoh, tempat, atau kejadian.","<b>Antawacana</b>: <b>percakapan (dialog) antartokoh</b>; dalang mengubah suara sesuai watak tokoh.","<b>Bodoran</b>: lawakan punakawan, menghibur sambil menasihati.","<b>Tutug</b>: cerita selesai, kayon ditancapkan."],
+q:"Percakapan antartokoh wayang yang disuarakan dalang disebut …",o:["tatalu (gending pembuka)","kakawen (lagu dalang)","antawacana (dialog)","nyandra (deskripsi)"],e:"Antawacana = dialog tokoh. Tatalu = gending pembuka, kakawen = lagu dalang, nyandra = deskripsi keadaan."},
+
+{t:"Tokoh-tokoh wayang",s:"Pandawa, Kurawa, Punakawan, Ramayana",u:[
+"Ketuk kartunya untuk melihat keterangan.","","Punakawan Sunda","","Lakon yang sering jadi bahan soal analisis","Lakon","Inti","Bahan menilai",
+"Main dadu","Yudistira kalah oleh dadu Sangkuni yang dicurangi, sampai mempertaruhkan negara dan saudara.","Jujur tapi tidak bisa mengendalikan diri; bahaya judi.",
+"","Karna tahu dirinya putra Kunti, tetapi tetap setia kepada Duryudana karena utang budi; berjanji hanya melawan Arjuna.","Konflik batin: setia vs keluarga.",
+"Kumbakarna gugur","Memperingatkan Rahwana, tetapi tetap berperang demi tanah air.","Bela negara ≠ membela kesalahan.",
+"","Memperingatkan Rahwana, diusir, memihak Rama, akhirnya menjadi raja Alengka.","Pengkhianat atau pahlawan kebenaran?",
+"","Disuruh Durna (jebakan) mencari Tirta Pawitra di dasar samudra; akhirnya mendapat pengetahuan hakikat hidup.","Taat dan teguh; ironi niat buruk menjadi jalan kebaikan.",
+"Gatotkaca gugur","Gugur oleh Kunta Wijayadanu milik Karna dalam perang malam hari.","Berani berkorban untuk negara.",
+"","Dalam Baratayuda tidak mengangkat senjata, menjadi kusir dan penasihat Arjuna.","Kekuatan pikiran/nasihat.",
+"<b>Ringkasnya:</b> Pandawa (5) putra Pandu melawan Kurawa (100) putra Drestarastra. Pandawa kalah main dadu, kehilangan negara, akhirnya perang <b>Baratayuda</b> di Tegal Kurusetra. Dalam Ramayana, Rahwana menculik Sinta, Rama dibantu Hanoman merebutnya kembali."],
+q:"Punakawan yang wajahnya merah, terkenal dengan lawakannya, dan nama lainnya Astrajingga adalah …",o:["Dawala","Gareng","Cepot","Semar"],e:"Cepot = Astrajingga, anak sulung Semar, wajah merah, tokoh lucu yang disukai."},
+
+{t:"Unsur cerita wayang",s:"tema, tokoh, latar, alur, amanat; membaca cerita",u:[
+"Cerita wayang termasuk <b>prosa/lakon</b>. Unsur <b>intrinsik</b> (dari dalam cerita):",
+"<b>Tema</b>: pokok/inti cerita (misalnya: bela negara, kesetiaan, kebaikan mengalahkan keburukan).","<b>Tokoh & watak</b>: tokoh dan sifatnya (protagonis, antagonis).","<b>Latar</b>: tempat (Astina, Amarta, Alengka, Kurusetra), waktu, suasana.","<b>Alur</b>: rangkaian kejadian — <b>maju</b>, <b>mundur</b>, atau <b>campuran</b>.","<b>Amanat</b>: nasihat yang ingin disampaikan.",
+"Unsur <b>ekstrinsik</b> (dari luar): keadaan sosial, nilai budaya, kepercayaan, biografi dalang/pengarang.",
+"<b>Ringkasan “Kumbakarna Gugur”:</b> Kumbakarna, adik Rahwana, tahu kakaknya salah karena menculik Sinta. Tetapi saat Alengka diserang, ia berperang bukan untuk membela Rahwana, melainkan untuk membela tanah airnya. Ia gugur dengan gagah.<br><b>Amanat:</b> bela negara, tetapi jangan membela kesalahan.",
+"<b>Cara menjawab soal bacaan:</b> baca pertanyaan dulu, cari kata kunci di teks, lalu pilih jawaban yang <i>disebutkan</i> atau <i>disimpulkan</i> dari teks, bukan dari pengetahuan lain."],
+q:"Berikut ini termasuk unsur intrinsik cerita wayang, kecuali …",o:["tema","alur","amanat","biografi dalang"],e:"Biografi dalang/pengarang berasal dari luar cerita, jadi unsur ekstrinsik."},
+
+{t:"Cara menjawab soal analisis & evaluasi",s:"jenis soal HOTS, kata kunci, jebakan",u:[
+"Guru menyampaikan soal ASAS Bahasa Sunda <b>tidak teoretis</b>: tidak hanya ditanya “apa itu tatalu?”, tetapi diberi <b>teks atau kasus</b> lalu diminta <b>menganalisis, mengevaluasi, dan menilai</b>.",
+"Jenis","Bentuk pertanyaan","Cara berpikir","Analisis","“Faktor yang menyebabkan…”, “Hubungan…”, “Watak yang bisa ditafsirkan dari…”, “Bagian (2) termasuk…”, “Persamaan/perbedaan…”","Pisahkan bagian-bagian teks, cari sebab-akibat, simbol–makna, bandingkan tokoh/tradisi.",
+"Evaluasi","“Penilaian yang paling adil…”, “Pendapat yang paling bisa diterima…”, “Kalimat yang tidak sesuai dengan teks…”, “Fakta/opini…”","Timbang dua sisi (baik–kurang), pilih yang punya alasan dan bukti dari teks.",
+"Menilai / kreasi","“Solusi yang paling tepat…”, “Nilai yang relevan dengan masa kini…”, “Upaya melestarikan…”","Pilih yang <b>seimbang</b> dan <b>realistis</b>: menjaga nilai tradisi sambil menyesuaikan zaman.",
+"<b>Dari file latihan guru:</b> 60 soalnya semua kasus/penggalan, 5 pilihan (a–e). Jawaban benar hampir selalu mengandung salah satu pola ini:<br>• <b>musyawarah / berunding / konsultasi</b> dengan warga, pelaku, atau komunitas;<br>• <b>adaptasi yang menjaga nilai utama</b> (bentuk berubah, inti tetap);<br>• <b>mencari keterangan/bukti dulu</b> sebelum menilai (memeriksa sumber, membandingkan versi);<br>• <b>solusi yang nyambung dengan SEMUA penyebab</b> yang disebut di soal;<br>• watak tokoh dilihat dari <b>perbuatan, motif, dan konflik</b>, bukan dari pihak/kedudukannya;<br>• <b>menghargai</b> perbedaan (keyakinan, versi cerita, larangan komunitas).<br>Pilihan yang salah biasanya: <i>memaksa, melarang, menghapus semua, menghentikan acara, menuruti sponsor/wisatawan/mayoritas, diam, menyalin tanpa izin</i>, atau mengandung kata <i>pasti, selalu, semua</i>.",
+"Pola jawaban yang sering benar",
+"<b>Seimbang</b>, bukan ekstrem: “inti dijaga, bentuk disesuaikan”. Hati-hati dengan pilihan yang mengandung <i>harus dibuang, semua, pasti, selalu, bagaimanapun caranya</i>.",
+"<b>Berdasarkan teks</b>: jawaban analisis harus ada buktinya di kalimat teks, bukan dari pengetahuan luar.",
+"<b>Melihat motivasi</b>: tokoh dinilai dari <i>alasan</i> perbuatannya (Kumbakarna berperang = membela tanah air, bukan jahat).",
+"<b>Dua sisi</b>: penilaian yang adil mengakui kelebihan sekaligus kekurangan (Karna setia, tetapi membela yang salah).",
+"<b>Fakta vs opini</b>: fakta bisa dibuktikan (angka, kejadian); opini mengandung penilaian (<i>sangat penting, tidak cocok, bagus</i>).",
+"<b>Contoh:</b> Tradisi X dianggap kuno oleh remaja. Mana solusinya?<br>✗ memaksa ikut dengan hukuman (ekstrem) · ✗ biarkan hilang · ✗ ubah semua jadi hiburan<br>✓ libatkan remaja, jelaskan nilainya, kemas secara kreatif",
+"<b>Langkah menjawab:</b> 1) baca pertanyaan dulu, 2) tandai kata kunci (<i>faktor, penilaian, kecuali, tidak sesuai</i>), 3) cari bukti di teks, 4) coret pilihan ekstrem dan yang tidak ada di teks, 5) pilih yang paling lengkap."],
+q:"Kasus: keluarga menyederhanakan tingkeban karena rumahnya sempit. Penilaian yang paling tepat adalah …",o:["salah, karena tradisi harus persis sama dengan leluhur","tepat, jika inti tradisi (doa dan silaturahmi) tetap dijaga","tepat, karena tradisi itu tidak penting","salah, karena harus pindah rumah dulu"],e:"Pola seimbang: bentuk boleh disesuaikan, nilai utama dijaga. Pilihan lain ekstrem."}
+];
+const FLI={
+m:["Pandawa sulung · Puntadewa/Darmakusumah. Jujur, sabar, raja Amarta.","Pandawa ke-2 · Werkudara/Bratasena. Gagah, jujur, kuat.","Pandawa ke-3 · Janaka/Pamade. Tampan, ahli memanah.","Pandawa kembar · Putra Dewi Madrim.","ibu Pandawa · Ibu Yudistira, Bima, Arjuna (dan Karna).","sulung Kurawa · Suyudana, raja Astina, iri kepada Pandawa.","patih Astina · Paman Kurawa, licik, tukang adu domba.","raja Dwarawati · Titisan Wisnu, penasihat Pandawa.","putra Bima · Ibunya Arimbi. Berotot kawat bertulang besi, bisa terbang.","Adipati Awangga · Putra Kunti dan Batara Surya, memihak Kurawa. Senjatanya Kunta."],
+p:["Lurah Badranaya · Ayah punakawan, bijaksana, jelmaan dewa (Batara Ismaya).","Astrajingga · Anak sulung, wajah merah, lucu.","Petruk · Hidungnya panjang, badannya jangkung.","Nala Gareng · Tangannya bengkok, kakinya pincang."],
+r:["Ramawijaya · Putra Dasarata dari Ayodya, suami Sinta.","Dewi Sinta · Istri Rama, diculik Rahwana.","Dasamuka · Raja Alengka, menculik Sinta.","kera putih · Utusan Rama ke Alengka.","adik Rahwana · Raksasa gagah, gugur membela tanah air.","adik Rahwana · Memihak Rama karena Rahwana salah.","adik Rama · Setia menjaga Rama dan Sinta."]};
+
+/* mode 2 basa pikeun materi */
+window.TRON=false;try{window.TRON=localStorage.getItem('asassun-tr')==='1'}catch(e){}
+window.setTR=v=>{window.TRON=v;try{localStorage.setItem('asassun-tr',v?'1':'0')}catch(e){};document.dispatchEvent(new Event('sun-tr'))};
+const UNIT=':scope > p, :scope > h3, :scope > .ex, :scope > .tip, li, td, th, .flow span';
+function applyMateri(){
+ const on=window.TRON;
+ document.querySelectorAll('.gen').forEach(e=>e.remove());
+ document.querySelectorAll('.trb').forEach(b=>b.setAttribute('aria-pressed',on));
+ if(!on)return;
+ document.querySelectorAll('.card').forEach(c=>{
+  const i=+c.dataset.i,m=MI[i];if(!m)return;
+  c.querySelector('.ttl small').insertAdjacentHTML('beforeend',`<span class="idl gen">${m.t} · ${m.s}</span>`);
+  const us=[...c.querySelectorAll('.body')[0].querySelectorAll(UNIT)].filter(e=>!e.closest('.quiz,.game,.fl'));
+  us.forEach((e,j)=>{const t=m.u[j];if(!t)return;
+   if(/^(TD|TH|LI|SPAN)$/.test(e.tagName))e.insertAdjacentHTML('beforeend',`<span class="idl gen">${t}</span>`);
+   else e.insertAdjacentHTML('afterend',`<div class="idl gen blk">${t}</div>`);});
+  const qz=c.querySelector('.quiz');
+  qz.querySelector('p').insertAdjacentHTML('beforeend',`<span class="idl gen">${m.q}</span>`);
+  qz.querySelectorAll('.opt').forEach((o,j)=>o.insertAdjacentHTML('beforeend',`<span class="idl gen">${m.o[j]}</span>`));
+  const fb=qz.querySelector('.fb');if(fb.textContent.trim())fb.insertAdjacentHTML('beforeend',`<span class="idl gen">${m.e}</span>`);
+ });
+ document.querySelectorAll('.fl').forEach(el=>el.querySelectorAll('.fc').forEach((f,j)=>{const t=FLI[el.dataset.fl][j];if(t)f.querySelector('span').insertAdjacentHTML('beforeend',`<span class="idl gen">${t}</span>`)}));
+}
+document.addEventListener('sun-tr',applyMateri);
 /* kaulinan urutan pagelaran */
 const ORD=["Tatalu","Kakawen","Murwa","Nyandra","Antawacana","Bodoran & perang","Tutug"];
 let got=[];
@@ -411,6 +526,7 @@ list.addEventListener('click',e=>{
 });
 game();
 refresh();
+applyMateri();
 }
 </script>
 <script>
@@ -565,16 +681,15 @@ let cur='G1',idx=0,ans={A:[],B:[],G1:[],G2:[]};
 try{const s=JSON.parse(localStorage.getItem('asassun-quiz3')||'null');if(s&&s.A&&s.B&&s.G1&&s.G2)ans=s}catch(e){}
 const save=()=>{try{localStorage.setItem('asassun-quiz3',JSON.stringify(ans))}catch(e){}};
 const $=id=>document.getElementById(id);
-let TR=false;try{TR=localStorage.getItem('asassun-tr')==='1'}catch(e){}
 const SN={A:'Set A',B:'Set B',G1:'Latihan Guru: Tradisi',G2:'Latihan Guru: Wayang'};
 function render(){
  const Q=S[cur],q=Q[idx],a=ans[cur][idx],L="ABCDE";
  const done=a!=null;
  $('qbox').innerHTML=`<div class="qmeta">${SN[cur]} · Soal ${idx+1} ti ${Q.length} · Bab ${q[0]}: ${TN[q[0]]}</div>
- ${q[1]?`<div class="tx"><b>${TX[q[1]][0]}</b>${TX[q[1]][1]}${TR?`<span class="idl">${IDX[q[1]]}</span>`:''}</div>`:''}
- <p class="qq">${q[2]}${TR?`<span class="idl">${q[6][0]}</span>`:''}</p>
- ${q[3].map((o,j)=>`<button class="opt${done&&j===q[4]?' r':''}${done&&j===a&&a!==q[4]?' w':''}" data-j="${j}"${done?' aria-disabled="true"':''}>${L[j]}. ${o}${TR?`<span class="idl">${q[6][1][j]}</span>`:''}</button>`).join('')}
- <div aria-live="polite">${done?`<div class="pb${a===q[4]?'':' bad'}"><h5>${a===q[4]?'<span class="yes">Leres!</span>':'<span style="color:var(--mar)">Lepat.</span> Jawaban nu bener: '+L[q[4]]}</h5>${q[5]}${TR?`<span class="idl">${q[6][2]}</span>`:''}</div>`:''}</div>
+ ${q[1]?`<div class="tx"><b>${TX[q[1]][0]}</b>${TX[q[1]][1]}${window.TRON?`<span class="idl">${IDX[q[1]]}</span>`:''}</div>`:''}
+ <p class="qq">${q[2]}${window.TRON?`<span class="idl">${q[6][0]}</span>`:''}</p>
+ ${q[3].map((o,j)=>`<button class="opt${done&&j===q[4]?' r':''}${done&&j===a&&a!==q[4]?' w':''}" data-j="${j}"${done?' aria-disabled="true"':''}>${L[j]}. ${o}${window.TRON?`<span class="idl">${q[6][1][j]}</span>`:''}</button>`).join('')}
+ <div aria-live="polite">${done?`<div class="pb${a===q[4]?'':' bad'}"><h5>${a===q[4]?'<span class="yes">Leres!</span>':'<span style="color:var(--mar)">Lepat.</span> Jawaban nu bener: '+L[q[4]]}</h5>${q[5]}${window.TRON?`<span class="idl">${q[6][2]}</span>`:''}</div>`:''}</div>
  <div class="qnav"><button class="btn" id="prev"${idx===0?' disabled':''}>Saméméhna</button><button class="btn pri" id="next"${idx===Q.length-1?' disabled':''}>Salajengna</button></div>`;
  $('grid').innerHTML=Q.map((x,i)=>{const v=ans[cur][i];return `<button data-i="${i}" class="${v==null?'':(v===x[4]?'r':'w')}${i===idx?' cur':''}" aria-label="Soal ${i+1}">${i+1}</button>`}).join('');
  const r=Q.filter((x,i)=>ans[cur][i]===x[4]).length,n=Q.filter((x,i)=>ans[cur][i]!=null).length;
@@ -595,8 +710,9 @@ $('qbox').addEventListener('click',e=>{
 $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;idx=+b.dataset.i;render();$('qbox').scrollIntoView({block:'nearest'})});
 $('sum').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const c=document.getElementById('t'+a.dataset.t);if(c){c.hidden=false;c.open=true}});
 document.querySelectorAll('.set').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.s;idx=0;document.querySelectorAll('.set').forEach(k=>k.setAttribute('aria-pressed',k===b));render()}));
-$('tr').setAttribute('aria-pressed',TR);
-$('tr').addEventListener('click',()=>{TR=!TR;try{localStorage.setItem('asassun-tr',TR?'1':'0')}catch(e){};$('tr').setAttribute('aria-pressed',TR);sfx('flip');render()});
+document.addEventListener('sun-tr',render);
+document.querySelectorAll('.trb').forEach(b=>b.addEventListener('click',()=>{sfx('flip');window.setTR(!window.TRON)}));
+document.querySelectorAll('.trb').forEach(b=>b.setAttribute('aria-pressed',window.TRON));
 $('reset').addEventListener('click',()=>{ans[cur]=[];idx=0;save();render()});
 render();
 }
