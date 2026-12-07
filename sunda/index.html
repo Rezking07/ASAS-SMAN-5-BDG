@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bahasa Sunda · ASAS SMAN 5 2026</title>
+<link rel="icon" href="../assets/logo-sman5.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: dalang nu keur nyaritakeun — haneut, rada resmi, tapi gampang dicerna.
+   IDEA: panggung wayang golek — kotak kai, gunungan emas, gending tatalu.
+   PICTURE: siluet gunungan (kayon) di pita kai poék; bab-bab jadi "lalakon" nu bisa dibuka.
+   COLOUR and TYPE: coklat kai #3b2416, beureum marun #9e2a1f, emas prada #d4a23a, krim; Alegreya + Plus Jakarta Sans.
+   LAYOUT: pita kai penuh lebar (judul + progres + gunungan), daftar bab satu kolom, lalu panggung latihan. */
+:root{color-scheme:light dark;--on:light-dark(#fff,#140d08);--bg:light-dark(#fbf7ef,#140d08);--ink:light-dark(#2a1a10,#f3e9dc);--mut:light-dark(#6f5d4f,#bba893);--mar:light-dark(#9e2a1f,#f08a72);--wood:light-dark(#3b2416,#24160d);--gold:#d4a23a;--card:light-dark(#fff,#1f150e);--line:light-dark(#eadfce,#3a2a1d);--ok:light-dark(#1f7a3d,#62d08c);--soft:light-dark(#fbf1df,#2a1d12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;text-wrap:balance}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+mark{background:#f6d98a;color:#2a1a10;padding:0 3px;border-radius:3px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:radial-gradient(120% 90% at 85% 10%,#6b3a1d 0%,transparent 60%),var(--wood);color:#fff;position:relative;overflow:hidden}
+.home{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;margin-bottom:10px;opacity:.95}
+.home img{width:28px;height:28px;border-radius:50%;background:#fff;padding:2px;object-fit:contain}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.kick{display:inline-block;color:var(--gold);border:1px solid rgba(212,162,58,.55);border-radius:20px;padding:3px 12px;font-size:13px;font-weight:600;margin-bottom:10px}
+header h1{font-size:clamp(32px,6.5vw,54px);margin:0 0 8px}
+header p{margin:0 0 8px;opacity:.92;max-width:58ch}
+header p.credit{font-size:14px;opacity:.85;margin-bottom:18px}
+.kayon{width:clamp(90px,18vw,150px);height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45));transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media(max-width:560px){.hero{grid-template-columns:1fr}.kayon{position:absolute;right:12px;top:58px;width:70px;opacity:.5}}
+.prog{background:rgba(255,255,255,.1);border:1px solid rgba(212,162,58,.35);border-radius:16px;padding:16px 18px}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.prog b{font:800 clamp(28px,5vw,40px)/1 Alegreya,serif;color:var(--gold)}
+.bar{height:12px;background:rgba(255,255,255,.18);border-radius:9px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:9px;transition:width .4s}
+.dots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:12px}
+.dots a{min-height:34px;border-radius:8px;background:rgba(0,0,0,.28);color:#fff;font-size:12px;display:grid;place-items:center;text-decoration:none;text-align:center;line-height:1.1;padding:3px}
+.dots a.on{background:var(--gold);color:#2a1a10;font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff}
+.chip[aria-pressed=true]{background:var(--gold);color:#2a1a10;border-color:var(--gold);font-weight:700}
+.chip.link{text-decoration:none;display:inline-flex;align-items:center;font-weight:600}
+</style>
+<header class="band">
+ <div class="wrap">
+  <a class="home" href="../"><img src="../assets/logo-sman5.png" alt="">← ASAS SMAN 5 2026</a>
+  <div class="hero">
+   <div>
+    <span class="kick">Basa Sunda · Kelas XII</span>
+    <h1>Tradisi Sunda &amp; Carita Wayang</h1>
+    <p>Dalapan bab: tilu ngeunaan tradisi (siklus hirup, kawinan &amp; pupusna, tatanén), opat ngeunaan wayang golek (wanda, pagelaran, tokoh, unsur carita). Buka unggal bab, jawab cek gancangna, terus centang <b>Geus paham</b>.</p>
+    <p class="credit">Disusun oleh Raden Rezky Alifiano Khalfani</p>
+   </div>
+   <svg class="kayon" viewBox="0 0 120 170" aria-hidden="true">
+    <defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3cf72"/><stop offset=".6" stop-color="#d4a23a"/><stop offset="1" stop-color="#8f5a1c"/></linearGradient></defs>
+    <path d="M60 4C92 36 114 86 106 140H14C6 86 28 36 60 4Z" fill="url(#gk)" stroke="#5a3412" stroke-width="2"/>
+    <path d="M60 20C80 46 94 84 90 128H30C26 84 40 46 60 20Z" fill="#9e2a1f" opacity=".85"/>
+    <path d="M60 128V44M60 70L44 56M60 70L76 56M60 92L40 76M60 92L80 76M60 112L36 98M60 112L84 98" stroke="#f3cf72" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="40" r="5" fill="#f3cf72"/>
+    <rect x="26" y="140" width="68" height="10" rx="2" fill="#5a3412"/><rect x="52" y="150" width="16" height="18" fill="#5a3412"/>
+   </svg>
+  </div>
+  <div class="prog">
+   <div class="row"><span>Bab nu geus dipahami</span><b id="cnt">0/8</b></div>
+   <div class="bar"><i id="fill"></i></div>
+   <div class="dots" id="dots"></div>
+  </div>
+  <div class="tools" role="group" aria-label="Saringan bab">
+   <button class="chip" data-f="all" aria-pressed="true">Sadaya</button>
+   <button class="chip" data-f="todo" aria-pressed="false">Can paham</button>
+   <button class="chip" id="exp" aria-pressed="false">Buka sadaya</button>
+   <a class="chip link" href="#latihan">Latihan 2 × 50 soal ↓</a>
+  </div>
+ </div>
+</header>
+
+<style>
+main{padding-top:28px}
+.part{font:800 13px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mar);margin:22px 0 10px}
+.part:first-child{margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;scroll-margin-top:12px}
+.card.done{border-color:var(--ok)}
+.card summary{list-style:none;display:flex;gap:14px;align-items:center;padding:16px 18px;cursor:pointer;min-height:64px}
+.card summary::-webkit-details-marker{display:none}
+.num{flex:none;width:42px;height:42px;border-radius:12px 12px 50% 50%;background:var(--wood);color:var(--gold);display:grid;place-items:center;font:800 18px Alegreya,serif;border:2px solid var(--gold)}
+.card.done .num{background:var(--ok);color:#fff;border-color:var(--ok)}
+.ttl{flex:1;font-weight:700;font-size:17px;line-height:1.3}
+.ttl small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.chev{flex:none;transition:transform .2s;color:var(--mut)}
+details[open] .chev{transform:rotate(90deg)}
+.body{padding:0 18px 18px 74px}
+@media(max-width:600px){.body{padding:0 16px 16px}}
+.body ul,.body ol{padding-left:20px;margin:8px 0}.body li{margin:4px 0}
+.body h3{font-size:20px;margin:16px 0 6px;color:var(--mar)}
+.ex{border-left:4px solid var(--gold);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.tip{background:light-dark(#fff6d6,#2c2410);border:1px solid #e9c768;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px}
+.tip b:first-child{color:light-dark(#8a5a00,#f3cf72)}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--wood);color:#fff;border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}
+.flow i{font-style:normal;color:var(--mut)}
+.quiz{margin-top:16px;border:2px dashed var(--line);border-radius:14px;padding:14px}
+.quiz h4{margin:0 0 8px;font-size:14px;color:var(--mar)}
+.quiz p{margin:0 0 10px;font-weight:600}
+.opt{display:block;width:100%;text-align:left;min-height:44px;padding:10px 14px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.opt.r{border-color:var(--ok);background:light-dark(#e6f6ec,#173322)}
+.opt.w{border-color:var(--mar);background:light-dark(#fbe9e5,#3a1a16)}
+.fb{font-size:15px;margin-top:6px}
+.yes{color:var(--ok);font-weight:700}
+.mk{display:flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;font-weight:600}
+.mk input{width:24px;height:24px;accent-color:var(--ok)}
+.empty{text-align:center;color:var(--mut);padding:30px}
+/* kartu tokoh */
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.fc{min-height:110px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:10px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.fc b{font:800 17px Alegreya,serif}.fc small{color:var(--mut);font-size:12px}
+.fc.open{background:var(--wood);color:#fff;border-color:var(--gold)}
+.fc.open small{color:var(--gold)}
+.fc span{font-size:13px;line-height:1.4}
+/* game urutan */
+.game{border:2px solid var(--gold);border-radius:14px;padding:14px;margin-top:14px;background:var(--soft)}
+.game h4{margin:0 0 6px;color:var(--mar);font-size:15px}
+.slots{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;margin:8px 0;padding:6px;border-radius:10px;background:var(--card);border:1px dashed var(--line)}
+.slots span{background:var(--wood);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px}
+.pool{display:flex;flex-wrap:wrap;gap:6px}
+.pool button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.pool button:disabled{opacity:.3}
+</style>
+<main class="band">
+ <div class="wrap" id="list"></div>
+ <p class="empty" id="empty" hidden>Sadaya bab dina saringan ieu geus dipahami. Mantap!</p>
+</main>
+
+<style>
+#latihan{border-top:1px solid var(--line);background:linear-gradient(var(--soft),var(--bg) 320px)}
+#latihan h2{font-size:clamp(28px,5vw,42px);margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 16px}
+.sets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.set{min-height:44px;padding:0 20px;border-radius:22px;border:2px solid var(--mar);background:transparent;color:var(--mar);font-weight:700}
+.set[aria-pressed=true]{background:var(--mar);color:var(--on)}
+.score{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;margin-bottom:12px}
+.score .g{color:var(--ok)}.score .r{color:var(--mar)}.score .m{color:var(--mut)}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qmeta{font-size:14px;color:var(--mut);margin-bottom:8px}
+.tx{background:var(--soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.tx b{display:block;font-family:Alegreya,serif;font-size:17px;margin-bottom:4px}
+.qq{font-weight:600;font-size:17px;margin:0 0 10px}
+.pb{margin-top:12px;background:light-dark(#f2f8f3,#14261a);border:1px solid var(--ok);border-radius:12px;padding:12px 14px;font-size:15px}
+.pb.bad{background:light-dark(#fdf1ee,#2c1612);border-color:var(--mar)}
+.pb h5{margin:0 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.qnav{display:flex;gap:8px;justify-content:space-between;margin-top:14px}.qnav .btn{flex:1 1 0;max-width:220px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.btn.pri{background:var(--mar);border-color:var(--mar);color:var(--on)}
+.btn:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:16px}
+.grid button{height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;padding:0}
+.grid button.r{background:var(--ok);border-color:var(--ok);color:#fff}
+.grid button.w{background:var(--mar);border-color:var(--mar);color:var(--on)}
+.grid button.cur{outline:3px solid var(--gold);outline-offset:1px}
+.sum{margin-top:16px;background:var(--card);border:2px solid var(--ok);border-radius:16px;padding:16px 18px}
+.sum h3{margin:0 0 6px;font-size:24px}
+.sum a{color:var(--mar)}
+.reset{margin-top:12px}
+</style>
+<section class="band" id="latihan">
+ <div class="wrap">
+  <h2>Latihan 50 soal</h2>
+  <p class="sub">Dua set, unggal set 50 soal sumebar ka 8 bab, aya ogé soal maca téks (carita wayang &amp; artikel tradisi). Sanggeus ngajawab, pedaran (pembahasan) langsung muncul.</p>
+  <div class="sets" role="group" aria-label="Pilih set">
+   <button class="set" data-s="A" aria-pressed="true">Set A</button>
+   <button class="set" data-s="B" aria-pressed="false">Set B</button>
+  </div>
+  <div class="score" id="score"></div>
+  <div class="qbox" id="qbox"></div>
+  <div class="grid" id="grid"></div>
+  <div id="sum"></div>
+  <button class="btn reset" id="reset">Ulang set ieu</button>
+ </div>
+</section>
+
+<style>
+footer{background:var(--wood);color:#fff;text-align:center}
+footer p{margin:0 auto;max-width:56ch}
+</style>
+<footer class="band">
+ <p>Wilujeng nyanghareupan ASAS! Kerjakeun Set A heula, baca deui bab nu loba salahna, tuluy uji ku Set B.</p>
+ <p style="font-size:14px;opacity:.85;margin-top:6px">Bahasa Sunda · ASAS SMAN 5 2026 · Disusun oleh Raden Rezky Alifiano Khalfani</p>
+</footer>
+
+<script>
+{
+const T=[
+{g:"Bagian I · Tradisi Sunda",t:"Naon ari tradisi?",s:"harti, istilah, fungsi",b:`<p><b>Tradisi</b> nyaéta <mark>adat kabiasaan anu diwariskeun turun-tumurun ti karuhun</mark> (nenek moyang) ka generasi saterusna, sarta masih dilaksanakeun ku masarakat. Tradisi bisa mangrupa upacara, kapercayaan, kasenian, atawa aturan hirup sapopoé.</p>
+<h3>Istilah penting</h3>
+<div class="tw"><table><tr><th>Istilah</th><th>Hartina</th></tr>
+<tr><td><b>Karuhun</b></td><td>leluhur, nenek moyang</td></tr>
+<tr><td><b>Kokolot / sesepuh</b></td><td>jalma nu dikolotkeun, mingpin upacara adat</td></tr>
+<tr><td><b>Sasajén</b></td><td>kadaharan/barang nu disayagikeun dina upacara minangka simbol atawa sarat</td></tr>
+<tr><td><b>Pamali</b></td><td>larangan ti kolot, sok dibarengan ku akibat (<i>bisi…</i>)</td></tr>
+<tr><td><b>Salametan / hajat</b></td><td>sukuran bari dahar babarengan jeung ngadoa</td></tr>
+<tr><td><b>Berekat</b></td><td>kadaharan nu dibawa balik ku sémah sanggeus hajat</td></tr></table></div>
+<div class="ex"><b>Conto pamali:</b> “Ulah diuk dina lawang panto, bisi nongtot jodo.” → maksud sabenerna: diuk di lawang panto ngahalangan jalan jeung teu sopan.</div>
+<h3>Fungsi tradisi</h3>
+<ul><li>Ngajaga <b>idéntitas</b> budaya Sunda.</li><li>Ngaraketkeun <b>silaturahmi</b> jeung gotong royong.</li><li>Ngawariskeun <b>ajén-inajén</b> (nilai): sukur, hormat ka kolot, silih bantu.</li><li>Wujud <b>rasa sukur</b> ka Gusti nu Maha Suci.</li></ul>
+<p>Tradisi Sunda bisa dipasing jadi tilu: <mark>siklus hirup</mark> (kakandungan → kalahiran → budak → kawinan → pupusna), <mark>tatanén</mark> (paré, sawah, huma), jeung <mark>kamasarakatan/kaagamaan</mark> (laut, pusaka, Mulud).</p>`,
+q:"Kalimah “Ulah dahar bari nangtung” kaasup kana…",o:["paribasa","pamali","sisindiran","kakawihan"],a:1,e:"Éta larangan ti kolot pikeun ngajarkeun tatakrama, disebut pamali."},
+
+{t:"Upacara kakandungan & kalahiran",s:"ngaopat bulanan, tingkeban, ngubur bali, puput puseur, ekah",b:`<div class="tw"><table><tr><th>Upacara</th><th>Iraha</th><th>Eusi kagiatan</th></tr>
+<tr><td><b>Ngaopat bulanan</b></td><td>kakandungan 4 bulan</td><td>pangaosan &amp; doa, sabab dina umur ieu nyawa ditiupkeun</td></tr>
+<tr><td><b>Tingkeban</b></td><td>kakandungan <mark>7 bulan</mark></td><td>calon indung dimandian ku <b>cai kembang tujuh rupa</b>, aya <b>ngarujak</b>, pangaosan</td></tr>
+<tr><td><b>Ngubur bali</b></td><td>sanggeus orok lahir</td><td>ngubur <b>bali</b> (tembuni/ari-ari) di buruan</td></tr>
+<tr><td><b>Puput puseur</b></td><td>tali puseur pupus/lésot</td><td>salametan leutik, méré ngaran ka orok</td></tr>
+<tr><td><b>Ekah (akekah) / cukuran</b></td><td>umumna poé ka-7</td><td>motong domba (2 keur lalaki, 1 keur awéwé), nyukuran buuk orok bari marhabaan</td></tr>
+<tr><td><b>Sunatan / sepitan</b></td><td>budak lalaki</td><td>khitanan, sok dibarengan ku hiburan (sisingaan, kuda rénggong)</td></tr></table></div>
+<div class="tip"><b>Inget:</b> tingkeban = 7 bulan, ngaopat = 4 bulan. Bali = ari-ari, lain pulo Bali.</div>`,
+q:"Upacara salametan kakandungan umur tujuh bulan disebut…",o:["ngaopat bulanan","puput puseur","tingkeban","ngubur bali"],a:2,e:"Tingkeban dilaksanakeun dina kakandungan 7 bulan, calon indung dimandian ku cai kembang tujuh rupa."},
+
+{t:"Upacara kawinan & pupusna",s:"neundeun omong nepi ka huap lingkung; tiluna nepi ka nyewu",b:`<h3>Urutan upacara kawinan adat Sunda</h3>
+<div class="flow"><span>Neundeun omong</span><i>→</i><span>Narosan (lamaran)</span><i>→</i><span>Seserahan</span><i>→</i><span>Ngeuyeuk seureuh</span><i>→</i><span>Akad nikah</span><i>→</i><span>Sawér</span><i>→</i><span>Nincak endog</span><i>→</i><span>Buka panto</span><i>→</i><span>Huap lingkung</span></div>
+<div class="tw"><table><tr><th>Upacara</th><th>Katerangan &amp; harti</th></tr>
+<tr><td><b>Neundeun omong</b></td><td>kolot lalaki “nitipkeun omongan”, kasapukan awal rék ngajodokeun</td></tr>
+<tr><td><b>Narosan</b></td><td>nanyakeun/ngalamar sacara resmi</td></tr>
+<tr><td><b>Seserahan</b></td><td>nganteurkeun calon panganten lalaki katut barang bawaan ka kulawarga awéwé</td></tr>
+<tr><td><b>Ngeuyeuk seureuh</b></td><td>peuting saméméh akad, dipingpin pangeuyeuk; pépéling ngeunaan rumah tangga</td></tr>
+<tr><td><b>Sawér</b></td><td>disawér ku <mark>beas, koneng, duit receh</mark> bari dihaleuangkeun pupuh; lambang kamakmuran &amp; pépéling</td></tr>
+<tr><td><b>Nincak endog</b></td><td>lalaki nincak endog, sukuna diwasuh ku istri → lambang istri ngabakti, salaki tanggung jawab</td></tr>
+<tr><td><b>Buka panto</b></td><td>tanya-jawab ku tembang antara panganten di luar &amp; di jero panto</td></tr>
+<tr><td><b>Huap lingkung</b></td><td>silih huapan → lambang silih pikanyaah &amp; babagi</td></tr>
+<tr><td><b>Ngaleupaskeun japati</b></td><td>lambang kolot ngaleupaskeun anakna hirup mandiri</td></tr></table></div>
+<h3>Salametan pupusna (jalma nu maot)</h3>
+<div class="flow"><span>Tiluna (3)</span><span>Tujuhna (7)</span><span>Matang puluh (40)</span><span>Natus (100)</span><span>Mendak taun (1 taun)</span><span>Nyéwu (1000)</span></div>`,
+q:"Upacara nalika panganten disawér ku beas, koneng, jeung duit receh bari dihaleuangkeun pupuh disebut…",o:["seserahan","sawér","huap lingkung","narosan"],a:1,e:"Sawér panganten: disawér ku beas, koneng, jeung duit receh bari ditembangkeun pupuh nu eusina papatah."},
+
+{t:"Upacara tatanén & kamasarakatan",s:"seren taun, mapag sri, mitembeyan, hajat laut, nyangku, ngalaksa",b:`<div class="tw"><table><tr><th>Upacara</th><th>Tempat</th><th>Eusi</th></tr>
+<tr><td><b>Seren Taun</b></td><td>Cigugur (Kuningan), Kasepuhan Ciptagelar (Sukabumi)</td><td>sukuran <mark>panén paré</mark>; paré diasupkeun ka <b>leuit</b> (lumbung). Di Cigugur tanggal 22 Rayagung.</td></tr>
+<tr><td><b>Mapag Sri</b></td><td>pantura (Indramayu, Cirebon)</td><td>“mapag” = nyambut; mapag Déwi Sri (déwi paré) saméméh panén</td></tr>
+<tr><td><b>Mitembeyan</b></td><td>padésaan</td><td>upacara <mark>miwiti</mark> melak paré (tandur)</td></tr>
+<tr><td><b>Ngarot</b></td><td>Lelea, Indramayu</td><td>dipilu ku nonoman (bujang–lanjang) saméméh usum melak</td></tr>
+<tr><td><b>Ngalaksa</b></td><td>Rancakalong, Sumedang</td><td>nyieun laksa babarengan, sukuran panén</td></tr>
+<tr><td><b>Hajat laut / Nadran</b></td><td>Pangandaran, Palabuhanratu, Cirebon</td><td>sukuran pamayang; sasajén (contona hulu munding) <b>dilarung</b> ka laut</td></tr>
+<tr><td><b>Nyangku</b></td><td>Panjalu, Ciamis</td><td><mark>ngumbah barang pusaka</mark> dina bulan Mulud</td></tr></table></div>
+<div class="tip"><b>Trik apal:</b> Seren = panén (ahir), Mitembeyan = miwiti (awal). Nadran/hajat laut = laut. Nyangku = pusaka.</div>`,
+q:"Upacara ngumbah barang pusaka di Panjalu, Ciamis, dina bulan Mulud disebut…",o:["Seren Taun","Nyangku","Ngalaksa","Mapag Sri"],a:1,e:"Nyangku nyaéta ngumbah (meresihan) barang pusaka Panjalu, dilaksanakeun dina bulan Mulud."},
+
+{g:"Bagian II · Carita Wayang",t:"Wayang golek & wandana",s:"purwa, menak, cepak; béda jeung wayang kulit",b:`<p><b>Wayang golek</b> nyaéta wayang tilu diménsi tina <mark>kai</mark> (umumna kai albasiah atawa lame), dicét sarta dibaju. Ieu kasenian has Sunda (Jawa Barat). Wayang Indonésia ditetepkeun ku <b>UNESCO</b> salaku warisan budaya dunya taun <mark>2003</mark> (7 Nopémber), sarta 7 Nopémber jadi <b>Poé Wayang Nasional</b>.</p>
+<div class="tw"><table><tr><th>Wanda</th><th>Sumber carita</th></tr>
+<tr><td><b>Wayang golek purwa</b></td><td><mark>Mahabarata &amp; Ramayana</mark> (nu pangpopulérna)</td></tr>
+<tr><td><b>Wayang golek menak</b></td><td>carita Amir Hamzah (Serat Menak), sumebar bareng Islam</td></tr>
+<tr><td><b>Wayang golek cepak/papak</b></td><td>babad &amp; sajarah, has Cirebon</td></tr></table></div>
+<div class="tw"><table><tr><th></th><th>Wayang golek</th><th>Wayang kulit</th></tr>
+<tr><td>Bahan</td><td>kai, 3 diménsi</td><td>kulit munding, datar</td></tr>
+<tr><td>Ditongton</td><td>langsung</td><td>kalangkangna dina <b>kelir</b> (layar) ku lampu <b>blencong</b></td></tr></table></div>
+<p><b>Fungsi wayang:</b> tontonan (hiburan), tuntunan (piwuruk/atikan), jeung tatanan (conto aturan hirup).</p>
+<p><b>Dalang kawentar:</b> <mark>Asep Sunandar Sunarya</mark> (Giri Harja 3, Jelekong, Kab. Bandung), kasohor ku tokoh Cepot nu bisa utah-utahan jeung bodoranana.</p>`,
+q:"Wayang golek nu ngalalakonkeun carita Mahabarata jeung Ramayana disebut wayang golek…",o:["menak","cepak","purwa","kulit"],a:2,e:"Wayang golek purwa sumberna Mahabarata jeung Ramayana. Menak = Amir Hamzah, cepak = babad Cirebon."},
+
+{t:"Pagelaran wayang golek",s:"dalang, nayaga, sinden, alat, babak pagelaran",b:`<h3>Unsur pagelaran</h3>
+<div class="tw"><table><tr><th>Unsur</th><th>Katerangan</th></tr>
+<tr><td><b>Dalang</b></td><td>nu ngalalakonkeun wayang, ngatur carita, sora, jeung gamelan</td></tr>
+<tr><td><b>Nayaga</b></td><td>juru tabuh gamelan</td></tr>
+<tr><td><b>Sinden (juru kawih)</b></td><td>wanoja nu ngahaleuangkeun kawih</td></tr>
+<tr><td><b>Gamelan saléndro</b></td><td>gamelan pangiring wayang golek</td></tr>
+<tr><td><b>Kotak</b></td><td>peti tempat nyimpen wayang</td></tr>
+<tr><td><b>Cempala</b></td><td>palu kai leutik, diketrokkeun ku <b>leungeun</b> kana kotak</td></tr>
+<tr><td><b>Keprak / kecrék</b></td><td>lempengan logam digantung dina kotak, disada ku <b>suku</b> dalang</td></tr>
+<tr><td><b>Gedebog (debog)</b></td><td>batang cau keur nancebkeun wayang</td></tr>
+<tr><td><b>Kayon / gunungan</b></td><td>wayang bentuk gunung; dicabut di awal, ditancebkeun deui di ahir</td></tr></table></div>
+<h3>Babak pagelaran (urutan nu umum)</h3>
+<div class="flow"><span>Tatalu</span><i>→</i><span>Kakawen</span><i>→</i><span>Murwa</span><i>→</i><span>Nyandra</span><i>→</i><span>Antawacana</span><i>→</i><span>Bodoran &amp; perang</span><i>→</i><span>Tutug (tancep kayon)</span></div>
+<ul><li><b>Tatalu</b>: gending bubuka saméméh carita dimimitian.</li>
+<li><b>Kakawen</b>: lagu nu dihaleuangkeun dalang, maké <mark>basa Kawi</mark> dicampur Sunda, ngagambarkeun suasana.</li>
+<li><b>Murwa</b>: bubuka carita, dalang ngawanohkeun nagara jeung lalakon.</li>
+<li><b>Nyandra</b>: dalang ngadéskripsikeun kaayaan tokoh, tempat, atawa kajadian.</li>
+<li><b>Antawacana</b>: <mark>paguneman (dialog) antartokoh</mark>; dalang ngarobah sora numutkeun watek tokoh.</li>
+<li><b>Bodoran</b>: banyolan punakawan, ngahibur bari mépélingan.</li>
+<li><b>Tutug</b>: carita réngsé, kayon ditancebkeun.</li></ul>`,
+q:"Paguneman antartokoh wayang nu disuarakeun ku dalang disebut…",o:["tatalu","kakawen","antawacana","nyandra"],a:2,e:"Antawacana = dialog tokoh. Tatalu = gending bubuka, kakawen = lagu dalang, nyandra = déskripsi kaayaan."},
+
+{t:"Tokoh-tokoh wayang",s:"Pandawa, Kurawa, Punakawan, Ramayana",b:`<p>Ketok kartuna pikeun ningali katerangan.</p>
+<h3>Mahabarata</h3><div class="fl" data-fl="m"></div>
+<h3>Punakawan Sunda</h3><div class="fl" data-fl="p"></div>
+<h3>Ramayana</h3><div class="fl" data-fl="r"></div>
+<div class="tip"><b>Ringkesna:</b> Pandawa (5) putra Pandu ngalawan Kurawa (100) putra Drestarastra. Pandawa éléh maén dadu, kaleungitan nagara, ahirna perang <b>Baratayuda</b> di Tegal Kurusetra. Dina Ramayana, Rahwana nyulik Sinta, Rama dibantuan Hanoman ngarebut deui.</div>`,
+q:"Punakawan nu raraina beureum, kasohor ku bodoranana, sarta ngaran séjénna Astrajingga nyaéta…",o:["Dawala","Gareng","Cépot","Semar"],a:2,e:"Cépot = Astrajingga, anak cikal Semar, raray beureum, tokoh bodor nu dipikaresep."},
+
+{t:"Unsur carita wayang",s:"téma, palaku, latar, galur, amanat; maca carita",b:`<p>Carita wayang kaasup <b>prosa/lalakon</b>. Unsur <mark>intrinsik</mark> (ti jero carita):</p>
+<ul><li><b>Téma</b>: jejer/inti carita (contona: bela nagara, kasatiaan, kahadéan ngéléhkeun kagoréngan).</li>
+<li><b>Palaku &amp; watek</b>: tokoh jeung sipatna (protagonis, antagonis).</li>
+<li><b>Latar</b>: tempat (Astina, Amarta, Alengka, Kurusetra), waktu, suasana.</li>
+<li><b>Galur (alur)</b>: runtuyan kajadian — <b>maju</b>, <b>mundur</b>, atawa <b>campuran</b>.</li>
+<li><b>Amanat</b>: piwuruk nu hayang ditepikeun.</li></ul>
+<p>Unsur <b>ekstrinsik</b> (ti luar): kaayaan sosial, ajén budaya, kapercayaan, biografi dalang/pangarang.</p>
+<div class="ex"><b>Ringkesan “Kumbakarna Gugur”:</b> Kumbakarna, adi Rahwana, nyaho lanceukna salah sabab nyulik Sinta. Tapi waktu Alengka diserang, manéhna perang lain pikeun ngabéla Rahwana, tapi pikeun ngabéla lemah caina. Manéhna gugur kalawan gagah.<br><b>Amanat:</b> bela nagara, tapi ulah ngabéla kasalahan.</div>
+<div class="tip"><b>Cara ngajawab soal maca:</b> baca patalékan heula, teangan kecap konci dina téks, tuluy pilih jawaban nu <i>disebutkeun</i> atawa <i>disimpulkeun</i> tina téks, lain tina pangaweruh séjén.</div>`,
+q:"Ieu di handap kaasup unsur intrinsik carita wayang, iwal…",o:["téma","galur","amanat","biografi dalang"],a:3,e:"Biografi dalang/pangarang asalna ti luar carita, jadi unsur ekstrinsik."}
+];
+const FL={
+m:[["Yudistira","Pandawa cikal","Puntadéwa/Darmakusumah. Jujur, sabar, raja Amarta."],["Bima","Pandawa ka-2","Wérkudara/Bratasena. Gagah, jujur, kuat."],["Arjuna","Pandawa ka-3","Janaka/Pamadé. Kasép, ahli manah (jamparing)."],["Nakula & Sadéwa","Pandawa kembar","Putra Déwi Madrim."],["Déwi Kunti","indung Pandawa","Indung Yudistira, Bima, Arjuna (jeung Karna)."],["Duryudana","cikal Kurawa","Suyudana, raja Astina, sirik ka Pandawa."],["Sangkuni","patih Astina","Mamang Kurawa, licik, tukang ngadu."],["Kresna","raja Dwarawati","Titisan Wisnu, panaséhat Pandawa."],["Gatotkaca","putra Bima","Indungna Arimbi. Otot kawat tulang beusi, bisa hiber."],["Karna","Adipati Awangga","Putra Kunti jeung Batara Surya, mihak Kurawa. Pakarangna Kunta."]],
+p:[["Semar","Lurah Badranaya","Bapa punakawan, wijaksana, jelmaan dewa (Batara Ismaya)."],["Cépot","Astrajingga","Anak cikal, raray beureum, bodor."],["Dawala","Petruk","Irungna panjang, awakna jangkung."],["Gareng","Nala Gareng","Leungeunna cingkeul, sukuna pincang."]],
+r:[["Rama","Ramawijaya","Putra Dasarata ti Ayodya, salaki Sinta."],["Sinta","Déwi Sinta","Pamajikan Rama, diculik Rahwana."],["Rahwana","Dasamuka","Raja Alengka, nyulik Sinta."],["Hanoman","monyét bodas","Utusan Rama ka Alengka."],["Kumbakarna","adi Rahwana","Raksasa gagah, gugur ngabéla lemah cai."],["Wibisana","adi Rahwana","Mihak ka Rama sabab Rahwana salah."],["Laksmana","adi Rama","Satia ngajaga Rama jeung Sinta."]]};
+let done={};try{done=JSON.parse(localStorage.getItem('asassun-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('asassun-done',JSON.stringify(done))}catch(e){}};
+const list=document.getElementById('list');
+const chev='<svg class="chev" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const GAME=`<div class="game"><h4>Kaulinan: susun babak pagelaran</h4><p style="margin:0;font-size:15px">Ketok numutkeun urutan nu bener.</p><div class="slots" id="gs"></div><div class="pool" id="gp"></div><div class="fb" id="gf" aria-live="polite"></div></div>`;
+list.innerHTML=T.map((x,i)=>`${x.g?`<p class="part">${x.g}</p>`:''}<details class="card" id="t${i+1}" data-i="${i}">
+<summary><span class="num">${i+1}</span><span class="ttl">${x.t}<small>${x.s}</small></span>${chev}</summary>
+<div class="body">${x.b}${i===5?GAME:''}
+<div class="quiz"><h4>Cek gancang</h4><p>${x.q}</p>${x.o.map((o,j)=>`<button class="opt" data-j="${j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div class="fb" aria-live="polite"></div></div>
+<label class="mk"><input type="checkbox" class="ck"> Geus paham</label></div></details>`).join('');
+document.querySelectorAll('.fl').forEach(el=>{el.innerHTML=FL[el.dataset.fl].map(c=>`<button class="fc" aria-expanded="false"><b>${c[0]}</b><small>${c[1]}</small><span hidden>${c[2]}</span></button>`).join('')});
+const SH=["Bab 1 Tradisi","Bab 2 Kalahiran","Bab 3 Kawinan","Bab 4 Tatanén","Bab 5 Golek","Bab 6 Pagelaran","Bab 7 Tokoh","Bab 8 Unsur"];
+document.getElementById('dots').innerHTML=T.map((x,i)=>`<a href="#t${i+1}" data-d="${i}" aria-label="${SH[i]}">${i+1}</a>`).join('');
+let filter='all';
+function refresh(){
+ const n=Object.values(done).filter(Boolean).length;
+ document.getElementById('cnt').textContent=n+'/8';
+ document.getElementById('fill').style.width=(n/8*100)+'%';
+ let shown=0;
+ document.querySelectorAll('.card').forEach(c=>{const i=+c.dataset.i,d=!!done[i];c.classList.toggle('done',d);c.querySelector('.ck').checked=d;
+  const vis=filter==='all'||(filter==='todo'&&!d);c.hidden=!vis;if(vis)shown++;});
+ document.querySelectorAll('.part').forEach(p=>{let n=p.nextElementSibling;p.hidden=!(n&&!n.hidden)});
+ document.querySelectorAll('.dots a').forEach(a=>a.classList.toggle('on',!!done[a.dataset.d]));
+ document.getElementById('empty').hidden=shown>0;
+}
+window.sfx=n=>{if(window.SFX)SFX.play(n)};
+list.addEventListener('click',e=>{
+ const f=e.target.closest('.fc');
+ if(f){const o=!f.classList.contains('open');f.classList.toggle('open',o);f.setAttribute('aria-expanded',o);f.querySelector('span').hidden=!o;sfx('flip');return}
+ const b=e.target.closest('.opt');if(!b)return;
+ const card=b.closest('.card'),x=T[card.dataset.i],q=b.closest('.quiz'),j=+b.dataset.j;
+ q.querySelectorAll('.opt').forEach(o=>o.classList.remove('r','w'));
+ sfx(j===x.a?'ok':'bad');
+ q.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.j===x.a)o.classList.add('r')});
+ if(j===x.a)q.querySelector('.fb').innerHTML='<b class="yes">Leres!</b> '+x.e;
+ else{b.classList.add('w');q.querySelector('.fb').innerHTML='<b style="color:var(--mar)">Can pas.</b> Jawaban nu bener: '+String.fromCharCode(65+x.a)+'. '+x.e;}
+});
+list.addEventListener('change',e=>{if(!e.target.classList.contains('ck'))return;const i=e.target.closest('.card').dataset.i;done[i]=e.target.checked;sfx(e.target.checked?'done':'undo');save();refresh();});
+document.querySelectorAll('.chip[data-f]').forEach(c=>c.addEventListener('click',()=>{filter=c.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(k=>k.setAttribute('aria-pressed',k===c));refresh();}));
+const exp=document.getElementById('exp');
+exp.addEventListener('click',()=>{const open=exp.getAttribute('aria-pressed')!=='true';exp.setAttribute('aria-pressed',open);exp.textContent=open?'Tutup sadaya':'Buka sadaya';document.querySelectorAll('.card').forEach(c=>c.open=open);});
+document.getElementById('dots').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const c=document.getElementById(a.getAttribute('href').slice(1));if(c){c.hidden=false;c.open=true;}});
+/* kaulinan urutan pagelaran */
+const ORD=["Tatalu","Kakawen","Murwa","Nyandra","Antawacana","Bodoran & perang","Tutug"];
+let got=[];
+function game(){
+ const gp=document.getElementById('gp');if(!gp)return;
+ const mix=ORD.map((x,i)=>[x,(i*5+3)%7]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+ document.getElementById('gs').innerHTML=got.map(x=>`<span>${x}</span>`).join('');
+ gp.innerHTML=mix.map(x=>`<button${got.includes(x)?' disabled':''}>${x}</button>`).join('')+(got.length?'<button class="btn" data-r="1">Ulang</button>':'');
+}
+list.addEventListener('click',e=>{
+ const b=e.target.closest('#gp button');if(!b)return;
+ if(b.dataset.r){got=[];document.getElementById('gf').textContent='';game();return}
+ const x=b.textContent,want=ORD[got.length];
+ if(x===want){got.push(x);sfx('ok');document.getElementById('gf').innerHTML=got.length===ORD.length?'<b class="yes">Leres sadayana!</b> Ti tatalu nepi ka tutug.':''}
+ else{sfx('bad');document.getElementById('gf').innerHTML=`<b style="color:var(--mar)">Lain éta.</b> Sanggeus ${got.length?got[got.length-1]:'mimiti'} téh ${want}.`}
+ game();
+});
+game();
+refresh();
+}
+</script>
+<script>
+{
+const TN=["","Tradisi","Kakandungan & kalahiran","Kawinan & pupusna","Tatanén & masarakat","Wayang golek","Pagelaran","Tokoh wayang","Unsur carita"];
+const TX={
+KB:["Kumbakarna Gugur","Prabu Rahwana ngagero ka adina, Kumbakarna, sangkan mapag perang ngalawan balad Rama. Kumbakarna nyaho yén lampah lanceukna salah, sabab geus ngarebut Déwi Sinta ti salakina. Saméméhna manéhna geus ngageuing, tapi Rahwana teu malire. Ayeuna nagara Alengka dikepung ku musuh. “Kuring indit lain pikeun ngabéla Kakang, tapi pikeun ngabéla lemah cai,” pokna. Kumbakarna perang kalawan gagah, nepi ka ahirna gugur di medan perang."],
+ST:["Seren Taun","Seren Taun mangrupa upacara adat masarakat Sunda minangka wujud rasa sukur kana hasil panén paré. Di Cigugur, Kuningan, upacara ieu dilaksanakeun unggal tanggal 22 Rayagung. Dina upacara éta aya kagiatan nutu paré babarengan, iring-iringan mawa hasil bumi, jeung pagelaran kasenian. Paré nu geus dipanén tuluy diasupkeun ka leuit. Ku ayana Seren Taun, warga beuki raket jeung silih bantu."],
+GK:["Gatotkaca Gugur","Gatotkaca téh putra Bima jeung Déwi Arimbi. Ti leuleutik geus kasohor sakti, otot kawat tulang beusi, bisa hiber tanpa jangjang. Dina perang Baratayuda, Gatotkaca dijurung nyanghareupan Adipati Karna dina waktu peuting. Karna ngagunakeun pakarang Kunta Wijayadanu nepi ka Gatotkaca gugur. Pandawa sedih kacida, tapi maranéhna sadar yén Gatotkaca gugur salaku satria nu satia ka nagarana."],
+SC:["Semar jeung Cépot","Cépot: “Bapa, naha urang kudu ngabdi ka Juragan Arjuna? Pan urang mah ukur rahayat leutik.”<br>Semar: “Kasép, ngabdi téh lain ukur kana pangkat, tapi kana kahadéan. Lamun dunungan urang lampahna hadé, wajib dibéla. Tapi lamun lampahna salah, wajib diélingan.”<br>Cépot: “Har, mun kitu mah Bapa téh lain ukur punakawan, tapi guru!”"]};
+/* [bab, téks, soal, pilihan, jawaban, pedaran] */
+const S={A:[
+[1,"","Kecap <b>tradisi</b> dina basa Sunda hartina…",["kabiasaan anyar ti nagara deungeun","adat kabiasaan anu diwariskeun turun-tumurun ti karuhun","aturan nu dijieun ku pamaréntah","kasenian modéren di kota"],1,"Tradisi = adat kabiasaan ti karuhun nu diwariskeun turun-tumurun sarta masih dilaksanakeun. Pilihan séjén lain warisan karuhun."],
+[1,"","Jalma nu dikolotkeun sarta mingpin upacara adat di hiji lembur disebut…",["kokolot (sesepuh)","nayaga","sinden","pangeuyeuk"],0,"Kokolot/sesepuh = jalma nu dikolotkeun, mingpin upacara. Nayaga = juru tabuh, sinden = juru kawih. Pangeuyeuk ukur mingpin ngeuyeuk seureuh."],
+[1,"","“Ulah diuk dina lawang panto, bisi nongtot jodo.” Kalimah di luhur kaasup kana…",["paribasa","pamali","wawangsalan","kakawihan"],1,"Kalimah larangan ti kolot nu dibarengan akibat (bisi…) disebut pamali. Tujuanana ngajarkeun tatakrama: diuk di lawang panto ngahalangan jalan."],
+[1,"","Kadaharan jeung barang nu disayagikeun dina upacara adat minangka simbol atawa sarat disebut…",["berekat","sasajén","seserahan","leuit"],1,"Sasajén = sayagian (kadaharan/barang) dina upacara. Berekat = kadaharan nu dibawa balik sémah; seserahan = barang bawaan panganten; leuit = lumbung paré."],
+[1,"","Ieu di handap kaasup fungsi tradisi pikeun masarakat, <b>iwal</b>…",["ngajaga idéntitas budaya","ngaraketkeun silaturahmi","ngawariskeun ajén-inajén ka generasi ngora","ngaleungitkeun basa daérah"],3,"Tradisi justru ngamumulé budaya jeung basa daérah, lain ngaleungitkeun. Tilu pilihan séjén mangrupa fungsi tradisi."],
+[2,"","Upacara salametan kakandungan umur tujuh bulan disebut…",["ngaopat bulanan","tingkeban","puput puseur","ekah"],1,"Tingkeban = kakandungan 7 bulan. Ngaopat = 4 bulan, puput puseur = sanggeus tali puseur pupus, ekah = sanggeus orok lahir."],
+[2,"","Upacara nalika tali puseur orok geus pupus (lésot) disebut…",["ngubur bali","puput puseur","sepitan","gusaran"],1,"Puput puseur = salametan basa tali puseur orok pupus; sok dibarengan méré ngaran. Ngubur bali = ngubur ari-ari."],
+[2,"","Ngubur tembuni (ari-ari) orok dina basa Sunda disebut…",["ngubur bali","nyusur taneuh","ngalarung","mitembeyan"],0,"Bali dina basa Sunda = tembuni/ari-ari, jadi ngubur bali. Ngalarung = ngocorkeun ka laut; mitembeyan = miwiti melak paré."],
+[2,"","Dina upacara ekah (akekah), kagiatan nu dilaksanakeun nyaéta…",["mandi ku cai kembang tujuh rupa","motong domba jeung nyukuran buuk orok","nincak endog","ngalarung sasajén ka laut"],1,"Ekah: motong domba (2 keur lalaki, 1 keur awéwé) jeung nyukuran buuk orok bari marhabaan. Mandi cai kembang aya dina tingkeban."],
+[2,"","Upacara khitanan keur budak lalaki dina basa Sunda sok disebut ogé…",["sepitan / sunatan","tingkeban","seserahan","narosan"],0,"Khitanan = sunatan atawa sepitan, sok dibarengan hiburan saperti sisingaan. Seserahan jeung narosan bagian tina kawinan."],
+[3,"","Kagiatan nganteurkeun calon panganten lalaki katut barang bawaan ka imah calon panganten awéwé disebut…",["neundeun omong","seserahan","sawér","buka panto"],1,"Seserahan = nyerenkeun calon panganten lalaki jeung bawaanana. Neundeun omong mah masih kasapukan awal antar kolot."],
+[3,"","Urutan upacara kawinan adat Sunda nu merenah nyaéta…",["narosan – neundeun omong – akad nikah – seserahan – sawér","neundeun omong – narosan – seserahan – akad nikah – sawér","seserahan – narosan – neundeun omong – sawér – akad nikah","neundeun omong – akad nikah – narosan – sawér – seserahan"],1,"Mimiti neundeun omong (kasapukan awal), narosan (lamaran), seserahan, akad nikah, tuluy sawér sanggeus akad."],
+[3,"","Dina upacara sawér, nu disawérkeun ka panganten nyaéta…",["beas, koneng, jeung duit receh","cai kembang tujuh rupa","endog jeung harupat","seureuh jeung jambé"],0,"Sawér maké beas (kamakmuran), koneng, jeung duit receh, bari ditembangkeun pupuh nu eusina pépéling. Endog jeung harupat dipaké dina nincak endog."],
+[3,"","Panganten lalaki nincak endog nepi ka peupeus, tuluy sukuna diwasuh ku panganten awéwé. Upacara ieu ngalambangkeun…",["kabeungharan kulawarga","istri ngabakti ka salaki jeung salaki siap tanggung jawab","panganten kudu loba dahar endog","kolot ngaleupaskeun anakna"],1,"Nincak endog ngalambangkeun kasiapan ngawangun rumah tangga: istri ngabakti, salaki tanggung jawab. Ngaleupaskeun anak dilambangkeun ku ngaleupaskeun japati."],
+[3,"","Salametan pikeun jalma nu maot dina poé ka-40 disebut…",["tiluna","tujuhna","matang puluh","natus"],2,"Matang puluh = 40 poé. Tiluna = 3, tujuhna = 7, natus = 100 poé."],
+[3,"","Panganten silih huapan dina upacara huap lingkung. Hartina…",["panganten kudu silih pikanyaah jeung babagi","panganten kakara meunang dahar","kolot méré dahar ka anakna","panganten keur dihukum"],0,"Huap lingkung ngalambangkeun silih pikanyaah, adil, jeung daék babagi dina rumah tangga."],
+[4,"","Seren Taun mangrupa upacara adat pikeun…",["mapag usum ngijih","sukuran kana hasil panén paré","miwiti melak paré","ngumbah barang pusaka"],1,"Seren Taun = sukuran panén paré. Miwiti melak = mitembeyan; ngumbah pusaka = nyangku."],
+[4,"","Upacara adat pamayang di basisir minangka sukuran kana hasil laut disebut…",["hajat laut (nadran)","mapag sri","ngalaksa","nyangku"],0,"Hajat laut atawa nadran = sukuran pamayang, sasajén dilarung ka laut. Mapag sri jeung ngalaksa patali jeung paré."],
+[4,"","Nyangku di Panjalu, Ciamis, nyaéta upacara…",["ngumbah barang pusaka dina bulan Mulud","sukuran panén paré","ngalarung hulu munding","nyambut Déwi Sri"],0,"Nyangku = ngumbah/meresihan barang pusaka Panjalu, dilaksanakeun dina bulan Mulud."],
+[4,"","Kecap <b>mapag</b> dina “Mapag Sri” hartina…",["ngubur","nyambut (mapagkeun)","ngajual","ngumbah"],1,"Mapag = nyambut. Mapag Sri = nyambut Déwi Sri, déwi paré, saméméh panén."],
+[4,"","Upacara nalika miwiti melak paré di sawah disebut…",["mitembeyan","seren taun","nadran","natus"],0,"Mitembeyan = miwiti (ngamimitian) melak paré/tandur. Seren taun mah sanggeus panén."],
+[4,"","Upacara ngalaksa nu dilaksanakeun minangka sukuran panén asalna ti…",["Panjalu, Ciamis","Rancakalong, Sumedang","Cigugur, Kuningan","Palabuhanratu, Sukabumi"],1,"Ngalaksa has Rancakalong, Sumedang. Panjalu = nyangku, Cigugur = seren taun, Palabuhanratu = hajat laut."],
+[4,"ST","Gagasan utama téks di luhur nyaéta…",["Seren Taun minangka wujud sukur kana hasil panén paré","kasenian di Cigugur","cara nyimpen paré di leuit","warga Kuningan resep nutu"],0,"Kalimah kahiji (kalimah utama) nyebutkeun Seren Taun minangka wujud sukur kana panén paré; kalimah séjén ngajéntrékeun."],
+[4,"ST","Numutkeun téks, Seren Taun di Cigugur dilaksanakeun unggal tanggal…",["1 Sura","12 Mulud","22 Rayagung","17 Agustus"],2,"Téks nétélakeun “dilaksanakeun unggal tanggal 22 Rayagung”."],
+[4,"ST","Paré nu geus dipanén diasupkeun ka leuit. Kecap <b>leuit</b> hartina…",["lumbung paré","sawah","pasar","dapur"],0,"Leuit = lumbung, tempat nyimpen paré."],
+[4,"ST","Ajén sosial nu kapanggih dina téks Seren Taun nyaéta…",["silih bantu (gotong royong)","sirik pidik","hirup sorangan","resep pasea"],0,"Kalimah ahir: “warga beuki raket jeung silih bantu”, ogé kagiatan nutu paré babarengan."],
+[5,"","Wayang golek dijieun tina…",["kulit munding","kai","kertas","logam"],1,"Wayang golek tina kai (umumna albasiah/lame), tilu diménsi. Kulit munding mah keur wayang kulit."],
+[5,"","Wayang golek nu ngalalakonkeun carita Mahabarata jeung Ramayana disebut wayang golek…",["purwa","menak","cepak","modéren"],0,"Purwa = Mahabarata &amp; Ramayana. Menak = Amir Hamzah, cepak = babad Cirebon."],
+[5,"","Wayang golek menak sumber caritana tina…",["Mahabarata","Ramayana","carita Amir Hamzah (Serat Menak)","babad Cirebon"],2,"Wayang golek menak nyokot carita Amir Hamzah tina Serat Menak."],
+[5,"","Pernyataan nu bener ngeunaan béda wayang golek jeung wayang kulit nyaéta…",["wayang golek maké kelir jeung blencong","wayang kulit tilu diménsi tina kai","wayang kulit ditongton kalangkangna dina kelir","wayang golek dijieun tina kulit munding"],2,"Wayang kulit datar, kalangkangna ditempo dina kelir (layar) ku lampu blencong. Wayang golek tilu diménsi tina kai, ditongton langsung."],
+[5,"","Dalang wayang golek kawentar ti Giri Harja 3 Jelekong, nu kasohor ku tokoh Cépotna, nyaéta…",["Asep Sunandar Sunarya","Mang Koko","Nano S.","Darso"],0,"Asep Sunandar Sunarya (Jelekong, Kab. Bandung). Mang Koko jeung Nano S. komponis kawih, Darso panyanyi pop Sunda."],
+[5,"","Wayang Indonésia ditetepkeun ku UNESCO salaku warisan budaya dunya dina taun…",["1998","2003","2009","2015"],1,"UNESCO netepkeun wayang dina 7 Nopémber 2003; tanggal éta ayeuna diémutan salaku Poé Wayang Nasional."],
+[6,"","Jalma nu ngalalakonkeun (maénkeun) wayang disebut…",["sinden","nayaga","dalang","pangrawit"],2,"Dalang = nu ngalalakonkeun wayang. Sinden = juru kawih, nayaga = juru tabuh."],
+[6,"","Juru tabuh gamelan dina pagelaran wayang golek disebut…",["nayaga","dalang","juru kawih","pangeuyeuk"],0,"Nayaga = juru tabuh gamelan."],
+[6,"","Gamelan nu dipaké ngiringan pagelaran wayang golek nyaéta gamelan…",["degung","saléndro","calung","angklung"],1,"Wayang golek diiringan gamelan saléndro. Degung, calung, jeung angklung lain pangiring wayang golek."],
+[6,"","Alat tina kai nu diketrokkeun ku leungeun dalang kana kotak disebut…",["keprak","cempala","gedebog","kayon"],1,"Cempala diketrokkeun ku leungeun. Keprak = lempengan logam nu disada ku suku; gedebog = batang cau; kayon = gunungan."],
+[6,"","Gending bubuka saméméh dalang ngamimitian carita disebut…",["tatalu","antawacana","tutug","bodoran"],0,"Tatalu = gending bubuka. Tutug = panutup."],
+[6,"","Bagian nalika dalang ngadéskripsikeun kaayaan tokoh, tempat, atawa kajadian disebut…",["nyandra","tatalu","keprak","tutug"],0,"Nyandra = dalang ngagambarkeun/ngadéskripsikeun kaayaan. Keprak lain babak tapi alat."],
+[6,"","Paguneman (dialog) antartokoh wayang disebut…",["kakawen","antawacana","tatalu","murwa"],1,"Antawacana = dialog tokoh. Dalang kudu ngarobah sora numutkeun watek tokoh."],
+[6,"","Lagu nu dihaleuangkeun ku dalang pikeun ngagambarkeun suasana, maké basa Kawi dicampur Sunda, disebut…",["kakawen","kawih sinden","tatalu","sawér"],0,"Kakawen = lagu dalang, maké basa Kawi. Kawih sinden dihaleuangkeun ku sinden, lain ku dalang."],
+[7,"","Ieu di handap kaasup Pandawa, <b>iwal</b>…",["Yudistira","Bima","Duryudana","Arjuna"],2,"Duryudana téh cikal Kurawa. Pandawa: Yudistira, Bima, Arjuna, Nakula, Sadéwa."],
+[7,"","Gatotkaca téh putra ti…",["Arjuna jeung Subadra","Bima jeung Arimbi","Pandu jeung Kunti","Kresna jeung Rukmini"],1,"Gatotkaca putra Bima jeung Déwi Arimbi. Putra Arjuna jeung Subadra mah Abimanyu."],
+[7,"","Punakawan nu raraina beureum sarta ngaran séjénna Astrajingga nyaéta…",["Dawala","Gareng","Cépot","Semar"],2,"Cépot = Astrajingga. Dawala = Petruk (irungna panjang)."],
+[7,"","Bapa ti Cépot, Dawala, jeung Gareng nyaéta…",["Semar","Bima","Kresna","Sangkuni"],0,"Semar (Lurah Badranaya) téh bapa punakawan."],
+[7,"","Cikal Kurawa nu jadi raja Astina nyaéta…",["Sangkuni","Duryudana (Suyudana)","Karna","Durna"],1,"Duryudana/Suyudana = cikal Kurawa, raja Astina. Sangkuni = patih, Durna = guru."],
+[7,"","Dina carita Ramayana, tokoh nu nyulik Déwi Sinta nyaéta…",["Hanoman","Rahwana (Dasamuka)","Wibisana","Laksmana"],1,"Rahwana/Dasamuka, raja Alengka, nyulik Sinta. Hanoman jeung Laksmana mihak Rama."],
+[8,"KB","Saha nu nitah Kumbakarna mapag perang?",["Rama","Prabu Rahwana","Wibisana","Déwi Sinta"],1,"Kalimah kahiji: Prabu Rahwana ngagero ka adina sangkan mapag perang."],
+[8,"KB","Naon alesan Kumbakarna indit perang?",["ngabéla lanceukna nu bener","ngabéla lemah cai (nagara Alengka)","hayang meunang Déwi Sinta","sieun ku Rahwana"],1,"Kumbakarna nyarita: “lain pikeun ngabéla Kakang, tapi pikeun ngabéla lemah cai.”"],
+[8,"KB","Watek Kumbakarna nu katitén dina téks nyaéta…",["licik jeung sirik","gagah tur nyaah ka nagara","pangéran nu pengecut","teu paduli ka nagara"],1,"Manéhna perang “kalawan gagah” pikeun ngabéla lemah cai, sanajan nyaho lanceukna salah."],
+[8,"KB","Amanat nu bisa dicokot tina téks di luhur nyaéta…",["urang kudu ngabéla dulur sanajan salah","bela nagara, tapi ulah ngabéla lampah nu salah","perang téh euweuh gunana","kudu nurut kana sagala paréntah raja"],1,"Kumbakarna ngabéla nagara, lain ngabéla kasalahan Rahwana, malah saméméhna ngageuing lanceukna."]
+],B:[
+[1,"","Tradisi diwariskeun ku cara…",["turun-tumurun ti generasi ka generasi","diajarkeun ukur di sakola","dijieun anyar unggal taun","dititah ku pamaréntah"],0,"Ciri utama tradisi nyaéta diwariskeun turun-tumurun ti karuhun."],
+[1,"","Pamali “Ulah dahar bari nangtung” tujuanana pikeun…",["ngajarkeun tatakrama (sopan santun)","nyingsieunan barudak","ngahémat kadaharan","ngarobah adat"],0,"Pamali biasana ngandung maksud atikan; ieu ngajarkeun tatakrama dahar."],
+[1,"","Kecap <b>karuhun</b> hartina…",["babaturan","leluhur (nenek moyang)","guru","tatangga"],1,"Karuhun = leluhur, nenek moyang."],
+[1,"","Conto tradisi nu patali jeung siklus hirup manusa nyaéta…",["seren taun","tingkeban","hajat laut","mapag sri"],1,"Tingkeban (kakandungan) bagian tina siklus hirup. Tilu nu séjén patali jeung tatanén/laut."],
+[1,"","Kadaharan nu dibawa balik ku sémah sanggeus hajat disebut…",["sasajén","berekat","leuit","seserahan"],1,"Berekat = kadaharan bawaeun sémah sanggeus hajat/salametan."],
+[2,"","Upacara ngaopat bulanan dilaksanakeun nalika kakandungan umur…",["dua bulan","opat bulan","tujuh bulan","salapan bulan"],1,"Ngaopat = opat bulan; dina umur ieu dipercaya nyawa ditiupkeun ka jabang orok."],
+[2,"","Dina tingkeban, calon indung dimandian ku…",["cai kembang tujuh rupa","cai laut","cai tina leuit","cai kopi"],0,"Mandi ku cai kembang tujuh rupa mangrupa ciri tingkeban (7 bulan)."],
+[2,"","Kagiatan nu sok aya dina upacara tingkeban nyaéta…",["ngarujak","nincak endog","sawér","ngalarung"],0,"Ngarujak sok aya dina tingkeban. Nincak endog jeung sawér bagian tina kawinan; ngalarung dina hajat laut."],
+[2,"","Dina akekah pikeun orok lalaki, biasana motong domba sabaraha?",["hiji","dua","tilu","tujuh"],1,"Numutkeun sunah, dua domba keur orok lalaki jeung hiji keur orok awéwé."],
+[2,"","Buuk orok dicukur bari dibacakeun shalawat (barjanji). Kagiatan ieu disebut…",["cukuran (marhabaan)","gusaran","sepitan","ngaruwat"],0,"Cukuran/marhabaan biasana bareng jeung akekah."],
+[3,"","Neundeun omong dina kawinan adat Sunda hartina…",["kasapukan awal antar kolot rék ngajodokeun anakna","nyerenkeun barang bawaan","akad nikah","silih huapan"],0,"Neundeun omong = “nitipkeun omongan”, kasapukan awal saméméh narosan."],
+[3,"","Ngalamar sacara resmi dina adat Sunda disebut…",["narosan","sawér","nincak endog","tiluna"],0,"Narosan = nanyakeun/ngalamar resmi sanggeus neundeun omong."],
+[3,"","Ngeuyeuk seureuh biasana dilaksanakeun…",["peuting saméméh akad nikah","sanggeus orok lahir","poé ka-40 sanggeus maot","basa miwiti melak paré"],0,"Ngeuyeuk seureuh dilaksanakeun peuting saméméh akad, dipingpin pangeuyeuk, eusina pépéling rumah tangga."],
+[3,"","Panganten lalaki ngetrokan panto, panganten awéwé nanya ti jero, silih jawab ku tembang. Upacara ieu disebut…",["buka panto","huap lingkung","seserahan","narosan"],0,"Buka panto = tanya-jawab ku tembang antara panganten di luar jeung di jero panto."],
+[3,"","Ngaleupaskeun japati dina upacara kawinan ngalambangkeun…",["kolot ngaleupaskeun anakna hirup mandiri","panganten resep ingon-ingon","panganten kudu hiber","rejeki ngalayang"],0,"Japati nu dileupaskeun = kolot ngantep anakna ngawangun kulawarga sorangan."],
+[3,"","Salametan pikeun nu maot dina poé ka-100 disebut…",["matang puluh","natus","nyéwu","mendak taun"],1,"Natus = 100 poé. Matang puluh = 40, nyéwu = 1000, mendak taun = sataun."],
+[4,"","Seren Taun di Kasepuhan Ciptagelar ayana di Kabupatén…",["Sukabumi","Garut","Kuningan","Indramayu"],0,"Kasepuhan Ciptagelar aya di Sukabumi. Seren Taun Cigugur mah di Kuningan."],
+[4,"","Upacara nadran kawentar di wewengkon…",["Cirebon jeung Indramayu (pantura)","Garut","Bandung","Bogor"],0,"Nadran = hajat laut has pamayang basisir kalér (Cirebon, Indramayu)."],
+[4,"","Dina hajat laut, sasajén <b>dilarung</b> ka laut. Kecap dilarung hartina…",["dikocorkeun/dikalikeun ka laut","dikubur","didahar babarengan","dijual"],0,"Ngalarung = ngocorkeun/ngantepkeun sasajén ka laut."],
+[4,"","Leuit dina upacara Seren Taun fungsina pikeun…",["nyimpen paré","tempat ibadah","panggung kasenian","nyimpen pusaka"],0,"Leuit = lumbung paré."],
+[4,"","Upacara Ngarot di Lelea, Indramayu, dipilu ku…",["nonoman (bujang–lanjang)","pamayang","dalang","panganten anyar"],0,"Ngarot dipilu ku nonoman saméméh usum melak paré."],
+[4,"","Nyangku di Panjalu dilaksanakeun dina bulan…",["Puasa","Mulud","Rayagung","Sura"],1,"Nyangku dilaksanakeun dina bulan Mulud (Rabiul Awal). Seren Taun Cigugur dina Rayagung."],
+[8,"GK","Numutkeun téks, Gatotkaca téh putra ti…",["Arjuna jeung Subadra","Bima jeung Déwi Arimbi","Karna jeung Kunti","Semar"],1,"Kalimah kahiji: “Gatotkaca téh putra Bima jeung Déwi Arimbi.”"],
+[8,"GK","Kalimah “otot kawat tulang beusi” ngagambarkeun Gatotkaca…",["sakti tur kuat","gampang gering","pinter nembang","sok ambek"],0,"Ungkara “otot kawat tulang beusi” hartina kuat pisan, sakti."],
+[8,"GK","Pakarang nu dipaké ku Karna pikeun ngéléhkeun Gatotkaca nyaéta…",["Cakra","Kunta Wijayadanu","Pasopati","Gada Rujakpolo"],1,"Téks nyebutkeun Karna ngagunakeun Kunta Wijayadanu. Cakra = pakarang Kresna, Pasopati = Arjuna, gada = Bima."],
+[8,"GK","Amanat nu bisa dicokot tina téks Gatotkaca Gugur nyaéta…",["kudu satia jeung wani berkorban pikeun nagara","ulah perang peuting","sakti téh teu perlu","kudu ngéléhkeun dulur sorangan"],0,"Kalimah ahir: Gatotkaca gugur “salaku satria nu satia ka nagarana”."],
+[5,"","Wayang golek cepak (papak) has ti wewengkon…",["Cirebon","Priangan","Banten","Bogor"],0,"Wayang golek cepak has Cirebon, lalakonna babad/sajarah."],
+[5,"","Wayang kulit dijieun tina…",["kai albasiah","kulit munding","kertas","awi"],1,"Wayang kulit tina kulit munding, datar. Kai albasiah keur wayang golek."],
+[5,"","Wayang nu dipintonkeun maké kelir (layar) jeung lampu blencong nyaéta…",["wayang golek purwa","wayang kulit","wayang golek menak","wayang orang"],1,"Kelir jeung blencong dipaké dina wayang kulit pikeun ngabentuk kalangkang."],
+[5,"","Poé Wayang Nasional diémutan unggal tanggal…",["17 Agustus","2 Oktober","7 Nopémber","28 Oktober"],2,"7 Nopémber, saluyu jeung tanggal UNESCO netepkeun wayang (2003). 2 Oktober = Poé Batik."],
+[5,"","Fungsi pagelaran wayang golek pikeun masarakat, <b>iwal</b>…",["tontonan (hiburan)","tuntunan (piwuruk)","tatanan (conto aturan hirup)","tempat jual beuli hasil tani"],3,"Fungsi wayang: tontonan, tuntunan, tatanan. Jual beuli mah lain fungsi wayang."],
+[5,"","Asep Sunandar Sunarya, dalang kawentar, asalna ti…",["Jelekong, Kabupatén Bandung","Panjalu, Ciamis","Cigugur, Kuningan","Lelea, Indramayu"],0,"Asep Sunandar Sunarya ti padepokan Giri Harja 3, Jelekong, Kab. Bandung."],
+[6,"","Lempengan logam nu digantung dina kotak sarta disada ku suku dalang disebut…",["cempala","keprak (kecrék)","gedebog","kayon"],1,"Keprak/kecrék disada ku suku; cempala diketrokkeun ku leungeun."],
+[6,"","Batang cau nu dipaké nancebkeun wayang disebut…",["gedebog (debog)","kotak","kelir","blencong"],0,"Gedebog = batang cau pikeun nancebkeun wayang."],
+[6,"","Wanoja nu ngahaleuangkeun kawih dina pagelaran wayang golek disebut…",["nayaga","sinden (juru kawih)","dalang","pangeuyeuk"],1,"Sinden/pasinden = juru kawih. Nayaga = juru tabuh."],
+[6,"","Wayang nu bentukna kawas gunung, dicabut di awal sarta ditancebkeun deui di ahir pagelaran, disebut…",["kayon (gunungan)","cempala","Semar","keprak"],0,"Kayon/gunungan nandaan awal jeung ahir pagelaran."],
+[6,"","Babak pangheulana dina pagelaran wayang golek nyaéta…",["tatalu","antawacana","perang","tutug"],0,"Pagelaran dimimitian ku tatalu (gending bubuka); tutug mah panutup."],
+[6,"","Bodoran ku punakawan dina pagelaran wayang fungsina pikeun…",["ngahibur bari méré piwuruk","ngamimitian pagelaran","ngatur gamelan","nutup carita"],0,"Bodoran ngahibur panongton, sakapeung bari nyelapkeun pépéling."],
+[6,"","Kamampuh dalang ngabédakeun sora unggal tokoh (gagah, lemes, bodor) aya patalina jeung…",["antawacana","tatalu","keprak","gedebog"],0,"Antawacana = dialog tokoh; dalang kudu ngarobah sora numutkeun watek tokoh."],
+[6,"","Kakawen dihaleuangkeun ku dalang maké basa…",["Kawi (Jawa Kuna) dicampur Sunda","Inggris","Arab wungkul","Indonésia baku"],0,"Kakawen maké basa Kawi dicampur Sunda."],
+[7,"","Arjuna dina wayang Sunda sok disebut ogé…",["Janaka","Wérkudara","Puntadéwa","Suyudana"],0,"Arjuna = Janaka/Pamadé. Wérkudara = Bima, Puntadéwa = Yudistira, Suyudana = Duryudana."],
+[7,"","Indung ti Yudistira, Bima, jeung Arjuna nyaéta…",["Déwi Kunti","Déwi Madrim","Déwi Arimbi","Déwi Sinta"],0,"Déwi Kunti. Madrim = indung Nakula–Sadéwa, Arimbi = indung Gatotkaca."],
+[7,"","Nakula jeung Sadéwa téh…",["kembar, putra Déwi Madrim","putra Rahwana","punakawan","Kurawa"],0,"Nakula–Sadéwa kembar, Pandawa pangbungsuna, putra Déwi Madrim."],
+[7,"","Tokoh licik, patih Astina, sarta mamang Kurawa nyaéta…",["Sangkuni","Kresna","Semar","Bisma"],0,"Sangkuni = patih Astina, mamang Kurawa, kasohor licik."],
+[7,"","Dina Ramayana, monyét bodas nu jadi utusan Rama ka Alengka nyaéta…",["Hanoman","Sugriwa","Jatayu","Kumbakarna"],0,"Hanoman = monyét bodas utusan Rama. Jatayu = manuk nu nulungan Sinta."],
+[7,"","Adi Rahwana nu mihak ka Rama sabab nyaho lanceukna salah nyaéta…",["Kumbakarna","Wibisana","Laksmana","Indrajit"],1,"Wibisana mihak ka Rama. Kumbakarna tetep ngabéla Alengka (lemah cai)."],
+[8,"","Ieu di handap kaasup unsur intrinsik carita wayang, <b>iwal</b>…",["téma","palaku","latar","biografi dalang"],3,"Biografi dalang/pangarang = unsur ekstrinsik (ti luar carita)."],
+[8,"SC","Amanat paguneman Semar jeung Cépot di luhur nyaéta…",["ngabdi téh kana kahadéan, lain ukur kana pangkat","rahayat leutik teu kudu ngabdi","kudu nurut sanajan dunungan salah","punakawan leuwih luhur ti satria"],0,"Semar nyebutkeun “ngabdi téh lain ukur kana pangkat, tapi kana kahadéan”, ogé lamun salah wajib diélingan."],
+[8,"SC","Watek Semar nu katitén dina paguneman di luhur nyaéta…",["wijaksana","sombong","bodo","licik"],0,"Semar méré naséhat nu jero, nepi ka Cépot nyebut manéhna “guru” — wijaksana."],
+[8,"","Galur carita nu kajadianana diruntuykeun ti awal nepi ka ahir disebut galur…",["maju","mundur","campuran","sirkular"],0,"Galur maju = kajadian diruntuykeun saluyu jeung waktu. Galur mundur dimimitian ti kajadian ahir/kaliwat."]
+]};
+/* sebar posisi kunci jawaban A–D sacara rata (diputer, urutan relatif pilihan tetep) */
+for(const k of ['A','B'])S[k].forEach((q,i)=>{const t=(i*3+(k==='A'?1:2)+(i>>2))%4,sh=(t-q[4]+4)%4;q[3]=q[3].map((_,j)=>q[3][(j-sh+4)%4]);q[4]=t;});
+let cur='A',idx=0,ans={A:[],B:[]};
+try{const s=JSON.parse(localStorage.getItem('asassun-quiz')||'null');if(s&&s.A&&s.B)ans=s}catch(e){}
+const save=()=>{try{localStorage.setItem('asassun-quiz',JSON.stringify(ans))}catch(e){}};
+const $=id=>document.getElementById(id);
+function render(){
+ const Q=S[cur],q=Q[idx],a=ans[cur][idx],L="ABCD";
+ const done=a!=null;
+ $('qbox').innerHTML=`<div class="qmeta">Soal ${idx+1} ti ${Q.length} · Bab ${q[0]}: ${TN[q[0]]}</div>
+ ${q[1]?`<div class="tx"><b>${TX[q[1]][0]}</b>${TX[q[1]][1]}</div>`:''}
+ <p class="qq">${q[2]}</p>
+ ${q[3].map((o,j)=>`<button class="opt${done&&j===q[4]?' r':''}${done&&j===a&&a!==q[4]?' w':''}" data-j="${j}"${done?' aria-disabled="true"':''}>${L[j]}. ${o}</button>`).join('')}
+ <div aria-live="polite">${done?`<div class="pb${a===q[4]?'':' bad'}"><h5>${a===q[4]?'<span class="yes">Leres!</span>':'<span style="color:var(--mar)">Lepat.</span> Jawaban nu bener: '+L[q[4]]}</h5>${q[5]}</div>`:''}</div>
+ <div class="qnav"><button class="btn" id="prev"${idx===0?' disabled':''}>Saméméhna</button><button class="btn pri" id="next"${idx===Q.length-1?' disabled':''}>Salajengna</button></div>`;
+ $('grid').innerHTML=Q.map((x,i)=>{const v=ans[cur][i];return `<button data-i="${i}" class="${v==null?'':(v===x[4]?'r':'w')}${i===idx?' cur':''}" aria-label="Soal ${i+1}">${i+1}</button>`}).join('');
+ const r=Q.filter((x,i)=>ans[cur][i]===x[4]).length,n=Q.filter((x,i)=>ans[cur][i]!=null).length;
+ $('score').innerHTML=`<span class="g">Bener ${r}</span><span class="r">Salah ${n-r}</span><span class="m">Can ${Q.length-n}</span>`;
+ if(n===Q.length){
+  const wr={};Q.forEach((x,i)=>{if(ans[cur][i]!==x[4])wr[x[0]]=(wr[x[0]]||0)+1});
+  const ks=Object.keys(wr).sort((p,q2)=>wr[q2]-wr[p]);
+  $('sum').innerHTML=`<div class="sum"><h3>Peunteun Set ${cur}: ${r*2}</h3><p>${ks.length?'Baca deui bab ieu: '+ks.map(k=>`<a href="#t${k}" data-t="${k}">${k}. ${TN[k]}</a> (${wr[k]} salah)`).join(', ')+'.':'Sampurna, sadayana leres!'}</p></div>`;
+ }else $('sum').innerHTML='';
+}
+$('qbox').addEventListener('click',e=>{
+ if(e.target.id==='prev'&&idx>0){idx--;render();return}
+ if(e.target.id==='next'&&idx<S[cur].length-1){idx++;render();return}
+ const b=e.target.closest('.opt');if(!b||ans[cur][idx]!=null)return;
+ ans[cur][idx]=+b.dataset.j;sfx(ans[cur][idx]===S[cur][idx][4]?'ok':'bad');save();render();
+ if(S[cur].every((x,i)=>ans[cur][i]!=null))setTimeout(()=>sfx('finish'),450);
+});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;idx=+b.dataset.i;render();$('qbox').scrollIntoView({block:'nearest'})});
+$('sum').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const c=document.getElementById('t'+a.dataset.t);if(c){c.hidden=false;c.open=true}});
+document.querySelectorAll('.set').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.s;idx=0;document.querySelectorAll('.set').forEach(k=>k.setAttribute('aria-pressed',k===b));render()}));
+$('reset').addEventListener('click',()=>{ans[cur]=[];idx=0;save();render()});
+render();
+}
+</script>
+<script src="../assets/sfx.js"></script>
+</body>
+</html>
