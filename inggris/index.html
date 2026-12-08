@@ -53,7 +53,7 @@ details[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
 <header class="band hero"><div class="hometop"><a class="home" href="../"><img src="../assets/logo-sman5.png" alt="">← ASAS SMAN 5 2026</a></div><div class="wrap">
  <div>
   <h1>Song Lyrics &amp; Review Text</h1>
-  <p>Materi ASAS Bahasa Inggris Wajib, sesuai cakupan Practice Test 2026. Tiap track ada latihan kecilnya, dan di Track 8 ada 2 set latihan soal masing-masing 50 nomor. Tandai "Selesai" kalau sudah paham.</p>
+  <p>Materi ASAS Bahasa Inggris Wajib, sesuai cakupan Practice Test 2026. Tiap track ada latihan kecilnya, dan di Track 8 ada 2 set latihan (50 soal) plus Simulasi PSAS 30 soal dengan timer 60 menit. Tandai "Selesai" kalau sudah paham.</p>
   <ul class="tracks" id="tl"></ul>
   <div class="prog"><div class="row"><span>Progres belajar</span><span id="prog"></span></div><div class="pbar"><i id="pfill"></i></div></div>
   <p class="credit">Disusun oleh Raden Rezky Alifiano Khalfani</p>
@@ -237,19 +237,33 @@ mark{background:color-mix(in srgb,var(--pink) 35%,transparent);color:inherit;pad
 .ex{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--card)}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.nav button{flex:1 1 auto}
 .nav .pri{background:var(--pink);border-color:var(--pink);color:#141414;font-weight:700}
+.kisi{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;background:var(--bg);border:1.5px solid var(--pink);border-radius:16px;padding:16px 18px;margin-bottom:18px}
+.kisi h3{margin:2px 0 0}.kisi dl{display:flex;flex-wrap:wrap;gap:10px 24px;margin:0}.kisi dt{font-size:13px;color:var(--mut)}.kisi dd{margin:0;font-weight:700}
+.sets button.psas{border-color:var(--pink)}.sets button.psas.on{background:var(--pink);color:#141414;border-color:var(--pink)}
+.timer{font-weight:800;font-variant-numeric:tabular-nums;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--bg)}.timer.low{background:var(--bad);color:#fff}
+.timer[hidden],.grid[hidden],.gh[hidden]{display:none}
+.grid button.an{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 18%,var(--bg))}
+.ol button.sel b{color:var(--pink)}
+.nav .sub{flex-basis:100%}
+.exnote{font-size:14px;color:var(--mut);margin:10px 0 0}
+.start h3{margin:0 0 2px}.start p{margin:0 0 10px;color:var(--mut)}.start ul{margin:0 0 16px;padding-left:20px}.start li{margin:4px 0}
+.start .pri,.conf .pri{background:var(--pink);border-color:var(--pink);color:#141414;font-weight:700}
+.conf{margin-top:12px;padding:14px;border-radius:12px;background:var(--card);border:1.5px solid var(--pink)}.conf .row{margin-top:10px}
 .sum{margin-top:16px;padding:18px;border-radius:14px;background:var(--teal);color:light-dark(#fff,#062322)}
 .sum h3{margin:0 0 4px;font-size:24px}
 </style>
 <section class="band qz" id="t8"><div class="wrap">
  <span class="tag">Track 8</span><h2>Latihan soal</h2>
- <p class="lead">Dua set, masing-masing 50 soal: 25 pilihan ganda, 13 jawaban ganda (pilih semua yang benar), dan 12 isian singkat. Semua teks dan liriknya buatan sendiri. Jawabanmu tersimpan di browser ini.</p>
+ <div class="kisi"><div><span class="tag">Kisi-kisi PSAS</span><h3>Reading Comprehension: Review Text and Song</h3></div>
+  <dl><div><dt>Tipe soal</dt><dd>PG, MCMA, short answer</dd></div><div><dt>Jumlah</dt><dd>30 soal</dd></div><div><dt>Durasi</dt><dd>60 menit</dd></div></dl></div>
+ <p class="lead">Set 1 dan Set 2 (masing-masing 50 soal) untuk latihan, langsung ada pembahasan tiap nomor. <b>Simulasi PSAS</b> meniru ujiannya: 30 soal, 60 menit, nilai keluar setelah dikumpulkan. Semua teks dan liriknya buatan sendiri. Jawabanmu tersimpan di browser ini.</p>
  <p class="kbd">Di laptop: tekan <kbd>A</kbd>–<kbd>E</kbd> untuk memilih, <kbd>Enter</kbd> untuk cek, <kbd>←</kbd> <kbd>→</kbd> untuk pindah soal.</p>
- <div class="sets" id="sets"><button data-s="0" class="on">Set 1</button><button data-s="1">Set 2</button></div>
- <div class="qtop"><span class="score" id="qs"></span><button id="qreset">Ulangi set ini</button></div>
+ <div class="sets" id="sets"><button data-s="0" class="on">Set 1</button><button data-s="1">Set 2</button><button data-s="2" class="psas">Simulasi PSAS</button></div>
+ <div class="qtop"><span class="score" id="qs"></span><span class="timer" id="qtimer" role="timer" hidden></span><button id="qreset">Ulangi set ini</button></div>
  <div class="bar"><i id="qbar"></i></div>
  <div class="qcard" id="qcard"></div>
  <div id="qsum"></div>
- <h3 class="gh">Nomor soal</h3>
+ <h3 class="gh" id="qgh">Nomor soal</h3>
  <div class="grid" id="qgrid"></div>
  <button class="done" data-t="t8">Tandai selesai</button>
 </div></section>
@@ -263,7 +277,7 @@ mark{background:color-mix(in srgb,var(--pink) 35%,transparent);color:inherit;pad
 </style>
 </main>
 <footer class="band foot"><div class="wrap">
- <p>Sudah menyelesaikan dua set? Ulangi set yang nilainya masih di bawah 85, terutama nomor yang merah. Semangat ASAS-nya!<small>Bahasa Inggris Wajib · ASAS SMAN 5 2026 · Disusun oleh Raden Rezky Alifiano Khalfani</small></p>
+ <p>Sudah menyelesaikan Set 1 dan Set 2? Coba Simulasi PSAS dengan timer 60 menit, lalu ulangi nomor yang merah. Semangat PSAS-nya!<small>Bahasa Inggris Wajib · ASAS SMAN 5 2026 · Disusun oleh Raden Rezky Alifiano Khalfani</small></p>
  <a href="../"><img src="../assets/logo-sman5.png" alt="">Kembali ke beranda</a>
 </div></footer>
 
@@ -271,7 +285,7 @@ mark{background:color-mix(in srgb,var(--pink) 35%,transparent);color:inherit;pad
 {
 window.sfx=n=>{if(window.SFX)SFX.play(n)};
 const $=id=>document.getElementById(id);
-const T=[["t1","Struktur lagu"],["t2","Elemen analisis lirik"],["t3","Figurative language"],["t4","Kosakata tone"],["t5","Review text"],["t6","Strategi soal"],["t7","Istilah short answer"],["t8","Latihan soal (2 × 50)"]];
+const T=[["t1","Struktur lagu"],["t2","Elemen analisis lirik"],["t3","Figurative language"],["t4","Kosakata tone"],["t5","Review text"],["t6","Strategi soal"],["t7","Istilah short answer"],["t8","Latihan soal + simulasi PSAS"]];
 let done={};try{done=JSON.parse(localStorage.getItem("inggrisDone")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("inggrisDone",JSON.stringify(done))}catch(e){}};
 const TS=["Struktur lagu","Analisis lirik","Figurative","Tone","Review text","Strategi","Istilah","Latihan soal"];let cur="t1";
@@ -386,7 +400,11 @@ a:["Text 1 · Seeds (lirik)","They buried me beneath the ground,\nThey thought m
 b:["Text 2 · Static (lirik)","Wake up, scroll down, a perfect day,\nTen thousand friends I've never met,\nI'm living life the proper way —\nWell, that's what all my followers bet.\nMy heart is buffering again,\nI'm loading smiles I never feel,\nOh, isn't it a wonder when\nThe fake looks better than the real?"],
 c:["Text 3 · The Secret of the Hook","Why do some songs stay in our heads for days? Songwriters call the answer “the hook” — a short musical or lyrical phrase designed to catch the listener's attention. Hooks are often placed in the chorus, where they are repeated several times.\n\nResearch on memory suggests that repetition makes information easier to recall. When a melody and a simple phrase are repeated, the brain begins to predict what comes next, and this prediction creates a feeling of satisfaction. Nevertheless, too much repetition can make a song feel boring. Skilled songwriters therefore balance familiarity with surprise, for example by changing the final line of the last chorus or adding a bridge that takes the song in a new direction."],
 d:["Text 4 · Book Review: The Salt Road","The Salt Road by Laila Hartono tells the story of two sisters who travel across a desert to find their missing father. Set in a fictional kingdom, the novel combines adventure with a moving exploration of family loyalty.\n\nHartono's greatest achievement is her vivid language. Her descriptions of burning sand, silent stars and endless dunes make readers feel as if they are walking beside the characters. The relationship between the sisters, full of arguments and quiet forgiveness, feels honest and believable.\n\nHowever, the novel's pace is uneven. The first half is full of action, while the second half slows down with long flashbacks that may test some readers' patience.\n\nIn conclusion, The Salt Road is a memorable debut. Readers who enjoy character-driven adventure stories will find it rewarding."],
-e:["Text 5 · Film Review: Under the Same Sky","Under the Same Sky promised to be the most exciting science-fiction film of the year. With a huge budget and a famous cast, expectations were high. Sadly, the result is disappointing.\n\nThe visual effects are, without doubt, spectacular; the alien cities glow with colour and detail. Yet beautiful images cannot hide a weak story. The characters make decisions that make little sense, and the dialogue is full of clichés such as “We're not so different, you and I.”\n\nThe two-and-a-half-hour running time makes these problems even harder to ignore.\n\nUnless you are a die-hard fan of visual effects, Under the Same Sky is a film you can safely skip."]}];
+e:["Text 5 · Film Review: Under the Same Sky","Under the Same Sky promised to be the most exciting science-fiction film of the year. With a huge budget and a famous cast, expectations were high. Sadly, the result is disappointing.\n\nThe visual effects are, without doubt, spectacular; the alien cities glow with colour and detail. Yet beautiful images cannot hide a weak story. The characters make decisions that make little sense, and the dialogue is full of clichés such as “We're not so different, you and I.”\n\nThe two-and-a-half-hour running time makes these problems even harder to ignore.\n\nUnless you are a die-hard fan of visual effects, Under the Same Sky is a film you can safely skip."]},{
+a:["Text 1 · Lanterns (lirik)","When the night fell on our little town,\nWe lit our lanterns, one by one,\nNo single flame could chase the dark,\nBut together we became the sun.\nSo if you're lost on a winding road,\nLook for the windows burning bright —\nWe'll leave a light on, we'll leave a light on,\nTill you find your way home tonight."],
+b:["Text 2 · Polaroids (lirik)","There's a box of polaroids beneath my bed,\nFaded smiles and words we never said,\nI keep rewinding summers in my head,\nLike a song that's stuck on the final thread.\nIf I could fold the years like paper planes,\nI'd fly them back through April rains,\nBut time's a river, never still,\nIt carries me where it wants, not where I will."],
+c:["Text 3 · Book Review: The Quiet Orchard","The Quiet Orchard, the debut novel by Nadia Prasetyo, follows Arif, a teenager who spends one summer helping his grandfather save a failing apple farm. The story explores family, hard work and the courage to choose one's own path.\n\nThe novel's strongest feature is its characters. Arif's slow change from a bored city boy into a responsible young man feels natural, and his grandfather's dry humour adds warmth to every chapter. The descriptions of the orchard in different seasons are rich and calming.\n\nHowever, the plot is rather predictable. Readers can guess the ending long before the final chapter, and a subplot about a land developer is introduced but never fully resolved.\n\nOverall, The Quiet Orchard is a gentle, heart-warming story. Although it offers few surprises, it is an ideal choice for readers who enjoy family drama."],
+d:["Text 4 · Album Review: Neon Hearts","After a promising first album, electro-pop band Paper Satellites returns with Neon Hearts. Unfortunately, this second record fails to live up to expectations.\n\nThe production is polished, and the opening track “Static Love” has an undeniably catchy chorus. Beyond that, however, most songs rely on the same formula: a quiet verse, a loud chorus and lyrics full of clichés about “burning hearts” and “endless nights”.\n\nAt forty minutes, the album is short, yet it still feels repetitive.\n\nNeon Hearts may please loyal fans, but listeners hoping for growth will be disappointed."]}];
 // mc: [teks, soal, [benar, salah x4], penjelasan] — urutan opsi diacak saat tampil
 const MC=[[
 ["a","What is the central theme of the lyrics?",["Nostalgia for childhood memories that have passed.","The danger of playing near rivers.","The ambition to build a boat-making business.","Anger toward childhood friends.","The fear of summer floods."],"Perahu kertas, tawa masa kecil, dan sungai yang mengering = kerinduan pada masa kecil."],
@@ -438,7 +456,22 @@ const MC=[[
 ["e","Which aspect of the film does the reviewer praise?",["The visual effects","The story","The dialogue","The characters' decisions","The running time"],"The visual effects are, without doubt, spectacular."],
 ["e","“Beautiful images cannot hide a weak story” means that ...",["good visuals do not make up for a poor plot.","the images are too beautiful to watch.","the story is hidden in the images.","the film has no story at all.","the visual effects are weak."],"Visual bagus tidak menutupi cerita yang lemah."],
 ["e","Why does the reviewer mention the running time?",["Because it makes the film's weaknesses more noticeable.","Because it is the film's greatest strength.","To recommend watching it twice.","To show that the film is too short.","To compare it with the book."],"Durasi panjang membuat masalah makin sulit diabaikan."],
-["e","Who might still enjoy the film, according to the reviewer?",["Die-hard fans of visual effects","People who love strong stories","Viewers who dislike science fiction","Children only","Film critics"],"Unless you are a die-hard fan of visual effects…"]]];
+["e","Who might still enjoy the film, according to the reviewer?",["Die-hard fans of visual effects","People who love strong stories","Viewers who dislike science fiction","Children only","Film critics"],"Unless you are a die-hard fan of visual effects…"]],[
+["a","What is the main message of the lyrics?",["People can overcome hard times by supporting one another.","Lanterns are better than electric lights.","It is dangerous to travel at night.","Small towns are always peaceful.","The speaker wants to leave the town forever."],"Satu nyala tak cukup, tapi bersama-sama jadi matahari: pesan kebersamaan dan saling menolong."],
+["a","Which literary device is used in “together we became the sun”?",["Metaphor","Simile","Onomatopoeia","Alliteration","Pun"],"Kumpulan lentera dibandingkan langsung dengan matahari tanpa like/as."],
+["a","“Look for the windows burning bright” most likely symbolises ...",["people who are waiting to welcome and help you.","a house that is on fire.","the speaker's fear of the dark.","the end of the night.","a warning to stay away."],"Jendela yang terang = rumah dan orang yang menunggu, simbol harapan dan sambutan."],
+["a","What is the effect of repeating “We'll leave a light on”?",["It emphasises a promise of support.","It shows that the speaker has forgotten the lyrics.","It describes the cost of electricity.","It makes the song sound angry.","It introduces a new character."],"Repetisi menegaskan janji bahwa mereka akan selalu menunggu dan membantu."],
+["b","The tone of the lyrics is best described as ...",["regretful and nostalgic","cheerful and celebratory","angry and defiant","sarcastic and mocking","neutral and informative"],"Foto lama, kata yang tak terucap, dan keinginan memutar waktu: penyesalan + rindu masa lalu."],
+["b","Which device is used in “Like a song that's stuck on the final thread”?",["Simile","Metaphor","Hyperbole","Onomatopoeia","Irony"],"Ada kata like: perbandingan langsung."],
+["b","“But time's a river, never still” suggests that ...",["time keeps moving and cannot be turned back.","the speaker lives near a river.","the speaker enjoys swimming.","time moves slowly in summer.","rivers are dangerous."],"Waktu = sungai yang terus mengalir, tak bisa diputar balik."],
+["b","The phrase “words we never said” implies that the speaker ...",["regrets leaving important feelings unspoken.","has forgotten how to speak.","talks too much to friends.","writes letters every day.","dislikes taking photographs."],"Kata yang tak pernah diucapkan menunjukkan penyesalan."],
+["c","What is the main purpose of the text?",["To evaluate a novel by discussing its strengths and weaknesses.","To tell the life story of Nadia Prasetyo.","To explain how to grow apples.","To persuade readers to buy a farm.","To describe the history of an orchard."],"Ada penilaian kelebihan, kekurangan, dan rekomendasi: ciri review."],
+["c","According to the reviewer, what is the novel's strongest feature?",["Its characters","Its surprising ending","Its land-developer subplot","Its length","Its illustrations"],"The novel's strongest feature is its characters."],
+["c","“The plot is rather predictable” means that ...",["readers can easily guess what will happen.","the story is very confusing.","the plot changes too quickly.","the ending is shocking.","the novel has no plot at all."],"Predictable = mudah ditebak; diperkuat kalimat berikutnya."],
+["c","Which paragraph contains the evaluative summation?",["The last paragraph","The first paragraph","The second paragraph","The third paragraph","None of the paragraphs"],"Paragraf terakhir (Overall…) berisi penilaian akhir dan rekomendasi."],
+["d","What is the reviewer's overall opinion of Neon Hearts?",["It is disappointing compared with the band's first album.","It is the band's best album so far.","It is too long to enjoy.","It is perfect for every listener.","It has poor production quality."],"Fails to live up to expectations, listeners will be disappointed."],
+["d","Which aspect of the album does the reviewer praise?",["Its polished production and catchy opening track","Its fresh and original lyrics","Its long running time","Its variety of song structures","Its slow and quiet choruses"],"The production is polished… undeniably catchy chorus."],
+["d","Why does the reviewer quote “burning hearts” and “endless nights”?",["To give examples of clichéd lyrics.","To praise the band's poetic language.","To name the album's best songs.","To describe the album cover.","To show the band's new direction."],"Dikutip sebagai contoh lirik klise."]]];
 // ma: [teks|null, soal, [opsi], [indeks benar]]
 const MA=[[
 [null,"Which sentences contain personification?",["The sun smiled down on us.","The old door groaned as it opened.","He is as tall as a tree.","The camera never lies.","She bought a new guitar."],[0,1,3]],
@@ -466,7 +499,15 @@ const MA=[[
 [null,"Which tone words are negative?",["gloomy","cynical","uplifting","bitter","hopeful"],[0,1,3]],
 [null,"Which questions are useful when analysing a song's message?",["What does the repeated chorus emphasise?","What symbols are used?","How many times does the singer breathe?","In what context was it written?","How does the tone change?"],[0,1,3,4]],
 [null,"Which describe the evaluative summation of a review?",["It gives a final judgement.","It gives a recommendation.","It introduces the title for the first time.","It sums up the overall evaluation.","It retells the whole plot."],[0,1,3]],
-[null,"Which sentences contain onomatopoeia?",["The bees buzzed around the flowers.","The door shut with a loud bang.","The river was calm.","The clock ticked all night.","The sky was grey."],[0,1,3]]]];
+[null,"Which sentences contain onomatopoeia?",["The bees buzzed around the flowers.","The door shut with a loud bang.","The river was calm.","The clock ticked all night.","The sky was grey."],[0,1,3]]],[
+["a","Which statements about “Lanterns” are supported by the lyrics?",["The community works together against the dark.","The speaker offers help to someone who is lost.","The song celebrates being alone.","The song uses repetition.","The song describes a power failure at a factory."],[0,1,3]],
+["b","Which lines from “Polaroids” contain figurative language?",["“If I could fold the years like paper planes”","“But time's a river, never still”","“There's a box of polaroids beneath my bed”","“I keep rewinding summers in my head”","“It carries me where it wants, not where I will”"],[0,1,3,4]],
+["c","Which weaknesses of The Quiet Orchard does the reviewer mention?",["The plot is predictable.","A subplot is never fully resolved.","The characters feel flat.","The descriptions are dull.","The ending can be guessed early."],[0,1,4]],
+["d","Which criticisms of Neon Hearts appear in the review?",["Most songs follow the same formula.","The lyrics are full of clichés.","The production is poor.","The album feels repetitive even though it is short.","The opening track has a boring chorus."],[0,1,3]],
+[null,"Which words or phrases express the reviewer's evaluation (opinion)?",["heart-warming","predictable","forty minutes","undeniably catchy","second record"],[0,1,3]],
+[null,"Which sentences contain personification?",["The old guitar sighed in the corner.","The city never sleeps.","Her voice is honey.","The radio played softly.","The wind sang through the window."],[0,1,4]],
+[null,"Which words could begin a paragraph about a work's weaknesses?",["However","Unfortunately","Nevertheless","Furthermore","For example"],[0,1,2]],
+[null,"Which symbol–meaning pairs fit Texts 1 and 2?",["lanterns / light – hope","polaroids – memories","river – the passing of time","paper planes – war","night – celebration"],[0,1,2]]]];
 // sa: [soal, [jawaban diterima]]
 const SA=[[
 ["What device gives human qualities to non-human things?",["personification"]],
@@ -492,10 +533,24 @@ const SA=[[
 ["What is descriptive language that appeals to the senses?",["imagery"]],
 ["What device shows a contrast between what is expected and what actually happens?",["irony"]],
 ["Which repeated section of a song usually follows each verse?",["chorus","refrain"]],
-["What is the word for an author's or artist's first published work?",["debut"]]]];
-const SETS=[0,1].map(s=>[...MC[s].map(x=>({k:"mc",t:x[0],q:x[1],o:x[2],a:[0],e:x[3]})),...MA[s].map(x=>({k:"ma",t:x[0],q:x[1],o:x[2],a:x[3]})),...SA[s].map(x=>({k:"sa",q:x[0],a:x[1]}))]);
+["What is the word for an author's or artist's first published work?",["debut"]]],[
+["What word in Text 4 means overused expressions that lack originality?",["clichés","cliches","cliché","cliche"]],
+["Which device gives time human actions in “It carries me where it wants”?",["personification"]],
+["What feeling of longing for the past is expressed in “Polaroids”?",["nostalgia","nostalgic"]],
+["What device is shown by repeating “We'll leave a light on”?",["repetition","refrain","anaphora"]],
+["What is the first stage of a review, which introduces the work and its creator?",["orientation","introduction"]],
+["What one word in Text 4's last paragraph tells how listeners hoping for growth will feel?",["disappointed"]],
+["What do we call the central idea of a song, such as “hope through togetherness” in Text 1?",["theme"]]]];
+const SETS=[0,1,2].map(s=>[...MC[s].map(x=>({k:"mc",t:x[0],q:x[1],o:x[2],a:[0],e:x[3]})),...MA[s].map(x=>({k:"ma",t:x[0],q:x[1],o:x[2],a:x[3]})),...SA[s].map(x=>({k:"sa",q:x[0],a:x[1]}))]);
 const perm=(n,seed)=>{const p=[...Array(n).keys()];let x=seed*9301+49297;for(let i=n-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[p[i],p[j]]=[p[j],p[i]]}return p};
-let qset=0,qi=0,psgOpen=true,QS=[{},{}];try{QS=JSON.parse(localStorage.getItem("inggrisQuiz"))||QS}catch(e){}
+let qset=0,qi=0,psgOpen=true,QS=[{},{},{}];try{QS=JSON.parse(localStorage.getItem("inggrisQuiz"))||QS}catch(e){}
+while(QS.length<3)QS.push({});
+// simulasi PSAS: 30 soal, 60 menit, nilai baru keluar setelah dikumpulkan
+const EXAM=2,DUR=60*60*1000;let EX={start:0,sub:false,end:0};try{EX=JSON.parse(localStorage.getItem("inggrisPsas"))||EX}catch(e){}
+const exsave=()=>{try{localStorage.setItem("inggrisPsas",JSON.stringify(EX))}catch(e){}};
+const running=()=>qset===EXAM&&EX.start&&!EX.sub,notStarted=()=>qset===EXAM&&!EX.start&&!EX.sub;
+const left=()=>Math.max(0,EX.start+DUR-Date.now()),mmss=ms=>{const t=Math.ceil(ms/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+const setName=k=>k===EXAM?"Simulasi PSAS":"Set "+(k+1);
 const qsave=()=>{try{localStorage.setItem("inggrisQuiz",JSON.stringify(QS))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>s.trim().toLowerCase().replace(/[.!“”"]/g,"").replace(/\s+/g," ");
@@ -503,29 +558,46 @@ const LET="ABCDE";let pend=[];
 const secName=k=>k==="mc"?"Section A · Pilihan ganda":k==="ma"?"Section B · Pilih SEMUA jawaban benar":"Section C · Isian singkat (satu kata/frasa)";
 function grade(q,ans){if(q.k==="sa")return q.a.some(a=>norm(a)===norm(ans));const s=[...ans].sort().join();return s===[...q.a].sort().join()}
 function renderQ(){const Q=SETS[qset],st=QS[qset],q=Q[qi],r=st[qi];
- const done=Object.keys(st).length,right=Object.values(st).filter(v=>v.ok).length;
- $("qs").textContent=`Set ${qset+1} · Dijawab ${done}/50 · Benar ${right}`;$("qbar").style.width=done*2+"%";
- $("qgrid").innerHTML=Q.map((_,i)=>`<button data-i="${i}" class="${st[i]?(st[i].ok?"r":"w"):""} ${i===qi?"cur":""}" aria-label="Soal ${i+1}">${i+1}</button>`).join("");
+ const N=Q.length,done=Object.keys(st).length,right=Object.values(st).filter(v=>v.ok).length,ex=running();
+ $("qs").textContent=ex?`${setName(qset)} · Terjawab ${done}/${N}`:notStarted()?`${setName(qset)} · ${N} soal · 60 menit`:`${setName(qset)} · Dijawab ${done}/${N} · Benar ${right}`;
+ $("qbar").style.width=(done/N*100)+"%";$("qtimer").hidden=!ex;$("qgh").hidden=$("qgrid").hidden=notStarted();
+ $("qgrid").innerHTML=Q.map((_,i)=>`<button data-i="${i}" class="${st[i]?(ex?"an":st[i].ok?"r":"w"):""} ${i===qi?"cur":""}" aria-label="Soal ${i+1}${st[i]&&ex?", sudah dijawab":""}">${i+1}</button>`).join("");
+ if(notStarted()){$("qcard").innerHTML=`<div class="start"><h3>Simulasi PSAS Bahasa Inggris</h3><p>Reading Comprehension · Review Text and Song</p>
+  <ul><li><b>30 soal</b>: 15 pilihan ganda, 8 pilihan ganda kompleks (MCMA), 7 isian singkat</li><li><b>Waktu 60 menit</b>, timer jalan terus walau halaman ditutup</li><li>Jawaban bisa diganti selama waktu masih ada. Nilai dan pembahasan muncul setelah dikumpulkan.</li></ul>
+  <button class="pri" id="qstart">Mulai simulasi</button></div>`;$("qsum").innerHTML="";$("qstart").onclick=()=>{EX={start:Date.now(),sub:false,end:0};exsave();qi=0;sfx("flip");renderQ();tickT();toCard()};return}
  let h="";if(q.t){const t=TX[qset][q.t];h+=`<details class="psg" id="psg" ${psgOpen?"open":""}><summary>${esc(t[0])}</summary><div>${esc(t[1])}</div></details>`}
  h+=`<span class="tag">${secName(q.k)}</span><p class="qtx">${qi+1}. ${esc(q.q)}</p>`;
- if(q.k==="sa"){h+=`<input id="qin" placeholder="Ketik jawaban…" autocomplete="off" value="${r?esc(r.v):""}" ${r?"disabled":""}>`}
+ const lock=r&&!ex;
+ if(q.k==="sa"){h+=`<input id="qin" placeholder="Ketik jawaban…" autocomplete="off" aria-label="Jawaban isian singkat" value="${r?esc(r.v):""}" ${lock?"disabled":""}>`}
  else{const p=perm(q.o.length,qset*100+qi+7);if(!r)pend=pend.filter(x=>x<q.o.length);
-  h+=`<div class="ol" id="ol">${p.map((oi,pos)=>{let c="";if(r){if(q.a.includes(oi))c="r";else if(r.v.includes(oi))c="w"}else if(pend.includes(oi))c="sel";
-   return `<button data-o="${oi}" class="${c}" ${r?"disabled":""}><b>${LET[pos]}.</b><span>${esc(q.o[oi])}</span></button>`}).join("")}</div>`}
- if(r){let ex=r.ok?"<b style='color:var(--ok)'>Benar!</b> ":"<b style='color:var(--bad)'>Belum tepat.</b> ";
-  if(q.k==="sa"){const alt=q.a.slice(1).filter(x=>!['judgment','cliche'].includes(x));ex+=`Jawaban: <b>${esc(q.a[0])}</b>`+(alt.length?` (juga benar: ${esc(alt.join(", "))})`:"")}
+  h+=`<div class="ol" id="ol">${p.map((oi,pos)=>{let c="";if(lock){if(q.a.includes(oi))c="r";else if(r.v.includes(oi))c="w"}else if(ex?(r&&r.v.includes(oi)):pend.includes(oi))c="sel";
+   return `<button data-o="${oi}" class="${c}" ${lock?"disabled":""} aria-pressed="${c==="sel"}"><b>${LET[pos]}.</b><span>${esc(q.o[oi])}</span></button>`}).join("")}</div>`}
+ if(ex)h+=`<p class="exnote">${q.k==="ma"?"Pilih semua jawaban yang benar. ":""}${r?"Jawaban tersimpan.":"Belum dijawab."}</p>`;
+ if(lock){const empty=q.k==="sa"?!String(r.v).trim():!r.v.length;let ex=r.ok?"<b style='color:var(--ok)'>Benar!</b> ":empty?"<b style='color:var(--bad)'>Tidak dijawab.</b> ":"<b style='color:var(--bad)'>Belum tepat.</b> ";
+  if(q.k==="sa"){const base=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/s$/,"");const alt=q.a.slice(1).filter(x=>x!=="judgment"&&base(x)!==base(q.a[0]));ex+=`Jawaban: <b>${esc(q.a[0])}</b>`+(alt.length?` (juga benar: ${esc(alt.join(", "))})`:"")}
   else{const p=perm(q.o.length,qset*100+qi+7);ex+="Jawaban: <b>"+q.a.map(a=>LET[p.indexOf(a)]).sort().join(", ")+"</b>. "+(q.e?esc(q.e):"")}
   h+=`<div class="ex">${ex}</div>`}
- h+=`<div class="nav"><button id="qprev" ${qi===0?"disabled":""}>← Sebelumnya</button>${r?"":`<button class="pri" id="qchk">Cek jawaban</button>`}<button id="qnx" ${qi===49?"disabled":""}>Berikutnya →</button></div>`;
+ h+=`<div class="nav"><button id="qprev" ${qi===0?"disabled":""}>← Sebelumnya</button>${ex?"":r?"":`<button class="pri" id="qchk">Cek jawaban</button>`}<button id="qnx" ${qi===N-1?"disabled":""}>Berikutnya →</button>${ex?`<button class="pri sub" id="qsub">Kumpulkan</button>`:""}</div><div id="qconf"></div>`;
  $("qcard").innerHTML=h;
- if(done===50){const pct=Math.round(right*2);$("qsum").innerHTML=`<div class="sum"><h3>Set ${qset+1} selesai: ${right} benar dari 50 (nilai ${pct})</h3><p style="margin:0">${pct>=85?"Mantap, kamu sudah siap!":pct>=70?"Lumayan! Cek lagi nomor yang merah di grid.":"Ulangi materi di track yang salah, terus coba lagi."}</p></div>`}else $("qsum").innerHTML="";
+ if(!ex&&done===N){const pct=Math.round(right/N*100),used=qset===EXAM&&EX.end?` · waktu ${mmss(Math.min(DUR,EX.end-EX.start))}`:"";$("qsum").innerHTML=`<div class="sum"><h3>${setName(qset)} selesai: ${right} benar dari ${N} (nilai ${pct})</h3><p style="margin:0">${pct>=85?"Mantap, kamu sudah siap!":pct>=70?"Lumayan! Cek lagi nomor yang merah di grid.":"Ulangi materi di track yang salah, terus coba lagi."}${used}</p></div>`}else $("qsum").innerHTML="";
  const pd=$("psg");if(pd)pd.ontoggle=()=>{psgOpen=pd.open};
- const ol=$("ol");if(ol&&!r)ol.onclick=e=>{const b=e.target.closest("button");if(!b)return;const o=+b.dataset.o;
+ const ol=$("ol");if(ol&&ex)ol.onclick=e=>{const b=e.target.closest("button");if(!b)return;const o=+b.dataset.o;let v=r?r.v.slice():[];
+  if(q.k==="mc")v=[o];else v=v.includes(o)?v.filter(x=>x!==o):[...v,o];if(v.length)st[qi]={v};else delete st[qi];qsave();renderQ()};
+ else if(ol&&!r)ol.onclick=e=>{const b=e.target.closest("button");if(!b)return;const o=+b.dataset.o;
   if(q.k==="mc")pend=[o];else pend=pend.includes(o)?pend.filter(x=>x!==o):[...pend,o];renderQ()};
+ const sb=$("qsub");if(sb)sb.onclick=()=>{const kosong=N-Object.keys(st).length;$("qconf").innerHTML=`<div class="conf"><b>Kumpulkan simulasi sekarang?</b> ${kosong?`Masih ada <b>${kosong} soal</b> yang belum dijawab.`:"Semua soal sudah dijawab."} Setelah dikumpulkan, jawaban tidak bisa diubah.<div class="row"><button class="pri" id="cfy">Ya, kumpulkan</button><button id="cfn">Kembali</button></div></div>`;
+  $("cfy").onclick=submitEx;$("cfn").onclick=()=>{$("qconf").innerHTML=""};$("qconf").scrollIntoView({block:"nearest"})};
  const chk=$("qchk");if(chk)chk.onclick=()=>{let v;if(q.k==="sa"){v=$("qin").value;if(!v.trim())return}else{if(!pend.length)return;v=pend}
   st[qi]={v,ok:grade(q,v)};sfx(st[qi].ok?"ok":"bad");if(Object.keys(st).length===50)setTimeout(()=>sfx("finish"),450);pend=[];qsave();renderQ()};
- const inp=$("qin");if(inp&&!r){inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();$("qchk").click()}}}
+ const inp=$("qin");if(inp&&ex){inp.oninput=()=>{const v=inp.value;if(v.trim())st[qi]={v};else delete st[qi];qsave();const g=$("qgrid").children[qi];g.classList.toggle("an",!!v.trim());
+   $("qs").textContent=`${setName(qset)} · Terjawab ${Object.keys(st).length}/${N}`;$("qbar").style.width=(Object.keys(st).length/N*100)+"%";const n=document.querySelector(".exnote");if(n)n.textContent=v.trim()?"Jawaban tersimpan.":"Belum dijawab."};
+   inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();const n=$("qnx");if(n&&!n.disabled)n.click()}}}
+ else if(inp&&!r){inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();$("qchk").click()}}}
  $("qprev").onclick=()=>{qi--;pend=[];renderQ();toCard()};$("qnx").onclick=()=>{qi++;pend=[];renderQ();toCard()}}
+function submitEx(){const Q=SETS[EXAM],st=QS[EXAM];Q.forEach((q,i)=>{const v=st[i]?st[i].v:(q.k==="sa"?"":[]);st[i]={v,ok:grade(q,v)}});
+ EX.sub=true;EX.end=Math.min(Date.now(),EX.start+DUR);exsave();qsave();qi=0;sfx("finish");renderQ();$("qsum").scrollIntoView({block:"nearest"})}
+let tId=0;function tickT(){clearInterval(tId);const draw=()=>{if(!EX.start||EX.sub){$("qtimer").hidden=true;clearInterval(tId);return}const l=left();
+  $("qtimer").textContent="Sisa waktu "+mmss(l);$("qtimer").classList.toggle("low",l<5*60*1000);if(l<=0){clearInterval(tId);if(qset!==EXAM){qset=EXAM;[...$("sets").children].forEach(x=>x.classList.toggle("on",+x.dataset.s===EXAM))}submitEx()}};draw();tId=setInterval(draw,1000)}
 function toCard(){const r=$("qcard").getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-72,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const r=$("t8").getBoundingClientRect();if(r.top>innerHeight*.6||r.bottom<100)return;
  const k=e.key.toUpperCase();if("ABCDE".includes(k)&&k.length===1){const b=document.querySelectorAll("#ol button")[LET.indexOf(k)];if(b&&!b.disabled){b.click();e.preventDefault()}}
@@ -533,8 +605,8 @@ addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTARE
 $("qgrid").onclick=e=>{const b=e.target.closest("button");if(!b)return;qi=+b.dataset.i;pend=[];renderQ();toCard()};
 $("sets").onclick=e=>{const b=e.target.closest("button");if(!b)return;qset=+b.dataset.s;qi=0;pend=[];[...$("sets").children].forEach(x=>x.classList.toggle("on",x===b));renderQ()};
 const rb=$("qreset");let rArm=false;rb.onclick=()=>{if(!rArm){rArm=true;rb.textContent="Yakin? Klik lagi untuk menghapus jawaban";setTimeout(()=>{rArm=false;rb.textContent="Ulangi set ini"},3000);return}
- QS[qset]={};qi=0;pend=[];qsave();rArm=false;rb.textContent="Ulangi set ini";renderQ()};
-renderQ();
+ QS[qset]={};if(qset===EXAM){EX={start:0,sub:false,end:0};exsave()}qi=0;pend=[];qsave();rArm=false;rb.textContent="Ulangi set ini";renderQ()};
+renderQ();if(EX.start&&!EX.sub)tickT();
 }
 </script>
 <script src="../assets/sfx.js"></script>
